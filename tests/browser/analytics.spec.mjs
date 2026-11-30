@@ -21,10 +21,16 @@ async function productionPreview(page,baseURL,{blocked=false,delayed=false}={}) 
     // Test the site's integration contract without adding CI visits to real analytics.
     await route.fulfill({contentType:'application/javascript',body:`
       const website=document.currentScript.dataset.websiteId;
-      window.umami={track:build=>fetch('https://gateway.umami.is/api/send',{
-        method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({type:'event',payload:build({website})})
-      })};`});
+      const automatic=document.currentScript.dataset.autoTrack!=='false';
+      window.__analyticsCalls=[];
+      window.umami={track:build=>{
+        const payload=build({website});window.__analyticsCalls.push(payload);
+        return fetch('https://gateway.umami.is/api/send',{
+          method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({type:'event',payload})
+        });
+      }};
+      if(automatic)window.umami.track(defaults=>({...defaults,url:location.pathname+location.search}));`});
   });
   await page.route('https://gateway.umami.is/api/send',async route=>{
     if(route.request().method()==='POST')events.push(route.request().postDataJSON().payload);
@@ -119,12 +125,14 @@ test('activity before the delayed tracker loads keeps its original page context'
   expect(events).toEqual([]);
   loadTracker();
   await expect.poll(()=>events.length).toBe(5);
-  expect(events.map(event=>[event.name??'pageview',event.url])).toEqual([
+  const calls=await page.evaluate(()=>window.__analyticsCalls);
+  expect(calls.map(event=>[event.name??'pageview',event.url])).toEqual([
     ['pageview','/'],['report_click','/'],['pageview','/?track=webfetch'],
     ['pageview','/?benchmark=lexbench-webfetch'],['report_click','/?benchmark=lexbench-webfetch'],
   ]);
-  expect(events[1].data.report_id).toBe(firstId);
-  expect(events[4].data.report_id).toBe(secondId);
+  expect(calls[1].data.report_id).toBe(firstId);
+  expect(calls[4].data.report_id).toBe(secondId);
+  expect(events).toEqual(expect.arrayContaining(calls));
 });
 
 test('the versioning guide records a pageview and language controls do not add views',async({page,baseURL})=>{
