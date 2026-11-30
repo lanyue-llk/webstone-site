@@ -7,6 +7,15 @@ const origin=`https://${config.hostname}`;
 const policy=readFileSync('web/out/_headers','utf8').match(/^\s*Content-Security-Policy:\s*(.+)$/m)[1];
 const publications=JSON.parse(readFileSync('reports/metadata.json','utf8')).reports;
 
+async function expectStable(read,expected) {
+  const deadline=Date.now()+1000;
+  do {
+    expect(await read()).toEqual(expected);
+    await new Promise(resolve=>setTimeout(resolve,50));
+  } while(Date.now()<deadline);
+  expect(await read()).toEqual(expected);
+}
+
 async function productionPreview(page,baseURL,{blocked=false,delayed=false}={}) {
   const events=[];let loadTracker;
   const gate=delayed?new Promise(resolve=>{loadTracker=resolve;}):Promise.resolve();
@@ -45,6 +54,7 @@ test('visits and report clicks survive page navigation without counting table co
   await expect(page.locator('.article-card')).not.toHaveCount(0);
   loadTracker();
   await expect.poll(()=>events.length).toBe(1);
+  await expectStable(()=>events.length,1);
   expect(events[0]).toMatchObject({website:config.websiteId,url:'/',title:'Webstone'});
   expect(config.websiteId).toMatch(/^[0-9a-f-]{36}$/i);
 
@@ -72,7 +82,7 @@ test('visits and report clicks survive page navigation without counting table co
   await page.locator('thead .sort-button').first().click();
   await page.getByRole('button',{name:'More metrics',exact:true}).click();
   await expect(page.locator('thead')).toContainText('Passed / Total');
-  expect(events.length).toBe(before);
+  await expectStable(()=>events.length,before);
 
   // The same report reached through benchmark cards is the same event identity.
   const report=page.locator(`.article-card[data-report="${id}"] h3 a`);
@@ -89,13 +99,15 @@ test('visits and report clicks survive page navigation without counting table co
   if(await nav.isVisible())await nav.click();
   await page.getByRole('button',{name:'中文',exact:true}).click();
   await expect(page.locator('html')).toHaveAttribute('lang','zh');
-  expect(events.length).toBe(controlsCount);
+  await expectStable(()=>events.length,controlsCount);
   const close=page.getByRole('button',{name:'关闭导航',exact:true});
   if(await close.isVisible())await close.press('Enter');
   const translated=page.locator(`.article-card[data-report="${id}"] h3 a`);
   const translatedPopup=page.waitForEvent('popup');await translated.click();await (await translatedPopup).close();
   await expect.poll(()=>events.filter(event=>event.name==='report_click').length).toBe(3);
   expect(events.at(-1).data.report_id).toBe(id);
+  await expectStable(()=>events.filter(event=>!event.name).length,3);
+  await expectStable(()=>events.filter(event=>event.name==='report_click').length,3);
 });
 
 test('a blocked tracker never blocks reports or leaderboard controls',async({page,baseURL})=>{
@@ -105,7 +117,7 @@ test('a blocked tracker never blocks reports or leaderboard controls',async({pag
   await page.locator('thead .sort-button').first().click();
   await expect(page.locator('.wide-table tbody tr')).not.toHaveCount(0);
   const popup=page.waitForEvent('popup');await page.locator('.article-card h3 a').first().click();await (await popup).close();
-  expect(events).toEqual([]);
+  await expectStable(()=>events.length,0);
 });
 
 test('activity before the delayed tracker loads keeps its original page context',async({page,baseURL})=>{
@@ -122,9 +134,10 @@ test('activity before the delayed tracker loads keeps its original page context'
   await expect(page.locator('h1')).toHaveText('LexBench Web Fetch');
   const second=page.locator('.article-card').first(),secondId=await second.getAttribute('data-report');
   const reportPopup=page.waitForEvent('popup');await second.locator('h3 a').click();await (await reportPopup).close();
-  expect(events).toEqual([]);
+  await expectStable(()=>events.length,0);
   loadTracker();
   await expect.poll(()=>events.length).toBe(5);
+  await expectStable(()=>events.length,5);
   const calls=await page.evaluate(()=>window.__analyticsCalls);
   expect(calls.map(event=>[event.name??'pageview',event.url])).toEqual([
     ['pageview','/'],['report_click','/'],['pageview','/?track=webfetch'],
@@ -143,7 +156,7 @@ test('the versioning guide records a pageview and language controls do not add v
   expect(events[0]).toMatchObject({url:'/versioning',title:'Result versioning'});
   await page.getByRole('button',{name:'中文',exact:true}).click();
   await expect(page.locator('h1')).toHaveText('结果版本规范');
-  expect(events).toHaveLength(1);
+  await expectStable(()=>events.length,1);
 });
 
 test('every published report is counted once by publication ID across archive pages',async({page,baseURL},testInfo)=>{
@@ -164,7 +177,8 @@ test('every published report is counted once by publication ID across archive pa
     await next.click();
   }
   expect(seen.sort()).toEqual(Object.keys(publications).sort());
-  expect(events.filter(event=>!event.name)).toHaveLength(1);
+  await expectStable(()=>events.filter(event=>event.name==='report_click').length,seen.length);
+  await expectStable(()=>events.filter(event=>!event.name).length,1);
 });
 
 test('local and preview domains do not load production analytics',async({page,baseURL})=>{
@@ -173,5 +187,5 @@ test('local and preview domains do not load production analytics',async({page,ba
   page.on('request',request=>{if(/umami\.is/.test(request.url()))requests.push(request.url());});
   await page.goto('/');
   await expect(page.locator('.track-card')).not.toHaveCount(0);
-  expect(requests).toEqual([]);
+  await expectStable(()=>requests,[]);
 });
