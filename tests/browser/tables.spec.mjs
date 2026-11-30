@@ -2,6 +2,11 @@ import {test,expect} from '@playwright/test';
 import {readFileSync,readdirSync} from 'node:fs';
 import assert from 'node:assert/strict';
 
+// Public-release regression runs must not become visitors in the owner's dashboard.
+test.beforeEach(async({page})=>{
+  await page.route(/^https:\/\/(?:cloud|gateway)\.umami\.is\//,route=>route.abort());
+});
+
 // Use published inputs as the oracle; do not import the renderer's sort or winner helpers.
 const catalog=JSON.parse(readFileSync('benchmarks/catalog.json','utf8'));
 const reports=readdirSync('results',{recursive:true}).filter(file=>file.endsWith('-report.json')).sort().map(file=>JSON.parse(readFileSync(`results/${file}`,'utf8')));
@@ -297,7 +302,24 @@ test('Resources opens upward beside language controls and track chips stay space
   const panel=page.locator('.sidebar-guides');await expect(panel).toBeVisible();
   expect((await panel.boundingBox()).y+(await panel.boundingBox()).height).toBeLessThanOrEqual(rb.y-4);
   await expect(panel.locator('a')).toHaveCount(4);
-  const feedback=panel.getByRole('link',{name:language==='en'?'Bugs and feature requests GitHub Issues':'问题与需求反馈 GitHub Issues'});
+  const resourceRows=await panel.locator('a').evaluateAll(links=>links.map(link=>{
+    const icon=link.firstElementChild.getBoundingClientRect();
+    const copy=link.querySelector('span');
+    const title=document.createRange();title.selectNode(copy.firstChild);
+    return {height:link.getBoundingClientRect().height,iconWidth:icon.width,iconHeight:icon.height,
+      titleHeight:title.getBoundingClientRect().height,lineHeight:parseFloat(getComputedStyle(copy).lineHeight),
+      subtitle:copy.querySelector('small')?.textContent?.trim(),textX:copy.getBoundingClientRect().x};
+  }));
+  expect(Math.max(...resourceRows.map(row=>row.height))-Math.min(...resourceRows.map(row=>row.height))).toBeLessThan(1);
+  expect(new Set(resourceRows.map(row=>row.iconWidth)).size).toBe(1);
+  expect(new Set(resourceRows.map(row=>row.iconHeight)).size).toBe(1);
+  expect(new Set(resourceRows.map(row=>row.textX)).size).toBe(1);
+  for(const row of resourceRows) {
+    expect(row.subtitle).toBeTruthy();
+    expect(row.titleHeight).toBeLessThanOrEqual(row.lineHeight+1);
+  }
+  await testInfo.attach('resources-menu',{body:await panel.screenshot(),contentType:'image/png'});
+  const feedback=panel.getByRole('link',{name:language==='en'?'Feedback GitHub Issues':'问题与建议 GitHub Issues'});
   await expect(feedback).toHaveAttribute('href','https://github.com/lexmount/webstone-site/issues');
   await expect(feedback).toBeInViewport();
   await resources.click();await expect(panel).toBeHidden();

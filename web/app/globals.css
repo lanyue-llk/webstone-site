@@ -529,9 +529,9 @@ a.result-published { display: inline-flex; align-items: center; gap: 4px; }
 .report-pagination button:disabled { opacity: .45; }
 
 .sidebar-guides { display: grid; gap: 7px; padding: 0 9px 14px; flex-shrink: 0; }
-.sidebar-guides a { display: grid; grid-template-columns: 16px minmax(0, 1fr) 13px; align-items: center; gap: 9px; padding: 9px; border: 1px solid #c2d5c9; border-radius: 6px; background: #f2f7f3; color: #28583e; font-size: 12px; }
+.sidebar-guides a { display: grid; grid-template-columns: 16px minmax(0, 1fr) 13px; align-items: center; gap: 9px; min-height: 56px; padding: 9px; border: 1px solid #c2d5c9; border-radius: 6px; background: #f2f7f3; color: #28583e; font-size: 12px; line-height: 18px; }
 .sidebar-guides a:hover { background: #e5f0e8; }
-.sidebar-guides a > svg { flex-shrink: 0; }
+.sidebar-guides a > :first-child { width: 16px; height: 16px; }
 .sidebar-guides a > svg:last-child { margin-left: auto; }
 .sidebar-guides small { display: block; margin-top: 3px; font-size: 10px; color: #536d5b; }
 .wide-table td.pricing-cell { white-space: normal; }

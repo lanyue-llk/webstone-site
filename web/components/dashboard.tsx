@@ -13,6 +13,7 @@ import MethodLabel from "./method-label";
 import { EvaluationOrigin } from "./evaluation-source";
 import ResultsTable, {type TableColumn} from "./results-table";
 import ReleaseCheck from "./release-check";
+import Analytics from "./analytics";
 import { RELEASE, BUILT_AT } from "../lib/release.generated";
 import { translator } from "../lib/i18n";
 import { useLanguage } from "../lib/use-language";
@@ -270,8 +271,24 @@ export default function Dashboard() {
     return "Webstone";
   }
 
+  let analyticsPage: {url: string; title: string} | null = null;
+  if (entries) {
+    const params = new URLSearchParams();
+    let title = "Webstone";
+    if (overviewTrack) {
+      params.set('track',overviewTrack);
+      if (overviewTrack==='websearch' && overviewLayer!=='L1') params.set('layer',overviewLayer);
+      title = `${track?.name} · Overview`;
+    } else if (selection.benchmark) {
+      params.set('benchmark',selection.benchmark);
+      title = details?.name ?? title;
+    }
+    analyticsPage = {url:params.size ? `/?${params}` : '/',title};
+  }
+
   return <div className="app-shell">
     <ReleaseCheck />
+    <Analytics catalog={catalog} snapshots={snapshots} page={analyticsPage} />
     <a className="skip-link" href="#main">{t("Skip to results")}</a>
     {menuOpen && <button className="sidebar-scrim" aria-label={t("Close navigation")} onClick={() => setMenuOpen(false)} />}
     <aside className={`sidebar ${menuOpen ? "is-open" : ""}`}>
@@ -302,9 +319,9 @@ export default function Dashboard() {
         <a href={SUBMISSION_URL} target="_blank" rel="noreferrer" aria-label={`${t("Submit results")} · lexmount/webstone-site`}>
           <Github /><span>{t("Submit results")}<small>webstone-site</small></span><ArrowUpRight size={13} aria-hidden="true" />
         </a>
-        <a href={FEEDBACK_URL} target="_blank" rel="noreferrer"><Github /><span>{t("Bugs and feature requests")}<small>GitHub Issues</small></span><ArrowUpRight size={13} aria-hidden="true" /></a>
+        <a href={FEEDBACK_URL} target="_blank" rel="noreferrer"><Github /><span>{t("Feedback")}<small>GitHub Issues</small></span><ArrowUpRight size={13} aria-hidden="true" /></a>
         <a href={DATASETS_URL} target="_blank" rel="noreferrer" aria-label={t("Datasets")}>
-          <img src="/huggingface.svg" width="16" height="16" alt="" aria-hidden="true" /><span>{t("Datasets")}</span><ArrowUpRight size={13} aria-hidden="true" />
+          <img src="/huggingface.svg" width="16" height="16" alt="" aria-hidden="true" /><span>{t("Datasets")}<small>Hugging Face</small></span><ArrowUpRight size={13} aria-hidden="true" />
         </a>
       </div></details>
       </div>

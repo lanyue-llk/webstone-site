@@ -3,11 +3,13 @@
 import { SUBMISSION_URL } from "../../lib/overview";
 
 import { useLanguage } from "../../lib/use-language";
+import Analytics from "../../components/analytics";
 
 export default function VersioningPage() {
   const [language, chooseLanguage] = useLanguage();
   const zh = language === "zh";
   return <main className="submission-shell">
+    <Analytics page={{url:'/versioning',title:'Result versioning'}} catalog={null} snapshots={[]} />
     <header className="submission-header"><a className="brand" href="/">Webstone</a><div className="language-control" role="group" aria-label="Language / 语言"><button onClick={() => chooseLanguage("en")} aria-pressed={!zh}>EN</button><button onClick={() => chooseLanguage("zh")} aria-pressed={zh}>中文</button></div></header>
     <article className="submission-content">
       <a className="back-link" href="/">← {zh ? "返回排行榜" : "Back to leaderboard"}</a>

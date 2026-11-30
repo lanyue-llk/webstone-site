@@ -9,8 +9,14 @@ const server=createServer(async(request,response)=>{
     const pathname=decodeURIComponent(new URL(request.url,'http://localhost').pathname);
     let file=resolve(root,`.${pathname}`);
     if(file!==root&&!file.startsWith(root+sep)){response.writeHead(404).end();return;}
-    if((await stat(file)).isDirectory())file=join(file,'index.html');
-    file=await realpath(file);
+    let target;
+    for(const candidate of [file,`${file}.html`,join(file,'index.html')]) {
+      if(!candidate.startsWith(root+sep))continue;
+      try { if((await stat(candidate)).isFile()){target=candidate;break;} }
+      catch(error) { if(!['ENOENT','ENOTDIR'].includes(error.code))throw error; }
+    }
+    if(!target){response.writeHead(404).end();return;}
+    file=await realpath(target);
     if(!file.startsWith(root+sep)){response.writeHead(404).end();return;}
     const body=await readFile(file);
     response.writeHead(200,{'Content-Type':types[extname(file)]??(extname(file)?'application/octet-stream':'text/html'),'Cache-Control':'no-store'});
