@@ -19,7 +19,8 @@ export default function Analytics({ page, catalog, snapshots }: {
   page: Page | null; catalog: Catalog | null; snapshots: Snapshot[];
 }) {
   const [enabled, setEnabled] = useState(false);
-  const [ready, setReady] = useState(false);
+  const ready = useRef(false);
+  const pending = useRef<Payload[]>([]);
   const lastPage = useRef("");
   const reports = useMemo(() => {
     const links = new Map<string, { id: string; title: string }>();
@@ -32,17 +33,28 @@ export default function Analytics({ page, catalog, snapshots }: {
     return links;
   }, [catalog, snapshots]);
 
+  function flush() {
+    if (!ready.current) return;
+    for (const payload of pending.current.splice(0)) send(defaults => ({ ...defaults, ...payload }));
+  }
+
+  function record(payload: Payload) {
+    // Bound memory when a privacy tool or network failure blocks the tracker.
+    if (pending.current.length < 50) pending.current.push(payload);
+    flush();
+  }
+
   useEffect(() => { setEnabled(window.location.hostname === config.hostname); }, []);
 
   useEffect(() => {
-    if (!ready || !page || lastPage.current === page.url) return;
+    if (!enabled || !page || lastPage.current === page.url) return;
     lastPage.current = page.url;
     // Sorting, versions and language changes are controls within the same page.
-    send(defaults => ({ ...defaults, url: page.url, title: page.title }));
-  }, [ready, page?.url, page?.title]);
+    record({ url: page.url, title: page.title });
+  }, [enabled, page?.url, page?.title]);
 
   useEffect(() => {
-    if (!ready || !page) return;
+    if (!enabled || !page) return;
     const recordClick = (event: MouseEvent) => {
       if (event.button !== 0 && event.button !== 1) return;
       const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
@@ -50,8 +62,8 @@ export default function Analytics({ page, catalog, snapshots }: {
       const url = new URL(link.href);
       const report = reports.get(url.origin + url.pathname);
       if (!report) return;
-      send(defaults => ({ ...defaults, url: page.url, title: page.title,
-        name: "report_click", data: { report_id: report.id, report: report.title } }));
+      record({ url: page.url, title: page.title,
+        name: "report_click", data: { report_id: report.id, report: report.title } });
     };
     document.addEventListener("click", recordClick, true);
     document.addEventListener("auxclick", recordClick, true);
@@ -59,14 +71,14 @@ export default function Analytics({ page, catalog, snapshots }: {
       document.removeEventListener("click", recordClick, true);
       document.removeEventListener("auxclick", recordClick, true);
     };
-  }, [ready, page?.url, page?.title, reports]);
+  }, [enabled, page?.url, page?.title, reports]);
 
   return enabled && config.websiteId ? <Script
     src="https://cloud.umami.is/script.js"
     data-website-id={config.websiteId}
     data-domains={config.hostname}
     data-auto-track="false"
-    onReady={() => setReady(true)}
+    onReady={() => { ready.current = true; flush(); }}
   /> : null;
 }
 

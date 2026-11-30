@@ -102,6 +102,31 @@ test('a blocked tracker never blocks reports or leaderboard controls',async({pag
   expect(events).toEqual([]);
 });
 
+test('activity before the delayed tracker loads keeps its original page context',async({page,baseURL})=>{
+  const {events,loadTracker}=await productionPreview(page,baseURL,{delayed:true});
+  await page.goto(origin,{waitUntil:'domcontentloaded'});
+  await expect(page.locator('.article-card')).not.toHaveCount(0);
+  const first=page.locator('.article-card').first(),firstId=await first.getAttribute('data-report');
+  const homePopup=page.waitForEvent('popup');await first.locator('h3 a').press('Enter');await (await homePopup).close();
+  const nav=page.getByRole('button',{name:'Open navigation',exact:true});
+  if(await nav.isVisible())await nav.click();
+  await page.getByRole('button',{name:'Web Fetch Content retrieval',exact:true}).click();
+  await expect(page.locator('h1')).toHaveText('Web Fetch · Overview');
+  await page.getByRole('button',{name:'LexBench Web Fetch',exact:true}).click();
+  await expect(page.locator('h1')).toHaveText('LexBench Web Fetch');
+  const second=page.locator('.article-card').first(),secondId=await second.getAttribute('data-report');
+  const reportPopup=page.waitForEvent('popup');await second.locator('h3 a').click();await (await reportPopup).close();
+  expect(events).toEqual([]);
+  loadTracker();
+  await expect.poll(()=>events.length).toBe(5);
+  expect(events.map(event=>[event.name??'pageview',event.url])).toEqual([
+    ['pageview','/'],['report_click','/'],['pageview','/?track=webfetch'],
+    ['pageview','/?benchmark=lexbench-webfetch'],['report_click','/?benchmark=lexbench-webfetch'],
+  ]);
+  expect(events[1].data.report_id).toBe(firstId);
+  expect(events[4].data.report_id).toBe(secondId);
+});
+
 test('the versioning guide records a pageview and language controls do not add views',async({page,baseURL})=>{
   const {events}=await productionPreview(page,baseURL);
   await page.goto(`${origin}/versioning`);
