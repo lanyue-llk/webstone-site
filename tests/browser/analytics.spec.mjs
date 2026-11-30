@@ -1,0 +1,144 @@
+import {test,expect} from '@playwright/test';
+import {readFileSync} from 'node:fs';
+test.setTimeout(30_000);
+
+const config=JSON.parse(readFileSync('web/lib/analytics-config.json','utf8'));
+const origin=`https://${config.hostname}`;
+const policy=readFileSync('web/out/_headers','utf8').match(/^\s*Content-Security-Policy:\s*(.+)$/m)[1];
+const publications=JSON.parse(readFileSync('reports/metadata.json','utf8')).reports;
+
+async function productionPreview(page,baseURL,{blocked=false,delayed=false}={}) {
+  const events=[];let loadTracker;
+  const gate=delayed?new Promise(resolve=>{loadTracker=resolve;}):Promise.resolve();
+  await page.route(`${origin}/**`,async route=>{
+    const incoming=new URL(route.request().url());
+    const response=await route.fetch({url:`${baseURL}${incoming.pathname}${incoming.search}`});
+    await route.fulfill({response,headers:{...response.headers(),'content-security-policy':policy}});
+  });
+  await page.route('https://cloud.umami.is/script.js',async route=>{
+    if(blocked)return route.abort();
+    await gate;
+    // Test the site's integration contract without adding CI visits to real analytics.
+    await route.fulfill({contentType:'application/javascript',body:`
+      const website=document.currentScript.dataset.websiteId;
+      window.umami={track:build=>fetch('https://gateway.umami.is/api/send',{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({type:'event',payload:build({website})})
+      })};`});
+  });
+  await page.route('https://gateway.umami.is/api/send',async route=>{
+    if(route.request().method()==='POST')events.push(route.request().postDataJSON().payload);
+    await route.fulfill({json:{},headers:{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'content-type'}});
+  });
+  return {events,loadTracker};
+}
+
+test('visits and report clicks survive page navigation without counting table controls',async({page,baseURL})=>{
+  const {events,loadTracker}=await productionPreview(page,baseURL,{delayed:true});
+  await page.goto(origin,{waitUntil:'domcontentloaded'});
+  await expect(page.locator('.article-card')).not.toHaveCount(0);
+  loadTracker();
+  await expect.poll(()=>events.length).toBe(1);
+  expect(events[0]).toMatchObject({website:config.websiteId,url:'/',title:'Webstone'});
+  expect(config.websiteId).toMatch(/^[0-9a-f-]{36}$/i);
+
+  const article=page.locator('.article-card[data-track="webfetch"]').first();
+  for(let index=0;index<10&&!await article.count();index++)await page.getByRole('button',{name:'Next',exact:true}).click();
+  await expect(article).toBeVisible();
+  const id=await article.getAttribute('data-report');
+  const target=article.locator('h3 a');
+  const popup=page.waitForEvent('popup');
+  await target.press('Enter');await (await popup).close();
+  await expect.poll(()=>events.filter(event=>event.name==='report_click').length).toBe(1);
+  expect(events.at(-1).data.report_id).toBe(id);
+  expect(events.at(-1).data.report).toBeTruthy();
+
+  const nav=page.getByRole('button',{name:'Open navigation',exact:true});
+  if(await nav.isVisible())await nav.click();
+  await page.getByRole('button',{name:'Web Fetch Content retrieval',exact:true}).click();
+  await expect(page.locator('h1')).toHaveText('Web Fetch · Overview');
+  await expect.poll(()=>events.filter(event=>!event.name).length).toBe(2);
+  expect(events.at(-1).url).toBe('/?track=webfetch');
+  await page.getByRole('button',{name:'LexBench Web Fetch',exact:true}).click();
+  await expect.poll(()=>events.filter(event=>!event.name).length).toBe(3);
+  expect(events.at(-1).url).toBe('/?benchmark=lexbench-webfetch');
+  const before=events.length;
+  await page.locator('thead .sort-button').first().click();
+  await page.getByRole('button',{name:'More metrics',exact:true}).click();
+  await expect(page.locator('thead')).toContainText('Passed / Total');
+  expect(events.length).toBe(before);
+
+  // The same report reached through benchmark cards is the same event identity.
+  const report=page.locator(`.article-card[data-report="${id}"] h3 a`);
+  await expect(report).toBeVisible();
+  await report.click({button:'middle'});
+  await expect.poll(()=>events.filter(event=>event.name==='report_click').length).toBe(2);
+  expect(events.at(-1).data.report_id).toBe(id);
+  for(const extra of page.context().pages())if(extra!==page)await extra.close();
+
+  const controlsCount=events.length;
+  const previous=await page.locator('#result-version option').last().getAttribute('value');
+  await page.getByLabel('Version',{exact:true}).selectOption(previous);
+  await expect(page.getByLabel('Version',{exact:true})).toHaveValue(previous);
+  if(await nav.isVisible())await nav.click();
+  await page.getByRole('button',{name:'中文',exact:true}).click();
+  await expect(page.locator('html')).toHaveAttribute('lang','zh');
+  expect(events.length).toBe(controlsCount);
+  const close=page.getByRole('button',{name:'关闭导航',exact:true});
+  if(await close.isVisible())await close.press('Enter');
+  const translated=page.locator(`.article-card[data-report="${id}"] h3 a`);
+  const translatedPopup=page.waitForEvent('popup');await translated.click();await (await translatedPopup).close();
+  await expect.poll(()=>events.filter(event=>event.name==='report_click').length).toBe(3);
+  expect(events.at(-1).data.report_id).toBe(id);
+});
+
+test('a blocked tracker never blocks reports or leaderboard controls',async({page,baseURL})=>{
+  const {events}=await productionPreview(page,baseURL,{blocked:true});
+  await page.goto(`${origin}/?benchmark=lexbench-webfetch`);
+  await expect(page.locator('.wide-table')).toBeVisible();
+  await page.locator('thead .sort-button').first().click();
+  await expect(page.locator('.wide-table tbody tr')).not.toHaveCount(0);
+  const popup=page.waitForEvent('popup');await page.locator('.article-card h3 a').first().click();await (await popup).close();
+  expect(events).toEqual([]);
+});
+
+test('the versioning guide records a pageview and language controls do not add views',async({page,baseURL})=>{
+  const {events}=await productionPreview(page,baseURL);
+  await page.goto(`${origin}/versioning`);
+  await expect(page.locator('h1')).toHaveText('Result versioning');
+  await expect.poll(()=>events.length).toBe(1);
+  expect(events[0]).toMatchObject({url:'/versioning',title:'Result versioning'});
+  await page.getByRole('button',{name:'中文',exact:true}).click();
+  await expect(page.locator('h1')).toHaveText('结果版本规范');
+  expect(events).toHaveLength(1);
+});
+
+test('every published report is counted once by publication ID across archive pages',async({page,baseURL},testInfo)=>{
+  await page.addInitScript(language=>localStorage.setItem('webstone-language',language),testInfo.project.metadata.language);
+  const {events}=await productionPreview(page,baseURL);
+  await page.goto(origin);
+  await expect(page.locator('.article-card')).not.toHaveCount(0);
+  const seen=[];
+  for(;;) {
+    for(const card of await page.locator('.article-card').all()) {
+      const id=await card.getAttribute('data-report');seen.push(id);
+      const popup=page.waitForEvent('popup');await card.locator('h3 a').click();await (await popup).close();
+      await expect.poll(()=>events.filter(event=>event.name==='report_click').length).toBe(seen.length);
+      expect(events.at(-1).data).toEqual({report_id:id,report:publications[id].title});
+    }
+    const next=page.locator('.report-pagination button').last();
+    if(!await next.count()||!await next.isEnabled())break;
+    await next.click();
+  }
+  expect(seen.sort()).toEqual(Object.keys(publications).sort());
+  expect(events.filter(event=>!event.name)).toHaveLength(1);
+});
+
+test('local and preview domains do not load production analytics',async({page,baseURL})=>{
+  test.skip(new URL(baseURL).hostname===config.hostname,'This check needs a preview hostname.');
+  const requests=[];
+  page.on('request',request=>{if(/umami\.is/.test(request.url()))requests.push(request.url());});
+  await page.goto('/');
+  await expect(page.locator('.track-card')).not.toHaveCount(0);
+  expect(requests).toEqual([]);
+});

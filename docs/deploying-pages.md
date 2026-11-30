@@ -62,3 +62,26 @@ Add `webstone.lexmount.io` under the Pages project's custom domains before creat
 No nameserver change or change to the company's existing records is needed. Wait for Pages to mark the custom domain active and issue HTTPS, then verify that address too. Error 1014 means the hostname has not been associated correctly with the Pages project; add it in Custom domains rather than weakening TLS or changing account security settings. A 404 before the first production release means the project has no production deployment yet. The default Pages address remains usable while DNS is being configured.
 
 Retire the old Rainbond instance only after the public Pages address serves the intended release and its reports and downloads pass verification. Stop the old application; deleting its configuration is unnecessary.
+
+## Traffic and report clicks
+
+Traffic is stored in Umami Cloud, not in the Pages deployment or the reader's
+browser. Open https://cloud.umami.is and select Webstone to view visitors and
+pageviews. Select a day, week, month or custom date range to see the trend.
+In Events, select `report_click`; the `report` property identifies the article,
+and `report_id` joins its translated editions and links from different pages.
+These events count clicks from this website. They do not count visits that reach
+Yours directly or prove that someone finished reading a report.
+
+`web/lib/analytics-config.json` contains the public website ID and production hostname.
+The ID is the identifier embedded in Umami's tracking snippet, not an API key or
+login token. A rebuild publishes configuration changes. Development and preview
+domains do not collect traffic, and table sorting, version changes and language
+switches do not count as new pageviews. Browser tests intercept analytics requests
+so CI does not add visits or clicks to the production account.
+
+The free Hobby plan currently retains six months of analytics. Export data from
+Umami before that window expires if a longer archive is needed; redeploying
+Webstone does not clear analytics. Plan limits and retention are listed at
+https://umami.is/pricing. Statistics start when tracking is enabled and cannot
+reconstruct earlier traffic.

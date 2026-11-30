@@ -383,7 +383,9 @@ test("every published benchmark edition shares table and radar controls in both 
           await React.act(async () => collapse.click());
           assert.equal(table.querySelectorAll("th").length, initialColumns, report.id);
         }
-        assert.equal(container.querySelector('a[href="https://huggingface.co/datasets?author=Lexmount"]')?.textContent, "Datasets", report.id);
+        const datasetsLink=container.querySelector('a[href="https://huggingface.co/datasets?author=Lexmount"]');
+        assert.equal(datasetsLink?.getAttribute('aria-label'), "Datasets", report.id);
+        assert.equal(datasetsLink?.querySelector('small')?.textContent, "Hugging Face", report.id);
         const chartMenu = container.querySelector(".radar-heading .metric-selector");
         if (chartMenu) {
         const initialAxes = container.querySelectorAll(".radar-axis").length;
@@ -524,6 +526,12 @@ test("release verification rejects relaxed or stale script policies", async () =
   const html='<script>window.ready=true</script>';
   const expected="script-src 'self' "+inlineScriptHashes(html).join(" ")+"; frame-ancestors 'none'";
   assert.doesNotThrow(()=>assertScriptPolicy(expected,expected,html));
+  const analyticsPolicy=expected.replace("'self'", "'self' https://cloud.umami.is/script.js");
+  assert.doesNotThrow(()=>assertScriptPolicy(analyticsPolicy,analyticsPolicy,html));
+  for(const source of ['https://untrusted.example/script.js','https://cloud.umami.is/other.js','https://cloud.umami.is']) {
+    const relaxed=analyticsPolicy.replace('https://cloud.umami.is/script.js',source);
+    assert.throws(()=>assertScriptPolicy(relaxed,relaxed,html));
+  }
   for(const policy of [expected.replace(";", " https://untrusted.example;"),expected+"; script-src-elem * 'unsafe-inline'",expected+"; SCRIPT-SRC-ELEM * 'unsafe-inline'",expected+"; script-src-attr 'unsafe-inline'",expected.replace(inlineScriptHashes(html)[0],inlineScriptHashes('<script>other()</script>')[0]),expected+"; script-src *"])
     assert.throws(()=>assertScriptPolicy(policy,expected,html));
 });

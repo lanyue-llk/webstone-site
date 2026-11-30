@@ -105,6 +105,8 @@ action.
 Feedback links open GitHub Issues; publish an email address only after its owner
 has designated and verified a public contact address. Keep the Star invitation
 brief and link it to the evaluation repository.
+Resource links use one icon size and a single-line title above a service or
+repository name. Keep all menu rows the same height in English and Chinese.
 Report pages contain two rows at the actual grid column count; resize and filtering
 clamp the selected page without omitting reports. Chart method selectors
 have bounded height, search and select/clear controls. On wide screens keep them
@@ -161,6 +163,16 @@ report body or public evidence checks. Public share links must work anonymously;
 keep restricted originals within their authorized audience.
 
 ## Contribution and delivery
+
+Umami Cloud stores website traffic and report-click events independently of the
+static Pages deployment. Its private dashboard supplies date-range trends.
+Record a pageview when a reader opens the homepage, a Track Overview, a benchmark or
+the versioning guide;
+sorting, version selection and language controls do not add pageviews. Join each
+report's translated URLs and all entry points under its existing publication ID.
+Report clicks measure openings from Webstone, not completed reads on Yours.
+Local development and preview hosts do not send production statistics. A blocked
+tracker must never prevent navigation, report opening or result inspection.
 
 Keep the reviewed submission route available to internal and external contributors;
 follow [submitting results](submitting-results.md). A submitted file is not trusted

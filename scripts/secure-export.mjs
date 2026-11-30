@@ -32,7 +32,7 @@ export function assertScriptPolicy(policy, expectedPolicy, html) {
   const actual = directives(policy), expected = directives(expectedPolicy);
   const sources = actual.get("script-src") ?? [];
   assert.ok(sources.length > 0, "Missing script-src policy");
-  assert.ok(sources.every(source => source === "'self'" || /^'sha256-[A-Za-z0-9+/]{43}='$/.test(source)), "Unexpected script source");
+  assert.ok(sources.every(source => source === "'self'" || source === "https://cloud.umami.is/script.js" || /^'sha256-[A-Za-z0-9+/]{43}='$/.test(source)), "Unexpected script source");
   assert.ok(!actual.has("script-src-elem") && !actual.has("script-src-attr"), "Unexpected script policy override");
   assert.deepEqual(new Set(sources), new Set(expected.get("script-src")), "Published script sources must match the build policy");
   for (const hash of inlineScriptHashes(html)) assert.ok(sources.includes(hash), "Published policy must authorize every inline script");

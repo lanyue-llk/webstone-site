@@ -18,7 +18,7 @@ const chinese: Record<string, string> = {
   "Rank by": "按指标排名",
   "Resources": "资源",
   "Report bugs or request features on GitHub": "在 GitHub 反馈问题或提出需求",
-  "Bugs and feature requests": "问题与需求反馈",
+  "Feedback": "问题与建议",
   "Star on GitHub": "在 GitHub 点 Star",
   "Highest value": "本列最高值",
   "Lowest value": "本列最低值",
