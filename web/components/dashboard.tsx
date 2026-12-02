@@ -103,7 +103,7 @@ export default function Dashboard() {
   const t = translator(language, catalog, snapshot);
   const result = snapshot?.benchmarks.find(item => item.id === selection.benchmark);
   const benchmark = catalog && result ? resolveBenchmark(catalog, result) : null;
-  const evaluationScope = snapshot ? evaluationScopeCopy(snapshot.id, language) : null;
+  const evaluationScope = snapshot ? evaluationScopeCopy(snapshot, language, snapshots) : null;
   const details = catalog?.benchmarks.find(item => item.id === selection.benchmark);
   const groups = catalog ? navigationGroups(catalog) : [];
   const tracks = groups.flatMap(group => group.tracks);
