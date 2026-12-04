@@ -1,0 +1,148 @@
+{
+  "id": "bu-bench-v1-v2.0.0",
+  "version": "v2.0.0",
+  "release": {
+    "date": "2026-12-04",
+    "kind": "protocol",
+    "previous": "v1.0.0",
+    "summary": "Disclose the 100-task BU Bench v1 population and update Lexmount Browser Agent to v1.5."
+  },
+  "datasetDifference": "Covers all 100 BU Bench v1 tasks. Lexmount Browser Agent v1.5 reaches 92.39% on 92 evaluable tasks (85/100 across all executed tasks) at $0.0179 median cost per task.",
+  "source": {
+    "kind": "report-page",
+    "url": "https://yours.lexmount.cn/artifact-site/s/RjvFUf45sHUd?version=ver_d11502055f7c48bc800c897950b53fe9#industry",
+    "title": "Lexmount Browser Agent v1.5 · 6 大权威基准 1,387 题能力评测报告",
+    "importedAt": "2026-12-04T06:22:00Z",
+    "method": "Transcribed the five rows of the v1.5 BU Bench v1 comparison table, using Lexmount Browser Agent v1.5 evaluable pass rate and median per-task model cost.",
+    "scope": "bu-bench-v1 comparison table; Lexmount Browser Agent v1.5 public report snapshot ver_d11502055f7c48bc800c897950b53fe9.",
+    "sha256": "09fa35281eed76919ec7d73a1ea039f3f60d03ab64072e84c9e3a72f93385a52",
+    "references": [
+      {
+        "providerId": "lexmount-browser-agent",
+        "row": [
+          "Lexmount Browser Agent v1.5",
+          "92.39%",
+          "$0.018"
+        ],
+        "urls": []
+      },
+      {
+        "providerId": "cook-browser-desktop",
+        "row": [
+          "Cook Browser Desktop",
+          "94.00%",
+          "未公开"
+        ],
+        "urls": [
+          "https://trycook.ai/research"
+        ]
+      },
+      {
+        "providerId": "aside-gpt-5-5-high",
+        "row": [
+          "Aside + GPT-5.5 high",
+          "93.00%",
+          "未公开"
+        ],
+        "urls": [
+          "https://github.com/at-inc/aside-benchmarks/blob/main/bu-bench-v1/results/gpt55-20260524/run_summary.json"
+        ]
+      },
+      {
+        "providerId": "browsercode-claude-opus-4-8",
+        "row": [
+          "BrowserCode + Claude Opus 4.8",
+          "89.50%",
+          "未公开"
+        ],
+        "urls": [
+          "https://github.com/browser-use/benchmark/blob/main/official_plots/browser_harness_by_model_light.png"
+        ]
+      },
+      {
+        "providerId": "browser-use-oss-claude-fable-5",
+        "row": [
+          "Browser Use OSS + Claude Fable 5",
+          "80.00%",
+          "$5.81"
+        ],
+        "urls": [
+          "https://browser-use.com/posts/claude-fable-browser-agent-benchmark"
+        ]
+      }
+    ],
+    "dateNote": "The result release date records publication in this repository, not the measurement date."
+  },
+  "translations": {
+    "zh": {
+      "Covers all 100 BU Bench v1 tasks. Lexmount Browser Agent v1.5 reaches 92.39% on 92 evaluable tasks (85/100 across all executed tasks) at $0.0179 median cost per task.": "覆盖全部 100 道 BU Bench v1 任务。Lexmount Browser Agent v1.5 在 92 道可评价题上得分 92.39%（全部执行题 85/100，即 85.00%），中位单题成本 $0.0179。",
+      "agent": "浏览器智能体"
+    }
+  },
+  "benchmarks": [
+    {
+      "id": "bu-bench-v1",
+      "definitionId": "standard",
+      "taskCount": 100,
+      "notes": [],
+      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/RjvFUf45sHUd",
+      "providers": [
+        {
+          "id": "lexmount-browser-agent",
+          "name": "Lexmount Browser Agent v1.5",
+          "description": "Lexmount Browser Agent v1.5 (DeepSeek V4.1 Flash high)",
+          "mode": "agent",
+          "scores": {
+            "successRate": 92.39,
+            "costPerTask": 0.018
+          },
+          "passed": null
+        },
+        {
+          "id": "cook-browser-desktop",
+          "name": "Cook Browser Desktop",
+          "description": "Cook Browser Desktop",
+          "mode": "agent",
+          "scores": {
+            "successRate": 94,
+            "costPerTask": null
+          },
+          "passed": null
+        },
+        {
+          "id": "aside-gpt-5-5-high",
+          "name": "Aside + GPT-5.5 high",
+          "description": "Aside + GPT-5.5 high",
+          "mode": "agent",
+          "scores": {
+            "successRate": 93,
+            "costPerTask": null
+          },
+          "passed": null
+        },
+        {
+          "id": "browsercode-claude-opus-4-8",
+          "name": "BrowserCode + Claude Opus 4.8",
+          "description": "BrowserCode + Claude Opus 4.8",
+          "mode": "agent",
+          "scores": {
+            "successRate": 89.5,
+            "costPerTask": null
+          },
+          "passed": null
+        },
+        {
+          "id": "browser-use-oss-claude-fable-5",
+          "name": "Browser Use OSS + Claude Fable 5",
+          "description": "Browser Use OSS + Claude Fable 5",
+          "mode": "agent",
+          "scores": {
+            "successRate": 80,
+            "costPerTask": 5.81
+          },
+          "passed": null
+        }
+      ]
+    }
+  ]
+}

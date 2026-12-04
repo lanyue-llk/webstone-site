@@ -61,7 +61,18 @@
     "ouroboros-claude-opus-5": "https://github.com/razzant/ouroboros",
     "ouroboros-claude-sonnet-4-6": "https://github.com/razzant/ouroboros",
     "intelligence-indeed-agent": "https://github.com/intelligence-indeed",
-    "claude-computer-use-fable-5": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool"
+    "claude-computer-use-fable-5": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool",
+    "browsercode-gpt-6-1-sol-high": "https://github.com/browser-use/browsercode",
+    "browsercode-claude-opus-5-5-high": "https://github.com/browser-use/browsercode",
+    "browser-use-cloud-native": "https://browser-use.com/",
+    "browsercode-claude-sonnet-5-5-high": "https://github.com/browser-use/browsercode",
+    "browsercode-gpt-5-6-luna-xhigh": "https://github.com/browser-use/browsercode",
+    "browsercode-claude-opus-5": "https://github.com/browser-use/browsercode",
+    "skyvern-claude-opus-5-hybrid": "https://github.com/Skyvern-AI/skyvern",
+    "browsercode-gpt-5-6-luna": "https://github.com/browser-use/browsercode",
+    "browsercode-claude-opus-4-7": "https://github.com/browser-use/browsercode",
+    "claude-opus-4-6-computer-use": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool",
+    "gemini-3-5-flash-computer-use": "https://ai.google.dev/gemini-api/docs/computer-use"
   },
   "navigationGroups": [
     {
@@ -2984,6 +2995,94 @@
       "name": "Claude Computer Use + Claude Fable 5",
       "providerIds": [
         "claude-computer-use-fable-5"
+      ]
+    },
+    {
+      "id": "browsercode-gpt-6-1-sol-high",
+      "productId": "browsercode",
+      "name": "BrowserCode + GPT-6.1 Sol (high)",
+      "providerIds": [
+        "browsercode-gpt-6-1-sol-high"
+      ]
+    },
+    {
+      "id": "browsercode-claude-opus-5-5-high",
+      "productId": "browsercode",
+      "name": "BrowserCode + Claude Opus 5.5 (high)",
+      "providerIds": [
+        "browsercode-claude-opus-5-5-high"
+      ]
+    },
+    {
+      "id": "browser-use-cloud-native",
+      "productId": "browser-use",
+      "name": "Browser Use Cloud Native Agent",
+      "providerIds": [
+        "browser-use-cloud-native"
+      ]
+    },
+    {
+      "id": "browsercode-claude-sonnet-5-5-high",
+      "productId": "browsercode",
+      "name": "BrowserCode + Claude Sonnet 5.5 (high)",
+      "providerIds": [
+        "browsercode-claude-sonnet-5-5-high"
+      ]
+    },
+    {
+      "id": "browsercode-gpt-5-6-luna-xhigh",
+      "productId": "browsercode",
+      "name": "BrowserCode + GPT-5.6 Luna (xhigh)",
+      "providerIds": [
+        "browsercode-gpt-5-6-luna-xhigh"
+      ]
+    },
+    {
+      "id": "browsercode-claude-opus-5",
+      "productId": "browsercode",
+      "name": "BrowserCode + Claude Opus 5",
+      "providerIds": [
+        "browsercode-claude-opus-5"
+      ]
+    },
+    {
+      "id": "skyvern-claude-opus-5-hybrid",
+      "productId": "skyvern",
+      "name": "Skyvern + Claude Opus 5 (Hybrid)",
+      "providerIds": [
+        "skyvern-claude-opus-5-hybrid"
+      ]
+    },
+    {
+      "id": "browsercode-gpt-5-6-luna",
+      "productId": "browsercode",
+      "name": "BrowserCode + GPT-5.6 Luna",
+      "providerIds": [
+        "browsercode-gpt-5-6-luna"
+      ]
+    },
+    {
+      "id": "browsercode-claude-opus-4-7",
+      "productId": "browsercode",
+      "name": "BrowserCode + Claude Opus 4.7",
+      "providerIds": [
+        "browsercode-claude-opus-4-7"
+      ]
+    },
+    {
+      "id": "claude-opus-4-6-computer-use",
+      "productId": "claude-computer-use",
+      "name": "Claude Opus 4.6 (Computer-Use)",
+      "providerIds": [
+        "claude-opus-4-6-computer-use"
+      ]
+    },
+    {
+      "id": "gemini-3-5-flash-computer-use",
+      "productId": "google-computer-use",
+      "name": "Gemini 3.5 Flash (Computer-Use)",
+      "providerIds": [
+        "gemini-3-5-flash-computer-use"
       ]
     }
   ]

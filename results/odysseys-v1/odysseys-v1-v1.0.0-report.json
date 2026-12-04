@@ -1,0 +1,170 @@
+{
+  "id": "odysseys-v1-v1.0.0",
+  "version": "v1.0.0",
+  "release": {
+    "date": "2026-12-04",
+    "kind": "results",
+    "previous": null,
+    "summary": "Publish initial Odysseys V1 comparison results for Lexmount Browser Agent v1.5 and odysseysbench.com peers."
+  },
+  "datasetDifference": "Covers 200 Odysseys V1 tasks (1,225 rubrics). Lexmount Browser Agent v1.5 achieves 90.73% across 1,122 evaluable rubrics (1,018/1,225, or 83.10%, across all rubrics) at $0.0772 median cost per task. Peer rows reflect public odysseysbench.com rubric averages.",
+  "source": {
+    "kind": "report-page",
+    "url": "https://yours.lexmount.cn/artifact-site/s/RjvFUf45sHUd?version=ver_d11502055f7c48bc800c897950b53fe9#industry",
+    "title": "Lexmount Browser Agent v1.5 · 6 大权威基准 1,387 题能力评测报告",
+    "importedAt": "2026-12-04T06:22:00Z",
+    "method": "Transcribed the six rows of the v1.5 Odysseys V1 comparison table from the public report and odysseysbench.com.",
+    "scope": "odysseys-v1 comparison table; Lexmount Browser Agent v1.5 public report snapshot ver_d11502055f7c48bc800c897950b53fe9.",
+    "sha256": "09fa35281eed76919ec7d73a1ea039f3f60d03ab64072e84c9e3a72f93385a52",
+    "references": [
+      {
+        "providerId": "lexmount-browser-agent",
+        "row": [
+          "Lexmount Browser Agent v1.5 (可评价)",
+          "90.73%",
+          "$0.077"
+        ],
+        "urls": []
+      },
+      {
+        "providerId": "skyvern-claude-opus-5-hybrid",
+        "row": [
+          "Skyvern + Claude Opus 5 (Hybrid)",
+          "98.10%",
+          "未公开"
+        ],
+        "urls": [
+          "https://odysseysbench.com/"
+        ]
+      },
+      {
+        "providerId": "browsercode-gpt-5-6-luna",
+        "row": [
+          "BrowserCode + GPT-5.6 Luna",
+          "96.80%",
+          "未公开"
+        ],
+        "urls": [
+          "https://odysseysbench.com/"
+        ]
+      },
+      {
+        "providerId": "browsercode-claude-opus-4-7",
+        "row": [
+          "BrowserCode + Claude Opus 4.7",
+          "87.40%",
+          "未公开"
+        ],
+        "urls": [
+          "https://odysseysbench.com/"
+        ]
+      },
+      {
+        "providerId": "claude-opus-4-6-computer-use",
+        "row": [
+          "Claude Opus 4.6 (Computer-Use)",
+          "68.90%",
+          "未公开"
+        ],
+        "urls": [
+          "https://odysseysbench.com/"
+        ]
+      },
+      {
+        "providerId": "gemini-3-5-flash-computer-use",
+        "row": [
+          "Gemini 3.5 Flash (Computer-Use)",
+          "64.70%",
+          "未公开"
+        ],
+        "urls": [
+          "https://odysseysbench.com/"
+        ]
+      }
+    ],
+    "dateNote": "The result release date records publication in this repository, not the measurement date."
+  },
+  "translations": {
+    "zh": {
+      "Covers 200 Odysseys V1 tasks (1,225 rubrics). Lexmount Browser Agent v1.5 achieves 90.73% across 1,122 evaluable rubrics (1,018/1,225, or 83.10%, across all rubrics) at $0.0772 median cost per task. Peer rows reflect public odysseysbench.com rubric averages.": "覆盖 200 道 Odysseys V1 任务（1,225 项细则）。Lexmount Browser Agent v1.5 在 1,122 项可评价细则上达成 90.73%（全部 1,225 项细则达成 1,018 项，即 83.10%），中位单题成本 $0.0772；同行成绩来自 odysseysbench.com 公开细则均分榜单。",
+      "agent": "浏览器智能体"
+    }
+  },
+  "benchmarks": [
+    {
+      "id": "odysseys-v1",
+      "definitionId": "standard",
+      "taskCount": 200,
+      "notes": [],
+      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/RjvFUf45sHUd",
+      "providers": [
+        {
+          "id": "skyvern-claude-opus-5-hybrid",
+          "name": "Skyvern + Claude Opus 5 (Hybrid)",
+          "description": "Skyvern + Claude Opus 5 (Hybrid)",
+          "mode": "agent",
+          "scores": {
+            "scoreRate": 98.1,
+            "costPerTask": null
+          },
+          "passed": null
+        },
+        {
+          "id": "browsercode-gpt-5-6-luna",
+          "name": "BrowserCode + GPT-5.6 Luna",
+          "description": "BrowserCode + GPT-5.6 Luna",
+          "mode": "agent",
+          "scores": {
+            "scoreRate": 96.8,
+            "costPerTask": null
+          },
+          "passed": null
+        },
+        {
+          "id": "lexmount-browser-agent",
+          "name": "Lexmount Browser Agent v1.5",
+          "description": "Lexmount Browser Agent v1.5 (DeepSeek V4.1 Flash high)",
+          "mode": "agent",
+          "scores": {
+            "scoreRate": 90.73,
+            "costPerTask": 0.077
+          },
+          "passed": null
+        },
+        {
+          "id": "browsercode-claude-opus-4-7",
+          "name": "BrowserCode + Claude Opus 4.7",
+          "description": "BrowserCode + Claude Opus 4.7",
+          "mode": "agent",
+          "scores": {
+            "scoreRate": 87.4,
+            "costPerTask": null
+          },
+          "passed": null
+        },
+        {
+          "id": "claude-opus-4-6-computer-use",
+          "name": "Claude Opus 4.6 (Computer-Use)",
+          "description": "Claude Opus 4.6 (Computer-Use)",
+          "mode": "agent",
+          "scores": {
+            "scoreRate": 68.9,
+            "costPerTask": null
+          },
+          "passed": null
+        },
+        {
+          "id": "gemini-3-5-flash-computer-use",
+          "name": "Gemini 3.5 Flash (Computer-Use)",
+          "description": "Gemini 3.5 Flash (Computer-Use)",
+          "mode": "agent",
+          "scores": {
+            "scoreRate": 64.7,
+            "costPerTask": null
+          },
+          "passed": null
+        }
+      ]
+    }
+  ]
+}

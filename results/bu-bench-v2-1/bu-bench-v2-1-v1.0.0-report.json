@@ -1,0 +1,192 @@
+{
+  "id": "bu-bench-v2-1-v1.0.0",
+  "version": "v1.0.0",
+  "release": {
+    "date": "2026-12-04",
+    "kind": "results",
+    "previous": null,
+    "summary": "Publish initial BU Bench v2.1 comparison results for Lexmount Browser Agent v1.5 and browser-use.com peers."
+  },
+  "datasetDifference": "Covers 200 BU Bench v2.1 tasks (20,000 weighted rubric points). Lexmount Browser Agent v1.5 scores 83.32% across evaluable rubrics (13,791/16,551), 70.01% across 197 judged tasks and 68.95% across all 200 tasks at $0.0696 median cost per task. Peer rows reflect public browser-use.com leaderboard scores.",
+  "source": {
+    "kind": "report-page",
+    "url": "https://yours.lexmount.cn/artifact-site/s/RjvFUf45sHUd?version=ver_d11502055f7c48bc800c897950b53fe9#industry",
+    "title": "Lexmount Browser Agent v1.5 · 6 大权威基准 1,387 题能力评测报告",
+    "importedAt": "2026-12-04T06:22:00Z",
+    "method": "Transcribed the seven rows of the v1.5 BU Bench v2.1 comparison table from the public report and browser-use.com.",
+    "scope": "bu-bench-v2-1 comparison table; Lexmount Browser Agent v1.5 public report snapshot ver_d11502055f7c48bc800c897950b53fe9.",
+    "sha256": "09fa35281eed76919ec7d73a1ea039f3f60d03ab64072e84c9e3a72f93385a52",
+    "references": [
+      {
+        "providerId": "lexmount-browser-agent",
+        "row": [
+          "Lexmount Browser Agent v1.5 (可评价)",
+          "83.32%",
+          "$0.070"
+        ],
+        "urls": []
+      },
+      {
+        "providerId": "browsercode-gpt-6-1-sol-high",
+        "row": [
+          "BrowserCode + GPT-6.1 Sol (high)",
+          "81.30%",
+          "$1.92"
+        ],
+        "urls": [
+          "https://browser-use.com/"
+        ]
+      },
+      {
+        "providerId": "browsercode-claude-opus-5-5-high",
+        "row": [
+          "BrowserCode + Claude Opus 5.5 (high)",
+          "75.00%",
+          "未公开"
+        ],
+        "urls": [
+          "https://browser-use.com/"
+        ]
+      },
+      {
+        "providerId": "browser-use-cloud-native",
+        "row": [
+          "Browser Use Cloud Native Agent",
+          "72.90%",
+          "$0.11"
+        ],
+        "urls": [
+          "https://browser-use.com/"
+        ]
+      },
+      {
+        "providerId": "browsercode-claude-sonnet-5-5-high",
+        "row": [
+          "BrowserCode + Claude Sonnet 5.5 (high)",
+          "72.70%",
+          "未公开"
+        ],
+        "urls": [
+          "https://browser-use.com/"
+        ]
+      },
+      {
+        "providerId": "browsercode-gpt-5-6-luna-xhigh",
+        "row": [
+          "BrowserCode + GPT-5.6 Luna (xhigh)",
+          "69.60%",
+          "未公开"
+        ],
+        "urls": [
+          "https://browser-use.com/"
+        ]
+      },
+      {
+        "providerId": "browsercode-claude-opus-5",
+        "row": [
+          "BrowserCode + Claude Opus 5",
+          "66.80%",
+          "未公开"
+        ],
+        "urls": [
+          "https://browser-use.com/"
+        ]
+      }
+    ],
+    "dateNote": "The result release date records publication in this repository, not the measurement date."
+  },
+  "translations": {
+    "zh": {
+      "Covers 200 BU Bench v2.1 tasks (20,000 weighted rubric points). Lexmount Browser Agent v1.5 scores 83.32% across evaluable rubrics (13,791/16,551), 70.01% across 197 judged tasks and 68.95% across all 200 tasks at $0.0696 median cost per task. Peer rows reflect public browser-use.com leaderboard scores.": "覆盖 200 道 BU Bench v2.1 任务（20,000 加权分）。Lexmount Browser Agent v1.5 在可评价核验项上得分 83.32%（13,791/16,551），已判 197 题均值 70.01%，全部 200 题 68.95%，中位单题成本 $0.0696；同行成绩来自 browser-use.com 公开榜单。",
+      "agent": "浏览器智能体"
+    }
+  },
+  "benchmarks": [
+    {
+      "id": "bu-bench-v2-1",
+      "definitionId": "standard",
+      "taskCount": 200,
+      "notes": [],
+      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/RjvFUf45sHUd",
+      "providers": [
+        {
+          "id": "lexmount-browser-agent",
+          "name": "Lexmount Browser Agent v1.5",
+          "description": "Lexmount Browser Agent v1.5 (DeepSeek V4.1 Flash high)",
+          "mode": "agent",
+          "scores": {
+            "scoreRate": 83.32,
+            "costPerTask": 0.07
+          },
+          "passed": null
+        },
+        {
+          "id": "browsercode-gpt-6-1-sol-high",
+          "name": "BrowserCode + GPT-6.1 Sol (high)",
+          "description": "BrowserCode + GPT-6.1 Sol (high)",
+          "mode": "agent",
+          "scores": {
+            "scoreRate": 81.3,
+            "costPerTask": 1.92
+          },
+          "passed": null
+        },
+        {
+          "id": "browsercode-claude-opus-5-5-high",
+          "name": "BrowserCode + Claude Opus 5.5 (high)",
+          "description": "BrowserCode + Claude Opus 5.5 (high)",
+          "mode": "agent",
+          "scores": {
+            "scoreRate": 75,
+            "costPerTask": null
+          },
+          "passed": null
+        },
+        {
+          "id": "browser-use-cloud-native",
+          "name": "Browser Use Cloud Native Agent",
+          "description": "Browser Use Cloud Native Agent",
+          "mode": "agent",
+          "scores": {
+            "scoreRate": 72.9,
+            "costPerTask": 0.11
+          },
+          "passed": null
+        },
+        {
+          "id": "browsercode-claude-sonnet-5-5-high",
+          "name": "BrowserCode + Claude Sonnet 5.5 (high)",
+          "description": "BrowserCode + Claude Sonnet 5.5 (high)",
+          "mode": "agent",
+          "scores": {
+            "scoreRate": 72.7,
+            "costPerTask": null
+          },
+          "passed": null
+        },
+        {
+          "id": "browsercode-gpt-5-6-luna-xhigh",
+          "name": "BrowserCode + GPT-5.6 Luna (xhigh)",
+          "description": "BrowserCode + GPT-5.6 Luna (xhigh)",
+          "mode": "agent",
+          "scores": {
+            "scoreRate": 69.6,
+            "costPerTask": null
+          },
+          "passed": null
+        },
+        {
+          "id": "browsercode-claude-opus-5",
+          "name": "BrowserCode + Claude Opus 5",
+          "description": "BrowserCode + Claude Opus 5",
+          "mode": "agent",
+          "scores": {
+            "scoreRate": 66.8,
+            "costPerTask": null
+          },
+          "passed": null
+        }
+      ]
+    }
+  ]
+}

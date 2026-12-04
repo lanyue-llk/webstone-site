@@ -1,0 +1,148 @@
+{
+  "id": "online-mind2web-v1.1.0",
+  "version": "v1.1.0",
+  "release": {
+    "date": "2026-12-04",
+    "kind": "results",
+    "previous": "v1.0.0",
+    "summary": "Update Lexmount Browser Agent to v1.5 on 300 Online-Mind2Web tasks."
+  },
+  "datasetDifference": "Covers 300 Online-Mind2Web tasks. Lexmount Browser Agent v1.5 reaches 99.65% on 283 evaluable tasks (282/300, or 94.00%, across all executed tasks) at $0.0259 median cost per task.",
+  "source": {
+    "kind": "report-page",
+    "url": "https://yours.lexmount.cn/artifact-site/s/RjvFUf45sHUd?version=ver_d11502055f7c48bc800c897950b53fe9#industry",
+    "title": "Lexmount Browser Agent v1.5 · 6 大权威基准 1,387 题能力评测报告",
+    "importedAt": "2026-12-04T06:22:00Z",
+    "method": "Transcribed the five rows of the v1.5 Online-Mind2Web comparison table, retaining peer evaluations and Browser Use Cloud self-reported status.",
+    "scope": "online-mind2web comparison table; Lexmount Browser Agent v1.5 public report snapshot ver_d11502055f7c48bc800c897950b53fe9.",
+    "sha256": "09fa35281eed76919ec7d73a1ea039f3f60d03ab64072e84c9e3a72f93385a52",
+    "references": [
+      {
+        "providerId": "lexmount-browser-agent",
+        "row": [
+          "Lexmount Browser Agent v1.5",
+          "99.65%",
+          "$0.026"
+        ],
+        "urls": []
+      },
+      {
+        "providerId": "aside-gpt-5-5-high",
+        "row": [
+          "Aside + GPT-5.5 high",
+          "99.00%",
+          "未公开"
+        ],
+        "urls": [
+          "https://github.com/at-inc/aside-benchmarks#online-mind2web"
+        ]
+      },
+      {
+        "providerId": "browser-use-cloud",
+        "row": [
+          "Browser Use Cloud",
+          "98.00%",
+          "未公开"
+        ],
+        "urls": [
+          "https://browser-use.com/best-web-agents"
+        ]
+      },
+      {
+        "providerId": "dassi-gemini-3-8-flash",
+        "row": [
+          "Dassi + Gemini 3.8 Flash",
+          "96.30%",
+          "$0.32"
+        ],
+        "urls": [
+          "https://github.com/omnify-labs/dassi-evals#online-mind2web--300-tasks"
+        ]
+      },
+      {
+        "providerId": "microsoft-cuawright-gpt-5-5",
+        "row": [
+          "Microsoft CUAWright + GPT-5.5",
+          "89.40%",
+          "未公开"
+        ],
+        "urls": [
+          "https://arxiv.org/html/2610.04116v1#S3.SS1"
+        ]
+      }
+    ],
+    "dateNote": "The result release date records publication in this repository, not the measurement date."
+  },
+  "translations": {
+    "zh": {
+      "Covers 300 Online-Mind2Web tasks. Lexmount Browser Agent v1.5 reaches 99.65% on 283 evaluable tasks (282/300, or 94.00%, across all executed tasks) at $0.0259 median cost per task.": "覆盖 300 道 Online-Mind2Web 任务。Lexmount Browser Agent v1.5 在 283 道可评价题上得分 99.65%（全部执行题 282/300，即 94.00%），中位单题成本 $0.0259。",
+      "agent": "浏览器智能体"
+    }
+  },
+  "benchmarks": [
+    {
+      "id": "online-mind2web",
+      "definitionId": "standard",
+      "taskCount": 300,
+      "notes": [],
+      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/RjvFUf45sHUd",
+      "providers": [
+        {
+          "id": "lexmount-browser-agent",
+          "name": "Lexmount Browser Agent v1.5",
+          "description": "Lexmount Browser Agent v1.5 (DeepSeek V4.1 Flash high)",
+          "mode": "agent",
+          "scores": {
+            "successRate": 99.65,
+            "costPerTask": 0.026
+          },
+          "passed": null
+        },
+        {
+          "id": "aside-gpt-5-5-high",
+          "name": "Aside + GPT-5.5 high",
+          "description": "Aside + GPT-5.5 high",
+          "mode": "agent",
+          "scores": {
+            "successRate": 99,
+            "costPerTask": null
+          },
+          "passed": null
+        },
+        {
+          "id": "browser-use-cloud",
+          "name": "Browser Use Cloud",
+          "description": "Browser Use Cloud",
+          "mode": "agent",
+          "scores": {
+            "successRate": 98,
+            "costPerTask": null
+          },
+          "passed": null
+        },
+        {
+          "id": "dassi-gemini-3-8-flash",
+          "name": "Dassi + Gemini 3.8 Flash",
+          "description": "Dassi + Gemini 3.8 Flash",
+          "mode": "agent",
+          "scores": {
+            "successRate": 96.3,
+            "costPerTask": 0.32
+          },
+          "passed": null
+        },
+        {
+          "id": "microsoft-cuawright-gpt-5-5",
+          "name": "Microsoft CUAWright + GPT-5.5",
+          "description": "Microsoft CUAWright + GPT-5.5",
+          "mode": "agent",
+          "scores": {
+            "successRate": 89.4,
+            "costPerTask": null
+          },
+          "passed": null
+        }
+      ]
+    }
+  ]
+}

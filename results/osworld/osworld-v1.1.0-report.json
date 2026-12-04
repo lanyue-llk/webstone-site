@@ -1,0 +1,148 @@
+{
+  "id": "osworld-v1.1.0",
+  "version": "v1.1.0",
+  "release": {
+    "date": "2026-12-04",
+    "kind": "results",
+    "previous": "v1.0.0",
+    "summary": "Update Lexmount Browser Agent to v1.5 on the 75-task OSWorld browser and document subset."
+  },
+  "datasetDifference": "Uses 75 OSWorld browser and web-to-document tasks with the unmodified official evaluator. Lexmount Browser Agent v1.5 scores 89.85% across 69 evaluable tasks (61.99/75, or 82.66%, across all 75 tasks) at $0.0182 median cost per task.",
+  "source": {
+    "kind": "report-page",
+    "url": "https://yours.lexmount.cn/artifact-site/s/RjvFUf45sHUd?version=ver_d11502055f7c48bc800c897950b53fe9#industry",
+    "title": "Lexmount Browser Agent v1.5 · 6 大权威基准 1,387 题能力评测报告",
+    "importedAt": "2026-12-04T06:22:00Z",
+    "method": "Transcribed the five rows of the v1.5 OSWorld comparison table, using Lexmount Browser Agent v1.5 evaluable score rate and median per-task model cost.",
+    "scope": "osworld comparison table; Lexmount Browser Agent v1.5 public report snapshot ver_d11502055f7c48bc800c897950b53fe9.",
+    "sha256": "09fa35281eed76919ec7d73a1ea039f3f60d03ab64072e84c9e3a72f93385a52",
+    "references": [
+      {
+        "providerId": "lexmount-browser-agent",
+        "row": [
+          "Lexmount Browser Agent v1.5 (可评价)",
+          "89.85%",
+          "$0.018"
+        ],
+        "urls": []
+      },
+      {
+        "providerId": "ouroboros-claude-opus-5",
+        "row": [
+          "Ouroboros + Claude Opus 5",
+          "86.25%",
+          "未公开"
+        ],
+        "urls": [
+          "https://huggingface.co/datasets/razzant/ouroboros-osworld-verified-opus5"
+        ]
+      },
+      {
+        "providerId": "ouroboros-claude-sonnet-4-6",
+        "row": [
+          "Ouroboros + Claude Sonnet 4.6",
+          "83.58%",
+          "未公开"
+        ],
+        "urls": [
+          "https://huggingface.co/datasets/razzant/ouroboros-osworld-verified-sonnet46"
+        ]
+      },
+      {
+        "providerId": "intelligence-indeed-agent",
+        "row": [
+          "Intelligence-Indeed Agent",
+          "78.24%",
+          "未公开"
+        ],
+        "urls": [
+          "https://huggingface.co/datasets/xlangai/ubuntu_osworld_verified_trajs/blob/main/intelligence-indeed-claude-sonnet-4-6-opus-4-7-nogdrive-100steps.zip"
+        ]
+      },
+      {
+        "providerId": "claude-computer-use-fable-5",
+        "row": [
+          "Claude Computer Use + Claude Fable 5",
+          "77.06%",
+          "未公开"
+        ],
+        "urls": [
+          "https://huggingface.co/datasets/xlangai/ubuntu_osworld_verified_trajs/blob/main/results_fable5_task218872_osworld1.0_shareable.zip"
+        ]
+      }
+    ],
+    "dateNote": "The result release date records publication in this repository, not the measurement date."
+  },
+  "translations": {
+    "zh": {
+      "Uses 75 OSWorld browser and web-to-document tasks with the unmodified official evaluator. Lexmount Browser Agent v1.5 scores 89.85% across 69 evaluable tasks (61.99/75, or 82.66%, across all 75 tasks) at $0.0182 median cost per task.": "使用 75 道 OSWorld 浏览器及网页与文档联动任务并沿用官方原评分器。Lexmount Browser Agent v1.5 在 69 道可评价题上得分 89.85%（全部 75 题得分 61.99/75，即 82.66%），中位单题成本 $0.0182。",
+      "agent": "浏览器智能体"
+    }
+  },
+  "benchmarks": [
+    {
+      "id": "osworld",
+      "definitionId": "standard",
+      "taskCount": 75,
+      "notes": [],
+      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/RjvFUf45sHUd",
+      "providers": [
+        {
+          "id": "lexmount-browser-agent",
+          "name": "Lexmount Browser Agent v1.5",
+          "description": "Lexmount Browser Agent v1.5 (DeepSeek V4.1 Flash high)",
+          "mode": "agent",
+          "scores": {
+            "scoreRate": 89.85,
+            "costPerTask": 0.018
+          },
+          "passed": null
+        },
+        {
+          "id": "ouroboros-claude-opus-5",
+          "name": "Ouroboros + Claude Opus 5",
+          "description": "Ouroboros + Claude Opus 5",
+          "mode": "agent",
+          "scores": {
+            "scoreRate": 86.25,
+            "costPerTask": null
+          },
+          "passed": null
+        },
+        {
+          "id": "ouroboros-claude-sonnet-4-6",
+          "name": "Ouroboros + Claude Sonnet 4.6",
+          "description": "Ouroboros + Claude Sonnet 4.6",
+          "mode": "agent",
+          "scores": {
+            "scoreRate": 83.58,
+            "costPerTask": null
+          },
+          "passed": null
+        },
+        {
+          "id": "intelligence-indeed-agent",
+          "name": "Intelligence-Indeed Agent",
+          "description": "Intelligence-Indeed Agent",
+          "mode": "agent",
+          "scores": {
+            "scoreRate": 78.24,
+            "costPerTask": null
+          },
+          "passed": null
+        },
+        {
+          "id": "claude-computer-use-fable-5",
+          "name": "Claude Computer Use + Claude Fable 5",
+          "description": "Claude Computer Use + Claude Fable 5",
+          "mode": "agent",
+          "scores": {
+            "scoreRate": 77.06,
+            "costPerTask": null
+          },
+          "passed": null
+        }
+      ]
+    }
+  ]
+}
