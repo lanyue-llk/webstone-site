@@ -10,7 +10,7 @@ test.beforeEach(async({page})=>{
 // Use published inputs as the oracle; do not import the renderer's sort or winner helpers.
 const catalog=JSON.parse(readFileSync('benchmarks/catalog.json','utf8'));
 const reports=readdirSync('results',{recursive:true}).filter(file=>file.endsWith('-report.json')).sort().map(file=>JSON.parse(readFileSync(`results/${file}`,'utf8')));
-const crossSourceBenches = new Set(['bu-bench-v1','online-mind2web','webvoyager','osworld']);
+const reportMetadata=JSON.parse(readFileSync('reports/metadata.json','utf8'));
 const sortedBackground='rgb(234, 244, 238)';
 const winnerBackground='rgb(238, 248, 241)';
 const hoverBackground='rgb(228, 243, 233)';
@@ -216,10 +216,12 @@ for(const track of catalog.tracks.filter(track=>track.overview))for(const layer 
 
 test('source labels and original links retain numeric ranks, extrema and quality charts',async({page},testInfo)=>{
   const language=testInfo.project.metadata.language;
-  for(const id of crossSourceBenches) {
-    await open(page,`/?benchmark=${id}&version=v1.0.0`,language);
-    const report=reports.find(report=>report.benchmarks[0].id===id&&reportVersion(report.version)==='v1.0.0');
-    const result=report.benchmarks[0],info=catalog.benchmarks.find(info=>info.id===id);
+  const browserUseIds=new Set(catalog.benchmarks.filter(info=>info.trackId==='browser-use').map(info=>info.id));
+  const annotatedReports=reports.filter(report=>browserUseIds.has(report.benchmarks[0].id)&&Object.hasOwn(reportMetadata.evaluations,report.id));
+  expect(annotatedReports.length).toBeGreaterThan(0);
+  for(const report of annotatedReports) {
+    const result=report.benchmarks[0],info=catalog.benchmarks.find(info=>info.id===result.id);
+    await open(page,`/?benchmark=${result.id}&version=${report.version}`,language);
     const extrema=publishedColumns(info,result,false).reduce((count,column)=>{
       const winner=expectedWinner(result.providers,column);
       return count+(winner===null?0:result.providers.filter(row=>column.value(row)===winner).length);
@@ -234,7 +236,7 @@ test('source labels and original links retain numeric ranks, extrema and quality
       const source=page.locator('.method-dialog > .evaluation-source');
       await expect(source).toBeVisible();
       await expect(source.locator('a')).not.toHaveCount(0);
-      const annotation=JSON.parse(readFileSync('reports/metadata.json','utf8')).evaluations[report.id][row.id];
+      const annotation=reportMetadata.evaluations[report.id][row.id];
       const labels={author:['Report author’s evaluation','报告作者实测'],blog:['Official blog','官方博客'],paper:['Research paper','研究论文'],repository:['Public code and results','公开代码与结果'],'model-card':['Model card','模型说明文档'],archive:['Published trajectories','公开评测轨迹']};
       await expect(page.locator(`tr[data-provider="${row.id}"] .evaluation-source-label`)).toHaveText(labels[annotation.origin][language==='zh'?1:0]);
       await expect(source).toContainText(annotation.publisher);
@@ -248,13 +250,24 @@ test('source labels and original links retain numeric ranks, extrema and quality
   await expect(page.locator('.overview-comparisons .quality-comparison')).toHaveCount(expected.columns.filter(column=>column.rankable!==false&&column.result?.providers.some(row=>numeric(row.scores[column.metric.id]))).length);
 });
 
+for(const info of catalog.benchmarks.filter(info=>!reports.some(report=>report.benchmarks[0].id===info.id))) {
+  test(`${info.id}: a definition without published results shows an empty state`,async({page},testInfo)=>{
+    const language=testInfo.project.metadata.language;
+    await page.addInitScript(value=>localStorage.setItem('webstone-language',value),language);
+    await page.goto(`/?benchmark=${info.id}`);
+    await expect(page.locator('html')).toHaveAttribute('lang',language);
+    await expect(page.locator('.empty-state h2')).toHaveText(language==='zh'?'此基准暂无结果':'No results for this benchmark');
+    await expect(page.locator('.wide-table')).toHaveCount(0);
+  });
+}
+
 test('reports fill two grid rows before paging, retain every report and clamp after resizing',async({page},testInfo)=>{
   const language=testInfo.project.metadata.language;
   await page.addInitScript(language=>localStorage.setItem('webstone-language',language),language);
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('lang',language);
   await expect(page.locator('.track-card[data-track="browser-use"]')).toBeVisible();
-  const metadata=JSON.parse(readFileSync('reports/metadata.json','utf8')).reports;
+  const metadata=reportMetadata.reports;
   const ids=Object.entries(metadata).filter(([id])=>reports.some(report=>report.id===id)).sort((a,b)=>b[1].publishedAt.localeCompare(a[1].publishedAt)).map(([id])=>id);
   const grid=page.locator('#reports .article-grid');
   let selectedPage=0;
@@ -384,14 +397,14 @@ test('all overviews retain every published chart and keep wide-screen selectors 
   await page.setViewportSize({width:3840,height:1500});
   for(const [track,layer] of [['webfetch','L1'],['websearch','L1'],['websearch','L2'],['websearch','L3'],['webextract','L1'],['trajectory-replay','L1'],['browser-use','L1']]) {
     await open(page,`/?track=${track}&layer=${layer}`,testInfo.project.metadata.language);
-    const included=catalog.benchmarks.filter(info=>info.trackId===track&&(!info.outputLayer||info.outputLayer===layer));
+    const expected=overview(catalog.tracks.find(info=>info.id===track),layer);
+    const chartColumns=expected.columns.filter(column=>column.rankable!==false&&column.result?.providers.some(row=>numeric(row.scores[column.metric.id])));
     const headings=await page.locator('.benchmark-comparisons h2').allTextContents();
-    expect(headings).toEqual(included.map(info=>info.name.replace(/^LexBench /,'')));
+    expect(headings).toEqual(chartColumns.map(column=>column.info.name.replace(/^LexBench /,'')));
     const charts=await page.locator('.benchmark-comparisons').boundingBox(),selector=await page.locator('.overview-chart-layout > .method-selector').boundingBox();
     expect(selector.x-(charts.x+charts.width)).toBeLessThanOrEqual(20);
     expect(selector.x).toBeGreaterThanOrEqual(charts.x+charts.width);
     await expect(page.locator('tbody tr:first-child .rank-cell')).toHaveText('1');
-    const expected=overview(catalog.tracks.find(info=>info.id===track),layer);
     const firstCell=page.locator('tbody tr:first-child td.numeric').first();
     if(expectedWinner(expected.rows,expected.columns[0])===null)await expect(firstCell).not.toHaveCSS('background-color',winnerBackground);
     else await expect(firstCell).toHaveCSS('background-color',winnerBackground);

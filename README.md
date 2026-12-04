@@ -4,7 +4,7 @@
 
 [![Leaderboard](https://img.shields.io/badge/Leaderboard-webstone.lexmount.io-527e68)](https://webstone.lexmount.io) [![Datasets](https://img.shields.io/badge/%F0%9F%A4%97-Datasets-ffd21e)](https://huggingface.co/Lexmount)
 
-The companion website for [Webstone](https://github.com/lexmount/webstone), the touchstone for your agent’s web browsing. Use the [leaderboard](https://webstone.lexmount.io) to compare web tools, browsers and browser agents and read published evaluation reports. It covers sixteen benchmark views across five Tracks and links to the independently hosted BrowserArena.
+The companion website for [Webstone](https://github.com/lexmount/webstone), the touchstone for your agent’s web browsing. Use the [leaderboard](https://webstone.lexmount.io) to compare web tools, browsers and browser agents and read published evaluation reports. It covers eighteen benchmark views across five Tracks and links to the independently hosted BrowserArena.
 
 Run evaluations with [Webstone](https://github.com/lexmount/webstone); submit measured results and public evidence to this repository.
 
@@ -87,14 +87,16 @@ The supplied distributions match the Dataset's original-reference counts, rather
 
 ### Browser Use
 
-The Browser Use Track under Browser Automation compares browser agents on four benchmarks:
+The Browser Use Track under Browser Automation compares browser agents on six benchmarks:
 
 - **BU Bench v1** ([browser-use/benchmark](https://github.com/browser-use/benchmark)): multi-site research, cross-checking and interactive web controls.
 - **Online-Mind2Web** ([osunlp/Online-Mind2Web](https://huggingface.co/datasets/osunlp/Online-Mind2Web)): end-to-end tasks across live websites.
 - **WebVoyager** ([MinorJerry/WebVoyager](https://github.com/MinorJerry/WebVoyager)): tasks across 13 major live websites.
 - **OSWorld** ([xlang-ai/OSWorld](https://github.com/xlang-ai/OSWorld)): desktop tasks, including browser and local-file handling.
+- **BU Bench v2.1** ([browser-use/benchmark](https://github.com/browser-use/benchmark)): 200 live commercial web tasks scored by weighted verification rubrics.
+- **Odysseys V1** ([ljang0/Odysseys](https://github.com/ljang0/Odysseys)): 200 long-horizon multi-site workflows scored by fine-grained rubrics.
 
-BU Bench v1, Online-Mind2Web and WebVoyager show author-reported task success rates. OSWorld uses average task scores. Per-task model costs are shown where published.
+BU Bench v1, Online-Mind2Web and WebVoyager show author-reported task success rates. OSWorld, BU Bench v2.1 and Odysseys V1 use average task or rubric score rates. Per-task model costs are shown where published.
 
 ### Dataset alignment
 

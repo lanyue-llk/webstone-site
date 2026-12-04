@@ -1819,7 +1819,7 @@
       "name": "BU Bench v1",
       "datasetName": "benchmark",
       "datasetUrl": "https://github.com/browser-use/benchmark",
-      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/m7XSPPvew0gv",
+      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/RjvFUf45sHUd",
       "trackId": "browser-use",
       "description": "Evaluate browser agents on multi-site research, cross-checking and interactive web controls.",
       "providerLabel": "Agent",
@@ -1841,7 +1841,7 @@
               "label": "Cost / task",
               "unit": "usd",
               "direction": "asc",
-              "decimals": 2,
+              "decimals": 3,
               "description": "Reported model cost per task in USD. Lower is better."
             }
           ],
@@ -1858,7 +1858,7 @@
       "name": "Online-Mind2Web",
       "datasetName": "Online-Mind2Web",
       "datasetUrl": "https://huggingface.co/datasets/osunlp/Online-Mind2Web",
-      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/m7XSPPvew0gv",
+      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/RjvFUf45sHUd",
       "trackId": "browser-use",
       "description": "Evaluate browser agents on end-to-end tasks across live websites.",
       "providerLabel": "Agent",
@@ -1880,7 +1880,7 @@
               "label": "Cost / task",
               "unit": "usd",
               "direction": "asc",
-              "decimals": 2,
+              "decimals": 3,
               "description": "Reported model cost per task in USD. Lower is better."
             }
           ],
@@ -1897,7 +1897,7 @@
       "name": "WebVoyager",
       "datasetName": "WebVoyager",
       "datasetUrl": "https://github.com/MinorJerry/WebVoyager",
-      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/m7XSPPvew0gv",
+      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/RjvFUf45sHUd",
       "trackId": "browser-use",
       "description": "Evaluate browser agents across 13 major live websites.",
       "providerLabel": "Agent",
@@ -1919,7 +1919,7 @@
               "label": "Cost / task",
               "unit": "usd",
               "direction": "asc",
-              "decimals": 2,
+              "decimals": 3,
               "description": "Reported model cost per task in USD. Lower is better."
             }
           ],
@@ -1949,7 +1949,7 @@
       "name": "OSWorld",
       "datasetName": "OSWorld",
       "datasetUrl": "https://github.com/xlang-ai/OSWorld",
-      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/m7XSPPvew0gv",
+      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/RjvFUf45sHUd",
       "trackId": "browser-use",
       "description": "Evaluate agents on desktop, browser and local-file workflows in OSWorld.",
       "providerLabel": "Agent",
@@ -1971,7 +1971,7 @@
               "label": "Cost / task",
               "unit": "usd",
               "direction": "asc",
-              "decimals": 2,
+              "decimals": 3,
               "description": "Reported model cost per task in USD. Lower is better."
             }
           ],
@@ -1994,6 +1994,84 @@
         "output": "enable_do_not_track == true",
         "check": "The OSWorld evaluator restarts Chrome and checks the browser preference with an exact_match rule."
       }
+    },
+    {
+      "id": "bu-bench-v2-1",
+      "name": "BU Bench v2.1",
+      "datasetName": "benchmark",
+      "datasetUrl": "https://github.com/browser-use/benchmark",
+      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/RjvFUf45sHUd",
+      "trackId": "browser-use",
+      "description": "Evaluate browser agents on 200 live commercial web tasks with weighted verification rubrics.",
+      "providerLabel": "Agent",
+      "definitions": [
+        {
+          "id": "standard",
+          "primaryMetric": "scoreRate",
+          "metrics": [
+            {
+              "id": "scoreRate",
+              "label": "Score rate",
+              "unit": "percent",
+              "direction": "desc",
+              "decimals": 2,
+              "description": "Weighted rubric score rate across the evaluated BU Bench v2.1 tasks. Higher is better."
+            },
+            {
+              "id": "costPerTask",
+              "label": "Cost / task",
+              "unit": "usd",
+              "direction": "asc",
+              "decimals": 3,
+              "description": "Reported model cost per task in USD. Lower is better."
+            }
+          ],
+          "keyMetricIds": [
+            "scoreRate",
+            "costPerTask"
+          ],
+          "comparisonMode": "reported"
+        }
+      ]
+    },
+    {
+      "id": "odysseys-v1",
+      "name": "Odysseys V1",
+      "datasetName": "Odysseys",
+      "datasetUrl": "https://github.com/ljang0/Odysseys",
+      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/RjvFUf45sHUd",
+      "trackId": "browser-use",
+      "description": "Evaluate browser agents on 200 long-horizon multi-site workflows scored by fine-grained rubrics.",
+      "providerLabel": "Agent",
+      "definitions": [
+        {
+          "id": "standard",
+          "primaryMetric": "scoreRate",
+          "metrics": [
+            {
+              "id": "scoreRate",
+              "label": "Score rate",
+              "unit": "percent",
+              "direction": "desc",
+              "decimals": 2,
+              "description": "Rubric achievement rate across the evaluated Odysseys V1 tasks. Higher is better."
+            },
+            {
+              "id": "costPerTask",
+              "label": "Cost / task",
+              "unit": "usd",
+              "direction": "asc",
+              "decimals": 3,
+              "description": "Reported model cost per task in USD. Lower is better."
+            }
+          ],
+          "keyMetricIds": [
+            "scoreRate",
+            "costPerTask"
+          ],
+          "comparisonMode": "reported"
+        }
+      ]
     }
   ],
   "translations": {
@@ -2288,7 +2366,15 @@
       "Select at least one metric.": "请选择至少一项指标。",
       "Quality score (% of maximum)": "质量得分（占满分的百分比）",
       "Configurations": "评测配置",
-      "View benchmark": "查看评测"
+      "View benchmark": "查看评测",
+      "BU Bench v2.1": "BU Bench v2.1",
+      "Odysseys V1": "Odysseys V1",
+      "Evaluate browser agents on 200 live commercial web tasks with weighted verification rubrics.": "在 200 道真实商业网站任务上按加权细则评测浏览器智能体。",
+      "Evaluate browser agents on 200 long-horizon multi-site workflows scored by fine-grained rubrics.": "在 200 道跨站长程任务上按细粒度核验项评测浏览器智能体。",
+      "Weighted rubric score rate across the evaluated BU Bench v2.1 tasks. Higher is better.": "BU Bench v2.1 任务的加权细则得分率，越高越好。",
+      "Rubric achievement rate across the evaluated Odysseys V1 tasks. Higher is better.": "Odysseys V1 任务的细则达成率，越高越好。",
+      "Lexmount Browser Agent v1.5: six-benchmark evaluation report": "Lexmount Browser Agent v1.5 · 6 大权威基准 1,387 题能力评测报告",
+      "Six benchmark comparisons, efficiency changes and per-task failure records for Lexmount Browser Agent v1.5.": "Lexmount Browser Agent v1.5 的六项基准对比、效率变化与逐题失分依据。"
     },
     "en": {
       "全程关闭": "Layout off throughout",

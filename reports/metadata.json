@@ -84,6 +84,23 @@
         "en": "https://yours.lexmount.cn/artifact-site/s/vtS392pPgYkh"
       }
     },
+    "bu-bench-v1-v2.0.0": {
+      "publishedAt": "2026-12-04T06:13:00.000Z",
+      "title": "Lexmount Browser Agent v1.5: six-benchmark evaluation report",
+      "summary": "Six benchmark comparisons, efficiency changes and per-task failure records for Lexmount Browser Agent v1.5.",
+      "benchmarkIds": [
+        "bu-bench-v1",
+        "online-mind2web",
+        "webvoyager",
+        "osworld",
+        "bu-bench-v2-1",
+        "odysseys-v1"
+      ],
+      "originalLanguage": "zh",
+      "urls": {
+        "zh": "https://yours.lexmount.cn/artifact-site/s/RjvFUf45sHUd"
+      }
+    },
     "bu-bench-v1-v1.0.0": {
       "publishedAt": "2026-11-24T07:48:00.000Z",
       "title": "Lexmount Browser Agent: capability benchmarks and real-world examples",
@@ -97,7 +114,8 @@
       "originalLanguage": "zh",
       "urls": {
         "zh": "https://yours.lexmount.cn/artifact-site/s/m7XSPPvew0gv"
-      }
+      },
+      "versionReport": true
     }
   },
   "evaluations": {

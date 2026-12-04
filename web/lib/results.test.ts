@@ -376,6 +376,8 @@ test("benchmark titles, dataset names and links follow the public dataset catalo
     "online-mind2web": { name: "Online-Mind2Web", datasetName: "Online-Mind2Web", datasetUrl: "https://huggingface.co/datasets/osunlp/Online-Mind2Web" },
     webvoyager: { name: "WebVoyager", datasetName: "WebVoyager", datasetUrl: "https://github.com/MinorJerry/WebVoyager" },
     osworld: { name: "OSWorld", datasetName: "OSWorld", datasetUrl: "https://github.com/xlang-ai/OSWorld" },
+    "bu-bench-v2-1": { name: "BU Bench v2.1", datasetName: "benchmark", datasetUrl: "https://github.com/browser-use/benchmark" },
+    "odysseys-v1": { name: "Odysseys V1", datasetName: "Odysseys", datasetUrl: "https://github.com/ljang0/Odysseys" },
   };
   assert.deepEqual(catalog.tracks.map(track => track.name), ["Web Fetch", "Web Search", "Web Extract", "Trajectory Replay", "BrowserArena", "Browser Use"]);
   for (const benchmark of catalog.benchmarks) {
@@ -512,6 +514,8 @@ test("key views prioritize benchmark quality and expose one representative timin
     "online-mind2web": ["successRate"],
     "webvoyager": ["successRate"],
     "osworld": ["scoreRate"],
+    "bu-bench-v2-1": ["scoreRate"],
+    "odysseys-v1": ["scoreRate"],
   };
   for (const info of catalog.benchmarks) for (const name of resultFiles(info.id)) {
     const benchmark = readSnapshot(`${info.id}/${name}`).benchmarks[0];
