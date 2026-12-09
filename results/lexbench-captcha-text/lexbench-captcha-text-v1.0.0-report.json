@@ -1,6 +1,6 @@
 {
   "release": {
-    "kind": "protocol",
+    "kind": "results",
     "date": "2026-12-09",
     "summary": "2 methods on 5 lexbench-captcha-text cases, exported from a scored captcha run.",
     "previous": null
