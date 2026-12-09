@@ -3485,7 +3485,7 @@
     {
       "id": "browserbase-no-proxy",
       "productId": "browserbase",
-      "name": "Browserbase / Native solver, no proxy",
+      "name": "Browserbase Free / No solver or proxy",
       "providerIds": [
         "browserbase-no-proxy"
       ]
