@@ -1,0 +1,125 @@
+{
+  "release": {
+    "kind": "protocol",
+    "date": "2026-12-09",
+    "summary": "2 methods on 5 lexbench-captcha-access cases, exported from a scored captcha run.",
+    "previous": null
+  },
+  "datasetDifference": "BrowserArena v5 native solver fixtures, grouped by outcome semantics. Fresh sessions; no harness answers or retries. Active fixtures: perimeterx. Excluded fixtures: {'hcaptcha': 'The demo page renders {{ hcaptcha_sitekey }} instead of a registered sitekey (independent HTTP observation, 2026-12-09); no valid challenge can load.'}. The declared population is complete for both methods. Demo acceptance does not measure challenge avoidance or conditional visual solving accuracy.",
+  "source": {
+    "kind": "report-page",
+    "url": "https://yours.lexmount.cn/artifact-site/s/w98oRXqNROr_",
+    "title": "captcha report",
+    "version": "ver_902a67921c144b80afd9b870d2caad93",
+    "method": "webstone captcha export from scored results",
+    "scope": "BrowserArena v5 native solver fixtures, grouped by outcome semantics. Fresh sessions; no harness answers or retries. Active fixtures: perimeterx. Excluded fixtures: {'hcaptcha': 'The demo page renders {{ hcaptcha_sitekey }} instead of a registered sitekey (independent HTTP observation, 2026-12-09); no valid challenge can load.'}. The declared population is complete for both methods. Demo acceptance does not measure challenge avoidance or conditional visual solving accuracy.",
+    "importedAt": "2026-12-09T08:28:09+00:00",
+    "dateNote": "Export time, not evaluation time.",
+    "revision": "77b48923eef493769d79476dfead3e69ba4e487e",
+    "inputHashes": {
+      "profile.json": "66df4e719e0f8e72a930923c951e8c35da2db0576ae372d9c4eb04c65e468adf",
+      "native/configuration.json": "5f818a39bd131a77e37fd027a06f96b950b95ab74628535d4eb70c055be59c6b",
+      "native/summary.json": "f87eec14ef339c752c8b7388b2e9f30bf610114bd9547c4117dccc4b5516fac9",
+      "native/plan.json": "9df02fef1a53a8e50b7f2d9120b156fc80b90ca9a7642277984baf1ead25b933",
+      "native/preflight.json": "475abcd1c9dedfc35161aaa0308083008634d5517c998ea6827e0480a862f4de",
+      "native/attempts.jsonl": "d97df1f09ffe06c249d39ae51f669fd14ef6c6e2289b41df8ff6039fe0645b51"
+    },
+    "startedAt": "2026-12-08T17:57:46.419Z",
+    "finishedAt": "2026-12-08T18:31:42.752Z",
+    "sha256": "b2ffb9ea40d1fb139efa5334a9546ab08a120a83112adfc14cb6ceb6ba934207",
+    "scoredSha256": "af6c9cd0ed83e484fd59e96b680072b6919ec3b33aeec9c7d2ac58ab3be9b7f6"
+  },
+  "benchmarks": [
+    {
+      "id": "lexbench-captcha-access",
+      "definitionId": "native-v5",
+      "taskCount": 5,
+      "metricSamples": {
+        "perimeterx": {
+          "sampleCount": 5,
+          "scope": "All attempted fresh sessions for this fixture, including setup errors."
+        }
+      },
+      "notes": [
+        "Timings include every attempt, session setup and cleanup. The runner location and native proxy settings are part of the measured configuration.",
+        "Costs were not exposed by the collection API; no zero charge is inferred."
+      ],
+      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/w98oRXqNROr_",
+      "providers": [
+        {
+          "id": "lexmount-light",
+          "name": "Lexmount Light",
+          "description": "Native solver enabled; default egress; tke-xinshan browser region; Hong Kong runner; fresh sessions; protocol v5; managed browser build not exposed. Moli light mode with layout/resource enabled.",
+          "mode": "native solver",
+          "scores": {
+            "perimeterx": 0.0,
+            "meanSeconds": 185.8599886597999,
+            "p50Seconds": 185.35239641999988,
+            "p95Seconds": 188.01356819399982,
+            "costPer1000": null
+          },
+          "counts": {
+            "perimeterx": {
+              "count": 0,
+              "total": 5
+            }
+          },
+          "confidenceIntervals": {
+            "perimeterx": {
+              "level": 0.95,
+              "lower": 0,
+              "upper": 43.44824647831748
+            }
+          },
+          "passed": null,
+          "pricing": {
+            "min": null,
+            "max": null,
+            "description": "Complete browser and solver charges were not returned in the acquisition receipts. All 30 attempts per method have unavailable actual cost."
+          }
+        },
+        {
+          "id": "lexmount-normal",
+          "name": "Lexmount Normal",
+          "description": "Native solver enabled; default egress; tke-xinshan browser region; Hong Kong runner; fresh sessions; protocol v5; managed browser build not exposed. Chromium normal mode.",
+          "mode": "native solver",
+          "scores": {
+            "perimeterx": 100.0,
+            "meanSeconds": 16.718879672599986,
+            "p50Seconds": 16.354168498999993,
+            "p95Seconds": 18.200136525999987,
+            "costPer1000": null
+          },
+          "counts": {
+            "perimeterx": {
+              "count": 5,
+              "total": 5
+            }
+          },
+          "confidenceIntervals": {
+            "perimeterx": {
+              "level": 0.95,
+              "lower": 56.551753521682514,
+              "upper": 100
+            }
+          },
+          "passed": null,
+          "pricing": {
+            "min": null,
+            "max": null,
+            "description": "Complete browser and solver charges were not returned in the acquisition receipts. All 30 attempts per method have unavailable actual cost."
+          }
+        }
+      ]
+    }
+  ],
+  "id": "lexbench-captcha-access-v1.0.0",
+  "version": "v1.0.0",
+  "translations": {
+    "zh": {
+      "BrowserArena v5 native solver fixtures, grouped by outcome semantics. Fresh sessions; no harness answers or retries. Active fixtures: perimeterx. Excluded fixtures: {'hcaptcha': 'The demo page renders {{ hcaptcha_sitekey }} instead of a registered sitekey (independent HTTP observation, 2026-12-09); no valid challenge can load.'}. The declared population is complete for both methods. Demo acceptance does not measure challenge avoidance or conditional visual solving accuracy.": "BrowserArena v5 首批原生 solver 测试，本表覆盖 perimeterx，每个页面每种浏览器执行 5 次新会话，共 5 次。hCaptcha 演示页因 sitekey 模板失效排除。服务端验收、风险分、页面访问和固定文字题分开统计；不衡量挑战不出现率或条件解题率。",
+      "Native solver enabled; default egress; tke-xinshan browser region; Hong Kong runner; fresh sessions; protocol v5; managed browser build not exposed. Moli light mode with layout/resource enabled.": "原生 solver 开启；默认出口；tke-xinshan 浏览器区域；香港执行器；新会话；v5 协议；服务未返回浏览器构建号。Moli light 模式，layout/resource 开启。",
+      "Native solver enabled; default egress; tke-xinshan browser region; Hong Kong runner; fresh sessions; protocol v5; managed browser build not exposed. Chromium normal mode.": "原生 solver 开启；默认出口；tke-xinshan 浏览器区域；香港执行器；新会话；v5 协议；服务未返回浏览器构建号。Chromium normal 模式。"
+    }
+  }
+}
