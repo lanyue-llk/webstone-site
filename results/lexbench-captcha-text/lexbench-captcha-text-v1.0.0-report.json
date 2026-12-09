@@ -8,9 +8,9 @@
   "datasetDifference": "BrowserArena v5 native solver fixtures, grouped by outcome semantics. Fresh sessions; no harness answers or retries. Active fixtures: text. Excluded fixtures: {'hcaptcha': 'The demo page renders {{ hcaptcha_sitekey }} instead of a registered sitekey (independent HTTP observation, 2026-12-09); no valid challenge can load.'}. The declared population is complete for both methods. Demo acceptance does not measure challenge avoidance or conditional visual solving accuracy.",
   "source": {
     "kind": "report-page",
-    "url": "https://yours.lexmount.cn/artifact-site/s/w98oRXqNROr_?version=ver_8df476a69e3b42388d4501c688d685eb",
+    "url": "https://yours.lexmount.cn/artifact-site/s/w98oRXqNROr_?version=ver_fe2a6fc286aa435e8ff639b2c5d61ae6",
     "title": "captcha report",
-    "version": "ver_8df476a69e3b42388d4501c688d685eb",
+    "version": "ver_fe2a6fc286aa435e8ff639b2c5d61ae6",
     "method": "webstone captcha export from scored results",
     "scope": "BrowserArena v5 native solver fixtures, grouped by outcome semantics. Fresh sessions; no harness answers or retries. Active fixtures: text. Excluded fixtures: {'hcaptcha': 'The demo page renders {{ hcaptcha_sitekey }} instead of a registered sitekey (independent HTTP observation, 2026-12-09); no valid challenge can load.'}. The declared population is complete for both methods. Demo acceptance does not measure challenge avoidance or conditional visual solving accuracy.",
     "importedAt": "2026-12-09T08:28:09+00:00",
