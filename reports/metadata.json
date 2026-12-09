@@ -116,6 +116,21 @@
         "zh": "https://yours.lexmount.cn/artifact-site/s/m7XSPPvew0gv"
       },
       "versionReport": true
+    },
+    "lexbench-captcha-services-v1.0.0": {
+      "publishedAt": "2026-12-09T08:20:08.124Z",
+      "title": "CAPTCHA: benchmark selection and native browser pilot",
+      "summary": "Separate backend acceptance, risk scores and protected-page access across 60 browser sessions.",
+      "benchmarkIds": [
+        "lexbench-captcha-services",
+        "lexbench-captcha-risk",
+        "lexbench-captcha-access",
+        "lexbench-captcha-text"
+      ],
+      "originalLanguage": "en",
+      "urls": {
+        "en": "https://yours.lexmount.cn/artifact-site/s/w98oRXqNROr_"
+      }
     }
   },
   "evaluations": {

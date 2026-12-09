@@ -127,16 +127,16 @@ test("the home overview counts search layers as views and shares articles with t
   const reports = await discoverResults(fileURLToPath(new URL("../results", import.meta.url)), catalog);
   const snapshots = reports.map(({ file }) => JSON.parse(readFileSync(new URL(`../results/${file}`, import.meta.url))));
   const tracks = trackOverview(catalog);
-  assert.equal(tracks.length, 5);
-  assert.equal(tracks.flatMap(track => track.benchmarks).length, 14);
-  assert.equal(tracks.flatMap(track => track.views).length, 18);
+  assert.equal(tracks.length, 6);
+  assert.equal(tracks.flatMap(track => track.benchmarks).length, 18);
+  assert.equal(tracks.flatMap(track => track.views).length, 22);
   const articles = evaluationReports(catalog, snapshots);
   assert.ok(articles.every((article, i) => i === 0 || article.date <= articles[i - 1].date));
   assert.equal(new Set(articles.map(article => article.href)).size, articles.length);
   assert.ok(articles.some(article => article.date === "2026-11-10"));
   assert.equal(articles.at(-1).date, "2026-09-20");
   assert.ok(articles.every(report => Number.isFinite(Date.parse(report.publishedAt))));
-  assert.deepEqual(tracks.map(track => track.id), ["websearch", "webextract", "webfetch", "trajectory-replay", "browser-use"]);
+  assert.deepEqual(tracks.map(track => track.id), ["websearch", "webextract", "webfetch", "trajectory-replay", "captcha", "browser-use"]);
   assert.deepEqual(tracks.find(track => track.id === "trajectory-replay").benchmarks.map(bench => bench.id),
     ["webarena-verified", "lexbench-headless-372"]);
   assert.deepEqual(tracks.find(track => track.id === "browser-use").benchmarks.map(bench => bench.id),
@@ -364,7 +364,7 @@ test("the dashboard exposes two repository guides and preserves each pricing val
     assert.equal(container.querySelector(".brand img").getAttribute("src"), "/brand/webstone.png");
     const groups = [...container.querySelectorAll(".grouped-navigation > .nav-group")];
     assert.deepEqual(groups.map(group => group.querySelector("h2").textContent), ["Web Tools", "Browser Capabilities", "Browser Automation"]);
-    assert.deepEqual(groups.map(group => group.querySelectorAll(".nav-track").length), [2, 2, 1]);
+    assert.deepEqual(groups.map(group => group.querySelectorAll(".nav-track").length), [2, 3, 1]);
     assert.deepEqual(groups.map(group => group.querySelectorAll(".nav-upcoming").length), [1, 0, 0]);
     assert.equal(container.querySelectorAll(".grouped-navigation details").length, 0);
     assert.equal(container.querySelectorAll(".nav-upcoming a, .nav-upcoming button").length, 0);
@@ -621,12 +621,12 @@ test("navigation groups separate browser retrieval from web APIs without countin
   const groups=navigationGroups(catalog);
   assert.deepEqual(groups.map(group=>group.id),["web-tools","browsers","browser-automation"]);
   assert.deepEqual(groups[0].tracks.map(track=>track.id),["websearch","webextract"]);
-  assert.deepEqual(groups[1].tracks.map(track=>track.id),["webfetch","trajectory-replay","browserarena"]);
+  assert.deepEqual(groups[1].tracks.map(track=>track.id),["webfetch","trajectory-replay","browserarena","captcha"]);
   assert.deepEqual(groups[2].tracks.map(track=>track.id),["browser-use"]);
   assert.deepEqual(groups[0].upcoming.map(track=>track.id),["webfetch-api"]);
   assert.deepEqual(groups[2].upcoming.map(track=>track.id),[]);
   const published=trackOverview(catalog);
-  assert.equal(published.length,5);assert.equal(published.flatMap(track=>track.benchmarks).length,14);
+  assert.equal(published.length,6);assert.equal(published.flatMap(track=>track.benchmarks).length,18);
   assert.ok(groups.flatMap(group=>group.upcoming).every(item=>!published.some(track=>track.id===item.id)));
 });
 
@@ -641,7 +641,7 @@ test("the homepage offers the evaluation repository star and translates the deve
     assert.equal(win.document.querySelector('.overview-star-note'), null);
     assert.match([...win.document.querySelectorAll('.upcoming-track')].map(item=>item.textContent).join(' '),/Web Tools/);
     assert.match(win.document.querySelector('.upcoming-track').textContent,/开发中/);
-    assert.equal(win.document.querySelectorAll('.track-card[data-track]').length,5);
+    assert.equal(win.document.querySelectorAll('.track-card[data-track]').length,6);
     assert.equal(win.document.querySelectorAll('.track-overview-grid > .track-card.upcoming-track').length,1);
   } finally {await win.happyDOM.close();}
 });
@@ -665,7 +665,7 @@ test("homepage counts reports instead of historical result editions and uses the
   try {
     win.document.body.innerHTML=renderToStaticMarkup(React.createElement(Home,{catalog,snapshots,t:translator('zh',catalog)}));
     const stats=[...win.document.querySelectorAll('.overview-stats > div')].map(item=>[item.querySelector('dt').textContent,Number(item.querySelector('dd').textContent)]);
-    assert.deepEqual(stats,[['评测方向',5],['评测基准',14],['评测报告',evaluationReports(catalog,snapshots).length]]);
+    assert.deepEqual(stats,[['评测方向',6],['评测基准',18],['评测报告',evaluationReports(catalog,snapshots).length]]);
     const logo=readFileSync(new URL('../web/public/brand/webstone.png',import.meta.url));
     assert.deepEqual([...logo.subarray(0, 8)], [137,80,78,71,13,10,26,10]);
     assert.match(readFileSync(new URL('../README.md',import.meta.url),'utf8'),/web\/public\/brand\/webstone\.png/);
@@ -1180,7 +1180,7 @@ test('track overview links open the combined view without increasing benchmark c
   const Home=require('../web/components/home.tsx').default;
   const html=renderToStaticMarkup(React.createElement(Home,{catalog,snapshots:[],t:text=>text}));
   for(const track of ['webfetch','websearch','browser-use']) assert.ok(html.includes('href="/?track='+track+'"'),track);
-  assert.equal(trackOverview(catalog).flatMap(track=>track.benchmarks).length,14);
+  assert.equal(trackOverview(catalog).flatMap(track=>track.benchmarks).length,18);
 });
 
 test('track overview URLs, individual tabs and search layers retain the correct view', async () => {

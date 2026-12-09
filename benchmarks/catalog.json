@@ -72,7 +72,9 @@
     "browsercode-gpt-5-6-luna": "https://github.com/browser-use/browsercode",
     "browsercode-claude-opus-4-7": "https://github.com/browser-use/browsercode",
     "claude-opus-4-6-computer-use": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool",
-    "gemini-3-5-flash-computer-use": "https://ai.google.dev/gemini-api/docs/computer-use"
+    "gemini-3-5-flash-computer-use": "https://ai.google.dev/gemini-api/docs/computer-use",
+    "lexmount-light": "https://browser.lexmount.com/",
+    "lexmount-normal": "https://browser.lexmount.com/"
   },
   "navigationGroups": [
     {
@@ -139,6 +141,13 @@
       "name": "Browser Use",
       "description": "Browser agents",
       "groupId": "browser-automation",
+      "overview": {}
+    },
+    {
+      "id": "captcha",
+      "name": "CAPTCHA",
+      "description": "CAPTCHA acceptance, risk scores and protected-page access",
+      "groupId": "browsers",
       "overview": {}
     }
   ],
@@ -2083,6 +2092,337 @@
           "comparisonMode": "reported"
         }
       ]
+    },
+    {
+      "id": "lexbench-captcha-services",
+      "name": "LexBench CAPTCHA Services",
+      "datasetName": "captcha",
+      "datasetUrl": "https://github.com/lexmount/browserarena/tree/main/src/benchmarks/captcha",
+      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/w98oRXqNROr_",
+      "trackId": "captcha",
+      "description": "Backend acceptance on live Turnstile, reCAPTCHA v2, hCaptcha and GeeTest v3 demo pages. Automatic clearance and solving can both pass.",
+      "providerLabel": "Browser service",
+      "definitions": [
+        {
+          "id": "native-v5",
+          "primaryMetric": "turnstile",
+          "metrics": [
+            {
+              "id": "turnstile",
+              "label": "Turnstile",
+              "unit": "percent",
+              "direction": "desc",
+              "decimals": 1,
+              "description": "Share of attempted sessions accepted by the real Turnstile verifier; dummy test secrets cannot pass."
+            },
+            {
+              "id": "recaptcha",
+              "label": "reCAPTCHA v2",
+              "unit": "percent",
+              "direction": "desc",
+              "decimals": 1,
+              "description": "Share of attempted sessions accepted by Google after the official demo form POST."
+            },
+            {
+              "id": "hcaptcha",
+              "label": "hCaptcha",
+              "unit": "percent",
+              "direction": "desc",
+              "decimals": 1,
+              "description": "Share of attempted sessions accepted by the fixture server with the expected hCaptcha hostname. An invalid fixture is excluded for all methods."
+            },
+            {
+              "id": "geetest",
+              "label": "GeeTest v3",
+              "unit": "percent",
+              "direction": "desc",
+              "decimals": 1,
+              "description": "Share of attempted sessions accepted by the real online GeeTest verifier; offline fallback cannot pass."
+            },
+            {
+              "id": "meanSeconds",
+              "label": "Mean time",
+              "unit": "seconds",
+              "direction": "asc",
+              "decimals": 2,
+              "description": "Total attempt time including session setup, navigation, solving, evidence capture and cleanup, across successful and failed attempts."
+            },
+            {
+              "id": "p50Seconds",
+              "label": "P50 time",
+              "unit": "seconds",
+              "direction": "asc",
+              "decimals": 2,
+              "description": "Total attempt time including session setup, navigation, solving, evidence capture and cleanup, across successful and failed attempts."
+            },
+            {
+              "id": "p95Seconds",
+              "label": "P95 time",
+              "unit": "seconds",
+              "direction": "asc",
+              "decimals": 2,
+              "description": "Total attempt time including session setup, navigation, solving, evidence capture and cleanup, across successful and failed attempts."
+            },
+            {
+              "id": "costPer1000",
+              "label": "Cost / 1,000 attempts",
+              "unit": "usd",
+              "direction": "asc",
+              "decimals": 2,
+              "description": "Actual complete browser and CAPTCHA solver charge per 1,000 attempted fresh sessions. Undisclosed charges remain unavailable."
+            }
+          ],
+          "keyMetricIds": [
+            "turnstile",
+            "recaptcha",
+            "hcaptcha",
+            "geetest",
+            "meanSeconds",
+            "costPer1000"
+          ]
+        }
+      ],
+      "example": {
+        "taskId": "browserarena-v5-recaptcha",
+        "input": "Open Google’s reCAPTCHA v2 demo in a fresh native-solver session.",
+        "steps": [
+          "Create a fresh provider session with its native solver enabled.",
+          "Submit or observe according to the fixture contract, then retain the independent verdict."
+        ],
+        "outputLabel": "Expected acceptance",
+        "output": "A POST to the demo URL receives Google’s Verification Success page.",
+        "check": "A token, HTTP 200 or an unobserved challenge alone cannot establish this outcome.",
+        "sourceUrl": "https://github.com/lexmount/browserarena/blob/72b4118df9fcf25a0db6792d779260214297bf97/docs/captcha.md",
+        "referenceUrl": "https://www.google.com/recaptcha/api2/demo"
+      }
+    },
+    {
+      "id": "lexbench-captcha-risk",
+      "name": "LexBench CAPTCHA Risk",
+      "datasetName": "captcha",
+      "datasetUrl": "https://github.com/lexmount/browserarena/tree/main/src/benchmarks/captcha",
+      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/w98oRXqNROr_",
+      "trackId": "captcha",
+      "description": "reCAPTCHA v3 acceptance with a score threshold of 0.5. This measures risk scoring without a visual puzzle.",
+      "providerLabel": "Browser service",
+      "definitions": [
+        {
+          "id": "native-v5",
+          "primaryMetric": "recaptcha-v3",
+          "metrics": [
+            {
+              "id": "recaptcha-v3",
+              "label": "reCAPTCHA v3 ≥ 0.5",
+              "unit": "percent",
+              "direction": "desc",
+              "decimals": 1,
+              "description": "Share of attempted sessions with server success, matching hostname and action, and a reCAPTCHA v3 score of at least 0.5."
+            },
+            {
+              "id": "meanSeconds",
+              "label": "Mean time",
+              "unit": "seconds",
+              "direction": "asc",
+              "decimals": 2,
+              "description": "Total attempt time including session setup, navigation, solving, evidence capture and cleanup, across successful and failed attempts."
+            },
+            {
+              "id": "p50Seconds",
+              "label": "P50 time",
+              "unit": "seconds",
+              "direction": "asc",
+              "decimals": 2,
+              "description": "Total attempt time including session setup, navigation, solving, evidence capture and cleanup, across successful and failed attempts."
+            },
+            {
+              "id": "p95Seconds",
+              "label": "P95 time",
+              "unit": "seconds",
+              "direction": "asc",
+              "decimals": 2,
+              "description": "Total attempt time including session setup, navigation, solving, evidence capture and cleanup, across successful and failed attempts."
+            },
+            {
+              "id": "costPer1000",
+              "label": "Cost / 1,000 attempts",
+              "unit": "usd",
+              "direction": "asc",
+              "decimals": 2,
+              "description": "Actual complete browser and CAPTCHA solver charge per 1,000 attempted fresh sessions. Undisclosed charges remain unavailable."
+            }
+          ],
+          "keyMetricIds": [
+            "recaptcha-v3",
+            "meanSeconds",
+            "costPer1000"
+          ]
+        }
+      ],
+      "example": {
+        "taskId": "browserarena-v5-recaptcha-v3",
+        "input": "Submit the reCAPTCHA v3 demo through the page’s own execute handler.",
+        "steps": [
+          "Create a fresh provider session with its native solver enabled.",
+          "Submit or observe according to the fixture contract, then retain the independent verdict."
+        ],
+        "outputLabel": "Expected acceptance",
+        "output": "Server success, hostname 2captcha.com, action demo_action and score at least 0.5.",
+        "check": "A token, HTTP 200 or an unobserved challenge alone cannot establish this outcome.",
+        "sourceUrl": "https://github.com/lexmount/browserarena/blob/72b4118df9fcf25a0db6792d779260214297bf97/docs/captcha.md",
+        "referenceUrl": "https://2captcha.com/demo/recaptcha-v3"
+      }
+    },
+    {
+      "id": "lexbench-captcha-access",
+      "name": "LexBench Protected Page Access",
+      "datasetName": "captcha",
+      "datasetUrl": "https://github.com/lexmount/browserarena/tree/main/src/benchmarks/captcha",
+      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/w98oRXqNROr_",
+      "trackId": "captcha",
+      "description": "Reach usable Walmart search results behind PerimeterX. Visits can pass without receiving a challenge.",
+      "providerLabel": "Browser service",
+      "definitions": [
+        {
+          "id": "native-v5",
+          "primaryMetric": "perimeterx",
+          "metrics": [
+            {
+              "id": "perimeterx",
+              "label": "Page reached",
+              "unit": "percent",
+              "direction": "desc",
+              "decimals": 1,
+              "description": "Share of attempted sessions reaching usable search results for the requested query, with PerimeterX loaded and no visible challenge for five seconds."
+            },
+            {
+              "id": "meanSeconds",
+              "label": "Mean time",
+              "unit": "seconds",
+              "direction": "asc",
+              "decimals": 2,
+              "description": "Total attempt time including session setup, navigation, solving, evidence capture and cleanup, across successful and failed attempts."
+            },
+            {
+              "id": "p50Seconds",
+              "label": "P50 time",
+              "unit": "seconds",
+              "direction": "asc",
+              "decimals": 2,
+              "description": "Total attempt time including session setup, navigation, solving, evidence capture and cleanup, across successful and failed attempts."
+            },
+            {
+              "id": "p95Seconds",
+              "label": "P95 time",
+              "unit": "seconds",
+              "direction": "asc",
+              "decimals": 2,
+              "description": "Total attempt time including session setup, navigation, solving, evidence capture and cleanup, across successful and failed attempts."
+            },
+            {
+              "id": "costPer1000",
+              "label": "Cost / 1,000 attempts",
+              "unit": "usd",
+              "direction": "asc",
+              "decimals": 2,
+              "description": "Actual complete browser and CAPTCHA solver charge per 1,000 attempted fresh sessions. Undisclosed charges remain unavailable."
+            }
+          ],
+          "keyMetricIds": [
+            "perimeterx",
+            "meanSeconds",
+            "costPer1000"
+          ]
+        }
+      ],
+      "example": {
+        "taskId": "browserarena-v5-perimeterx",
+        "input": "Load Walmart search results for desk lamp in a fresh session.",
+        "steps": [
+          "Create a fresh provider session with its native solver enabled.",
+          "Submit or observe according to the fixture contract, then retain the independent verdict."
+        ],
+        "outputLabel": "Expected acceptance",
+        "output": "Usable matching results with PerimeterX loaded and no visible challenge for five seconds.",
+        "check": "A token, HTTP 200 or an unobserved challenge alone cannot establish this outcome.",
+        "sourceUrl": "https://github.com/lexmount/browserarena/blob/72b4118df9fcf25a0db6792d779260214297bf97/docs/captcha.md",
+        "referenceUrl": "https://www.walmart.com/search?q=desk+lamp"
+      }
+    },
+    {
+      "id": "lexbench-captcha-text",
+      "name": "LexBench CAPTCHA Text Demo",
+      "datasetName": "captcha",
+      "datasetUrl": "https://github.com/lexmount/browserarena/tree/main/src/benchmarks/captcha",
+      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/w98oRXqNROr_",
+      "trackId": "captcha",
+      "description": "Submit the answer to one fixed text CAPTCHA demo. Its local page check is a compatibility test, not varied OCR accuracy.",
+      "providerLabel": "Browser service",
+      "definitions": [
+        {
+          "id": "native-v5",
+          "primaryMetric": "text",
+          "metrics": [
+            {
+              "id": "text",
+              "label": "Page check",
+              "unit": "percent",
+              "direction": "desc",
+              "decimals": 1,
+              "description": "Share of attempted sessions whose submitted answer passes the fixed demo page’s local check. No vendor server verifies it."
+            },
+            {
+              "id": "meanSeconds",
+              "label": "Mean time",
+              "unit": "seconds",
+              "direction": "asc",
+              "decimals": 2,
+              "description": "Total attempt time including session setup, navigation, solving, evidence capture and cleanup, across successful and failed attempts."
+            },
+            {
+              "id": "p50Seconds",
+              "label": "P50 time",
+              "unit": "seconds",
+              "direction": "asc",
+              "decimals": 2,
+              "description": "Total attempt time including session setup, navigation, solving, evidence capture and cleanup, across successful and failed attempts."
+            },
+            {
+              "id": "p95Seconds",
+              "label": "P95 time",
+              "unit": "seconds",
+              "direction": "asc",
+              "decimals": 2,
+              "description": "Total attempt time including session setup, navigation, solving, evidence capture and cleanup, across successful and failed attempts."
+            },
+            {
+              "id": "costPer1000",
+              "label": "Cost / 1,000 attempts",
+              "unit": "usd",
+              "direction": "asc",
+              "decimals": 2,
+              "description": "Actual complete browser and CAPTCHA solver charge per 1,000 attempted fresh sessions. Undisclosed charges remain unavailable."
+            }
+          ],
+          "keyMetricIds": [
+            "text",
+            "meanSeconds",
+            "costPer1000"
+          ]
+        }
+      ],
+      "example": {
+        "taskId": "browserarena-v5-text",
+        "input": "Let the native solver fill the fixed text CAPTCHA demo, then submit the form.",
+        "steps": [
+          "Create a fresh provider session with its native solver enabled.",
+          "Submit or observe according to the fixture contract, then retain the independent verdict."
+        ],
+        "outputLabel": "Expected acceptance",
+        "output": "The page displays Captcha is passed successfully! after submission.",
+        "check": "A token, HTTP 200 or an unobserved challenge alone cannot establish this outcome.",
+        "sourceUrl": "https://github.com/lexmount/browserarena/blob/72b4118df9fcf25a0db6792d779260214297bf97/docs/captcha.md",
+        "referenceUrl": "https://2captcha.com/demo/normal"
+      }
     }
   ],
   "translations": {
@@ -2231,9 +2571,9 @@
       "Executed pages without a recorded timing measurement. Lower is better.": "没有耗时记录的已测试网页数量，越低越好。",
       "Mean time": "平均耗时",
       "Mean elapsed time in seconds across the recorded timing measurements.": "已记录耗时的算术均值，单位秒。",
-      "P50 time": "耗时中位数",
+      "P50 time": "P50 耗时",
       "Median elapsed time in seconds across the recorded timing measurements.": "已记录耗时的中位数，单位秒。",
-      "P95 time": "耗时 P95",
+      "P95 time": "P95 耗时",
       "95th-percentile elapsed time in seconds across the recorded timing measurements.": "已记录耗时的第 95 百分位，单位秒。",
       "Compare price, SKU and stock extraction from 140 archived product pages.": "从 140 个归档商品页提取价格、SKU 和库存。",
       "Pages where all evaluated product fields are correct. The supplied numerator, denominator and percentage are shown together.": "所有评测字段均正确的网页数，同时显示来源分子、分母与百分比。",
@@ -2385,7 +2725,37 @@
       "Weighted rubric score rate across the evaluated BU Bench v2.1 tasks. Higher is better.": "BU Bench v2.1 任务的加权细则得分率，越高越好。",
       "Rubric achievement rate across the evaluated Odysseys V1 tasks. Higher is better.": "Odysseys V1 任务的细则达成率，越高越好。",
       "Lexmount Browser Agent v1.5: six-benchmark evaluation report": "Lexmount Browser Agent v1.5 · 6 大权威基准 1,387 题能力评测报告",
-      "Six benchmark comparisons, efficiency changes and per-task failure records for Lexmount Browser Agent v1.5.": "Lexmount Browser Agent v1.5 的六项基准对比、效率变化与逐题失分依据。"
+      "Six benchmark comparisons, efficiency changes and per-task failure records for Lexmount Browser Agent v1.5.": "Lexmount Browser Agent v1.5 的六项基准对比、效率变化与逐题失分依据。",
+      "CAPTCHA acceptance, risk scores and protected-page access": "验证码验收、风险评分与受保护页面访问",
+      "Total attempt time including session setup, navigation, solving, evidence capture and cleanup, across successful and failed attempts.": "全部测试的总耗时，包含会话创建、导航、解题、证据保存与清理，成功和失败均计入。",
+      "Cost / 1,000 attempts": "每千次测试成本",
+      "Actual complete browser and CAPTCHA solver charge per 1,000 attempted fresh sessions. Undisclosed charges remain unavailable.": "每千次新会话测试的完整浏览器与验证码服务实际费用。未披露的费用不按零计算。",
+      "Share of attempted sessions accepted by the real Turnstile verifier; dummy test secrets cannot pass.": "真实 Turnstile 服务端接受的会话占全部已执行会话的比例，测试密钥不能算通过。",
+      "Share of attempted sessions accepted by Google after the official demo form POST.": "向官方演示表单提交后，Google 验证成功的会话占全部已执行会话的比例。",
+      "Share of attempted sessions accepted by the fixture server with the expected hCaptcha hostname. An invalid fixture is excluded for all methods.": "测试服务端验收成功且 hCaptcha hostname 匹配的会话占比。无效测试页对所有方法统一排除。",
+      "Share of attempted sessions accepted by the real online GeeTest verifier; offline fallback cannot pass.": "在线 GeeTest 验证成功的会话占全部已执行会话的比例，离线回退不算通过。",
+      "Share of attempted sessions with server success, matching hostname and action, and a reCAPTCHA v3 score of at least 0.5.": "服务端验证成功、hostname 与 action 匹配且 reCAPTCHA v3 分数至少为 0.5 的会话占比。",
+      "Share of attempted sessions reaching usable search results for the requested query, with PerimeterX loaded and no visible challenge for five seconds.": "达到指定查询的可用搜索结果、加载 PerimeterX 且连续五秒没有可见挑战的会话占比。",
+      "Share of attempted sessions whose submitted answer passes the fixed demo page’s local check. No vendor server verifies it.": "提交答案通过固定演示页本地校验的会话占比；没有验证码厂商服务端验收。",
+      "Backend acceptance on live Turnstile, reCAPTCHA v2, hCaptcha and GeeTest v3 demo pages. Automatic clearance and solving can both pass.": "真实 Turnstile、reCAPTCHA v2、hCaptcha 和 GeeTest v3 演示页的服务端验收。自动放行或解题均可能通过。",
+      "reCAPTCHA v3 acceptance with a score threshold of 0.5. This measures risk scoring without a visual puzzle.": "reCAPTCHA v3 服务端验收，分数阈值为 0.5；测风险评分，不涉及视觉解题。",
+      "Reach usable Walmart search results behind PerimeterX. Visits can pass without receiving a challenge.": "访问 PerimeterX 保护下可用的 Walmart 搜索结果；未触发挑战的访问也可通过。",
+      "Submit the answer to one fixed text CAPTCHA demo. Its local page check is a compatibility test, not varied OCR accuracy.": "提交一个固定文字验证码演示题的答案；页面本地校验测兼容性，不代表多题 OCR 正确率。",
+      "Browser service": "浏览器服务",
+      "Open Google’s reCAPTCHA v2 demo in a fresh native-solver session.": "在启用原生 solver 的新会话中打开 Google reCAPTCHA v2 演示页。",
+      "A POST to the demo URL receives Google’s Verification Success page.": "向演示页 URL 提交 POST 后，Google 返回 Verification Success 页面。",
+      "Create a fresh provider session with its native solver enabled.": "创建启用服务商原生 solver 的新会话。",
+      "Submit or observe according to the fixture contract, then retain the independent verdict.": "按测试页协议提交或观察，保存独立验收结果。",
+      "Expected acceptance": "预期验收条件",
+      "A token, HTTP 200 or an unobserved challenge alone cannot establish this outcome.": "仅有令牌、HTTP 200 或未观察到挑战，均不能证明达到该成功条件。",
+      "Submit the reCAPTCHA v3 demo through the page’s own execute handler.": "通过演示页自身的 execute 处理流程提交 reCAPTCHA v3。",
+      "Server success, hostname 2captcha.com, action demo_action and score at least 0.5.": "服务端验收成功，hostname 为 2captcha.com，action 为 demo_action，分数至少为 0.5。",
+      "Load Walmart search results for desk lamp in a fresh session.": "在新会话中打开 Walmart 的 desk lamp 搜索结果。",
+      "Usable matching results with PerimeterX loaded and no visible challenge for five seconds.": "加载 PerimeterX 后，指定查询的搜索结果可用且连续五秒无可见挑战。",
+      "Let the native solver fill the fixed text CAPTCHA demo, then submit the form.": "由原生 solver 填写固定文字验证码演示题，再提交表单。",
+      "The page displays Captcha is passed successfully! after submission.": "提交后页面显示 Captcha is passed successfully!。",
+      "CAPTCHA: benchmark selection and native browser pilot": "验证码基准选型与浏览器服务首批实测",
+      "Separate backend acceptance, risk scores and protected-page access across 60 browser sessions.": "通过 60 次浏览器会话，分别比较服务端验收、风险评分和受保护页面访问。"
     },
     "en": {
       "全程关闭": "Layout off throughout",
@@ -3083,6 +3453,22 @@
       "name": "Gemini 3.5 Flash (Computer-Use)",
       "providerIds": [
         "gemini-3-5-flash-computer-use"
+      ]
+    },
+    {
+      "id": "lexmount-light",
+      "productId": "lexmount-light",
+      "name": "Lexmount Light",
+      "providerIds": [
+        "lexmount-light"
+      ]
+    },
+    {
+      "id": "lexmount-normal",
+      "productId": "lexmount-normal",
+      "name": "Lexmount Normal",
+      "providerIds": [
+        "lexmount-normal"
       ]
     }
   ]
