@@ -1,0 +1,201 @@
+{
+  "release": {
+    "kind": "results",
+    "date": "2026-12-09",
+    "summary": "Compare four browser configurations on the unchanged validated BrowserArena v5 fixture population; Browserbase Free has no solver or proxy.",
+    "previous": "v1.0.0"
+  },
+  "datasetDifference": "BrowserArena v5 browser-handling fixtures, grouped by outcome semantics. Fresh sessions; no harness answers or retries. Active fixtures: perimeterx. Excluded fixtures: {'hcaptcha': 'The demo still renders {{ hcaptcha_sitekey }} instead of a registered sitekey (Hong Kong HTTP observation 2026-12-09T22:18:54Z); no valid challenge can load.'}. The declared population is complete for all declared methods. Demo acceptance does not measure challenge avoidance or conditional visual solving accuracy.",
+  "source": {
+    "kind": "report-page",
+    "url": "https://yours.lexmount.cn/artifact-site/s/DGZ80Qaxb-1Z",
+    "title": "captcha report",
+    "version": "ver_b106afd05b5f46518c50a8ea443a3472",
+    "method": "webstone captcha export from scored results",
+    "scope": "BrowserArena v5 browser-handling fixtures, grouped by outcome semantics. Fresh sessions; no harness answers or retries. Active fixtures: perimeterx. Excluded fixtures: {'hcaptcha': 'The demo still renders {{ hcaptcha_sitekey }} instead of a registered sitekey (Hong Kong HTTP observation 2026-12-09T22:18:54Z); no valid challenge can load.'}. The declared population is complete for all declared methods. Demo acceptance does not measure challenge avoidance or conditional visual solving accuracy.",
+    "importedAt": "2026-12-09T23:34:07+00:00",
+    "dateNote": "Export time, not evaluation time.",
+    "revision": "659ed43d0d6a2ecf7172916483b5a27e6f5257f0",
+    "inputHashes": {
+      "profile.json": "a4168df38c18a87b27e94259bca22beee3478ea8c5ff2d562de61c05475ff9cb",
+      "native/configuration.json": "89ad710c3e6e498bd3e558768624e6bd3e6118ef3ce55bf326390289ae5019f4",
+      "native/summary.json": "f79d6e0f3073ed00df4f13420d4d33bd310fe952b0ebc762b2d388c3cee44e56",
+      "native/plan.json": "92e5c94d90ff4b4d568ae729f11453eb4cfdb808813ce59b093a7682b9445626",
+      "native/preflight.json": "4477489dd1cd271b99f73318ca376fd988b644350777549fe3bf4386fbec3c5c",
+      "native/attempts.jsonl": "4fe796f8df1f94671f4d2661a2ca57a5d9d01ca17ddced1c6029363030a40505"
+    },
+    "startedAt": "2026-12-09T22:19:00.513Z",
+    "finishedAt": "2026-12-09T23:25:38.504Z"
+  },
+  "benchmarks": [
+    {
+      "id": "lexbench-captcha-access",
+      "definitionId": "native-v5",
+      "taskCount": 5,
+      "metricSamples": {
+        "perimeterx": {
+          "sampleCount": 5,
+          "scope": "All attempted fresh sessions for this fixture, including setup errors."
+        }
+      },
+      "notes": [
+        "Timings include every attempt, session setup and cleanup. The runner location and native proxy settings are part of the measured configuration.",
+        "Costs were not exposed by the collection API; no zero charge is inferred.",
+        "Browserbase Free exhausted its one-hour allowance before its last reCAPTCHA v2 and v3 browser creations. Both quota refusals remain in all-call denominators and are not wrong CAPTCHA answers."
+      ],
+      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/DGZ80Qaxb-1Z",
+      "providers": [
+        {
+          "id": "lexmount-light",
+          "name": "Lexmount Light",
+          "description": "Native solver enabled; default egress; tke-xinshan browser region; Hong Kong runner; fresh sessions; protocol v5; managed browser build not exposed. Moli light mode with layout/resource enabled.",
+          "mode": "native solver",
+          "scores": {
+            "perimeterx": 0.0,
+            "meanSeconds": 185.386637586,
+            "p50Seconds": 185.291338428,
+            "p95Seconds": 186.402744323,
+            "costPer1000": null
+          },
+          "counts": {
+            "perimeterx": {
+              "count": 0,
+              "total": 5
+            }
+          },
+          "confidenceIntervals": {
+            "perimeterx": {
+              "level": 0.95,
+              "lower": 0,
+              "upper": 43.44824647831748
+            }
+          },
+          "passed": null,
+          "pricing": {
+            "min": null,
+            "max": null,
+            "description": "Complete browser and solver charges were not returned in the acquisition receipts. All 30 attempts per method have unavailable actual cost."
+          }
+        },
+        {
+          "id": "lexmount-normal",
+          "name": "Lexmount Normal",
+          "description": "Native solver enabled; default egress; tke-xinshan browser region; Hong Kong runner; fresh sessions; protocol v5; managed browser build not exposed. Chromium normal mode.",
+          "mode": "native solver",
+          "scores": {
+            "perimeterx": 100.0,
+            "meanSeconds": 16.51928768120001,
+            "p50Seconds": 16.856564065000043,
+            "p95Seconds": 18.139042044,
+            "costPer1000": null
+          },
+          "counts": {
+            "perimeterx": {
+              "count": 5,
+              "total": 5
+            }
+          },
+          "confidenceIntervals": {
+            "perimeterx": {
+              "level": 0.95,
+              "lower": 56.551753521682514,
+              "upper": 100
+            }
+          },
+          "passed": null,
+          "pricing": {
+            "min": null,
+            "max": null,
+            "description": "Complete browser and solver charges were not returned in the acquisition receipts. All 30 attempts per method have unavailable actual cost."
+          }
+        },
+        {
+          "id": "browser-use",
+          "name": "Browser Use Cloud / Native solver",
+          "description": "Standalone cloud browser API v4; native solver at provider default; US residential proxy requested; Hong Kong runner; fresh sessions; no SDK retries; managed browser build not exposed.",
+          "mode": "native solver",
+          "scores": {
+            "perimeterx": 100.0,
+            "meanSeconds": 20.036462529400048,
+            "p50Seconds": 18.01102501600003,
+            "p95Seconds": 29.04748848,
+            "costPer1000": null
+          },
+          "counts": {
+            "perimeterx": {
+              "count": 5,
+              "total": 5
+            }
+          },
+          "confidenceIntervals": {
+            "perimeterx": {
+              "level": 0.95,
+              "lower": 56.551753521682514,
+              "upper": 100
+            }
+          },
+          "passed": null,
+          "pricing": {
+            "min": null,
+            "max": null,
+            "description": "Complete browser, proxy and solver charges were not returned in the acquisition receipts; actual per-attempt cost is unavailable."
+          }
+        },
+        {
+          "id": "browserbase-no-proxy",
+          "name": "Browserbase Free / No solver or proxy",
+          "description": "Free-plan baseline; solveCaptchas=false; proxies=false; us-east-1 datacenter region; no paid stealth requested; Hong Kong runner; fresh sessions; no SDK retries; managed browser build not exposed. This is not the paid Browserbase CAPTCHA solver.",
+          "mode": "Free browser baseline; solver disabled",
+          "scores": {
+            "perimeterx": 100.0,
+            "meanSeconds": 16.965123370999958,
+            "p50Seconds": 16.886000991999985,
+            "p95Seconds": 17.302055987,
+            "costPer1000": null
+          },
+          "counts": {
+            "perimeterx": {
+              "count": 5,
+              "total": 5
+            }
+          },
+          "confidenceIntervals": {
+            "perimeterx": {
+              "level": 0.95,
+              "lower": 56.551753521682514,
+              "upper": 100
+            }
+          },
+          "passed": null,
+          "pricing": {
+            "min": null,
+            "max": null,
+            "description": "Free-plan entitlement, but actual per-attempt charges were not returned by the collection API; no billed-cost estimate is substituted."
+          }
+        }
+      ]
+    }
+  ],
+  "evidence": [],
+  "id": "lexbench-captcha-access-v1.1.0",
+  "version": "v1.1.0",
+  "translations": {
+    "zh": {
+      "BrowserArena v5 native solver fixtures, grouped by outcome semantics. Fresh sessions; no harness answers or retries. Active fixtures: perimeterx. Excluded fixtures: {'hcaptcha': 'The demo page renders {{ hcaptcha_sitekey }} instead of a registered sitekey (independent HTTP observation, 2026-12-09); no valid challenge can load.'}. The declared population is complete for both methods. Demo acceptance does not measure challenge avoidance or conditional visual solving accuracy.": "BrowserArena v5 首批原生 solver 测试，本表覆盖 perimeterx，每个页面每种浏览器执行 5 次新会话，共 5 次。hCaptcha 演示页因 sitekey 模板失效排除。服务端验收、风险分、页面访问和固定文字题分开统计；不衡量挑战不出现率或条件解题率。",
+      "Native solver enabled; default egress; tke-xinshan browser region; Hong Kong runner; fresh sessions; protocol v5; managed browser build not exposed. Moli light mode with layout/resource enabled.": "原生 solver 开启；默认出口；tke-xinshan 浏览器区域；香港执行器；新会话；v5 协议；服务未返回浏览器构建号。Moli light 模式，layout/resource 开启。",
+      "Native solver enabled; default egress; tke-xinshan browser region; Hong Kong runner; fresh sessions; protocol v5; managed browser build not exposed. Chromium normal mode.": "原生 solver 开启；默认出口；tke-xinshan 浏览器区域；香港执行器；新会话；v5 协议；服务未返回浏览器构建号。Chromium normal 模式。",
+      "BrowserArena v5 browser-handling fixtures, grouped by outcome semantics. Fresh sessions; no harness answers or retries. Active fixtures: perimeterx. Excluded fixtures: {'hcaptcha': 'The demo still renders {{ hcaptcha_sitekey }} instead of a registered sitekey (Hong Kong HTTP observation 2026-12-09T22:18:54Z); no valid challenge can load.'}. The declared population is complete for all declared methods. Demo acceptance does not measure challenge avoidance or conditional visual solving accuracy.": "本表比较四种浏览器配置。每个有效页面执行五次新会话，无重试；hCaptcha 演示页的 site-key 模板仍失效，统一排除。按服务端验收、风险分、受保护页面访问和固定文字题分别统计。Browserbase 免费版没有解题器和代理。",
+      "Complete browser and solver charges were not returned in the acquisition receipts. All 30 attempts per method have unavailable actual cost.": "采集接口未返回完整的逐次账单，实际费用未提供；没有以估算替代实测费用。",
+      "Standalone cloud browser API v4; native solver at provider default; US residential proxy requested; Hong Kong runner; fresh sessions; no SDK retries; managed browser build not exposed.": "独立云浏览器 API v4；使用服务默认解题器；请求美国住宅代理；香港执行节点；每次新建会话；SDK 不重试；服务未公开浏览器构建号。",
+      "Complete browser, proxy and solver charges were not returned in the acquisition receipts; actual per-attempt cost is unavailable.": "采集接口未返回完整的逐次账单，实际费用未提供；没有以估算替代实测费用。",
+      "Free-plan baseline; solveCaptchas=false; proxies=false; us-east-1 datacenter region; no paid stealth requested; Hong Kong runner; fresh sessions; no SDK retries; managed browser build not exposed. This is not the paid Browserbase CAPTCHA solver.": "免费套餐基线；solveCaptchas=false，proxies=false；us-east-1 数据中心；未请求付费隐身能力；香港执行节点；每次新建会话；SDK 不重试；未公开构建号。本轮未测试付费解题器。",
+      "Free browser baseline; solver disabled": "免费浏览器基线；解题器关闭",
+      "Free-plan entitlement, but actual per-attempt charges were not returned by the collection API; no billed-cost estimate is substituted.": "采集接口未返回完整的逐次账单，实际费用未提供；没有以估算替代实测费用。",
+      "Compare four browser configurations on the unchanged validated BrowserArena v5 fixture population; Browserbase Free has no solver or proxy.": "在有效页面和评分协议均不变的条件下，加入四种配置的实测结果；Browserbase 免费版不带解题器和代理。",
+      "Timings include every attempt, session setup and cleanup. The runner location and native proxy settings are part of the measured configuration.": "耗时统计包含每次调用的会话创建、处理和清理。执行节点位置和原生代理设置属于实测配置。",
+      "Costs were not exposed by the collection API; no zero charge is inferred.": "采集接口未提供费用，缺失费用不按零计。",
+      "Browserbase Free exhausted its one-hour allowance before its last reCAPTCHA v2 and v3 browser creations. Both quota refusals remain in all-call denominators and are not wrong CAPTCHA answers.": "Browserbase 免费版的一小时额度在最后两次 reCAPTCHA v2、v3 浏览器创建前耗尽。这两次额度拒绝保留在全部调用的分母中，不代表答错验证码。",
+      "All attempted fresh sessions for this fixture, including setup errors.": "该页面的全部新会话尝试，包含创建错误。"
+    }
+  }
+}
