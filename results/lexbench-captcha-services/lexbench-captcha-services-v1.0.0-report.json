@@ -8,9 +8,9 @@
   "datasetDifference": "BrowserArena v5 native solver fixtures, grouped by outcome semantics. Fresh sessions; no harness answers or retries. Active fixtures: geetest, recaptcha, turnstile. Excluded fixtures: {'hcaptcha': 'The demo page renders {{ hcaptcha_sitekey }} instead of a registered sitekey (independent HTTP observation, 2026-12-09); no valid challenge can load.'}. The declared population is complete for both methods. Demo acceptance does not measure challenge avoidance or conditional visual solving accuracy.",
   "source": {
     "kind": "report-page",
-    "url": "https://yours.lexmount.cn/artifact-site/s/w98oRXqNROr_",
+    "url": "https://yours.lexmount.cn/artifact-site/s/w98oRXqNROr_?version=ver_8df476a69e3b42388d4501c688d685eb",
     "title": "captcha report",
-    "version": "ver_902a67921c144b80afd9b870d2caad93",
+    "version": "ver_8df476a69e3b42388d4501c688d685eb",
     "method": "webstone captcha export from scored results",
     "scope": "BrowserArena v5 native solver fixtures, grouped by outcome semantics. Fresh sessions; no harness answers or retries. Active fixtures: geetest, recaptcha, turnstile. Excluded fixtures: {'hcaptcha': 'The demo page renders {{ hcaptcha_sitekey }} instead of a registered sitekey (independent HTTP observation, 2026-12-09); no valid challenge can load.'}. The declared population is complete for both methods. Demo acceptance does not measure challenge avoidance or conditional visual solving accuracy.",
     "importedAt": "2026-12-09T08:28:09+00:00",
@@ -26,7 +26,7 @@
     },
     "startedAt": "2026-12-08T17:57:46.419Z",
     "finishedAt": "2026-12-08T18:31:42.752Z",
-    "sha256": "b2ffb9ea40d1fb139efa5334a9546ab08a120a83112adfc14cb6ceb6ba934207",
+    "sha256": "a660330839ec88dcc84e448e236c83b71e5bc9cdca4ea59ec58b0a3bc21fbe10",
     "scoredSha256": "af6c9cd0ed83e484fd59e96b680072b6919ec3b33aeec9c7d2ac58ab3be9b7f6"
   },
   "benchmarks": [
