@@ -74,7 +74,9 @@
     "claude-opus-4-6-computer-use": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool",
     "gemini-3-5-flash-computer-use": "https://ai.google.dev/gemini-api/docs/computer-use",
     "lexmount-light": "https://browser.lexmount.com/",
-    "lexmount-normal": "https://browser.lexmount.com/"
+    "lexmount-normal": "https://browser.lexmount.com/",
+    "browser-use": "https://browser-use.com/",
+    "browserbase-no-proxy": "https://www.browserbase.com/"
   },
   "navigationGroups": [
     {
@@ -146,7 +148,7 @@
     {
       "id": "captcha",
       "name": "CAPTCHA",
-      "description": "CAPTCHA acceptance, risk scores and protected-page access",
+      "description": "Browser challenge handling",
       "groupId": "browsers",
       "overview": {}
     }
@@ -2186,7 +2188,7 @@
         "taskId": "browserarena-v5-recaptcha",
         "input": "Open Google’s reCAPTCHA v2 demo in a fresh native-solver session.",
         "steps": [
-          "Create a fresh provider session with its native solver enabled.",
+          "Create a fresh provider session with its declared solver and proxy settings.",
           "Submit or observe according to the fixture contract, then retain the independent verdict."
         ],
         "outputLabel": "Expected acceptance",
@@ -2262,7 +2264,7 @@
         "taskId": "browserarena-v5-recaptcha-v3",
         "input": "Submit the reCAPTCHA v3 demo through the page’s own execute handler.",
         "steps": [
-          "Create a fresh provider session with its native solver enabled.",
+          "Create a fresh provider session with its declared solver and proxy settings.",
           "Submit or observe according to the fixture contract, then retain the independent verdict."
         ],
         "outputLabel": "Expected acceptance",
@@ -2338,7 +2340,7 @@
         "taskId": "browserarena-v5-perimeterx",
         "input": "Load Walmart search results for desk lamp in a fresh session.",
         "steps": [
-          "Create a fresh provider session with its native solver enabled.",
+          "Create a fresh provider session with its declared solver and proxy settings.",
           "Submit or observe according to the fixture contract, then retain the independent verdict."
         ],
         "outputLabel": "Expected acceptance",
@@ -2414,7 +2416,7 @@
         "taskId": "browserarena-v5-text",
         "input": "Let the native solver fill the fixed text CAPTCHA demo, then submit the form.",
         "steps": [
-          "Create a fresh provider session with its native solver enabled.",
+          "Create a fresh provider session with its declared solver and proxy settings.",
           "Submit or observe according to the fixture contract, then retain the independent verdict."
         ],
         "outputLabel": "Expected acceptance",
@@ -2755,7 +2757,9 @@
       "Let the native solver fill the fixed text CAPTCHA demo, then submit the form.": "由原生 solver 填写固定文字验证码演示题，再提交表单。",
       "The page displays Captcha is passed successfully! after submission.": "提交后页面显示 Captcha is passed successfully!。",
       "CAPTCHA: benchmark selection and native browser pilot": "验证码基准选型与浏览器服务首批实测",
-      "Separate backend acceptance, risk scores and protected-page access across 60 browser sessions.": "通过 60 次浏览器会话，分别比较服务端验收、风险评分和受保护页面访问。"
+      "Separate backend acceptance, risk scores and protected-page access across 60 browser sessions.": "通过 60 次浏览器会话，分别比较服务端验收、风险评分和受保护页面访问。",
+      "Browser challenge handling": "网页验证码处理",
+      "Create a fresh provider session with its declared solver and proxy settings.": "按声明的解题器和代理设置，新建服务商浏览器会话。"
     },
     "en": {
       "全程关闭": "Layout off throughout",
@@ -3469,6 +3473,22 @@
       "name": "Lexmount Normal",
       "providerIds": [
         "lexmount-normal"
+      ]
+    },
+    {
+      "id": "browser-use-native-solver",
+      "productId": "browser-use",
+      "name": "Browser Use / Native CAPTCHA solver",
+      "providerIds": [
+        "browser-use"
+      ]
+    },
+    {
+      "id": "browserbase-no-proxy",
+      "productId": "browserbase",
+      "name": "Browserbase Free / No solver or proxy",
+      "providerIds": [
+        "browserbase-no-proxy"
       ]
     }
   ]
