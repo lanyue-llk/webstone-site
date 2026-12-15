@@ -76,7 +76,20 @@
     "lexmount-light": "https://browser.lexmount.com/",
     "lexmount-normal": "https://browser.lexmount.com/",
     "browser-use": "https://browser-use.com/",
-    "browserbase-no-proxy": "https://www.browserbase.com/"
+    "browserbase-no-proxy": "https://www.browserbase.com/",
+    "firecrawl-fetch": "https://www.firecrawl.dev/",
+    "cloudflare-markdown": "https://developers.cloudflare.com/browser-run/",
+    "firecrawl-local": "https://github.com/firecrawl/firecrawl/tree/db55e2d7a36f2193fb452078e1191decffec7287/apps/local",
+    "tavily-fetch": "https://www.tavily.com/",
+    "brightdata-unlocker": "https://brightdata.com/products/web-unlocker",
+    "browser-use-fetch": "https://browser-use.com/",
+    "browserbase-fetch": "https://www.browserbase.com/",
+    "claude-web-fetch": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool",
+    "zai-reader": "https://docs.z.ai/api-reference/tools/web-reader",
+    "crawl4ai-cloud": "https://www.crawl4ai.com/",
+    "deepseek-fetch-api": "https://api-docs.deepseek.com/guides/search/",
+    "exa-contents": "https://exa.ai/",
+    "kimi-fetch": "https://platform.kimi.ai/docs/api/tools-fetch"
   },
   "navigationGroups": [
     {
@@ -3661,6 +3674,110 @@
       "name": "Browserbase Free / No solver or proxy",
       "providerIds": [
         "browserbase-no-proxy"
+      ]
+    },
+    {
+      "id": "firecrawl-fetch",
+      "productId": "firecrawl",
+      "name": "Firecrawl",
+      "providerIds": [
+        "firecrawl-fetch"
+      ]
+    },
+    {
+      "id": "cloudflare-markdown",
+      "productId": "cloudflare",
+      "name": "Cloudflare",
+      "providerIds": [
+        "cloudflare-markdown"
+      ]
+    },
+    {
+      "id": "firecrawl-local",
+      "productId": "firecrawl",
+      "name": "Firecrawl Local 0.1.1",
+      "providerIds": [
+        "firecrawl-local"
+      ]
+    },
+    {
+      "id": "tavily-fetch",
+      "productId": "tavily",
+      "name": "Tavily",
+      "providerIds": [
+        "tavily-fetch"
+      ]
+    },
+    {
+      "id": "brightdata-unlocker",
+      "productId": "brightdata",
+      "name": "Bright Data",
+      "providerIds": [
+        "brightdata-unlocker"
+      ]
+    },
+    {
+      "id": "browser-use-fetch",
+      "productId": "browser-use",
+      "name": "Browser Use Fetch",
+      "providerIds": [
+        "browser-use-fetch"
+      ]
+    },
+    {
+      "id": "browserbase-fetch",
+      "productId": "browserbase",
+      "name": "Browserbase",
+      "providerIds": [
+        "browserbase-fetch"
+      ]
+    },
+    {
+      "id": "claude-web-fetch",
+      "productId": "claude-web-fetch",
+      "name": "Claude Web Fetch · Haiku 5.5",
+      "providerIds": [
+        "claude-web-fetch"
+      ]
+    },
+    {
+      "id": "zai-reader",
+      "productId": "zai",
+      "name": "Z.AI Web Reader",
+      "providerIds": [
+        "zai-reader"
+      ]
+    },
+    {
+      "id": "crawl4ai-cloud",
+      "productId": "crawl4ai",
+      "name": "Crawl4AI Cloud",
+      "providerIds": [
+        "crawl4ai-cloud"
+      ]
+    },
+    {
+      "id": "deepseek-fetch-api",
+      "productId": "deepseek",
+      "name": "DeepSeek Fetch API",
+      "providerIds": [
+        "deepseek-fetch-api"
+      ]
+    },
+    {
+      "id": "exa-contents",
+      "productId": "exa",
+      "name": "Exa",
+      "providerIds": [
+        "exa-contents"
+      ]
+    },
+    {
+      "id": "kimi-fetch",
+      "productId": "kimi",
+      "name": "Kimi Fetch API",
+      "providerIds": [
+        "kimi-fetch"
       ]
     }
   ]
