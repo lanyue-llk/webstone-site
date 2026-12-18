@@ -19,6 +19,30 @@ const report = version => {
 const addition = version => ({ path: `results/lexbench-webfetch/lexbench-webfetch-${versionName(version)}-report.json`, status: "A", mode: "100644", content: JSON.stringify(report(version)) });
 const checkResultChange = (before, after, changes, paths, prior = new Map([[published[0], original]])) => checkResultChangeRaw(before, after, changes, paths, prior);
 
+test("only a previously reviewed exact protocol transition can skip result majors", () => {
+  const before = structuredClone(catalog);
+  const info = before.benchmarks.find(item => item.id === "lexbench-webfetch");
+  info.releaseTransitions = [{ previous: "v1.0.0", version: "v5.0.0", kind: "protocol", reason: "Match the requested dataset edition." }];
+  const candidate = report("v5.0.0");
+  candidate.release.kind = "protocol";
+  const change = { ...addition("v5.0.0"), content: JSON.stringify(candidate) };
+  assert.deepEqual(checkResultChange(before, before, [change], published), { reports: 1 });
+  const unapproved = structuredClone(before);
+  delete unapproved.benchmarks.find(item => item.id === info.id).releaseTransitions;
+  assert.throws(() => checkResultChange(unapproved, unapproved, [change], published), /Expected.*v2.0.0/);
+  assert.throws(() => checkResultChange(unapproved, before, [change], published), /separate pull request/);
+  for (const kind of ["results", "metadata"]) {
+    const invalid = structuredClone(candidate);
+    invalid.release.kind = kind;
+    assert.throws(() => checkResultChange(before, before, [{ ...change, content: JSON.stringify(invalid) }], published), /Expected/);
+  }
+  for (const previous of ["v2.0.0", "v1.1.0"]) {
+    const invalid = structuredClone(before);
+    invalid.benchmarks.find(item => item.id === info.id).releaseTransitions[0].previous = previous;
+    assert.throws(() => checkResultChange(invalid, invalid, [change], published), /Expected/);
+  }
+});
+
 test("result submissions add the next version without changing definitions or history", () => {
   assert.deepEqual(checkResultChange(catalog, catalog, [addition(2)], published), { reports: 1 });
   assert.deepEqual(checkResultChange(catalog, catalog, [{ path: "README.md", status: "M" }], published), { reports: 0 });
@@ -271,6 +295,15 @@ test("official-site paths cannot establish a separate browser project", () => {
   assert.throws(() => checkResultChange(catalog, updated, [{ ...addition(2), content: JSON.stringify(candidate) }], published), /one configuration per browser/i);
 });
 
+test("browser cohorts reuse the registered self-hosted Kitesurf identity", () => {
+  const candidate = report(2).benchmarks[0];
+  candidate.providers = candidate.providers.map(provider => provider.id === 'kitesurf'
+    ? { ...provider, id: 'kitesurf-self-hosted', mode: 'Local' } : provider);
+  assert.doesNotThrow(() => validateBrowserCohort(catalog, candidate));
+  candidate.providers.push({ ...candidate.providers.find(provider => provider.id === 'kitesurf-self-hosted') });
+  assert.throws(() => validateBrowserCohort(catalog, candidate), /one configuration per browser/);
+});
+
 test("a result submission cannot register its own browser project identity", () => {
   const updated = structuredClone(catalog);
   updated.providerUrls['unreviewed-browser'] = 'https://example.com/browser';
@@ -281,6 +314,20 @@ test("a result submission cannot register its own browser project identity", () 
   assert.throws(() => checkResultChange(catalog, updated, [change], published), /registered browser project/i);
   updated.browserProjects = { ...updated.browserProjects, unreviewed: ['https://example.com/browser'] };
   assert.throws(() => checkResultChange(catalog, updated, [change], published), /separate pull request/i);
+});
+
+test("result-only methods cannot use browserProjectId to impersonate registered browsers", () => {
+  const updated = structuredClone(catalog);
+  const id = 'kitesurf-turbo';
+  updated.providerUrls[id] = 'https://kitesurf.dev/turbo';
+  updated.methods.push({ id, productId: id, name: 'Kitesurf Turbo', providerIds: [id], browserProjectId: 'kitesurf' });
+  const candidate = report(2);
+  candidate.benchmarks[0].providers = candidate.benchmarks[0].providers.map(provider =>
+    provider.id === 'kitesurf' ? { ...provider, id, name: 'Kitesurf Turbo' } : provider);
+  assert.throws(() => checkResultChange(catalog, updated, [
+    { ...addition(2), content: JSON.stringify(candidate) },
+    { path: 'benchmarks/catalog.json', status: 'M' },
+  ], published), /Browser product identity must match/i);
 });
 
 

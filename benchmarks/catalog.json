@@ -425,6 +425,103 @@
             "totalMean"
           ],
           "comparisonMode": "reported"
+        },
+        {
+          "id": "main-content-v5",
+          "primaryMetric": "passRate",
+          "metrics": [
+            {
+              "id": "passRate",
+              "label": "Task success",
+              "unit": "percent",
+              "direction": "desc",
+              "decimals": 1,
+              "description": "Share of evaluated tasks with an explicit passing judgment under the recorded Main content scoring rules. Higher is better."
+            },
+            {
+              "id": "requestRate",
+              "label": "Request success",
+              "unit": "percent",
+              "direction": "desc",
+              "decimals": 1,
+              "description": "Share of planned requests that returned normally. Returning a response does not establish task success. Higher is better."
+            },
+            {
+              "id": "totalMean",
+              "label": "Mean final-call latency",
+              "unit": "ms",
+              "direction": "asc",
+              "decimals": 0,
+              "description": "Mean elapsed time of the final saved call, including passing and failing tasks, in milliseconds. Earlier retries and waits are excluded. Lower is better."
+            },
+            {
+              "id": "totalP50",
+              "label": "P50 final-call latency",
+              "unit": "ms",
+              "direction": "asc",
+              "decimals": 0,
+              "description": "Median (50th percentile) elapsed time of the final saved call, including passing and failing tasks, in milliseconds. Earlier retries and waits are excluded. Lower is better."
+            },
+            {
+              "id": "totalP95",
+              "label": "P95 final-call latency",
+              "unit": "ms",
+              "direction": "asc",
+              "decimals": 0,
+              "description": "95th percentile elapsed time of the final saved call, including passing and failing tasks, in milliseconds. Earlier retries and waits are excluded. Lower is better."
+            }
+          ],
+          "leadingMetricIds": [
+            "requestRate"
+          ],
+          "categories": [
+            {
+              "id": "web",
+              "name": "General web",
+              "criterion": "Main content meets the recorded task-specific requirements for ordinary webpages."
+            },
+            {
+              "id": "dynamic",
+              "name": "Dynamic",
+              "criterion": "The required JavaScript-rendered main content meets the recorded task-specific checks."
+            },
+            {
+              "id": "accessRestrictions",
+              "name": "Access restrictions",
+              "criterion": "The required main content is retrieved from pages with access restrictions under the recorded task rules."
+            },
+            {
+              "id": "document",
+              "name": "Documents",
+              "criterion": "Document content meets the recorded task-specific reference checks."
+            },
+            {
+              "id": "embeddedMedia",
+              "name": "Embedded media",
+              "criterion": "Required media embedded in a webpage meets the recorded task-specific checks."
+            },
+            {
+              "id": "directMedia",
+              "name": "Direct media",
+              "criterion": "Direct media content meets the recorded task-specific checks."
+            },
+            {
+              "id": "popular",
+              "name": "Popular",
+              "criterion": "Main content from popular websites meets the recorded task-specific checks."
+            },
+            {
+              "id": "articles",
+              "name": "Articles",
+              "criterion": "Article main content meets the recorded task-specific reference checks."
+            }
+          ],
+          "keyMetricIds": [
+            "passRate",
+            "requestRate",
+            "totalMean"
+          ],
+          "comparisonMode": "reported"
         }
       ],
       "example": {
@@ -438,7 +535,15 @@
         "outputLabel": "Reference content (excerpt)",
         "output": "Example Domain\ndocumentation examples\nLearn more",
         "check": "Check the page title, the purpose of the example domain, the IANA link and body coverage."
-      }
+      },
+      "releaseTransitions": [
+        {
+          "previous": "v2.1.0",
+          "version": "v5.0.0",
+          "kind": "protocol",
+          "reason": "Align the new 532-task Main content result edition with the user-requested LexBench-Web-Fetch v5.0.0 release while retaining all four historical editions."
+        }
+      ]
     },
     {
       "id": "webmainbench",
@@ -3105,7 +3210,25 @@
       "Compare 14 APIs and two local tools across eight categories. Empty responses count as failed requests.": "比较 14 种 API 和两种本地工具在 8 类任务中的表现。空返回计为请求失败。",
       "Lexmount API (DOM Stable · JSON)": "Lexmount API（DOM 稳定 · JSON）",
       "Lexmount API (Auto · Markdown)": "Lexmount API（Auto · Markdown）",
-      "Compare retrieval APIs and local tools on live pages, documents and media.": "比较内容获取 API 和本地工具在真实网页、文档和媒体任务中的表现。"
+      "Compare retrieval APIs and local tools on live pages, documents and media.": "比较内容获取 API 和本地工具在真实网页、文档和媒体任务中的表现。",
+      "Share of evaluated tasks with an explicit passing judgment under the recorded Main content scoring rules. Higher is better.": "按记录的 Main content 评分规则，明确判定为通过的任务占比。越高越好。",
+      "Share of planned requests that returned normally. Returning a response does not establish task success. Higher is better.": "正常返回的请求占计划请求总数的比例。正常返回不等于任务通过。越高越好。",
+      "General web": "普通网页",
+      "Access restrictions": "访问限制",
+      "Mean final-call latency": "末次调用平均耗时",
+      "P50 final-call latency": "末次调用 P50 耗时",
+      "P95 final-call latency": "末次调用 P95 耗时",
+      "Mean elapsed time of the final saved call, including passing and failing tasks, in milliseconds. Earlier retries and waits are excluded. Lower is better.": "已保存末次调用耗时的平均值，单位为毫秒，包含通过与失败任务，不含此前重试和等待。越低越好。",
+      "Median (50th percentile) elapsed time of the final saved call, including passing and failing tasks, in milliseconds. Earlier retries and waits are excluded. Lower is better.": "已保存末次调用耗时的中位数（第 50 百分位），单位为毫秒，包含通过与失败任务，不含此前重试和等待。越低越好。",
+      "95th percentile elapsed time of the final saved call, including passing and failing tasks, in milliseconds. Earlier retries and waits are excluded. Lower is better.": "已保存末次调用耗时的第 95 百分位，单位为毫秒，包含通过与失败任务，不含此前重试和等待。越低越好。",
+      "Main content meets the recorded task-specific requirements for ordinary webpages.": "普通网页正文满足记录的任务要求。",
+      "The required JavaScript-rendered main content meets the recorded task-specific checks.": "JavaScript 渲染后的目标正文满足记录的任务检查。",
+      "The required main content is retrieved from pages with access restrictions under the recorded task rules.": "在有访问限制的网页中，按记录的任务规则获取目标正文。",
+      "Document content meets the recorded task-specific reference checks.": "文档内容满足记录的任务参考检查。",
+      "Required media embedded in a webpage meets the recorded task-specific checks.": "网页内要求的嵌入媒体满足记录的任务检查。",
+      "Direct media content meets the recorded task-specific checks.": "直接媒体内容满足记录的任务检查。",
+      "Main content from popular websites meets the recorded task-specific checks.": "热门网站正文满足记录的任务检查。",
+      "Article main content meets the recorded task-specific reference checks.": "文章正文满足记录的任务参考检查。"
     },
     "en": {
       "全程关闭": "Layout off throughout",
@@ -3280,6 +3403,9 @@
     ],
     "kitesurf": [
       "https://kitesurf.dev/"
+    ],
+    "kitesurf-self-hosted": [
+      "https://github.com/cloudflare/kitesurf"
     ]
   },
   "productNames": {

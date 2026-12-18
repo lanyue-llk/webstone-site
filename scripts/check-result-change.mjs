@@ -91,7 +91,9 @@ export function checkResultChange(baseCatalog, catalog, changes, publishedPaths,
   for (const { entry, report } of reports) {
     const previous = latest.get(entry.benchmarkId);
     const next = nextVersion(previous?.version, report.release.kind);
-    if (entry.version !== next) throw new Error(`Expected ${entry.benchmarkId} ${next}. Rebase the submission if another version was published first.`);
+    const approvedTransition = previous && baseCatalog.benchmarks.find(item => item.id === entry.benchmarkId)?.releaseTransitions?.some(item =>
+      item.previous === canonicalVersion(previous?.version) && item.version === entry.version && item.kind === report.release.kind);
+    if (entry.version !== next && !approvedTransition) throw new Error(`Expected ${entry.benchmarkId} ${next}. Rebase the submission if another version was published first.`);
     if ((previous ? canonicalVersion(previous.version) : null) !== (report.release.previous === null ? null : canonicalVersion(report.release.previous))) throw new Error("The release must identify the latest previous result version.");
     const prior = previous && reportsByPath.get(previous.path);
     if (previous && !prior) throw new Error("The previous published result must be inspected before releasing an update.");
