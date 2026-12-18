@@ -1,0 +1,155 @@
+{
+  "id": "lexbench-headless-372-v3.1.0",
+  "version": "v3.1.0",
+  "release": {
+    "date": "2026-12-18",
+    "kind": "results",
+    "previous": "v3.0.0",
+    "summary": "Update five browser scores after correcting launch settings, driver connections and element lookup on the same 372 tasks."
+  },
+  "datasetDifference": "The same 372 tasks as v3.0.0. Moli 0.1.1 failed each at least once in the original 1,928-task evaluation.",
+  "source": {
+    "kind": "report-page",
+    "url": "https://yours.lexmount.cn/artifact-site/s/uj4kIMQVjeNg",
+    "title": "LexBench Headless Browser",
+    "importedAt": "2026-12-18T18:53:59Z",
+    "method": "Count pass verdicts for each browser and task in model.json. Only three passes count as success. Use results, excluding original and intermediate attempts.",
+    "scope": "372 tasks per browser, three attempts each, 5,580 attempts in total. SHA-256 covers model.json.",
+    "sha256": "a28b0c6d4d8a4b0377364e71e5930451134418b3cab3eb81d76f903c7a4a18b0"
+  },
+  "benchmarks": [
+    {
+      "id": "lexbench-headless-372",
+      "definitionId": "functional",
+      "taskCount": 372,
+      "notes": [
+        "Each browser ran with 2 CPU cores and 4 GiB of memory. A task counts only if all three attempts pass. We set the viewport to 780 × 600 for the width check, enabled command-line access where required and fixed driver setup and element lookup. We replaced all three attempts for each affected browser and task, keeping the same seeds, time limits and checks."
+      ],
+      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/uj4kIMQVjeNg",
+      "providers": [
+        {
+          "id": "moli",
+          "name": "Moli 1.1.33 preview",
+          "description": "Moli 1.1.33 preview",
+          "mode": "Real-time layout · debugger",
+          "scores": {
+            "successRate": 100.0,
+            "passedSome": 0,
+            "passedNone": 0
+          },
+          "passed": 372,
+          "counts": {
+            "successRate": {
+              "count": 372,
+              "total": 372
+            }
+          },
+          "samples": {
+            "tasks": 372,
+            "runs": 1116
+          }
+        },
+        {
+          "id": "chromium",
+          "name": "Chromium 153.0.8010.47",
+          "description": "Chromium 153.0.8010.47",
+          "mode": "Chrome for Testing · headless",
+          "scores": {
+            "successRate": 100.0,
+            "passedSome": 0,
+            "passedNone": 0
+          },
+          "passed": 372,
+          "counts": {
+            "successRate": {
+              "count": 372,
+              "total": 372
+            }
+          },
+          "samples": {
+            "tasks": 372,
+            "runs": 1116
+          }
+        },
+        {
+          "id": "lightpanda",
+          "name": "Lightpanda 1.0.5",
+          "description": "Lightpanda 1.0.5",
+          "mode": "Local · CDP",
+          "scores": {
+            "successRate": 88.4,
+            "passedSome": 0,
+            "passedNone": 43
+          },
+          "passed": 329,
+          "counts": {
+            "successRate": {
+              "count": 329,
+              "total": 372
+            }
+          },
+          "samples": {
+            "tasks": 372,
+            "runs": 1116
+          }
+        },
+        {
+          "id": "kitesurf-self-hosted",
+          "name": "Kitesurf 2026.11.12",
+          "description": "Kitesurf 2026.11.12",
+          "mode": "Self-hosted · V8",
+          "scores": {
+            "successRate": 67.2,
+            "passedSome": 0,
+            "passedNone": 122
+          },
+          "passed": 250,
+          "counts": {
+            "successRate": {
+              "count": 250,
+              "total": 372
+            }
+          },
+          "samples": {
+            "tasks": 372,
+            "runs": 1116
+          }
+        },
+        {
+          "id": "obscura",
+          "name": "Obscura 0.2.7",
+          "description": "Obscura 0.2.7",
+          "mode": "Local · private network enabled",
+          "scores": {
+            "successRate": 64.5,
+            "passedSome": 0,
+            "passedNone": 132
+          },
+          "passed": 240,
+          "counts": {
+            "successRate": {
+              "count": 240,
+              "total": 372
+            }
+          },
+          "samples": {
+            "tasks": 372,
+            "runs": 1116
+          }
+        }
+      ]
+    }
+  ],
+  "translations": {
+    "zh": {
+      "Moli 1.1.33 preview": "Moli 1.1.33 预览版",
+      "Real-time layout · debugger": "实时布局 · 调试接口",
+      "Chrome for Testing · headless": "Chrome for Testing · 无头模式",
+      "Local · CDP": "本地 · CDP",
+      "Self-hosted · V8": "自托管 · V8",
+      "Local · private network enabled": "本地 · 允许访问内网测试页",
+      "The same 372 tasks as v3.0.0. Moli 0.1.1 failed each at least once in the original 1,928-task evaluation.": "沿用 v3.0.0 的 372 题，均来自 Moli 0.1.1 在原始 1,928 题中至少失败过一次的任务。",
+      "Each browser ran with 2 CPU cores and 4 GiB of memory. A task counts only if all three attempts pass. We set the viewport to 780 × 600 for the width check, enabled command-line access where required and fixed driver setup and element lookup. We replaced all three attempts for each affected browser and task, keeping the same seeds, time limits and checks.": "每款浏览器限用 2 核 CPU、4 GiB 内存，每题三次都成功才算通过。视口题统一设置为 780 × 600，读取启动参数时按需启用自动化选项，并修正驱动初始化和元素查找问题。受影响的题目均整组替换三次记录，随机种子、时限和判分规则不变。"
+    }
+  }
+}
