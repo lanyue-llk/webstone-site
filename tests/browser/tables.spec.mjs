@@ -835,8 +835,26 @@ test('reports stay below results and belong to the active view through repeated 
     await expect(page.locator('#reports')).toHaveCount(1);
     const articles=page.locator('#reports article');
     await expect(articles.first()).toBeVisible();
-    expect(await articles.evaluateAll(nodes=>nodes.map(node=>node.dataset.track))).toEqual(Array(expected.length).fill(id));
-    expect(await articles.evaluateAll(nodes=>nodes.map(node=>node.dataset.report).sort())).toEqual(expected);
+    const grid=page.locator('#reports .article-grid');
+    const size=await grid.evaluate(node=>2*getComputedStyle(node).gridTemplateColumns.split(' ').length);
+    await expect(grid).toHaveAttribute('data-page-size',String(size));
+    const seen=[];
+    for(let offset=0;offset<expected.length;offset+=size){
+      if(offset)await page.locator('#reports .report-pagination button').last().click();
+      await expect(articles).toHaveCount(Math.min(size,expected.length-offset));
+      for(const article of await articles.all()){
+        await expect(article).toHaveAttribute('data-track',id);
+        const source=await article.getAttribute('data-report');
+        seen.push(source);
+        const language=testInfo.project.metadata.language;
+        const url=reportMetadata.reports[source].urls?.[language];
+        if(url){
+          await expect(article.locator('h3 a')).toHaveAttribute('href',url);
+          await expect(article.locator('h3 a')).toHaveAttribute('hreflang',language);
+        }
+      }
+    }
+    expect(seen.sort()).toEqual(expected);
     expect(await page.locator('#reports').evaluate(section=>{
       const previous=document.querySelector('#charts')??document.querySelector('table');
       return Boolean(previous.compareDocumentPosition(section)&Node.DOCUMENT_POSITION_FOLLOWING);
