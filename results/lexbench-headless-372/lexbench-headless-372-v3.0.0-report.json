@@ -1,0 +1,155 @@
+{
+  "id": "lexbench-headless-372-v3.0.0",
+  "version": "v3.0.0",
+  "release": {
+    "date": "2026-12-18",
+    "kind": "protocol",
+    "previous": "v2.0.0",
+    "summary": "Compare five self-hosted browsers on the same 372 tasks. Report three-attempt outcomes without the separate resource experiment or historical baseline deltas."
+  },
+  "datasetDifference": "The 372 tasks are the same subset used in v2.0.0. Each failed at least once in the original Moli 0.1.1 evaluation of 1,928 tasks. The separate resource experiment is excluded.",
+  "source": {
+    "kind": "report-page",
+    "url": "https://yours.lexmount.cn/artifact-site/s/qFwX7x2BcEuK",
+    "title": "LexBench Headless Browser",
+    "importedAt": "2026-12-18T14:53:44Z",
+    "method": "Count pass verdicts for each browser and task in model.json. Only three passes count as success. Use results, excluding original attempts and driver diagnostics.",
+    "scope": "372 tasks per browser, three attempts each, 5,580 attempts in total. SHA-256 covers model.json.",
+    "sha256": "dae382d96dac6c1152fba38e1730898cfca37cb609f7540f72136dd4e2e9c1a0"
+  },
+  "benchmarks": [
+    {
+      "id": "lexbench-headless-372",
+      "definitionId": "functional",
+      "taskCount": 372,
+      "notes": [
+        "Every browser ran all 372 tasks three times with 2 CPU cores and 4 GiB of memory. A task passed only if all three attempts passed. All five use the original command-line (v2) and viewport (v1) tasks. Tests with different settings are unscored. We repeated all four Chromium tasks affected by host stalls under the original settings and replaced each full set of three attempts."
+      ],
+      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/qFwX7x2BcEuK",
+      "providers": [
+        {
+          "id": "chromium",
+          "name": "Chromium 153.0.8010.47",
+          "description": "Chromium 153.0.8010.47",
+          "mode": "Chrome for Testing · headless",
+          "scores": {
+            "successRate": 99.7,
+            "passedSome": 0,
+            "passedNone": 1
+          },
+          "passed": 371,
+          "counts": {
+            "successRate": {
+              "count": 371,
+              "total": 372
+            }
+          },
+          "samples": {
+            "tasks": 372,
+            "runs": 1116
+          }
+        },
+        {
+          "id": "moli",
+          "name": "Moli 1.1.33 preview",
+          "description": "Moli 1.1.33 preview",
+          "mode": "Real-time layout · debugger",
+          "scores": {
+            "successRate": 99.5,
+            "passedSome": 0,
+            "passedNone": 2
+          },
+          "passed": 370,
+          "counts": {
+            "successRate": {
+              "count": 370,
+              "total": 372
+            }
+          },
+          "samples": {
+            "tasks": 372,
+            "runs": 1116
+          }
+        },
+        {
+          "id": "lightpanda",
+          "name": "Lightpanda 1.0.5",
+          "description": "Lightpanda 1.0.5",
+          "mode": "Local · CDP",
+          "scores": {
+            "successRate": 71.5,
+            "passedSome": 0,
+            "passedNone": 106
+          },
+          "passed": 266,
+          "counts": {
+            "successRate": {
+              "count": 266,
+              "total": 372
+            }
+          },
+          "samples": {
+            "tasks": 372,
+            "runs": 1116
+          }
+        },
+        {
+          "id": "obscura",
+          "name": "Obscura 0.2.7",
+          "description": "Obscura 0.2.7",
+          "mode": "Local · private network enabled",
+          "scores": {
+            "successRate": 64.2,
+            "passedSome": 0,
+            "passedNone": 133
+          },
+          "passed": 239,
+          "counts": {
+            "successRate": {
+              "count": 239,
+              "total": 372
+            }
+          },
+          "samples": {
+            "tasks": 372,
+            "runs": 1116
+          }
+        },
+        {
+          "id": "kitesurf-self-hosted",
+          "name": "Kitesurf 2026.11.12",
+          "description": "Kitesurf 2026.11.12",
+          "mode": "Self-hosted · V8",
+          "scores": {
+            "successRate": 60.5,
+            "passedSome": 0,
+            "passedNone": 147
+          },
+          "passed": 225,
+          "counts": {
+            "successRate": {
+              "count": 225,
+              "total": 372
+            }
+          },
+          "samples": {
+            "tasks": 372,
+            "runs": 1116
+          }
+        }
+      ]
+    }
+  ],
+  "translations": {
+    "zh": {
+      "Moli 1.1.33 preview": "Moli 1.1.33 预览版",
+      "Real-time layout · debugger": "实时布局 · 调试接口",
+      "Chrome for Testing · headless": "Chrome for Testing · 无头模式",
+      "Local · CDP": "本地 · CDP",
+      "Self-hosted · V8": "自托管 · V8",
+      "Local · private network enabled": "本地 · 允许访问内网测试页",
+      "The 372 tasks are the same subset used in v2.0.0. Each failed at least once in the original Moli 0.1.1 evaluation of 1,928 tasks. The separate resource experiment is excluded.": "沿用 v2.0.0 的 372 题，均来自 Moli 0.1.1 在原始 1,928 题中至少失败过一次的任务。本版只统计功能测试。",
+      "Every browser ran all 372 tasks three times with 2 CPU cores and 4 GiB of memory. A task passed only if all three attempts passed. All five use the original command-line (v2) and viewport (v1) tasks. Tests with different settings are unscored. We repeated all four Chromium tasks affected by host stalls under the original settings and replaced each full set of three attempts.": "每款浏览器限用 2 核 CPU、4 GiB 内存，实测全部 372 题，每题三次都成功才算通过。五款均按启动参数题第 2 版、视口题第 1 版计分。改变设置后的验证不计分。Chromium 的 4 道题受宿主机停顿影响，各按原配置重测三次，整组替换。"
+    }
+  }
+}
