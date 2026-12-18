@@ -21,6 +21,7 @@
     "headless-1-1-9-on": "https://github.com/lexmount/moli",
     "kitesurf": "https://kitesurf.dev/",
     "kitesurf-cloudflare": "https://kitesurf.dev/",
+    "kitesurf-self-hosted": "https://github.com/cloudflare/kitesurf",
     "lexmount": "https://browser.lexmount.com/",
     "lightpanda": "https://github.com/lightpanda-io/browser",
     "lightpanda-nightly-9813": "https://github.com/lightpanda-io/browser",
@@ -3287,6 +3288,7 @@
     "lightpanda": "Lightpanda",
     "obscura": "Obscura",
     "kitesurf": "Kitesurf",
+    "kitesurf-self-hosted": "Kitesurf (self-hosted)",
     "brightdata": "Bright Data Web Unlocker",
     "brightdata-serp": "Bright Data SERP API",
     "browserbase": "Browserbase Fetch",
@@ -3388,6 +3390,15 @@
       "providerIds": [
         "obscura",
         "obscura-0-2-3"
+      ]
+    },
+    {
+      "id": "kitesurf-self-hosted",
+      "tags": ["local"],
+      "productId": "kitesurf-self-hosted",
+      "name": "Kitesurf (self-hosted)",
+      "providerIds": [
+        "kitesurf-self-hosted"
       ]
     },
     {
