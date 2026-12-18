@@ -28,6 +28,7 @@ const zyte: Copy = ["140 product pages, with six empty reference fields across s
 
 // Attempt counts and missing denominators apply only to the reported edition.
 const editionScopes: Record<string, Copy> = {
+  "lexbench-headless-372-v3.0.0": ["372 tasks, three attempts per task. Each browser ran with 2 CPU cores and 4 GiB of memory.", "共 372 题，每题运行三次。每款浏览器限用 2 核 CPU 和 4 GiB 内存。"],
   "bu-bench-v1-v1.0.0": ["Published BU Bench v1 results use different attempt policies. Cook's 94% uses each task's best graded run, with up to nine runs; its first-run rate is 84%. Costs retain each source's billing basis.", "BU Bench v1 的公开结果采用不同尝试策略。Cook 的 94% 按每题最佳结果计算，最多运行九次；首次运行通过率为 84%。成本保留各来源的统计口径。"],
   "online-mind2web-v1.0.0": ["The linked report describes 300 Online-Mind2Web tasks. Participants use different judges; the 98.96% result has no disclosed numerator or scored denominator. Costs retain each source's billing basis.", "关联报告描述了 300 道 Online-Mind2Web 任务。各方案采用的裁判不同；98.96% 这一结果未披露通过数和评分分母。成本保留各来源的统计口径。"],
   "webvoyager-v1.0.0": ["The linked report describes 512 tasks across 13 websites. Other participant reports use different task populations; the 98.95% result has no disclosed numerator or scored denominator. Costs retain each source's billing basis.", "关联报告描述了 13 个网站的 512 道任务，其他方案的来源报告使用不同题目范围；98.95% 这一结果未披露通过数和评分分母。成本保留各来源的统计口径。"],

@@ -1350,8 +1350,8 @@
       "datasetUrl": "https://huggingface.co/datasets/Lexmount/LexBench-Headless-Browser",
       "reportUrl": "https://yours.lexmount.cn/artifact-site/s/gdwtSGOel0va",
       "trackId": "trajectory-replay",
-      "description": "Compare task success and resource use across Moli builds with layout on and off.",
-      "providerLabel": "Build",
+      "description": "Compare headless browsers on 372 tasks. Each task requires three successful attempts.",
+      "providerLabel": "Browser",
       "definitions": [
         {
           "id": "standard",
@@ -1473,6 +1473,50 @@
             "successRate",
             "pss",
             "cpuTime"
+          ]
+        },
+        {
+          "id": "functional",
+          "primaryMetric": "successRate",
+          "metrics": [
+            {
+              "id": "successRate",
+              "label": "Task success",
+              "unit": "percent",
+              "direction": "desc",
+              "description": "Share of tasks that passed on all three attempts."
+            },
+            {
+              "id": "passedAll",
+              "label": "Passed 3/3",
+              "unit": "count",
+              "direction": "desc",
+              "decimals": 0,
+              "description": "Tasks that passed on all three attempts."
+            },
+            {
+              "id": "passedSome",
+              "label": "Passed 1–2/3",
+              "unit": "count",
+              "direction": "asc",
+              "decimals": 0,
+              "highlightBest": false,
+              "description": "Tasks that passed once or twice. They do not count toward task success."
+            },
+            {
+              "id": "passedNone",
+              "label": "Passed 0/3",
+              "unit": "count",
+              "direction": "asc",
+              "decimals": 0,
+              "description": "Tasks that did not pass on any attempt."
+            }
+          ],
+          "keyMetricIds": [
+            "successRate",
+            "passedAll",
+            "passedSome",
+            "passedNone"
           ]
         }
       ],
@@ -2700,6 +2744,13 @@
       "Browser infrastructure benchmarks": "浏览器基础设施评测",
       "Compare how browsers retrieve content from live webpages, documents and media.": "比较浏览器从在线网页、文档和媒体中获取内容的表现。",
       "Task success": "任务成功率",
+      "Passed 3/3": "三次全过",
+      "Passed 1–2/3": "通过一至两次",
+      "Passed 0/3": "三次全未通过",
+      "Share of tasks that passed on all three attempts.": "三次都通过的题目占全部题目的比例。",
+      "Tasks that passed on all three attempts.": "三次都通过的题数。",
+      "Tasks that passed once or twice. They do not count toward task success.": "仅通过一至两次的题数。这些题不计入通过率。",
+      "Tasks that did not pass on any attempt.": "三次均未通过的题数。",
       "Share of evaluated cases that meet their task-specific pass criteria. The published percentages are retained as supplied. Higher is better.": "通过任务占评测任务的比例，越高越好。",
       "Request success": "请求成功率",
       "Share of requests that returned a response. A response does not guarantee that the content meets the task requirements. Higher is better.": "收到响应的请求比例。内容是否合格另计。",
@@ -2864,7 +2915,7 @@
       "Search API": "搜索 API",
       "layout off": "关闭布局",
       "layout on": "开启布局",
-      "Compare task success and resource use across Moli builds with layout on and off.": "比较 Moli 各版本开启、关闭布局时的任务成功率和资源占用。",
+      "Compare headless browsers on 372 tasks. Each task requires three successful attempts.": "在 372 道题上比较无头浏览器的表现。每题三次都成功才算通过。",
       "Mean CPU time": "平均 CPU 时间",
       "CPU time Δ": "CPU 时间变化",
       "Median peak PSS": "峰值 PSS 中位数",

@@ -1650,22 +1650,36 @@ test('mixed overview radar uses only comparable axes and their coverage',async()
   }}finally{[globalThis.window,globalThis.document,globalThis.IS_REACT_ACT_ENVIRONMENT]=previous;}
 });
 
+test('headless functional results distinguish the original resource sample from the new browser cohort',()=>{
+  const id='lexbench-headless-372';
+  const next={id:id+'-v3.0.0',benchmarks:[{id}],release:{kind:'protocol',previous:'v2.0.0'}};
+  for (const language of ['en','zh']) {
+    assert.match(evaluationScopeCopy(id+'-v2.0.0',language),/1,045/);
+    const scope=evaluationScopeCopy(next,language);
+    assert.match(scope,/372/);
+    assert.doesNotMatch(scope,/209|1,045|Moli/);
+    assert.match(scope,/4 GiB/);
+  }
+});
+
 test('a product keeps all measured configurations and one selected score per benchmark, independent of publication order',async()=>{
   const {trackComparison}=require('../web/lib/track-comparison.ts');
   const {discoverResults}=await import('../scripts/prepare-data.mjs');
   const files=await discoverResults(new URL('../results/',import.meta.url).pathname,catalog);
   const reports=files.map(({file})=>JSON.parse(readFileSync(new URL('../results/'+file,import.meta.url))));
   const id='lexbench-headless-372';
-  const current=trackComparison(catalog,reports,'trajectory-replay');
+  // The seven layout and build variants belong to this historical edition.
+  const historical=reports.filter(report=>report.benchmarks[0].id!==id || report.id===id+'-v2.0.0');
+  const current=trackComparison(catalog,historical,'trajectory-replay');
   assert.equal(current.rows.filter(row=>row.results[id]).length,1);
   const renamed={...catalog,productNames:{...catalog.productNames,moli:'Renamed browser'}};
-  const updated=trackComparison(renamed,reports,'trajectory-replay');
+  const updated=trackComparison(renamed,historical,'trajectory-replay');
   assert.equal(updated.rows.find(row=>row.id==='moli').name,'Renamed browser');
   assert.equal(updated.profile.providers.find(row=>row.id==='moli').name,'Renamed browser');
   const cell=current.rows.find(row=>row.id==='moli').results[id];
   assert.equal(cell.variants.length,7);
-  for(const report of reports) for(const benchmark of report.benchmarks) benchmark.providers.reverse();
-  const compare=choices=>trackComparison(catalog,reports,'trajectory-replay','L1',choices);
+  for(const report of historical) for(const benchmark of report.benchmarks) benchmark.providers.reverse();
+  const compare=choices=>trackComparison(catalog,historical,'trajectory-replay','L1',choices);
   assert.equal(compare().rows.find(row=>row.id==='moli').results[id].provider.id,cell.provider.id);
   for(const variant of cell.variants){
     const changed=compare({[id]:{moli:variant.id}});
