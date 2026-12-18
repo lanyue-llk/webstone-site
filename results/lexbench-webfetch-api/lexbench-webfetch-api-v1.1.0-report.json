@@ -1,0 +1,813 @@
+{
+  "id": "lexbench-webfetch-api-v1.1.0",
+  "version": "v1.1.0",
+  "release": {
+    "date": "2026-12-18",
+    "kind": "results",
+    "previous": "v1.0.0",
+    "summary": "Add Moli 1.1.19 and two Lexmount API configurations. Exclude ten empty Cloudflare responses from successful requests."
+  },
+  "datasetDifference": "The historical report has 530 tasks. At Hugging Face revision 847bc59008428e44238334ceb0c7ec529cea9834, the default category-balanced cohort has 532 tasks and shares 526 task IDs with this report: four historical IDs were replaced and two tasks added. Categories, references and acceptance definitions have also evolved. These scores retain each method's saved task contracts and scoring revision.",
+  "source": {
+    "kind": "report-page",
+    "url": "https://yours.lexmount.cn/artifact-site/s/8Scbpa0GS9Wm?version=ver_e6b12a83c7aa49f59d67e80fb6a2a136",
+    "title": "Web Fetch 530 案例评测 · 完整报告（2026-11-03）",
+    "importedAt": "2026-12-18T09:44:59.121Z",
+    "sha256": "3190fdc036346a0b55993045264351b3b60457cd989e2e646d829f68d904f0a6",
+    "method": "The SHA-256 identifies the logical index.html in the pinned report. Aggregates use the saved per-task records and the request counts in the published ranking. No calls were repeated and no tasks were rescored.",
+    "scope": "16 methods on the same 530 historical tasks. The main ranking excludes the separate proxy and waiting-mode comparisons."
+  },
+  "benchmarks": [
+    {
+      "id": "lexbench-webfetch-api",
+      "definitionId": "reported-530",
+      "taskCount": 530,
+      "categoryTotals": {
+        "static": 100,
+        "dynamic": 100,
+        "popular": 100,
+        "antibot": 100,
+        "articles": 100,
+        "document": 10,
+        "embeddedMedia": 17,
+        "directMedia": 3
+      },
+      "notes": [
+        "All 16 methods use the same 530 tasks. They retain their recorded scoring rules, which vary by method.",
+        "A successful request must complete normally and deliver nonblank text, a resource link or file bytes. HTTP 2xx alone does not count. Task success is scored separately.",
+        "Timing uses the final call, excluding earlier retries and retry waits. Passed-task timings use each method's own passed set; all-task timings include failures.",
+        "P50 is the median; P95 is the nearest-rank 95th percentile. Durations are rounded to the source report's millisecond precision."
+      ],
+      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/8Scbpa0GS9Wm?version=ver_e6b12a83c7aa49f59d67e80fb6a2a136",
+      "providers": [
+        {
+          "id": "moli-fetch",
+          "name": "Moli 1.1.19",
+          "mode": "Local",
+          "description": "Local CLI. Static pages and documents wait for load completion. Dynamic pages, popular sites, protected sites, articles and embedded media wait for a stable DOM. Embedded media uses HTML. Web pages use Markdown. Documents and direct files use the default output.",
+          "scores": {
+            "passRate": 72.6,
+            "requestRate": 97.2,
+            "passedMean": 8113,
+            "passedP50": 6049,
+            "passedP95": 25081,
+            "finalMean": 8002,
+            "finalP50": 5814,
+            "finalP95": 25081
+          },
+          "passed": 385,
+          "categoryPassed": {
+            "static": 89,
+            "dynamic": 71,
+            "popular": 77,
+            "antibot": 75,
+            "articles": 57,
+            "document": 0,
+            "embeddedMedia": 13,
+            "directMedia": 3
+          },
+          "counts": {
+            "passRate": {
+              "count": 385,
+              "total": 530
+            },
+            "requestRate": {
+              "count": 515,
+              "total": 530
+            }
+          },
+          "samples": {
+            "passedMean": 385,
+            "passedP50": 385,
+            "passedP95": 385,
+            "finalMean": 530,
+            "finalP50": 530,
+            "finalP95": 530
+          }
+        },
+        {
+          "id": "firecrawl-fetch",
+          "name": "Firecrawl",
+          "description": "Firecrawl API; maxAge=0, proxy=auto; markdown with onlyMainContent=false for pages, markdown+video for embedded media, rawBase64 with parsers=[] for direct files.",
+          "mode": "Hosted API",
+          "scores": {
+            "passRate": 72.3,
+            "requestRate": 94.9,
+            "passedMean": 5370,
+            "passedP50": 4411,
+            "passedP95": 12181,
+            "finalMean": 5833,
+            "finalP50": 4417,
+            "finalP95": 13649
+          },
+          "passed": 383,
+          "categoryPassed": {
+            "static": 89,
+            "dynamic": 78,
+            "popular": 66,
+            "antibot": 71,
+            "articles": 59,
+            "document": 7,
+            "embeddedMedia": 10,
+            "directMedia": 3
+          },
+          "counts": {
+            "passRate": {
+              "count": 383,
+              "total": 530
+            },
+            "requestRate": {
+              "count": 503,
+              "total": 530
+            }
+          },
+          "samples": {
+            "passedMean": 383,
+            "passedP50": 383,
+            "passedP95": 383,
+            "finalMean": 530,
+            "finalP50": 530,
+            "finalP95": 530
+          }
+        },
+        {
+          "id": "cloudflare-markdown",
+          "name": "Cloudflare",
+          "description": "Cloudflare Browser Run API; networkidle2; body and media-element extraction for embedded media.",
+          "mode": "Hosted API",
+          "scores": {
+            "passRate": 58.9,
+            "requestRate": 87,
+            "passedMean": 7080,
+            "passedP50": 5606,
+            "passedP95": 18180,
+            "finalMean": 5873,
+            "finalP50": 4083,
+            "finalP95": 20982
+          },
+          "passed": 312,
+          "categoryPassed": {
+            "static": 83,
+            "dynamic": 76,
+            "popular": 55,
+            "antibot": 37,
+            "articles": 51,
+            "document": 0,
+            "embeddedMedia": 10,
+            "directMedia": 0
+          },
+          "counts": {
+            "passRate": {
+              "count": 312,
+              "total": 530
+            },
+            "requestRate": {
+              "count": 461,
+              "total": 530
+            }
+          },
+          "samples": {
+            "passedMean": 312,
+            "passedP50": 312,
+            "passedP95": 312,
+            "finalMean": 530,
+            "finalP50": 530,
+            "finalP95": 530
+          }
+        },
+        {
+          "id": "firecrawl-local",
+          "name": "Firecrawl Local 0.1.1",
+          "description": "Official Firecrawl Local 0.1.1, pinned to db55e2d7a36f2193fb452078e1191decffec7287; cloud off, automatic local browser, system DNS, markdown+links, onlyMainContent=false.",
+          "mode": "Local",
+          "scores": {
+            "passRate": 51.9,
+            "requestRate": 95.3,
+            "passedMean": 3402,
+            "passedP50": 1396,
+            "passedP95": 13298,
+            "finalMean": 2468,
+            "finalP50": 797,
+            "finalP95": 10924
+          },
+          "passed": 275,
+          "categoryPassed": {
+            "static": 84,
+            "dynamic": 28,
+            "popular": 50,
+            "antibot": 53,
+            "articles": 44,
+            "document": 5,
+            "embeddedMedia": 11,
+            "directMedia": 0
+          },
+          "counts": {
+            "passRate": {
+              "count": 275,
+              "total": 530
+            },
+            "requestRate": {
+              "count": 505,
+              "total": 530
+            }
+          },
+          "samples": {
+            "passedMean": 275,
+            "passedP50": 275,
+            "passedP95": 275,
+            "finalMean": 530,
+            "finalP50": 530,
+            "finalP95": 530
+          }
+        },
+        {
+          "id": "tavily-fetch",
+          "name": "Tavily",
+          "description": "Tavily Extract API; advanced depth, markdown, include_images=false.",
+          "mode": "Hosted API",
+          "scores": {
+            "passRate": 46.2,
+            "requestRate": 90.6,
+            "passedMean": 4781,
+            "passedP50": 1922,
+            "passedP95": 17317,
+            "finalMean": 3138,
+            "finalP50": 1160,
+            "finalP95": 12931
+          },
+          "passed": 245,
+          "categoryPassed": {
+            "static": 75,
+            "dynamic": 48,
+            "popular": 32,
+            "antibot": 52,
+            "articles": 24,
+            "document": 7,
+            "embeddedMedia": 7,
+            "directMedia": 0
+          },
+          "counts": {
+            "passRate": {
+              "count": 245,
+              "total": 530
+            },
+            "requestRate": {
+              "count": 480,
+              "total": 530
+            }
+          },
+          "samples": {
+            "passedMean": 245,
+            "passedP50": 245,
+            "passedP95": 245,
+            "finalMean": 530,
+            "finalP50": 530,
+            "finalP95": 530
+          }
+        },
+        {
+          "id": "lexmount-fetch-auto",
+          "name": "Lexmount API · Auto / Markdown (Dec 2)",
+          "mode": "Hosted API",
+          "description": "December 2, 2026. Extract used Auto and returned Markdown in result. Of 480 HTTP 2xx responses, 39 were empty and 441 delivered content.",
+          "scores": {
+            "passRate": 40.6,
+            "requestRate": 83.2,
+            "passedMean": 2307,
+            "passedP50": 1582,
+            "passedP95": 9212,
+            "finalMean": 2436,
+            "finalP50": 1428,
+            "finalP95": 9782
+          },
+          "passed": 215,
+          "categoryPassed": {
+            "static": 86,
+            "dynamic": 18,
+            "popular": 41,
+            "antibot": 17,
+            "articles": 45,
+            "document": 0,
+            "embeddedMedia": 8,
+            "directMedia": 0
+          },
+          "counts": {
+            "passRate": {
+              "count": 215,
+              "total": 530
+            },
+            "requestRate": {
+              "count": 441,
+              "total": 530
+            }
+          },
+          "samples": {
+            "passedMean": 215,
+            "passedP50": 215,
+            "passedP95": 215,
+            "finalMean": 530,
+            "finalP50": 530,
+            "finalP95": 530
+          }
+        },
+        {
+          "id": "brightdata-unlocker",
+          "name": "Bright Data",
+          "description": "Bright Data Web Unlocker; raw response, debug=true; category-level rendering settings preserved in the report.",
+          "mode": "Hosted API",
+          "scores": {
+            "passRate": 39.4,
+            "requestRate": 70.2,
+            "passedMean": 9700,
+            "passedP50": 6052,
+            "passedP95": 26669,
+            "finalMean": 13838,
+            "finalP50": 9040,
+            "finalP95": 30010
+          },
+          "passed": 209,
+          "categoryPassed": {
+            "static": 84,
+            "dynamic": 20,
+            "popular": 36,
+            "antibot": 25,
+            "articles": 35,
+            "document": 0,
+            "embeddedMedia": 8,
+            "directMedia": 1
+          },
+          "counts": {
+            "passRate": {
+              "count": 209,
+              "total": 530
+            },
+            "requestRate": {
+              "count": 372,
+              "total": 530
+            }
+          },
+          "samples": {
+            "passedMean": 209,
+            "passedP50": 209,
+            "passedP95": 209,
+            "finalMean": 530,
+            "finalP50": 530,
+            "finalP95": 530
+          }
+        },
+        {
+          "id": "lexmount-fetch-dom-stable",
+          "name": "Lexmount API · DOM Stable / JSON (Nov 4)",
+          "mode": "Hosted API",
+          "description": "November 4, 2026. Extract waited for a stable DOM and returned JSON. This configuration omitted the proxy option.",
+          "scores": {
+            "passRate": 39.4,
+            "requestRate": 83.2,
+            "passedMean": 5491,
+            "passedP50": 4497,
+            "passedP95": 14903,
+            "finalMean": 7609,
+            "finalP50": 5498,
+            "finalP95": 20368
+          },
+          "passed": 209,
+          "categoryPassed": {
+            "static": 50,
+            "dynamic": 29,
+            "popular": 29,
+            "antibot": 48,
+            "articles": 45,
+            "document": 0,
+            "embeddedMedia": 8,
+            "directMedia": 0
+          },
+          "counts": {
+            "passRate": {
+              "count": 209,
+              "total": 530
+            },
+            "requestRate": {
+              "count": 441,
+              "total": 530
+            }
+          },
+          "samples": {
+            "passedMean": 209,
+            "passedP50": 209,
+            "passedP95": 209,
+            "finalMean": 530,
+            "finalP50": 530,
+            "finalP95": 530
+          }
+        },
+        {
+          "id": "browser-use-fetch",
+          "name": "Browser Use Fetch",
+          "description": "Browser Use Fetch API; GET, markdown, redirects enabled, max_redirects=10, proxy_country=US.",
+          "mode": "Hosted API",
+          "scores": {
+            "passRate": 37.9,
+            "requestRate": 82.3,
+            "passedMean": 4333,
+            "passedP50": 3946,
+            "passedP95": 6845,
+            "finalMean": 4713,
+            "finalP50": 3966,
+            "finalP95": 8122
+          },
+          "passed": 201,
+          "categoryPassed": {
+            "static": 85,
+            "dynamic": 10,
+            "popular": 41,
+            "antibot": 13,
+            "articles": 40,
+            "document": 1,
+            "embeddedMedia": 8,
+            "directMedia": 3
+          },
+          "counts": {
+            "passRate": {
+              "count": 201,
+              "total": 530
+            },
+            "requestRate": {
+              "count": 436,
+              "total": 530
+            }
+          },
+          "samples": {
+            "passedMean": 201,
+            "passedP50": 201,
+            "passedP95": 201,
+            "finalMean": 530,
+            "finalP50": 530,
+            "finalP95": 530
+          }
+        },
+        {
+          "id": "browserbase-fetch",
+          "name": "Browserbase",
+          "description": "Browserbase Fetch API; proxies=true, redirects enabled; markdown for pages and raw for direct media files.",
+          "mode": "Hosted API",
+          "scores": {
+            "passRate": 35.8,
+            "requestRate": 78.7,
+            "passedMean": 4373,
+            "passedP50": 3808,
+            "passedP95": 8340,
+            "finalMean": 4457,
+            "finalP50": 3642,
+            "finalP95": 8609
+          },
+          "passed": 190,
+          "categoryPassed": {
+            "static": 85,
+            "dynamic": 9,
+            "popular": 31,
+            "antibot": 11,
+            "articles": 42,
+            "document": 1,
+            "embeddedMedia": 8,
+            "directMedia": 3
+          },
+          "counts": {
+            "passRate": {
+              "count": 190,
+              "total": 530
+            },
+            "requestRate": {
+              "count": 417,
+              "total": 530
+            }
+          },
+          "samples": {
+            "passedMean": 190,
+            "passedP50": 190,
+            "passedP95": 190,
+            "finalMean": 530,
+            "finalP50": 530,
+            "finalP95": 530
+          }
+        },
+        {
+          "id": "claude-web-fetch",
+          "name": "Claude Web Fetch · Haiku 5.5",
+          "description": "Claude Haiku 5.5; web_fetch_20260318, forced direct tool call, cache off, full tool response, citations off, max_tokens=1024 for model generation; only tool content is scored.",
+          "mode": "Hosted API",
+          "scores": {
+            "passRate": 29.6,
+            "requestRate": 80.8,
+            "passedMean": 8563,
+            "passedP50": 7618,
+            "passedP95": 14005,
+            "finalMean": 7486,
+            "finalP50": 6677,
+            "finalP95": 12726
+          },
+          "passed": 157,
+          "categoryPassed": {
+            "static": 73,
+            "dynamic": 6,
+            "popular": 26,
+            "antibot": 8,
+            "articles": 31,
+            "document": 3,
+            "embeddedMedia": 10,
+            "directMedia": 0
+          },
+          "counts": {
+            "passRate": {
+              "count": 157,
+              "total": 530
+            },
+            "requestRate": {
+              "count": 428,
+              "total": 530
+            }
+          },
+          "samples": {
+            "passedMean": 157,
+            "passedP50": 157,
+            "passedP95": 157,
+            "finalMean": 530,
+            "finalP50": 530,
+            "finalP95": 530
+          }
+        },
+        {
+          "id": "zai-reader",
+          "name": "Z.AI Web Reader",
+          "description": "Z.AI Web Reader; cache off, markdown, images retained; keep_img_data_url=true for embedded-media tasks and false elsewhere.",
+          "mode": "Hosted API",
+          "scores": {
+            "passRate": 23.6,
+            "requestRate": 97.9,
+            "passedMean": 8503,
+            "passedP50": 7117,
+            "passedP95": 17627,
+            "finalMean": 9035,
+            "finalP50": 6817,
+            "finalP95": 21497
+          },
+          "passed": 125,
+          "categoryPassed": {
+            "static": 61,
+            "dynamic": 23,
+            "popular": 14,
+            "antibot": 6,
+            "articles": 8,
+            "document": 7,
+            "embeddedMedia": 6,
+            "directMedia": 0
+          },
+          "counts": {
+            "passRate": {
+              "count": 125,
+              "total": 530
+            },
+            "requestRate": {
+              "count": 519,
+              "total": 530
+            }
+          },
+          "samples": {
+            "passedMean": 125,
+            "passedP50": 125,
+            "passedP95": 125,
+            "finalMean": 530,
+            "finalP50": 530,
+            "finalP95": 530
+          }
+        },
+        {
+          "id": "crawl4ai-cloud",
+          "name": "Crawl4AI Cloud",
+          "description": "Crawl4AI Cloud API; format=md, engine=auto, proxy=isp.",
+          "mode": "Hosted API",
+          "scores": {
+            "passRate": 20,
+            "requestRate": 87.4,
+            "passedMean": 4412,
+            "passedP50": 3246,
+            "passedP95": 10718,
+            "finalMean": 8270,
+            "finalP50": 5119,
+            "finalP95": 30004
+          },
+          "passed": 106,
+          "categoryPassed": {
+            "static": 76,
+            "dynamic": 13,
+            "popular": 2,
+            "antibot": 3,
+            "articles": 3,
+            "document": 5,
+            "embeddedMedia": 4,
+            "directMedia": 0
+          },
+          "counts": {
+            "passRate": {
+              "count": 106,
+              "total": 530
+            },
+            "requestRate": {
+              "count": 463,
+              "total": 530
+            }
+          },
+          "samples": {
+            "passedMean": 106,
+            "passedP50": 106,
+            "passedP95": 106,
+            "finalMean": 530,
+            "finalP50": 530,
+            "finalP95": 530
+          }
+        },
+        {
+          "id": "deepseek-fetch-api",
+          "name": "DeepSeek Fetch API",
+          "description": "DeepSeek Fetch API; target URL only, with no extra content parameters.",
+          "mode": "Hosted API",
+          "scores": {
+            "passRate": 12.6,
+            "requestRate": 74.2,
+            "passedMean": 10281,
+            "passedP50": 10182,
+            "passedP95": 17011,
+            "finalMean": 4154,
+            "finalP50": 1760,
+            "finalP95": 14231
+          },
+          "passed": 67,
+          "categoryPassed": {
+            "static": 53,
+            "dynamic": 8,
+            "popular": 3,
+            "antibot": 0,
+            "articles": 1,
+            "document": 1,
+            "embeddedMedia": 1,
+            "directMedia": 0
+          },
+          "counts": {
+            "passRate": {
+              "count": 67,
+              "total": 530
+            },
+            "requestRate": {
+              "count": 393,
+              "total": 530
+            }
+          },
+          "samples": {
+            "passedMean": 67,
+            "passedP50": 67,
+            "passedP95": 67,
+            "finalMean": 530,
+            "finalP50": 530,
+            "finalP95": 530
+          }
+        },
+        {
+          "id": "exa-contents",
+          "name": "Exa",
+          "description": "Exa Contents API; text verbosity=full, maxAgeHours=0, extras.richLinks=100.",
+          "mode": "Hosted API",
+          "scores": {
+            "passRate": 11.5,
+            "requestRate": 69.2,
+            "passedMean": 1262,
+            "passedP50": 859,
+            "passedP95": 3971,
+            "finalMean": 1811,
+            "finalP50": 958,
+            "finalP95": 6779
+          },
+          "passed": 61,
+          "categoryPassed": {
+            "static": 46,
+            "dynamic": 3,
+            "popular": 0,
+            "antibot": 0,
+            "articles": 1,
+            "document": 7,
+            "embeddedMedia": 4,
+            "directMedia": 0
+          },
+          "counts": {
+            "passRate": {
+              "count": 61,
+              "total": 530
+            },
+            "requestRate": {
+              "count": 367,
+              "total": 530
+            }
+          },
+          "samples": {
+            "passedMean": 61,
+            "passedP50": 61,
+            "passedP95": 61,
+            "finalMean": 530,
+            "finalP50": 530,
+            "finalP95": 530
+          }
+        },
+        {
+          "id": "kimi-fetch",
+          "name": "Kimi Fetch API",
+          "description": "Kimi Fetch API; target URL only, with other options left at their defaults.",
+          "mode": "Hosted API",
+          "scores": {
+            "passRate": 2.8,
+            "requestRate": 44.3,
+            "passedMean": 5271,
+            "passedP50": 5621,
+            "passedP95": 8695,
+            "finalMean": 8858,
+            "finalP50": 8883,
+            "finalP95": 12988
+          },
+          "passed": 15,
+          "categoryPassed": {
+            "static": 13,
+            "dynamic": 1,
+            "popular": 0,
+            "antibot": 0,
+            "articles": 0,
+            "document": 1,
+            "embeddedMedia": 0,
+            "directMedia": 0
+          },
+          "counts": {
+            "passRate": {
+              "count": 15,
+              "total": 530
+            },
+            "requestRate": {
+              "count": 235,
+              "total": 530
+            }
+          },
+          "samples": {
+            "passedMean": 15,
+            "passedP50": 15,
+            "passedP95": 15,
+            "finalMean": 530,
+            "finalP50": 530,
+            "finalP95": 530
+          }
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "web-fetch-530",
+      "section": "Overall ranking, method configurations and task details",
+      "text": "The report covers 8,480 final results across eight categories. Cloudflare delivered content in 461 of 530 requests (87.0%). Ten blank responses previously counted as successes. The task pass count remains 312."
+    },
+    {
+      "id": "dataset-population-comparison",
+      "section": "Historical population versus the linked dataset",
+      "text": "Compared the report's 530 task IDs and URLs with all 532 rows of https://huggingface.co/datasets/Lexmount/LexBench-Web-Fetch/blob/847bc59008428e44238334ceb0c7ec529cea9834/data/category-balanced.jsonl. There are 526 shared IDs, four report-only IDs and six dataset-only IDs; all shared IDs have the same target URL. Current task definitions are not substituted for the saved acceptance contracts."
+    },
+    {
+      "id": "recorded-scorers",
+      "section": "Scoring implementation SHA-256 in the task details",
+      "text": "The saved results retain six scoring implementation hashes. The DOM Stable run includes two revisions. d01ee571ff22394e7c2b0212522e763770b2195b187ad4583f33b07e1ce9ca8e, 0fe8931734e1ba7282e1e9c8303eea958d20fdcee83d84e87cdc7e08cd08169e, 931c678660de1f1d80349b65d1a7babc5b75424eefe82aae1ee90f3635ee2f82, 21b4fcc464dfaf77c85cbceb6a6f2a5a1acfe05cdbbd96d505166b249011fc2e, 45e323a40539a83625f2bd6de02d1943e78e519a2e7ceb8c2666f2692deb885c, d5e5cd98756abe17d2fa913a3bb6d09b642b392e93cbd1eca84f50f6ed2ee86d."
+    }
+  ],
+  "translations": {
+    "zh": {
+      "Timing uses the final call, excluding earlier retries and retry waits. Passed-task timings use each method's own passed set; all-task timings include failures.": "耗时取最终一次调用，不含此前重试和等待。通过任务耗时使用各方法各自通过的任务；全部任务耗时包含失败结果。",
+      "P50 is the median; P95 is the nearest-rank 95th percentile. Durations are rounded to the source report's millisecond precision.": "P50 取中位数，P95 采用最近秩法。耗时按原报告精度四舍五入到毫秒。",
+      "Firecrawl API; maxAge=0, proxy=auto; markdown with onlyMainContent=false for pages, markdown+video for embedded media, rawBase64 with parsers=[] for direct files.": "Firecrawl API；maxAge=0，proxy=auto。网页返回 Markdown，onlyMainContent=false；内嵌媒体返回 Markdown 和视频，直接文件返回 rawBase64，parsers=[]。",
+      "Cloudflare Browser Run API; networkidle2; body and media-element extraction for embedded media.": "Cloudflare Browser Run API；等待 networkidle2，内嵌媒体任务提取正文和媒体元素。",
+      "Official Firecrawl Local 0.1.1, pinned to db55e2d7a36f2193fb452078e1191decffec7287; cloud off, automatic local browser, system DNS, markdown+links, onlyMainContent=false.": "官方 Firecrawl Local 0.1.1，固定到 db55e2d7a36f2193fb452078e1191decffec7287；关闭云端，自动选择本地浏览器，使用系统 DNS，返回 Markdown 和链接，onlyMainContent=false。",
+      "Tavily Extract API; advanced depth, markdown, include_images=false.": "Tavily Extract API；advanced 深度，返回 Markdown，include_images=false。",
+      "Bright Data Web Unlocker; raw response, debug=true; category-level rendering settings preserved in the report.": "Bright Data Web Unlocker；返回原始响应，debug=true，各分类的渲染设置保留在报告中。",
+      "Browser Use Fetch API; GET, markdown, redirects enabled, max_redirects=10, proxy_country=US.": "Browser Use Fetch API；GET 请求，返回 Markdown，跟随跳转，max_redirects=10，proxy_country=US。",
+      "Browserbase Fetch API; proxies=true, redirects enabled; markdown for pages and raw for direct media files.": "Browserbase Fetch API；启用代理和跳转，网页返回 Markdown，直接媒体文件返回原始内容。",
+      "Claude Haiku 5.5; web_fetch_20260318, forced direct tool call, cache off, full tool response, citations off, max_tokens=1024 for model generation; only tool content is scored.": "Claude Haiku 5.5；强制直接调用 web_fetch_20260318，关闭缓存和引用，返回完整工具内容。max_tokens=1024 仅限制模型生成，评分只使用工具返回内容。",
+      "Z.AI Web Reader; cache off, markdown, images retained; keep_img_data_url=true for embedded-media tasks and false elsewhere.": "Z.AI Web Reader；关闭缓存，返回 Markdown 并保留图片；内嵌媒体任务 keep_img_data_url=true，其他任务为 false。",
+      "Crawl4AI Cloud API; format=md, engine=auto, proxy=isp.": "Crawl4AI Cloud API；format=md，engine=auto，proxy=isp。",
+      "DeepSeek Fetch API; target URL only, with no extra content parameters.": "DeepSeek Fetch API；仅提交目标网址，不额外设置内容参数。",
+      "Exa Contents API; text verbosity=full, maxAgeHours=0, extras.richLinks=100.": "Exa Contents API；text verbosity=full，maxAgeHours=0，extras.richLinks=100。",
+      "Kimi Fetch API; target URL only, with other options left at their defaults.": "Kimi Fetch API；仅提交目标网址，其他选项使用默认值。",
+      "Hosted API": "托管 API",
+      "Local": "本地",
+      "The historical report has 530 tasks. At Hugging Face revision 847bc59008428e44238334ceb0c7ec529cea9834, the default category-balanced cohort has 532 tasks and shares 526 task IDs with this report: four historical IDs were replaced and two tasks added. Categories, references and acceptance definitions have also evolved. These scores retain each method's saved task contracts and scoring revision.": "历史报告包含 530 题。Hugging Face 版本 847bc59008428e44238334ceb0c7ec529cea9834 的默认均衡题集包含 532 题，与报告共有 526 个任务标识：4 个历史标识已被替换，另新增 2 题。分类、参考及验收定义也有修订；这些成绩保留各方法当时的任务契约和评分版本。",
+      "Add Moli 1.1.19 and two Lexmount API configurations. Exclude ten empty Cloudflare responses from successful requests.": "新增 Moli 1.1.19 和两种 Lexmount API 配置。Cloudflare 的 10 次空返回不再计入请求成功数。",
+      "All 16 methods use the same 530 tasks. They retain their recorded scoring rules, which vary by method.": "16 种方法使用同一组 530 个任务，各自沿用实测时的评分规则。",
+      "A successful request must complete normally and deliver nonblank text, a resource link or file bytes. HTTP 2xx alone does not count. Task success is scored separately.": "请求正常完成并返回非空文本、资源链接或文件内容，才算请求成功。只有 HTTP 2xx 状态码不算成功。任务通过率单独计算。",
+      "Local CLI. Static pages and documents wait for load completion. Dynamic pages, popular sites, protected sites, articles and embedded media wait for a stable DOM. Embedded media uses HTML. Web pages use Markdown. Documents and direct files use the default output.": "本地命令行。静态网页和文档等待加载完成，动态网页、热门网站、风控网站、文章和内嵌媒体等待 DOM 稳定。内嵌媒体返回 HTML，网页正文返回 Markdown，文档和直链文件使用默认输出。",
+      "Lexmount API · Auto / Markdown (Dec 2)": "Lexmount API（Auto · Markdown · 12 月 2 日）",
+      "December 2, 2026. Extract used Auto and returned Markdown in result. Of 480 HTTP 2xx responses, 39 were empty and 441 delivered content.": "2026 年 12 月 2 日测试。Extract 自动选择引擎，读取 result 中的 Markdown。480 次 HTTP 2xx 响应中，39 次为空，441 次返回了内容。",
+      "Lexmount API · DOM Stable / JSON (Nov 4)": "Lexmount API（DOM 稳定 · JSON · 11 月 4 日）",
+      "November 4, 2026. Extract waited for a stable DOM and returned JSON. This configuration omitted the proxy option.": "2026 年 11 月 4 日测试。Extract 等待 DOM 稳定后返回 JSON，未传代理参数。"
+    }
+  }
+}
