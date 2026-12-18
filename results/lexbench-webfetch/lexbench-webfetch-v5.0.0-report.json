@@ -1,0 +1,266 @@
+{
+  "id": "lexbench-webfetch-v5.0.0",
+  "version": "v5.0.0",
+  "datasetDifference": "The report covers 532 Main content tasks across the eight families of LexBench-Web-Fetch v5.0.0, including 102 general webpages and 100 articles. It retains the source reports' recorded scoring rules and judgments; correspondence to an exact Hugging Face commit and its later scope corrections is unverified.",
+  "source": {
+    "kind": "report-page",
+    "url": "https://yours.lexmount.cn/artifact-site/s/Lrxq2aXg-roe",
+    "title": "Five-browser Webstone evaluation · 532 Main content tasks",
+    "importedAt": "2026-12-18T12:28:10.029Z",
+    "method": "Transcribed the public report overview and completion table; retained its rounded percentages, eight category pass counts, normal-return counts and final-call latency statistics. The source HTML SHA-256 identifies the decoded report homepage, not the delivery wrapper.",
+    "scope": "Five local browser configurations, each with 532 saved Main content results. The source describes a diagnostic comparison with recorded scorer differences and no independent content review.",
+    "sha256": "dad8515a5c42b78750bb555ff9bc1bb863574dcb9d54380714831d303cb2540b"
+  },
+  "release": {
+    "date": "2026-12-17",
+    "kind": "protocol",
+    "previous": "v2.1.0",
+    "summary": "Publish the five local browser results on the 532-task LexBench-Web-Fetch v5.0.0 cohort."
+  },
+  "benchmarks": [
+    {
+      "id": "lexbench-webfetch",
+      "definitionId": "main-content-v5",
+      "taskCount": 532,
+      "categoryTotals": {
+        "web": 102,
+        "dynamic": 100,
+        "accessRestrictions": 100,
+        "document": 10,
+        "embeddedMedia": 17,
+        "directMedia": 3,
+        "popular": 100,
+        "articles": 100
+      },
+      "notes": [
+        "All five browser configurations are deployed locally and each has 532 planned, invoked, saved and explicitly scored Main content results. No saved results are missing.",
+        "The source preserves each input report's original judgments and scoring rules. Obscura records a different scorer version from the other methods. These are saved diagnostic measurements, without uniform scoring certification or a controlled common collection window.",
+        "Latency uses the final saved call for all 532 tasks per browser, including failures. Earlier retries and waits are excluded; calls span different dates and batches. The source separately reports 151 common-pass tasks, whose timings are not used in these columns.",
+        "The report labels the local Kitesurf build as 2026.11.15; the requested product label is Kitesurf Beta. It is distinct from the hosted Kitesurf configurations in historical editions.",
+        "Independent content review covers 0 of 2,660 saved results. Compute, network and actual full-workload costs were not measured. No browser calls or scoring were added when publishing these aggregates."
+      ],
+      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/Lrxq2aXg-roe",
+      "providers": [
+        {
+          "id": "moli",
+          "name": "Moli 1.1.31",
+          "description": "Local browser deployment.",
+          "mode": "Local",
+          "scores": {
+            "passRate": 75.6,
+            "requestRate": 97.4,
+            "totalMean": 11385,
+            "totalP50": 9797,
+            "totalP95": 30989
+          },
+          "counts": {
+            "passRate": {
+              "count": 402,
+              "total": 532
+            },
+            "requestRate": {
+              "count": 518,
+              "total": 532
+            }
+          },
+          "passed": 402,
+          "categoryPassed": {
+            "web": 91,
+            "dynamic": 80,
+            "accessRestrictions": 72,
+            "document": 0,
+            "embeddedMedia": 13,
+            "directMedia": 3,
+            "popular": 53,
+            "articles": 90
+          }
+        },
+        {
+          "id": "chromium",
+          "name": "Chromium 156.0.8078.108",
+          "description": "Local browser deployment.",
+          "mode": "Local",
+          "scores": {
+            "passRate": 58.6,
+            "requestRate": 97.4,
+            "totalMean": 5113,
+            "totalP50": 3916,
+            "totalP95": 10077
+          },
+          "counts": {
+            "passRate": {
+              "count": 312,
+              "total": 532
+            },
+            "requestRate": {
+              "count": 518,
+              "total": 532
+            }
+          },
+          "passed": 312,
+          "categoryPassed": {
+            "web": 89,
+            "dynamic": 71,
+            "accessRestrictions": 15,
+            "document": 0,
+            "embeddedMedia": 10,
+            "directMedia": 1,
+            "popular": 57,
+            "articles": 69
+          }
+        },
+        {
+          "id": "lightpanda",
+          "name": "Lightpanda 1.0.6",
+          "description": "Local browser deployment.",
+          "mode": "Local",
+          "scores": {
+            "passRate": 57.9,
+            "requestRate": 95.1,
+            "totalMean": 15621,
+            "totalP50": 5946,
+            "totalP95": 40537
+          },
+          "counts": {
+            "passRate": {
+              "count": 308,
+              "total": 532
+            },
+            "requestRate": {
+              "count": 506,
+              "total": 532
+            }
+          },
+          "passed": 308,
+          "categoryPassed": {
+            "web": 83,
+            "dynamic": 57,
+            "accessRestrictions": 24,
+            "document": 0,
+            "embeddedMedia": 9,
+            "directMedia": 3,
+            "popular": 55,
+            "articles": 77
+          }
+        },
+        {
+          "id": "obscura",
+          "name": "Obscura 0.2.8",
+          "description": "Local browser deployment.",
+          "mode": "Local",
+          "scores": {
+            "passRate": 56.6,
+            "requestRate": 94.9,
+            "totalMean": 11322,
+            "totalP50": 7844,
+            "totalP95": 36379
+          },
+          "counts": {
+            "passRate": {
+              "count": 301,
+              "total": 532
+            },
+            "requestRate": {
+              "count": 505,
+              "total": 532
+            }
+          },
+          "passed": 301,
+          "categoryPassed": {
+            "web": 87,
+            "dynamic": 44,
+            "accessRestrictions": 16,
+            "document": 0,
+            "embeddedMedia": 11,
+            "directMedia": 3,
+            "popular": 56,
+            "articles": 84
+          }
+        },
+        {
+          "id": "kitesurf-self-hosted",
+          "name": "Kitesurf Beta · 2026.11.15",
+          "description": "Kitesurf Beta local deployment; source build 2026.11.15.",
+          "mode": "Local",
+          "scores": {
+            "passRate": 43.4,
+            "requestRate": 96.1,
+            "totalMean": 12829,
+            "totalP50": 10399,
+            "totalP95": 30394
+          },
+          "counts": {
+            "passRate": {
+              "count": 231,
+              "total": 532
+            },
+            "requestRate": {
+              "count": 511,
+              "total": 532
+            }
+          },
+          "passed": 231,
+          "categoryPassed": {
+            "web": 71,
+            "dynamic": 30,
+            "accessRestrictions": 18,
+            "document": 1,
+            "embeddedMedia": 11,
+            "directMedia": 1,
+            "popular": 22,
+            "articles": 77
+          }
+        }
+      ],
+      "metricSamples": {
+        "passRate": {
+          "sampleCount": 532,
+          "note": "All 532 planned tasks have saved results and explicit judgments."
+        },
+        "requestRate": {
+          "sampleCount": 532,
+          "note": "All 532 planned tasks have saved results and explicit judgments."
+        },
+        "totalMean": {
+          "sampleCount": 532,
+          "note": "All 532 planned tasks have invoked, saved and explicitly scored results; latency uses only the final saved call, including failures."
+        },
+        "totalP50": {
+          "sampleCount": 532,
+          "note": "All 532 planned tasks have invoked, saved and explicitly scored results; latency uses only the final saved call, including failures."
+        },
+        "totalP95": {
+          "sampleCount": 532,
+          "note": "All 532 planned tasks have invoked, saved and explicitly scored results; latency uses only the final saved call, including failures."
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "public-overview-table",
+      "section": "Overview table (original Chinese text)",
+      "text": "方法 ↕\t请求成功率 ↕\t综合任务通过率 ↕\t普通网页 ↕\t动态网页 ↕\t访问限制 ↕\t文档 ↕\t网页内嵌媒体 ↕\t直接媒体文件 ↕\t热门网站 ↕\t文章 ↕\t最终调用耗时均值 ↕\t最终调用耗时 P50 ↕\t最终调用耗时 P95 ↕\nMoli 1.1.31\t97.4%\t75.6%\t91/102\t80/100\t72/100\t0/10\t13/17\t3/3\t53/100\t90/100\t11,385 ms\t9,797 ms\t30,989 ms\nChromium 156.0.8078.108\t97.4%\t58.6%\t89/102\t71/100\t15/100\t0/10\t10/17\t1/3\t57/100\t69/100\t5,113 ms\t3,916 ms\t10,077 ms\nLightpanda 1.0.6\t95.1%\t57.9%\t83/102\t57/100\t24/100\t0/10\t9/17\t3/3\t55/100\t77/100\t15,621 ms\t5,946 ms\t40,537 ms\nObscura 0.2.8\t94.9%\t56.6%\t87/102\t44/100\t16/100\t0/10\t11/17\t3/3\t56/100\t84/100\t11,322 ms\t7,844 ms\t36,379 ms\nKitesurf 2026.11.15\t96.1%\t43.4%\t71/102\t30/100\t18/100\t1/10\t11/17\t1/3\t22/100\t77/100\t12,829 ms\t10,399 ms\t30,394 ms"
+    },
+    {
+      "id": "public-completion-table",
+      "section": "Completion table (original Chinese text)",
+      "text": "序号\t方法\t计划\t实际调用\t已保存\t正常返回\t通过\t适配器拒绝\t已调用未保存\t未调用\n1\tMoli 1.1.31\t532\t532\t532\t518\t402\t0\t0\t0\n2\tChromium 156.0.8078.108\t532\t532\t532\t518\t312\t0\t0\t0\n3\tLightpanda 1.0.6\t532\t532\t532\t506\t308\t0\t0\t0\n4\tKitesurf 2026.11.15\t532\t532\t532\t511\t231\t0\t0\t0\n5\tObscura 0.2.8\t532\t532\t532\t505\t301\t0\t0\t0"
+    }
+  ],
+  "translations": {
+    "zh": {
+      "The report covers 532 Main content tasks across the eight families of LexBench-Web-Fetch v5.0.0, including 102 general webpages and 100 articles. It retains the source reports' recorded scoring rules and judgments; correspondence to an exact Hugging Face commit and its later scope corrections is unverified.": "报告包含 LexBench-Web-Fetch v5.0.0 八类共 532 道 Main content 任务，其中普通网页 102 道、文章 100 道。沿用来源报告记录的评分规则和判定；尚未核实与 Hugging Face 某个确切提交及其后续范围修正的对应关系。",
+      "Publish the five local browser results on the 532-task LexBench-Web-Fetch v5.0.0 cohort.": "发布五款本地浏览器在 LexBench-Web-Fetch v5.0.0 共 532 道任务上的评测结果。",
+      "All five browser configurations are deployed locally and each has 532 planned, invoked, saved and explicitly scored Main content results. No saved results are missing.": "五款浏览器均为本地部署，每款均有 532 道计划任务，全部已调用、保存并有明确的 Main content 评分，没有缺失的保存结果。",
+      "The source preserves each input report's original judgments and scoring rules. Obscura records a different scorer version from the other methods. These are saved diagnostic measurements, without uniform scoring certification or a controlled common collection window.": "来源保留各输入报告的原始判定和评分规则。Obscura 记录的评分器版本与其他方法不同。这些是已保存的诊断测量结果，未经统一评分认证，也未在同一受控采集窗口执行。",
+      "Latency uses the final saved call for all 532 tasks per browser, including failures. Earlier retries and waits are excluded; calls span different dates and batches. The source separately reports 151 common-pass tasks, whose timings are not used in these columns.": "每款浏览器的耗时均使用 532 道任务已保存的末次调用，包含失败任务，不含此前重试和等待；调用跨越不同日期和批次。来源另列的 151 道共同通过任务耗时未用于这些列。",
+      "The report labels the local Kitesurf build as 2026.11.15; the requested product label is Kitesurf Beta. It is distinct from the hosted Kitesurf configurations in historical editions.": "报告将 Kitesurf 本地构建标为 2026.11.15，按本次要求使用 Kitesurf Beta 产品名称。该配置与历史版本中的 Kitesurf 托管配置分别记录。",
+      "Independent content review covers 0 of 2,660 saved results. Compute, network and actual full-workload costs were not measured. No browser calls or scoring were added when publishing these aggregates.": "独立内容复核覆盖 2,660 条保存结果中的 0 条。算力、网络和完整工作负载的实际费用未计量。发布这些汇总数据未新增浏览器调用或评分。",
+      "Local browser deployment.": "浏览器本地部署。",
+      "Kitesurf Beta local deployment; source build 2026.11.15.": "Kitesurf Beta 本地部署，来源构建为 2026.11.15。",
+      "All 532 planned tasks have saved results and explicit judgments.": "全部 532 道计划任务均有已保存结果和明确判定。",
+      "All 532 planned tasks have invoked, saved and explicitly scored results; latency uses only the final saved call, including failures.": "532 道计划任务均已调用、保存并有明确评分；耗时仅取已保存的末次调用，包含失败任务。"
+    }
+  }
+}
