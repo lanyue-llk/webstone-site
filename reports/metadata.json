@@ -29,6 +29,20 @@
         "en": "https://yours.lexmount.cn/artifact-site/s/2zqs3DaZnweO"
       }
     },
+    "lexbench-headless-372-v3.1.0": {
+      "publishedAt": "2026-12-18T18:53:19.487Z",
+      "title": "LexBench headless browsers after targeted retests",
+      "summary": "Chromium and Moli passed all 372 tasks. Lightpanda passed 329, Kitesurf 250 and Obscura 240.",
+      "benchmarkIds": [
+        "lexbench-headless-372"
+      ],
+      "versionReport": true,
+      "originalLanguage": "zh",
+      "urls": {
+        "zh": "https://yours.lexmount.cn/artifact-site/s/uj4kIMQVjeNg",
+        "en": "https://yours.lexmount.cn/artifact-site/s/7mQzZoRjnht7"
+      }
+    },
     "lexbench-headless-372-v3.0.0": {
       "publishedAt": "2026-12-18T13:42:38.516Z",
       "title": "Five headless browsers on 372 LexBench tasks",
