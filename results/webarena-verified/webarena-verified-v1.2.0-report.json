@@ -1,0 +1,144 @@
+{
+  "id": "webarena-verified-v1.2.0",
+  "version": "v1.2.0",
+  "release": {
+    "date": "2026-12-18",
+    "kind": "results",
+    "previous": "v1.1.0",
+    "summary": "Update five browsers on the same 812 WebArena-Verified tasks. Chromium 153 and Moli 1.1.33 preview passed all 812."
+  },
+  "datasetDifference": "The full 812-task set uses the portable action trajectories. WebArena-Verified supplies the pass criteria.",
+  "source": {
+    "kind": "report-page",
+    "url": "https://yours.lexmount.cn/artifact-site/s/EFLrNgujgsVc",
+    "title": "WebArena-Verified Browser Trajectory Replay",
+    "importedAt": "2026-12-18T17:11:54.407Z",
+    "method": "Read passed counts, task durations and action latencies from data/metrics.json. Convert milliseconds to seconds and round to one decimal place.",
+    "scope": "Five of the 12 configurations, one per browser. SHA-256 covers data/metrics.json.",
+    "sha256": "ca94c14281d60a173f6c85b707ce52442506c479b29ac24b0f3f9a8387d43c7f"
+  },
+  "benchmarks": [
+    {
+      "id": "webarena-verified",
+      "definitionId": "standard",
+      "taskCount": 812,
+      "notes": [
+        "Playwright replayed fixed actions across six self-hosted websites. Each browser has 812 task timings. Action counts vary by browser.",
+        "Moli uses the final attempt for each task, including two tasks repeated after server timeouts. The browser runs took place at different times and may differ in retry accounting."
+      ],
+      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/EFLrNgujgsVc",
+      "providers": [
+        {
+          "id": "chromium",
+          "name": "Chromium 153",
+          "description": "Two Chromium 153 builds",
+          "mode": "Headless",
+          "passed": 812,
+          "scores": {
+            "successRate": 100,
+            "taskMean": 10.8,
+            "taskP50": 8.1,
+            "taskP95": 23.4,
+            "actionMean": 1.7,
+            "actionP50": 0.7,
+            "actionP95": 4.2
+          },
+          "samples": {
+            "task": 812,
+            "taskMissing": 0,
+            "action": 3190
+          },
+          "passedDerivation": "812 / 812 tasks passed"
+        },
+        {
+          "id": "moli",
+          "name": "Moli 1.1.33 preview",
+          "description": "macOS arm64, build 6813737b",
+          "mode": "Realtime",
+          "passed": 812,
+          "scores": {
+            "successRate": 100,
+            "taskMean": 14,
+            "taskP50": 11.7,
+            "taskP95": 29.5,
+            "actionMean": 2.7,
+            "actionP50": 1.1,
+            "actionP95": 6.1
+          },
+          "samples": {
+            "task": 812,
+            "taskMissing": 0,
+            "action": 2790
+          },
+          "passedDerivation": "812 / 812 tasks passed"
+        },
+        {
+          "id": "lightpanda",
+          "name": "Lightpanda 1.0.5",
+          "description": "Lightpanda 1.0.5",
+          "mode": "Headless",
+          "passed": 766,
+          "scores": {
+            "successRate": 94.3,
+            "taskMean": 11.9,
+            "taskP50": 9.3,
+            "taskP95": 27.4,
+            "actionMean": 1.7,
+            "actionP50": 0.7,
+            "actionP95": 5.3
+          },
+          "samples": {
+            "task": 812,
+            "taskMissing": 0,
+            "action": 2664
+          },
+          "passedDerivation": "766 / 812 tasks passed"
+        },
+        {
+          "id": "kitesurf-self-hosted",
+          "name": "Kitesurf 2026.11.12",
+          "description": "Native V8",
+          "mode": "Self-hosted",
+          "passed": 489,
+          "scores": {
+            "successRate": 60.2,
+            "taskMean": 46.3,
+            "taskP50": 30.6,
+            "taskP95": 88.8,
+            "actionMean": 11,
+            "actionP50": 2.9,
+            "actionP95": 30
+          },
+          "samples": {
+            "task": 812,
+            "taskMissing": 0,
+            "action": 2164
+          },
+          "passedDerivation": "489 / 812 tasks passed"
+        },
+        {
+          "id": "obscura",
+          "name": "Obscura 0.2.7",
+          "description": "Obscura 0.2.7",
+          "mode": "Headless",
+          "passed": 365,
+          "scores": {
+            "successRate": 45,
+            "taskMean": 29.3,
+            "taskP50": 14.3,
+            "taskP95": 93.3,
+            "actionMean": 4.3,
+            "actionP50": 2,
+            "actionP95": 30
+          },
+          "samples": {
+            "task": 812,
+            "taskMissing": 0,
+            "action": 1798
+          },
+          "passedDerivation": "365 / 812 tasks passed"
+        }
+      ]
+    }
+  ]
+}
