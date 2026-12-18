@@ -8,6 +8,7 @@ export const taskSetVersions: Readonly<Partial<Record<string, string>>> = {
   "lexbench-webfetch-v1.1.0": "v1.0.0",
   "lexbench-webfetch-v2.0.0": "v1.0.0",
   "lexbench-webfetch-v2.1.0": "v1.0.0",
+  "lexbench-webfetch-v5.0.0": "v5.0.0",
   "lexbench-webfetch-api-v1.0.0": "v3.0.0",
   "lexbench-webfetch-api-v1.1.0": "v3.0.0",
 };
@@ -41,6 +42,7 @@ const scopes: Record<string, Copy> = {
   "lexbench-webfetch-v1.1.0": webFetch,
   "lexbench-webfetch-v2.0.0": webFetch,
   "lexbench-webfetch-v2.1.0": webFetch,
+  "lexbench-webfetch-v5.0.0": ["532 Main content tasks across eight categories. Each browser runs locally. Latency uses the final saved call, including failures.", "共 8 类 532 道 Main content 任务，五款浏览器均为本地部署。耗时取已保存的末次调用，包含失败任务。"],
   "webmainbench-v1": webMain,
   "webmainbench-v1.1.0": webMain,
   "webmainbench-v2.0.0": webMain,

@@ -10,6 +10,8 @@ Every Benchmark owns an independent immutable sequence of result editions, separ
 
 The first release is v1.0.0. A major change resets minor and patch; a minor change resets patch. Never edit a published report, reuse a version or order versions by timestamps. Every change is a new result PR and needs fresh checks and approval.
 
+An explicitly requested protocol edition may skip major numbers to match its dataset release. Review the exact `previous`, `version`, protocol `kind` and English `reason` in the benchmark's catalog `releaseTransitions` before submitting the result in a separate PR. The trusted base catalog must already contain that transition. It applies only to that exact predecessor and destination; ordinary next-version validation and immutable history still apply to every other release. Web Fetch reserves v2.1.0 → v5.0.0 for the requested 532-task dataset edition; it creates no v3 or v4 result files.
+
 New files are `results/<benchmark>/<benchmark>-vX.Y.Z-report.json`, with matching `id` and `version`. They contain:
 
 ```json

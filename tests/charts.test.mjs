@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import ts from "typescript";
 import { Window } from "happy-dom";
 
@@ -22,6 +22,10 @@ const { resolveBenchmark } = require("../web/lib/results.ts");
 const { evaluationScopeCopy } = require("../web/lib/result-copy.ts");
 const catalog = JSON.parse(readFileSync(new URL("../benchmarks/catalog.json", import.meta.url)));
 const expectedCatalogCounts = { trackEntries: 20, views: 24, uniqueHomeNames: 19 };
+// The definition prerequisite is reviewed before the separate immutable result.
+const hasWebFetchV5 = existsSync(new URL('../results/lexbench-webfetch/lexbench-webfetch-v5.0.0-report.json', import.meta.url));
+const currentWebFetchVersion = hasWebFetchV5 ? 'v5.0.0' : 'v2.1.0';
+const currentMoliFetchName = hasWebFetchV5 ? 'Moli 1.1.31' : 'Moli 1.1.17';
 
 function load(id, version = "v1") {
   const snapshot = JSON.parse(readFileSync(new URL(`../results/${id}/${id}-${version}-report.json`, import.meta.url)));
@@ -1152,12 +1156,12 @@ test('track overviews join published methods across the latest benchmark edition
   assert.equal((render(agents.profile).match(/class="radar-series"/g)??[]).length,3);
   const fetch = trackComparison(catalog,snapshots,'webfetch');
   assert.equal(fetch.columns.length, 2);
-  assert.deepEqual(fetch.columns.map(col=>col.snapshot.version),['v2.1.0','v2.1.0']);
-  assert.equal(fetch.rows.length,5);
+  assert.deepEqual(fetch.columns.map(col=>col.snapshot.version),[currentWebFetchVersion,'v2.1.0']);
+  assert.equal(fetch.rows.length,hasWebFetchV5?6:5);
   const moli=fetch.rows.find(row=>row.id==='moli');
-  assert.equal(moli.results['lexbench-webfetch'].provider.scores.passRate,89.3);
+  assert.equal(moli.results['lexbench-webfetch'].provider.scores.passRate,hasWebFetchV5?75.6:89.3);
   assert.equal(moli.results.webmainbench.provider.scores.overall,39.27);
-  assert.equal(moli.results['lexbench-webfetch'].provider.name,'Moli 1.1.17');
+  assert.equal(moli.results['lexbench-webfetch'].provider.name,currentMoliFetchName);
   assert.equal(moli.results.webmainbench.provider.name,'Moli 1.1.11');
   assert.equal(radarAxes(fetch.profile).length,2);
   const search=trackComparison(catalog,snapshots,'websearch','L1');
@@ -1218,7 +1222,7 @@ test('track overview URLs, individual tabs and search layers retain the correct 
   const buPopulated=buBenches.filter(b=>latestFor(b.id));
   const expectedColumns={
     'browser-use':buColumns,
-    webfetch:{'lexbench-webfetch':['v2.1.0','passRate'],webmainbench:['v2.1.0','overall']},
+    webfetch:{'lexbench-webfetch':[currentWebFetchVersion,'passRate'],webmainbench:['v2.1.0','overall']},
     L1:{'lexbench-websearch':['v2.0.0','ndcg5'],'simpleqa-verified':['v3.0.0','mrr5']},
     L2:{'lexbench-websearch-excerpts':['v1.0.0','ndcg5'],'simpleqa-verified-excerpts':['v2.0.0','excerptMatch5']},
     L3:{'lexbench-websearch-answers':['v1.0.0','usefulness'],'simpleqa-verified-answers':['v2.0.0','answerAccuracy']},
@@ -1265,7 +1269,7 @@ test('track overview URLs, individual tabs and search layers retain the correct 
       }
       if(trackId==='webfetch'){
         const moliLinks=[...container.querySelectorAll('.track-results tr[data-provider="moli"] td.numeric a')];
-        assert.deepEqual(moliLinks.map(anchor=>anchor.title),['Moli 1.1.17','Moli 1.1.11']);
+        assert.deepEqual(moliLinks.map(anchor=>anchor.title),[currentMoliFetchName,'Moli 1.1.11']);
         assert.ok(moliLinks[1].textContent.startsWith('39.27'));
       }
       const overview=[...container.querySelectorAll('.benchmark-navigation button')].find(b=>b.textContent===(language==='en'?'Overview':'总览'));
@@ -1390,7 +1394,7 @@ test('overview defaults expose coverage, tested configurations and an actual sco
       const rows=[...win.document.querySelectorAll('.track-results tbody tr')];
       const values=rows.map(row=>row.querySelector('td.numeric a')?.textContent.replace(/Best in this column/g,'').trim()).filter(Boolean);
       assert.ok(rows.every(row=>row.querySelector('.method-coverage')),'coverage is visible for each method');
-      if(trackId==='webfetch')assert.ok(win.document.querySelector('.track-results [data-provider=moli]').textContent.includes('1.1.17'));
+      if(trackId==='webfetch')assert.ok(win.document.querySelector('.track-results [data-provider=moli]').textContent.includes(currentMoliFetchName.replace(/^Moli /,'')));
       if(trackId==='browser-use'){
         const populated=comparison.columns.filter(col=>col.snapshot);
         assert.equal(win.document.querySelectorAll('.overview-comparisons .radar-axis').length,populated.length);
@@ -1478,8 +1482,8 @@ test('overview includes an empty constituent and preserves missing results and s
   const empty=trackComparison(catalog,[],'browser-use');
   assert.equal(empty.columns.length,6);assert.equal(empty.rows.length,0);
   const ambiguous=structuredClone(reports);
-  const bench=ambiguous.find(snapshot=>snapshot.benchmarks[0].id==='lexbench-webfetch'&&snapshot.version==='v2.1.0').benchmarks[0];
-  bench.providers.push({...structuredClone(bench.providers.find(provider=>provider.id==='moli-1-1-17')),id:'moli-content-fixed'});
+  const bench=ambiguous.find(snapshot=>snapshot.benchmarks[0].id==='lexbench-webfetch'&&snapshot.version===currentWebFetchVersion).benchmarks[0];
+  bench.providers.push({...structuredClone(bench.providers.find(provider=>provider.id===(hasWebFetchV5?'moli':'moli-1-1-17'))),id:'moli-content-fixed'});
   assert.throws(()=>trackComparison(catalog,ambiguous,'webfetch'),/Ambiguous overview method/);
 });
 

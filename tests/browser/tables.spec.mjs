@@ -149,7 +149,9 @@ for(const report of reports) {
     await open(page,`/?benchmark=${result.id}&version=${report.version}`,language);
     await expect(page.locator('label[for="result-version"]')).toHaveText(language==='en'?'Result version':'结果版本');
     if (result.id==='lexbench-webfetch-api'||result.id==='lexbench-webfetch') {
-      const edition=result.id==='lexbench-webfetch-api'?'v3.0.0':'v1.0.0';
+      let edition='v1.0.0';
+      if (result.id==='lexbench-webfetch-api') edition='v3.0.0';
+      else if (report.version==='v5.0.0') edition='v5.0.0';
       await expect(page.locator('h1')).toHaveText('LexBench Web Fetch');
       const dataset=page.locator('.benchmark-links a').first();
       await expect(dataset).toContainText(edition);

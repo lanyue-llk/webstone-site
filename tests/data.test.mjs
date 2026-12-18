@@ -12,6 +12,23 @@ const files = await discoverResults(fileURLToPath(new URL("../results/", import.
 const snapshot = files.find(item => item.file === "lexbench-webfetch/lexbench-webfetch-v1-report.json").report;
 const entry = { benchmarkId: "lexbench-webfetch", version: "v1" };
 
+test("approved protocol transitions reject minor changes, regressions and duplicate destinations", () => {
+  for (const transition of [
+    { previous: "v2.1.0", version: "v5.0.1", kind: "protocol", reason: "Dataset edition." },
+    { previous: "v5.0.0", version: "v2.0.0", kind: "protocol", reason: "Dataset edition." },
+    { previous: "v2.1.0", version: "v5.0.0", kind: "results", reason: "Dataset edition." },
+    { previous: "v2.1.0", version: "v5.0.0", kind: "protocol", reason: "" },
+  ]) {
+    const invalid = structuredClone(catalog);
+    invalid.benchmarks[0].releaseTransitions = [transition];
+    assert.throws(() => validateCatalog(invalid), /release transition/);
+  }
+  const invalid = structuredClone(catalog);
+  const transition = { previous: "v2.1.0", version: "v5.0.0", kind: "protocol", reason: "Dataset edition." };
+  invalid.benchmarks[0].releaseTransitions = [transition, transition];
+  assert.throws(() => validateCatalog(invalid), /release transitions/);
+});
+
 test("result records are versioned files without a hand-maintained index or format version", () => {
   assert.equal(existsSync(new URL("../results/index.json", import.meta.url)), false);
   assert.equal(Object.hasOwn(snapshot, "schemaVersion"), false);

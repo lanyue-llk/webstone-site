@@ -145,6 +145,15 @@ export function validateCatalog(catalog) {
     if (![benchmark.datasetUrl, benchmark.reportUrl].every(httpsUrl)) throw new Error("Missing or invalid benchmark resource URL");
     if (benchmark.datasetUrl === benchmark.reportUrl) throw new Error("Dataset and report must have separate URLs");
     if (new URL(benchmark.datasetUrl).pathname.split("/").filter(Boolean).at(-1) !== benchmark.datasetName) throw new Error("Dataset name must match its URL");
+    if (benchmark.releaseTransitions !== undefined) {
+      if (!Array.isArray(benchmark.releaseTransitions) || new Set(benchmark.releaseTransitions.map(item => item?.version)).size !== benchmark.releaseTransitions.length) throw new Error("Invalid approved release transitions");
+      for (const transition of benchmark.releaseTransitions) {
+        if (!record(transition) || !isSemanticVersion(transition.previous) || !isSemanticVersion(transition.version)
+          || transition.kind !== "protocol" || !/^v[1-9]\d*\.0\.0$/.test(transition.version)
+          || versionParts(transition.version)[0] <= versionParts(transition.previous)[0]
+          || typeof transition.reason !== "string" || !transition.reason.trim() || /\p{Script=Han}/u.test(transition.reason)) throw new Error("Invalid approved release transition");
+      }
+    }
     if (benchmark.example !== undefined) {
       const example = benchmark.example;
       if (!record(example) || ![example.taskId, example.input, example.outputLabel, example.output, example.check].every(value => typeof value === "string" && value.trim())
