@@ -58,8 +58,8 @@
     },
     "webarena-verified-v1": {
       "publishedAt": "2026-09-24T07:24:34.258Z",
-      "title": "WebArena-Verified: full trajectory replay with Moli",
-      "summary": "Browser task success and timing across 812 recorded trajectories.",
+      "title": "Five browsers replay 812 WebArena-Verified tasks",
+      "summary": "Chromium 153 and Moli 1.1.33 preview passed all 812 tasks. Lightpanda passed 766, Kitesurf 489 and Obscura 365.",
       "benchmarkIds": [
         "webarena-verified"
       ],
