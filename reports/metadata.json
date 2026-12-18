@@ -156,6 +156,19 @@
       "urls": {
         "zh": "https://yours.lexmount.cn/artifact-site/s/fkqXF3TIH4dt"
       }
+    },
+    "lexbench-webfetch-api-v1.1.0": {
+      "publishedAt": "2026-12-18T09:34:48.369Z",
+      "title": "Web Fetch across 530 tasks with 16 methods",
+      "summary": "Compare 14 APIs and two local tools across eight categories. Empty responses count as failed requests.",
+      "benchmarkIds": [
+        "lexbench-webfetch-api"
+      ],
+      "versionReport": true,
+      "originalLanguage": "zh",
+      "urls": {
+        "zh": "https://yours.lexmount.cn/artifact-site/s/8Scbpa0GS9Wm?version=ver_e6b12a83c7aa49f59d67e80fb6a2a136"
+      }
     }
   },
   "evaluations": {
