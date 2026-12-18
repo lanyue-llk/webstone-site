@@ -62,6 +62,7 @@ const scopes: Record<string, Copy> = {
   "lexbench-headless-372-v2.0.0": ["372 functional tasks. Resource statistics cover 1,045 calls across 209 common-pass tasks.", "功能评测包含 372 道任务，资源统计覆盖 209 道共同通过任务的 1,045 次调用。"],
   "webarena-verified-v1": replay,
   "webarena-verified-v1.1.0": replay,
+  "webarena-verified-v1.2.0": replay,
   "lexbench-web-extract-v1.0.0": ["811 queries on 434 live pages. A page passes when all its queries pass.", "434 个在线网页，共 811 道题。每页所有题均通过才算该页全对。"],
   "lexbench-swde-v1": swde,
   "lexbench-swde-v1.0.1": swde,
