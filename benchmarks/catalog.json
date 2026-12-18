@@ -1487,14 +1487,6 @@
               "description": "Share of tasks that passed on all three attempts."
             },
             {
-              "id": "passedAll",
-              "label": "Passed 3/3",
-              "unit": "count",
-              "direction": "desc",
-              "decimals": 0,
-              "description": "Tasks that passed on all three attempts."
-            },
-            {
               "id": "passedSome",
               "label": "Passed 1–2/3",
               "unit": "count",
@@ -1514,7 +1506,6 @@
           ],
           "keyMetricIds": [
             "successRate",
-            "passedAll",
             "passedSome",
             "passedNone"
           ]
@@ -2744,11 +2735,9 @@
       "Browser infrastructure benchmarks": "浏览器基础设施评测",
       "Compare how browsers retrieve content from live webpages, documents and media.": "比较浏览器从在线网页、文档和媒体中获取内容的表现。",
       "Task success": "任务成功率",
-      "Passed 3/3": "三次全过",
       "Passed 1–2/3": "通过一至两次",
       "Passed 0/3": "三次全未通过",
       "Share of tasks that passed on all three attempts.": "三次都通过的题目占全部题目的比例。",
-      "Tasks that passed on all three attempts.": "三次都通过的题数。",
       "Tasks that passed once or twice. They do not count toward task success.": "仅通过一至两次的题数。这些题不计入通过率。",
       "Tasks that did not pass on any attempt.": "三次均未通过的题数。",
       "Share of evaluated cases that meet their task-specific pass criteria. The published percentages are retained as supplied. Higher is better.": "通过任务占评测任务的比例，越高越好。",

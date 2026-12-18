@@ -1652,6 +1652,13 @@ test('mixed overview radar uses only comparable axes and their coverage',async()
 
 test('headless functional results distinguish the original resource sample from the new browser cohort',()=>{
   const id='lexbench-headless-372';
+  const info=catalog.benchmarks.find(item=>item.id===id);
+  const functional=info.definitions.find(item=>item.id==='functional');
+  const provider={id:'moli',passed:1,scores:{successRate:25,passedSome:2,passedNone:1}};
+  const result={id,definitionId:functional.id,taskCount:4,providers:[provider]};
+  const columns=resolveBenchmark(catalog,result);
+  assert.deepEqual(columns.metrics.map(m=>m.id),['successRate','passedSome','passedNone']);
+  assert.equal(columns.providers[0].passed,1);
   const next={id:id+'-v3.0.0',benchmarks:[{id}],release:{kind:'protocol',previous:'v2.0.0'}};
   for (const language of ['en','zh']) {
     assert.match(evaluationScopeCopy(id+'-v2.0.0',language),/1,045/);
