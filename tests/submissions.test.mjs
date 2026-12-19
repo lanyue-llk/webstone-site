@@ -46,7 +46,7 @@ test("only a previously reviewed exact protocol transition can skip result major
 test("result submissions add the next version without changing definitions or history", () => {
   assert.deepEqual(checkResultChange(catalog, catalog, [addition(2)], published), { reports: 1 });
   assert.deepEqual(checkResultChange(catalog, catalog, [{ path: "README.md", status: "M" }], published), { reports: 0 });
-  for (const status of ["M", "D", "T"]) assert.throws(() => checkResultChange(catalog, catalog, [{ ...addition(2), status }], published), /immutable/);
+  for (const status of ["D", "T"]) assert.throws(() => checkResultChange(catalog, catalog, [{ ...addition(2), status }], published), /delete, rename/);
   assert.throws(() => checkResultChange(catalog, catalog, [addition(3)], published), /Expected lexbench-webfetch v1.1.0/);
   assert.throws(() => checkResultChange(catalog, catalog, [addition(2), { path: "web/app/page.tsx", status: "M" }], published), /separately from code/);
   const changed = structuredClone(catalog);
@@ -103,6 +103,8 @@ test("public submissions reject local evidence, escaped credentials and unused i
   data.benchmarks[0].notes.push("ghp_" + "x".repeat(36));
   const escaped = JSON.stringify(data).replace("ghp_", "\\u0067hp_");
   assert.throws(() => checkResultChange(catalog, catalog, [{ ...addition(2), content: escaped }], published), /credential-like/);
+  const internal = addition(2).content.replace('"notes":', '"notes":["test.svc.cluster.\\u006cocal"],"notes":');
+  assert.throws(() => checkResultChange(catalog, catalog, [{ ...addition(2), content: internal }], published), /internal labels/);
   const duplicate = addition(2).content.replace('"notes":', '"notes":["ghp_' + "x".repeat(36) + '"],"notes":');
   assert.throws(() => checkResultChange(catalog, catalog, [{ ...addition(2), content: duplicate }], published), /credential-like/);
   for (const header of ["-----BEGIN DSA PRIVATE KEY-----", "-----BEGIN ENCRYPTED PRIVATE KEY-----"]) {
@@ -179,7 +181,10 @@ test("the Git boundary rejects symlinks, mixed code changes and invalid paths", 
     if (scenario === "delete") rmSync(historical);
     if (scenario === "rename") git("mv", published[0], "archived-report.json");
     git("add", "."); git("commit", "-m", scenario + " published history");
-    assert.throws(() => checkGitChangeFrom(directory, base, git("rev-parse", "HEAD")), /immutable/);
+    if (scenario === "modify") {
+      const result = checkGitChangeFrom(directory, base, git("rev-parse", "HEAD"));
+      assert.deepEqual(result.corrections, [{ path: published[0], changedMeasurements: false, changedScores: [] }]);
+    } else assert.throws(() => checkGitChangeFrom(directory, base, git("rev-parse", "HEAD")), /delete, rename/);
   }
   git("reset", "--hard", base);
   for (let version = 2; version < 23; version++) {
@@ -195,7 +200,7 @@ function checkGitChangeFrom(directory, base, head) {
   finally { process.chdir(previous); }
 }
 
-test("semantic releases enforce major/minor/patch changes and immutable history", () => {
+test("semantic releases enforce major/minor/patch changes and edition history", () => {
   const metadata = report("v1.0.1");
   metadata.release.kind = "metadata";
   metadata.benchmarks[0].notes.push("Clarify the published evidence.");
@@ -378,4 +383,26 @@ test('another service on an existing project needs catalog review even outside b
   assert.throws(()=>checkResultChangeRaw(catalog,next,[change],[]),/separate catalog PR/);
   next.providerUrls[id]='https://independent.example.org/';
   assert.deepEqual(checkResultChangeRaw(catalog,next,[change],[]),{reports:1});
+});
+
+test("reviewed corrections report score changes and retain the published edition", () => {
+  const entry = addition(2);
+  const source = report(2);
+  const check = change => {
+    const candidate = structuredClone(source);
+    change(candidate, candidate.benchmarks[0]);
+    return checkResultChange(catalog, catalog,
+      [{ ...entry, status: "M", content: JSON.stringify(candidate) }],
+      [entry.path], new Map([[entry.path, source]]));
+  };
+  const copy = check((_, bench) => bench.notes.push("Correct the published wording."));
+  assert.deepEqual(copy.corrections, [{ path: entry.path, changedMeasurements: false, changedScores: [] }]);
+  const scores = check((_, bench) => { bench.providers[0].scores.totalMean += 1; });
+  assert.deepEqual(scores.corrections[0].changedScores, [source.benchmarks[0].providers[0].id]);
+  assert.equal(scores.corrections[0].changedMeasurements, true);
+  assert.throws(() => check(r => { r.release.date = "2026-11-01"; }), /new edition/);
+  assert.throws(() => check((_, b) => { b.taskCount++; }), /population|sample|task|count/i);
+  assert.throws(() => check((_, b) => { b.providers[0].scores.passRate = 1000; }));
+  assert.throws(() => check((_, b) => b.notes.push("demo.svc.cluster.local")), /internal labels/);
+  assert.throws(() => check(r => { r.source.url = "http://localhost"; }), /public HTTPS/);
 });

@@ -49,8 +49,8 @@ Serve a build with `python3 -m http.server 5173 --directory web/out`; never `nex
 
 - `benchmarks/` owns reusable definitions; `results/` owns published evaluation versions. Never hand-edit `web/public/benchmarks/`, `web/public/results/` or `web/out/`; all are generated and git-ignored.
 - Add a version by adding only `results/<id>/<id>-vX.Y.Z-report.json`; never create or maintain an index file. Each report must contain exactly one Benchmark, matching its parent directory and filename.
-- New result releases use `vMAJOR.MINOR.PATCH`, independently per Benchmark. MAJOR changes task populations/reference answers/scoring protocols; MINOR changes measurements/methods/configurations under the same protocol and population; PATCH changes wording/evidence/links only. All versions are immutable files. Require `release: {date, kind, previous, summary}` with an actual UTC publication date, kind `protocol` / `results` / `metadata`, latest previous result version (or null initially), and English summary. Use numeric tuple ordering. See `docs/result-versioning.md`.
-- Historical vN files remain unchanged and resolve as vN.0.0 in the UI. Their import dates are retained in source provenance. The leaderboard indicates that the publication date was not recorded. Retain old URL access.
+- New result releases use `vMAJOR.MINOR.PATCH`, independently per Benchmark. MAJOR changes task populations/reference answers/scoring protocols; MINOR changes measurements/methods/configurations under the same protocol and population; PATCH changes wording/evidence/links only. Correct published files through reviewed data PRs. Require `release: {date, kind, previous, summary}` with an actual UTC publication date, kind `protocol` / `results` / `metadata`, latest previous result version (or null initially), and English summary. Use numeric tuple ordering. See `docs/result-versioning.md`.
+- Historical vN files retain their paths and resolve as vN.0.0 in the UI. Their import dates are retained in source provenance. The leaderboard indicates that the publication date was not recorded. Retain old URL access.
 - The top-level `id` is `<benchmark-id>-<version>` and globally unique. Filename, parent directory, Benchmark `id` and `version` must all agree.
 - `datasetDifference` is a required English sentence or short paragraph. It states how this published version's task population, selection, reference answers or scoring differ from the Dataset linked by the catalog. Mark unverified correspondence as unknown instead of inventing it.
 - Results have no `snapshotDate`, `dateKind`, `schemaVersion`, `measuredAt` or `source.versionId` fields. Use the linked report for source details. Keep actual browser/build version information in method names/configurations.
@@ -102,7 +102,7 @@ Serve a build with `python3 -m http.server 5173 --directory web/out`; never `nex
 ## Result submissions
 
 - Internal and external result contributors use the same personal-fork PR flow. A Webstone installation is optional. The homepage offers a copyable submission prompt. Submission links open the agent instructions in the webstone-site README, and legacy `/submit` links redirect there.
-- Published report files are immutable once merged. Corrections and rollbacks append a new version and explain the change. Result-only PRs may add participant URLs and matching new method identities but cannot edit existing identity mappings, definitions or application code.
+- Use a reviewed data PR for corrections to an existing edition. Document the reason, evidence and score or rank effects. Follow [result versioning](docs/result-versioning.md#correcting-a-published-report). Keep new measurements in separate editions.
 - `scripts/check-result-change.mjs` is the trusted base-branch PR boundary. It must inspect candidate Git blobs without running submitted code or receiving deployment credentials. Keep it separate from the ordinary unprivileged website build.
 - New submissions require public HTTPS evidence URLs. Local CLI preflight is not evidence verification; reviewers check measurement provenance and methodology before approval.
 
@@ -119,14 +119,14 @@ Serve a build with `python3 -m http.server 5173 --directory web/out`; never `nex
 
 ## Evaluation sources
 
-- `reports/metadata.json` owns edition-specific display annotations under `evaluations`, keyed by immutable result ID and exact provider ID. Preserve result files and source quotations. Record the publisher, source type (report author’s evaluation, official blog, research paper, public code/results, model card or trajectory archive) and original links.
+- `reports/metadata.json` owns edition-specific display annotations under `evaluations`, keyed by immutable result ID and exact provider ID. Preserve edition IDs and source quotations. Record the publisher, source type (report author’s evaluation, official blog, research paper, public code/results, model card or trajectory archive) and original links.
 - A project repository alone does not establish reproducibility of a particular result. Label the actual source without claiming that a repository reproduces a score or that a closed-source result is unreproducible. Attribute an archive to its publisher rather than inferring who ran it from the model vendor.
 - Browser Use’s currently published four source compilations combine independent evaluations, task scopes, judges or attempt policies. Their `comparisonMode` is `reported`. Preserve every score, method, per-column numeric rank, extremum and quality chart. Do not invent a shared task population or combined score. Surface brief provenance beside methods and the publisher and original links in method dialogs, including from Overview.
 
 ## Website copy
 
 - For every change to reader-facing text, read `.agents/skills/humanizer/SKILL.md` and `.agents/skills/humanizer-chinese/SKILL.md`. Review the English and Chinese together in the rendered page, including labels, accessibility text, empty states, and text drawn from the catalog or a report. Remove repeated explanations. Keep the facts needed to interpret the results.
-- Preserve published result files and source quotations. Put editorial changes to old results in the display copy. Keep metric names, units, sample counts and billing basis accurate in both languages.
+- Preserve source quotations. Review corrections to existing results in both languages. Keep metric names, units, sample counts and billing basis accurate in both languages.
 - Mark the bilingual copy check in the PR after review. The website check requires that attestation for changes to copy-bearing source files. Reviewers check the rendered text against the underlying data.
 - Public reports are finished publications. Start from their existing source and preserve the layout, illustrations and narrative. Correct facts in place and add only the required content in the relevant section. Do not replace a report with a data summary or add editing history, working notes or revision comparisons unless the user explicitly requests them.
 

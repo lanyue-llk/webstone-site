@@ -41,7 +41,7 @@ Every new submission needs a public HTTPS `source.url`. Each file contains exact
 
 ## Review and publication
 
-CI uses the trusted base-branch validator to check immutable history, filenames, progression, references, bounds and denominators, then builds the website. Result PRs may add at most 20 regular JSON reports, each at most 1 MiB, and only required new participant URLs and matching new method identities. Existing identity mappings and aliases require a separate reviewed catalog PR. Never overwrite/delete/rename published reports, change existing participant URLs or mix application/definition changes into a result PR.
+CI checks added and edited reports against the trusted base validator. Limit each result PR to 20 regular JSON reports of at most 1 MiB each. Explain [corrections](result-versioning.md#correcting-a-published-report) and their impact on scores and ranks. Keep paths and edition IDs stable. New results may add required participant URLs and matching identities. Review other catalog changes separately. Keep application code and definition changes out of result PRs.
 
 Run `node scripts/check-result-change.mjs origin/main HEAD` after committing, with a freshly fetched `origin/main`. CI remains authoritative. Follow checks with `gh pr checks NUMBER --repo lexmount/webstone-site`; respond to evidence and configuration review. Passing CI checks consistency, not scientific truth. Maintainers decide when to merge. If another PR consumes your version, merge current upstream main into your contributor branch, allocate the next version again, preserve measurements, rerun checks and request review; never force-push.
 

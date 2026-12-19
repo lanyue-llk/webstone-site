@@ -747,6 +747,15 @@ test("public exports preserve every measured row and isolate deployment details"
   const registry = structuredClone(catalog);
   publicResults(registry, projected, displayRules);
   const serialized = JSON.stringify([registry, projected]);
+  publicResults(registry, projected, displayRules);
+  assert.equal(JSON.stringify([registry, projected]), serialized);
+  const edited = structuredClone(projected);
+  const report = edited.find(item => item.report.id === "lexbench-web-extract-v1.0.0").report;
+  const row = report.benchmarks[0].providers.find(item => item.id === "lexmount-extract");
+  row.description = "Hosted structured extraction.";
+  report.translations.zh[row.description] = "托管结构化提取。";
+  publicResults(registry, edited, displayRules);
+  assert.equal(row.description, "Hosted structured extraction.");
   for (const [index, {report}] of files.entries()) {
     const before = report.benchmarks[0];
     const after = projected[index].report.benchmarks[0];
@@ -793,14 +802,18 @@ test("display rules are edition-specific, preserve method tags and reject stale 
   assert.deepEqual(next.report.benchmarks[0].notes, ["This edition changed concurrency."]);
   assert.deepEqual(method.tags, ["api"]);
   assert.equal(method.id, "lexmount-extract");
-  for (const field of ["edition", "provider", "description", "note"]) {
+  const fields = ["edition", "provider"];
+  if (!catalog.productNames["lexmount-extract"]) fields.push("description", "note");
+  for (const field of fields) {
     const rules = structuredClone(displayRules);
     const changes = rules.editions["lexbench-web-extract-v1.0.0"];
     if (field === "edition") rules.editions.missing = changes;
     if (field === "provider") changes.missing = changes["lexmount-extract"];
-    if (field === "description") changes["lexmount-extract"].descriptionSha256 = "wrong";
-    if (field === "note") changes["lexmount-extract"].note.sha256 = "wrong";
-    assert.throws(() => publicResults(structuredClone(catalog), structuredClone(files), rules),
+    const inputs = structuredClone(files);
+    const bench = inputs.find(item => item.report.id === "lexbench-web-extract-v1.0.0").report.benchmarks[0];
+    if (field === "description") bench.providers.find(item => item.name.startsWith("Lexmount ")).description = "wrong";
+    if (field === "note") bench.notes = ["wrong"];
+    assert.throws(() => publicResults(structuredClone(catalog), inputs, rules),
       /Unknown public display edition|source mismatch/);
   }
 });

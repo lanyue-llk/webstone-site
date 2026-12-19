@@ -284,6 +284,6 @@ Tokens are only ever used outside this repository and are never stored in data, 
 
 ## Reviewed result submissions
 
-Use the [submission skill](.agents/skills/submit-webstone-result/SKILL.md) and [PR guide](docs/submitting-results.md). An agent prepares public measured JSON and opens a fork PR; Git, GitHub and Node.js are sufficient. Webstone CLI/SDK helpers are optional. Published results are immutable and corrections add a new edition. CI validates the contract; maintainers control merging and publication. See [Webstone](https://github.com/lexmount/webstone) for the broader evaluation, report and dataset workflow.
+Use the [submission skill](.agents/skills/submit-webstone-result/SKILL.md) and [PR guide](docs/submitting-results.md). An agent prepares public measured JSON and opens a fork PR; Git, GitHub and Node.js are sufficient. Webstone CLI/SDK helpers are optional. Use [reviewed corrections](docs/result-versioning.md#correcting-a-published-report) for published reports and new editions for new measurements. CI validates the contract; maintainers control merging and publication. See [Webstone](https://github.com/lexmount/webstone) for the broader evaluation, report and dataset workflow.
 
 New result editions record a UTC release date. The website shows its own update time separately. See [Result versioning](docs/result-versioning.md).

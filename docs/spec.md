@@ -16,7 +16,7 @@ link to it from other guides instead of maintaining several versions.
 | [Webstone](https://github.com/lexmount/webstone) | Execute tasks, score evidence and produce evaluation reports. Its own spec governs its pipelines. |
 | Hugging Face datasets | Published task inputs, references and benchmark definitions at their declared revisions. |
 | `benchmarks/catalog.json` | Reusable names, introductions, definitions, metric presentation, example tasks, resource links and translations. |
-| `results/` | Immutable published measurements, actual populations, method configurations and provenance. [Result versioning](result-versioning.md) owns edition changes. |
+| `results/` | Published measurements with reviewed corrections, actual populations, method configurations and provenance. [Result versioning](result-versioning.md) owns edition changes. |
 | Website code | Validate and render results, select versions, sort, format and navigate. It does not rerun tasks or rescore evidence. |
 | Linked report host | Serve the finished report at its public share link. Report access and report correctness are separate checks. |
 
