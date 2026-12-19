@@ -1,0 +1,202 @@
+{
+  "id": "webmainbench-v3.0.0",
+  "version": "v3.0.0",
+  "datasetDifference": "The same 545 frozen HTML pages as v2.1.0, with three corrected references and 19 updated metadata records. The scorer counts only pages with a scorable reference for each dimension. Scores are not directly comparable across editions.",
+  "source": {
+    "kind": "benchmark-results",
+    "url": "https://github.com/lexmount/webstone-site/pull/103",
+    "title": "WebMainBench · Five local browsers on 545 frozen pages",
+    "method": "Webstone f271861009660e8b1a293405f7d7cea4f51ccec2. All 2,725 results scored with the same evaluator. Kitesurf used three isolated workers, one page per worker at a time, a 45-second deadline and one retry on failure. Final latency includes recovery after timeouts.",
+    "scope": "545 new Kitesurf measurements and 2,180 saved measurements. No billing data collected.",
+    "dataset": "https://huggingface.co/datasets/Lexmount/LexBench-WebMainBench/tree/180b3cc6177df75ac9107ea8c76e3506ee96c5c9",
+    "scorer": "https://github.com/lexmount/WebMainBench/tree/65b49124b923e59f3cfcd839ee1af4628c36f340",
+    "datasetSha256": "03bc6370a2b37427eba94f95268cf3c935ac89b15b184dfc47f84b78b97fe18e",
+    "image": "ghcr.io/cloudflare/kitesurf@sha256:357fbf22e4f56fb7dc7fabb6ea40f11f748adc5ef22645109d3f5402a45460c0",
+    "revision": "81eaba8a937ba31a12ad28bb58e3b015b593463f"
+  },
+  "release": {
+    "date": "2026-12-19",
+    "kind": "protocol",
+    "previous": "v2.1.0",
+    "summary": "Score five local browsers against corrected references. Kitesurf Beta 2026.11.15 replaces the hosted service."
+  },
+  "benchmarks": [
+    {
+      "id": "webmainbench",
+      "definitionId": "frozen-html-timed",
+      "taskCount": 545,
+      "metricSamples": {
+        "fullText": {
+          "sampleCount": 545,
+          "note": "Pages with a scorable reference, shared by all five browsers."
+        },
+        "code": {
+          "sampleCount": 110,
+          "note": "Pages with a scorable reference, shared by all five browsers."
+        },
+        "formula": {
+          "sampleCount": 113,
+          "note": "Pages with a scorable reference, shared by all five browsers."
+        },
+        "tableContent": {
+          "sampleCount": 81,
+          "note": "Pages with a scorable reference, shared by all five browsers."
+        },
+        "tableStructure": {
+          "sampleCount": 81,
+          "note": "Pages with a scorable reference, shared by all five browsers."
+        },
+        "meanTime": {
+          "sampleCount": 545,
+          "note": "Final attempts on all 545 pages, including failures. P50 and P95 use nearest ranks."
+        },
+        "p50Time": {
+          "sampleCount": 545,
+          "note": "Final attempts on all 545 pages, including failures. P50 and P95 use nearest ranks."
+        },
+        "p95Time": {
+          "sampleCount": 545,
+          "note": "Final attempts on all 545 pages, including failures. P50 and P95 use nearest ranks."
+        }
+      },
+      "notes": [
+        "Overall is the mean of five scores. Full text covers 545 pages, code 110, formulas 113 and both table metrics 81 each. Missing output on an eligible page scores zero.",
+        "Kitesurf returned Markdown for 524 of 545 pages offline. Fourteen outputs were empty and seven pages timed out. The other four browsers kept their saved outputs. All five used the same references and scorer. No independent content review was conducted for this edition.",
+        "Timing includes conversion and failures. Each page contributes its final attempt, excluding earlier retries. The browsers ran in different batches, so timing reflects each setup."
+      ],
+      "reportUrl": "https://github.com/lexmount/webstone-site/pull/103",
+      "providers": [
+        {
+          "id": "moli-content-fixed",
+          "name": "Moli 1.1.11",
+          "description": "Moli 1.1.11",
+          "mode": "Frozen HTML to Markdown",
+          "passed": null,
+          "scores": {
+            "overall": 55.23,
+            "fullText": 40.6,
+            "code": 91.06,
+            "formula": 64.14,
+            "tableContent": 49.99,
+            "tableStructure": 30.38,
+            "meanTime": 274,
+            "p50Time": 179,
+            "p95Time": 696
+          }
+        },
+        {
+          "id": "lightpanda",
+          "name": "Lightpanda 0.4.1",
+          "description": "Lightpanda 0.4.1",
+          "mode": "Frozen HTML to Markdown",
+          "passed": null,
+          "scores": {
+            "overall": 46.97,
+            "fullText": 41.52,
+            "code": 84.71,
+            "formula": 29.5,
+            "tableContent": 48.19,
+            "tableStructure": 30.93,
+            "meanTime": 736,
+            "p50Time": 333,
+            "p95Time": 5199
+          }
+        },
+        {
+          "id": "kitesurf-self-hosted",
+          "name": "Kitesurf Beta · 2026.11.15",
+          "description": "Local ARM64 container. Kitesurf loads frozen HTML over CDP and node-html-markdown 2.0.0 converts the resulting DOM.",
+          "mode": "Frozen HTML to Markdown",
+          "passed": null,
+          "scores": {
+            "overall": 45.53,
+            "fullText": 36.46,
+            "code": 74.39,
+            "formula": 45.88,
+            "tableContent": 46.28,
+            "tableStructure": 24.62,
+            "meanTime": 882,
+            "p50Time": 271,
+            "p95Time": 441
+          }
+        },
+        {
+          "id": "chromium",
+          "name": "Chromium 154.0.8037.57",
+          "description": "Chromium 154.0.8037.57",
+          "mode": "Frozen HTML to Markdown",
+          "passed": null,
+          "scores": {
+            "overall": 41.76,
+            "fullText": 39.28,
+            "code": 35.86,
+            "formula": 48.03,
+            "tableContent": 55.26,
+            "tableStructure": 30.35,
+            "meanTime": 790,
+            "p50Time": 750,
+            "p95Time": 883
+          }
+        },
+        {
+          "id": "obscura",
+          "name": "Obscura 0.2.2",
+          "description": "Obscura 0.2.2",
+          "mode": "Frozen HTML to Markdown",
+          "passed": null,
+          "scores": {
+            "overall": 39.01,
+            "fullText": 41.76,
+            "code": 81.82,
+            "formula": 71.4,
+            "tableContent": 0.07,
+            "tableStructure": 0.01,
+            "meanTime": 785,
+            "p50Time": 419,
+            "p95Time": 1315
+          }
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "lightpanda",
+      "section": "Measurement summary",
+      "text": "{\"pages\":545,\"physicalCalls\":545,\"failures\":{},\"means\":{\"text_edit\":0.4152047682379078,\"code_edit\":0.847082366606316,\"table_edit\":0.48190664927040805,\"table_TEDS\":0.3093329899682048,\"formula_edit\":0.29497446601660154,\"overall\":0.46970024801988763},\"meanMs\":736.2978348623853,\"p50Ms\":332.73,\"p95Ms\":5199.15,\"sha256\":[{\"measured\":\"208f6a7c3de0d5e694782f785b595ec42b819676039e1104778abaf9a0648c58\",\"scored\":\"eb510c80345e586a4561e917ddcb278dc0b9f912dda2ca37d1e986c1d2e7779b\"}]}"
+    },
+    {
+      "id": "obscura",
+      "section": "Measurement summary",
+      "text": "{\"pages\":545,\"physicalCalls\":548,\"failures\":{\"browser_exit\":2,\"empty_response\":1},\"means\":{\"text_edit\":0.4175535808103788,\"code_edit\":0.8181744533835626,\"table_edit\":0.0007112310566091962,\"table_TEDS\":0.00009962872895861202,\"formula_edit\":0.7140205118718155,\"overall\":0.39011188117026496},\"meanMs\":785.3819266055046,\"p50Ms\":418.65,\"p95Ms\":1314.95,\"sha256\":[{\"measured\":\"a2666569cff56af55156cf6891687a118313a63a1d4f9727c088e39f87274f18\",\"scored\":\"2766a36259c49a0d5a7e5f2d34230137f86f842aed591d01e83ee6d581213ee0\"}]}"
+    },
+    {
+      "id": "chromium",
+      "section": "Measurement summary",
+      "text": "{\"pages\":545,\"physicalCalls\":545,\"failures\":{},\"means\":{\"text_edit\":0.3928021206591094,\"code_edit\":0.35858621304965654,\"table_edit\":0.552643967911293,\"table_TEDS\":0.30349771084852867,\"formula_edit\":0.4803002433980524,\"overall\":0.417566051173328},\"meanMs\":789.6273944954129,\"p50Ms\":749.64,\"p95Ms\":882.9,\"sha256\":[{\"measured\":\"9befab852c28cc36f954454909a5dc94df4e8f7d635815182c58df92f38c6bf1\",\"scored\":\"1c0a4cb2d07ab7cb5b50c0dad7e3c4336016aa3f0eb05f732256c5e221820304\"}]}"
+    },
+    {
+      "id": "moli-content-fixed",
+      "section": "Measurement summary",
+      "text": "{\"pages\":545,\"physicalCalls\":546,\"failures\":{\"browser_exit\":1},\"means\":{\"text_edit\":0.4060115385526683,\"code_edit\":0.9105826292355043,\"table_edit\":0.4998743586903762,\"table_TEDS\":0.3038091538849944,\"formula_edit\":0.6413997376760231,\"overall\":0.5523354836079133},\"meanMs\":274.2344403669725,\"p50Ms\":179.06,\"p95Ms\":696.03,\"sha256\":[{\"measured\":\"7b9f3ec7bd591940abc5ed0bf2f83d9ced5ed96033ba6fa998f9fadfe008d69b\",\"scored\":\"fd998b64a7e0a486cbfc993e982145f84ce90524e259cfaa016197ad98071da6\"}]}"
+    },
+    {
+      "id": "kitesurf-self-hosted",
+      "section": "Measurement summary",
+      "text": "{\"pages\":545,\"physicalCalls\":566,\"failures\":{\"timeout\":7,\"empty_response\":14},\"means\":{\"text_edit\":0.36458294949403763,\"code_edit\":0.743908569518291,\"table_edit\":0.4628305467954647,\"table_TEDS\":0.24622740247229308,\"formula_edit\":0.4588059649467475,\"overall\":0.45527108664536675},\"meanMs\":882.4784403669724,\"p50Ms\":271.4,\"p95Ms\":440.97,\"sha256\":[{\"measured\":\"f3a2899d8649ce9bf6d5b27b209e21740c50d081d45631553cd2e193f330aa91\",\"scored\":\"116734ce85ffc4693055716baca1b357657235d7267e3f2fe36783d873d033c9\"},{\"measured\":\"1ae98343f59cea793e42f1a7bfad694cb567d76c3317b68682fa917af2923afa\",\"scored\":\"77ee1eb06261b24a412c383955773683f126be64fc4e4cf3e07c11987f37b2ed\"},{\"measured\":\"b218d62ad69f07155383a81b913cf4e0a4400e0bfaf2e76579a581ce65e5efe6\",\"scored\":\"7c82a80c6ae2eefce314c4650a13b9f413166fabc9dd4ac85d93319bdc218c86\"}]}"
+    }
+  ],
+  "translations": {
+    "zh": {
+      "Score five local browsers against corrected references. Kitesurf Beta 2026.11.15 replaces the hosted service.": "五款本地浏览器按修订后的参考答案统一计分。Kitesurf 改用本地版 Beta 2026.11.15。",
+      "The same 545 frozen HTML pages as v2.1.0, with three corrected references and 19 updated metadata records. The scorer counts only pages with a scorable reference for each dimension. Scores are not directly comparable across editions.": "沿用 v2.1.0 的 545 份 HTML，修订了 3 份参考正文和 19 条元数据。各项指标只统计有可评分参考答案的页面，新旧版分数不能直接比较。",
+      "Overall is the mean of five scores. Full text covers 545 pages, code 110, formulas 113 and both table metrics 81 each. Missing output on an eligible page scores zero.": "综合分取五项得分的平均值。全文计 545 页，代码 110 页，公式 113 页，表格内容和结构各 81 页。应评分的页面缺少输出时，该项计零分。",
+      "Kitesurf returned Markdown for 524 of 545 pages offline. Fourteen outputs were empty and seven pages timed out. The other four browsers kept their saved outputs. All five used the same references and scorer. No independent content review was conducted for this edition.": "Kitesurf 离线处理 545 页，其中 524 页返回 Markdown，14 页输出为空，7 页超时。另外四款浏览器沿用已保存的输出。五款浏览器使用同一套参考答案和评分器。本版未做独立内容复核。",
+      "Timing includes conversion and failures. Each page contributes its final attempt, excluding earlier retries. The browsers ran in different batches, so timing reflects each setup.": "耗时包含转换和失败调用。每页只计最后一次尝试，先前的重试耗时不计入。各浏览器分批运行，耗时受各自运行环境影响。",
+      "Pages with a scorable reference, shared by all five browsers.": "五款浏览器按同一批有可评分参考答案的页面计分。",
+      "Final attempts on all 545 pages, including failures. P50 and P95 use nearest ranks.": "统计全部 545 页的最后一次尝试，含失败调用。P50 和 P95 按最近秩法计算。",
+      "Frozen HTML to Markdown": "将冻结的 HTML 转为 Markdown",
+      "Local ARM64 container. Kitesurf loads frozen HTML over CDP and node-html-markdown 2.0.0 converts the resulting DOM.": "在本地 ARM64 容器中运行。Kitesurf 通过 CDP 加载冻结的 HTML，再由 node-html-markdown 2.0.0 将页面 DOM 转为 Markdown。"
+    }
+  }
+}
