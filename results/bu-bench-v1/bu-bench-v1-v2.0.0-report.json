@@ -75,6 +75,7 @@
   },
   "translations": {
     "zh": {
+      "Browser agent evaluated on the published task set.": "浏览器智能体在所列任务集上的评测结果。",
       "Covers all 100 BU Bench v1 tasks. Lexmount Browser Agent v1.5 reaches 92.39% on 92 evaluable tasks (85/100 across all executed tasks) at $0.0179 median cost per task.": "覆盖全部 100 道 BU Bench v1 任务。Lexmount Browser Agent v1.5 在 92 道可评价题上得分 92.39%（全部执行题 85/100，即 85.00%），中位单题成本 $0.0179。",
       "agent": "浏览器智能体"
     }
@@ -90,7 +91,7 @@
         {
           "id": "lexmount-browser-agent",
           "name": "Lexmount Browser Agent v1.5",
-          "description": "Lexmount Browser Agent v1.5 (DeepSeek V4.1 Flash high)",
+          "description": "Browser agent evaluated on the published task set.",
           "mode": "agent",
           "scores": {
             "successRate": 92.39,

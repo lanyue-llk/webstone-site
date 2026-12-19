@@ -49,7 +49,7 @@
       "notes": [
         "Each query uses the same URL, question, schema and frozen scoring contract across methods. Requests that fail or time out count as misses.",
         "Ten methods retain 779 verdicts, regrade three saved answers with literal matching and rerun 29 changed requests per method on 2026-12-17. Earlier observations keep their original timings. This is a live diagnostic comparison across collection dates.",
-        "Jev uses the complete 2026-12-15 run. Codex retains 762 earlier attempts and 49 replacements from 2026-12-10. Five answers failed the prior source check despite matching the expected content. No additional independent review was performed.",
+        "Lexmount uses the complete 2026-12-15 run. Codex retains 762 earlier attempts and 49 replacements from 2026-12-10. Five answers failed the prior source check despite matching the expected content. No additional independent review was performed.",
         "Times include failed final attempts and exclude waiting for admission. Codex times cover only the child turn. The outer timeout is 120 seconds. The four Rainbond methods share one worker. Hosted ScrapeGraph and Scrapfly use a minimum interval of 6.2 seconds.",
         "Prices are estimates in USD per 1,000 calls using the 2026-12-16 quotes and historical usage. Component-only estimates appear in the descriptions. Missing totals remain null."
       ],
@@ -248,9 +248,9 @@
           }
         },
         {
-          "id": "lexmount-jev-json",
-          "name": "Lexmount Jev JSON",
-          "description": "Full JSON schema, automatic engine selection, 60 s server timeout. Concurrency 4.",
+          "id": "lexmount-extract",
+          "name": "Lexmount Web Extract",
+          "description": "Hosted JSON extraction. Concurrency 4.",
           "mode": "Hosted API",
           "scores": {
             "queryAccuracy": 56.47,
@@ -456,11 +456,12 @@
   ],
   "translations": {
     "zh": {
+      "Lexmount uses the complete 2026-12-15 run. Codex retains 762 earlier attempts and 49 replacements from 2026-12-10. Five answers failed the prior source check despite matching the expected content. No additional independent review was performed.": "Lexmount 使用 2026 年 12 月 15 日的完整结果。Codex 沿用 762 条早期记录和 12 月 10 日的 49 条补测记录。此前有 5 条回答内容正确，但来源核验未通过。本次未新增独立复核。",
       "Hosted JSON extraction. Concurrency 4.": "托管 JSON 提取，并发 4。",
       "Single-page scrape plus JSON uses five credits. Fully used monthly plans yield $19, $4.95, $3.99 and $3.745 per thousand from Hobby through Scale. Extra proxy and document charges excluded.": "普通单页抓取 1 分，JSON 加 4 分。月付套餐用满时，Hobby（19 美元／5 千分）每千次 19 美元，Standard（99 美元／10 万分）4.95 美元，Growth（399 美元／50 万分）3.99 美元，Scale（749 美元／100 万分）3.745 美元。额外代理、文件处理另计。",
       "Fetch with Extract. Concurrency 4.": "使用 Fetch 的 Extract 功能，并发 4。",
       "Developer costs $20 monthly with 1,000 Fetch calls included. The overage rate covers Fetch with Extract and no proxies, excluding the monthly fee.": "Developer 月费 20 美元，含 1,000 次 Fetch。表中为超出额度后 Fetch + Extract 的单价，未开代理，不含月费。",
-      "Full JSON schema, automatic engine selection, 60 s server timeout. Concurrency 4.": "完整 JSON Schema，自动选择引擎，服务端超时 60 秒，并发 4。",
+      "Hosted JSON extraction. Concurrency 4.": "托管 JSON 提取，并发 4。",
       "No public extraction rate or billing receipt was available.": "未获得该提取接口的公开单价或账单。",
       "Native agent": "原生智能体",
       "One new child agent per query, low reasoning effort. Concurrency 1.": "每题使用独立子任务，推理强度为低，并发 1。",

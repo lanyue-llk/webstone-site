@@ -86,6 +86,7 @@
   },
   "translations": {
     "zh": {
+      "Browser agent evaluated on the published task set.": "浏览器智能体在所列任务集上的评测结果。",
       "Covers 200 Odysseys V1 tasks (1,225 rubrics). Lexmount Browser Agent v1.5 achieves 90.73% across 1,122 evaluable rubrics (1,018/1,225, or 83.10%, across all rubrics) at $0.0772 median cost per task. Peer rows reflect public odysseysbench.com rubric averages.": "覆盖 200 道 Odysseys V1 任务（1,225 项细则）。Lexmount Browser Agent v1.5 在 1,122 项可评价细则上达成 90.73%（全部 1,225 项细则达成 1,018 项，即 83.10%），中位单题成本 $0.0772；同行成绩来自 odysseysbench.com 公开细则均分榜单。",
       "agent": "浏览器智能体"
     }
@@ -123,7 +124,7 @@
         {
           "id": "lexmount-browser-agent",
           "name": "Lexmount Browser Agent v1.5",
-          "description": "Lexmount Browser Agent v1.5 (DeepSeek V4.1 Flash high)",
+          "description": "Browser agent evaluated on the published task set.",
           "mode": "agent",
           "scores": {
             "scoreRate": 90.73,

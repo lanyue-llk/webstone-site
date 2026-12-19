@@ -75,6 +75,7 @@
   },
   "translations": {
     "zh": {
+      "Browser agent evaluated on the published task set.": "浏览器智能体在所列任务集上的评测结果。",
       "Uses the 512-task WebVoyager subset across 13 websites. Lexmount Browser Agent v1.5 reaches 97.77% on 494 evaluable tasks (483/512, or 94.34%, across all executed tasks) at $0.0169 median cost per task.": "使用 13 个网站的 512 道 WebVoyager 任务。Lexmount Browser Agent v1.5 在 494 道可评价题上得分 97.77%（全部执行题 483/512，即 94.34%），中位单题成本 $0.0169。",
       "agent": "浏览器智能体"
     }
@@ -90,7 +91,7 @@
         {
           "id": "lexmount-browser-agent",
           "name": "Lexmount Browser Agent v1.5",
-          "description": "Lexmount Browser Agent v1.5 (DeepSeek V4.1 Flash high)",
+          "description": "Browser agent evaluated on the published task set.",
           "mode": "agent",
           "scores": {
             "successRate": 97.77,

@@ -75,6 +75,7 @@
   },
   "translations": {
     "zh": {
+      "Browser agent evaluated on the published task set.": "浏览器智能体在所列任务集上的评测结果。",
       "Uses 75 OSWorld browser and web-to-document tasks with the unmodified official evaluator. Lexmount Browser Agent v1.5 scores 89.85% across 69 evaluable tasks (61.99/75, or 82.66%, across all 75 tasks) at $0.0182 median cost per task.": "使用 75 道 OSWorld 浏览器及网页与文档联动任务并沿用官方原评分器。Lexmount Browser Agent v1.5 在 69 道可评价题上得分 89.85%（全部 75 题得分 61.99/75，即 82.66%），中位单题成本 $0.0182。",
       "agent": "浏览器智能体"
     }
@@ -90,7 +91,7 @@
         {
           "id": "lexmount-browser-agent",
           "name": "Lexmount Browser Agent v1.5",
-          "description": "Lexmount Browser Agent v1.5 (DeepSeek V4.1 Flash high)",
+          "description": "Browser agent evaluated on the published task set.",
           "mode": "agent",
           "scores": {
             "scoreRate": 89.85,

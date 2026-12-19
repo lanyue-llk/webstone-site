@@ -75,6 +75,7 @@
   },
   "translations": {
     "zh": {
+      "Browser agent evaluated on the published task set.": "浏览器智能体在所列任务集上的评测结果。",
       "Covers 300 Online-Mind2Web tasks. Lexmount Browser Agent v1.5 reaches 99.65% on 283 evaluable tasks (282/300, or 94.00%, across all executed tasks) at $0.0259 median cost per task.": "覆盖 300 道 Online-Mind2Web 任务。Lexmount Browser Agent v1.5 在 283 道可评价题上得分 99.65%（全部执行题 282/300，即 94.00%），中位单题成本 $0.0259。",
       "agent": "浏览器智能体"
     }
@@ -90,7 +91,7 @@
         {
           "id": "lexmount-browser-agent",
           "name": "Lexmount Browser Agent v1.5",
-          "description": "Lexmount Browser Agent v1.5 (DeepSeek V4.1 Flash high)",
+          "description": "Browser agent evaluated on the published task set.",
           "mode": "agent",
           "scores": {
             "successRate": 99.65,

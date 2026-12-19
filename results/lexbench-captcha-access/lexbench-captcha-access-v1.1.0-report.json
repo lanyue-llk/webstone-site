@@ -48,7 +48,7 @@
         {
           "id": "lexmount-light",
           "name": "Lexmount Light",
-          "description": "Native solver enabled; default egress; tke-xinshan browser region; Hong Kong runner; fresh sessions; protocol v5; managed browser build not exposed. Moli light mode with layout/resource enabled.",
+          "description": "Lexmount Light with a fresh session for each attempt.",
           "mode": "native solver",
           "scores": {
             "perimeterx": 0.0,
@@ -80,7 +80,7 @@
         {
           "id": "lexmount-normal",
           "name": "Lexmount Normal",
-          "description": "Native solver enabled; default egress; tke-xinshan browser region; Hong Kong runner; fresh sessions; protocol v5; managed browser build not exposed. Chromium normal mode.",
+          "description": "Lexmount Normal with a fresh session for each attempt.",
           "mode": "native solver",
           "scores": {
             "perimeterx": 100.0,
@@ -181,8 +181,8 @@
   "version": "v1.1.0",
   "translations": {
     "zh": {
-      "Native solver enabled; default egress; tke-xinshan browser region; Hong Kong runner; fresh sessions; protocol v5; managed browser build not exposed. Moli light mode with layout/resource enabled.": "原生 solver 开启；默认出口；tke-xinshan 浏览器区域；香港执行器；新会话；v5 协议；服务未返回浏览器构建号。Moli light 模式，layout/resource 开启。",
-      "Native solver enabled; default egress; tke-xinshan browser region; Hong Kong runner; fresh sessions; protocol v5; managed browser build not exposed. Chromium normal mode.": "原生 solver 开启；默认出口；tke-xinshan 浏览器区域；香港执行器；新会话；v5 协议；服务未返回浏览器构建号。Chromium normal 模式。",
+      "Lexmount Light with a fresh session for each attempt.": "Lexmount Light 每次尝试均使用新会话。",
+      "Lexmount Normal with a fresh session for each attempt.": "Lexmount Normal 每次尝试均使用新会话。",
       "BrowserArena v5 browser-handling fixtures, grouped by outcome semantics. Fresh sessions; no harness answers or retries. Active fixtures: perimeterx. Excluded fixtures: {'hcaptcha': 'The demo still renders {{ hcaptcha_sitekey }} instead of a registered sitekey (Hong Kong HTTP observation 2026-12-09T22:18:54Z); no valid challenge can load.'}. The declared population is complete for all declared methods. Demo acceptance does not measure challenge avoidance or conditional visual solving accuracy.": "本表比较四种浏览器配置。每个有效页面执行五次新会话，无重试；hCaptcha 演示页的 site-key 模板仍失效，统一排除。按服务端验收、风险分、受保护页面访问和固定文字题分别统计。Browserbase 免费版没有解题器和代理。",
       "Complete browser and solver charges were not returned in the acquisition receipts. All 30 attempts per method have unavailable actual cost.": "采集接口未返回完整的逐次账单，实际费用未提供；没有以估算替代实测费用。",
       "Standalone cloud browser API v4; native solver at provider default; US residential proxy requested; Hong Kong runner; fresh sessions; no SDK retries; managed browser build not exposed.": "独立云浏览器 API v4；使用服务默认解题器；请求美国住宅代理；香港执行节点；每次新建会话；SDK 不重试；服务未公开浏览器构建号。",

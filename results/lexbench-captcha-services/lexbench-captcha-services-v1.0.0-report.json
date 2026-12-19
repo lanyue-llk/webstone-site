@@ -57,7 +57,7 @@
         {
           "id": "lexmount-light",
           "name": "Lexmount Light",
-          "description": "Native solver enabled; default egress; tke-xinshan browser region; Hong Kong runner; fresh sessions; protocol v5; managed browser build not exposed. Moli light mode with layout/resource enabled.",
+          "description": "Lexmount Light with a fresh session for each attempt.",
           "mode": "native solver",
           "scores": {
             "turnstile": 60.0,
@@ -110,7 +110,7 @@
         {
           "id": "lexmount-normal",
           "name": "Lexmount Normal",
-          "description": "Native solver enabled; default egress; tke-xinshan browser region; Hong Kong runner; fresh sessions; protocol v5; managed browser build not exposed. Chromium normal mode.",
+          "description": "Lexmount Normal with a fresh session for each attempt.",
           "mode": "native solver",
           "scores": {
             "turnstile": 80.0,
@@ -168,8 +168,8 @@
   "translations": {
     "zh": {
       "BrowserArena v5 native solver fixtures, grouped by outcome semantics. Fresh sessions; no harness answers or retries. Active fixtures: geetest, recaptcha, turnstile. Excluded fixtures: {'hcaptcha': 'The demo page renders {{ hcaptcha_sitekey }} instead of a registered sitekey (independent HTTP observation, 2026-12-09); no valid challenge can load.'}. The declared population is complete for both methods. Demo acceptance does not measure challenge avoidance or conditional visual solving accuracy.": "BrowserArena v5 首批原生 solver 测试，本表覆盖 recaptcha, geetest, turnstile，每个页面每种浏览器执行 5 次新会话，共 15 次。hCaptcha 演示页因 sitekey 模板失效排除。服务端验收、风险分、页面访问和固定文字题分开统计；不衡量挑战不出现率或条件解题率。",
-      "Native solver enabled; default egress; tke-xinshan browser region; Hong Kong runner; fresh sessions; protocol v5; managed browser build not exposed. Moli light mode with layout/resource enabled.": "原生 solver 开启；默认出口；tke-xinshan 浏览器区域；香港执行器；新会话；v5 协议；服务未返回浏览器构建号。Moli light 模式，layout/resource 开启。",
-      "Native solver enabled; default egress; tke-xinshan browser region; Hong Kong runner; fresh sessions; protocol v5; managed browser build not exposed. Chromium normal mode.": "原生 solver 开启；默认出口；tke-xinshan 浏览器区域；香港执行器；新会话；v5 协议；服务未返回浏览器构建号。Chromium normal 模式。"
+      "Lexmount Light with a fresh session for each attempt.": "Lexmount Light 每次尝试均使用新会话。",
+      "Lexmount Normal with a fresh session for each attempt.": "Lexmount Normal 每次尝试均使用新会话。"
     }
   }
 }

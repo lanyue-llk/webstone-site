@@ -91,7 +91,7 @@
     "deepseek-fetch-api": "https://api-docs.deepseek.com/guides/search/",
     "exa-contents": "https://exa.ai/",
     "kimi-fetch": "https://platform.kimi.ai/docs/api/tools-fetch",
-    "lexmount-jev-json": "https://lexmount.com/",
+    "lexmount-extract": "https://lexmount.com/",
     "codex-subagent-json": "https://openai.com/codex/",
     "scrapfly-json": "https://scrapfly.io/",
     "moli-fetch": "https://github.com/lexmount/moli",
@@ -3471,7 +3471,7 @@
     "deepseek": "DeepSeek",
     "exa": "Exa",
     "kimi": "Kimi",
-    "lexmount-jev": "Lexmount Jev",
+    "lexmount-extract": "Lexmount Web Extract",
     "codex": "Codex",
     "lexmount-fetch": "Lexmount API"
   },
@@ -4189,11 +4189,11 @@
       ]
     },
     {
-      "id": "lexmount-jev-json",
-      "productId": "lexmount-jev",
-      "name": "Lexmount Jev JSON",
+      "id": "lexmount-extract",
+      "productId": "lexmount-extract",
+      "name": "Lexmount Web Extract",
       "providerIds": [
-        "lexmount-jev-json"
+        "lexmount-extract"
       ]
     },
     {
