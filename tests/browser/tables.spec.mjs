@@ -367,6 +367,20 @@ for(const info of catalog.benchmarks.filter(info=>!reports.some(report=>report.b
   });
 }
 
+test('retrieval and extraction link to their current reports and keep separate datasets',async({page},testInfo)=>{
+  const language=testInfo.project.metadata.language;
+  for(const [id,slug] of [['lexbench-webfetch-api','8Scbpa0GS9Wm'],['lexbench-web-extract','fkqXF3TIH4dt'],['lexbench-swde',language==='zh'?'-eNSiFI3n7XX':'4zbCPswr0h1N']]){
+    await open(page,'/?benchmark='+id,language);
+    const links=page.locator('#reports article h3 a');
+    await expect(links).toHaveCount(1);
+    const target=new URL(await links.first().getAttribute('href'));
+    expect(target.pathname).toBe('/artifact-site/s/'+slug);
+    if(id==='lexbench-webfetch-api')expect(target.searchParams.has('version')).toBe(false);
+    const benchmark=catalog.benchmarks.find(item=>item.id===id);
+    if(id!=='lexbench-swde')expect(new URL(benchmark.reportUrl).pathname).toBe(target.pathname);
+  }
+});
+
 test('the replay report shows both perfect scores and opens the selected language',async({page},testInfo)=>{
   const language=testInfo.project.metadata.language;
   await open(page,'/?benchmark=webarena-verified',language);

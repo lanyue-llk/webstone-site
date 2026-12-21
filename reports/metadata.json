@@ -85,8 +85,8 @@
     },
     "lexbench-swde-v1": {
       "publishedAt": "2026-11-10T09:12:50.006Z",
-      "title": "Web Extract: accuracy, speed and cost across 12 methods",
-      "summary": "Compare extraction methods on SWDE pages and Zyte product pages.",
+      "title": "Web Extract on SWDE and Zyte product pages",
+      "summary": "Compare accuracy, speed and cost across 12 extraction methods.",
       "benchmarkIds": [
         "lexbench-swde",
         "lexbench-zyte-product-extraction"
@@ -178,18 +178,6 @@
         "en": "https://yours.lexmount.cn/artifact-site/s/DGZ80Qaxb-1Z"
       }
     },
-    "lexbench-webfetch-api-v1.0.0": {
-      "publishedAt": "2026-12-15T16:38:43.168Z",
-      "title": "Web Fetch services: task success and latency across 530 cases",
-      "summary": "Thirteen retrieval methods across eight task categories, with per-task checks and final-call timing.",
-      "benchmarkIds": [
-        "lexbench-webfetch-api"
-      ],
-      "originalLanguage": "zh",
-      "urls": {
-        "zh": "https://yours.lexmount.cn/artifact-site/s/nVEOrN2XAk30"
-      }
-    },
     "lexbench-web-extract-v1.0.0": {
       "publishedAt": "2026-12-04T14:23:03.525Z",
       "title": "Web Extract on live pages: 811 queries across 12 methods",
@@ -210,10 +198,9 @@
       "benchmarkIds": [
         "lexbench-webfetch-api"
       ],
-      "versionReport": true,
       "originalLanguage": "zh",
       "urls": {
-        "zh": "https://yours.lexmount.cn/artifact-site/s/8Scbpa0GS9Wm?version=ver_e6b12a83c7aa49f59d67e80fb6a2a136"
+        "zh": "https://yours.lexmount.cn/artifact-site/s/8Scbpa0GS9Wm"
       }
     }
   },

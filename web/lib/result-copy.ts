@@ -10,6 +10,7 @@ export const taskSetVersions: Readonly<Partial<Record<string, string>>> = {
   "lexbench-webfetch-v2.1.0": "v1.0.0",
   "lexbench-webfetch-v5.0.0": "v5.0.0",
   "lexbench-webfetch-api-v1.0.0": "v3.0.0",
+  "lexbench-webfetch-api-v1.2.0": "v3.0.0",
   "lexbench-webfetch-api-v1.1.0": "v3.0.0",
 };
 
@@ -38,6 +39,7 @@ const editionScopes: Record<string, Copy> = {
 };
 
 const scopes: Record<string, Copy> = {
+  "lexbench-webfetch-api-v1.2.0": ["530 tasks across eight categories. Empty responses count as failed requests. Each method retains its recorded scoring rules and final-call latency.", "共 8 类 530 个任务。空返回计为请求失败。各方法沿用原评分规则，耗时取最后一次调用。"],
   "lexbench-webfetch-api-v1.1.0": ["530 tasks across eight categories. Empty responses count as failed requests. Each method retains its recorded scoring rules and final-call latency.", "共 8 类 530 个任务。空返回计为请求失败。各方法沿用原评分规则，耗时取最后一次调用。"],
   "lexbench-webfetch-api-v1.0.0": ["530 tasks across eight categories. Recorded scoring revisions differ by method; latency uses the final call and excludes earlier retries.", "8 类任务共 530 题，各方法保留原评分版本；耗时取最终一次调用，不含此前重试。"],
   "lexbench-webfetch-v1": webFetch,

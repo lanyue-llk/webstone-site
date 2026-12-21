@@ -339,7 +339,7 @@ test("version-specific sample notes must be nonempty English", () => {
 });
 
 
-test("benchmarks in each published Track share its summary blog", () => {
+test("benchmarks with a shared summary link to their track report", () => {
   const reportMetadata = JSON.parse(readFileSync(new URL("../reports/metadata.json", import.meta.url), "utf8"));
   const browserUseIds = new Set(catalog.benchmarks.filter(item => item.trackId === "browser-use").map(item => item.id));
   const browserUseReport = Object.values(reportMetadata.reports).find(report =>
@@ -350,13 +350,24 @@ test("benchmarks in each published Track share its summary blog", () => {
   const reports = {
     webfetch: "https://yours.lexmount.cn/artifact-site/s/sBygxmqjB5wc",
     websearch: "https://yours.lexmount.cn/artifact-site/s/-FtUMQm-NmQa",
-    webextract: "https://yours.lexmount.cn/artifact-site/s/-eNSiFI3n7XX",
     "browser-use": browserUseUrl,
   };
   for (const [trackId, url] of Object.entries(reports)) {
     const benchmarks = catalog.benchmarks.filter(item => item.trackId === trackId);
     assert.ok(benchmarks.length >= 2);
     for (const benchmark of benchmarks) assert.equal(benchmark.reportUrl, url, benchmark.id);
+  }
+});
+
+test("extraction reports distinguish live queries from the two page datasets", () => {
+  const expected = {
+    "lexbench-web-extract": "fkqXF3TIH4dt",
+    "lexbench-swde": "-eNSiFI3n7XX",
+    "lexbench-zyte-product-extraction": "-eNSiFI3n7XX",
+  };
+  for (const [id, slug] of Object.entries(expected)) {
+    assert.equal(catalog.benchmarks.find(item => item.id === id)?.reportUrl,
+      "https://yours.lexmount.cn/artifact-site/s/" + slug, id);
   }
 });
 
