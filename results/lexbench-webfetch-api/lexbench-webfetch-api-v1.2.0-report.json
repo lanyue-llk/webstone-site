@@ -12,8 +12,8 @@
     "kind": "report-page",
     "url": "https://yours.lexmount.cn/artifact-site/s/8Scbpa0GS9Wm",
     "title": "Web Fetch 评测报告",
-    "importedAt": "2026-12-21T09:51:24.996Z",
-    "sha256": "fbafa6f4273d8b0e1920203141e1f6c3216ece709322c8fc3b0ce05f1583c360",
+    "importedAt": "2026-12-21T16:12:53.685Z",
+    "sha256": "82b5df72b9c0943922dcbad2c3e74e9cfa4f9b2bd9211a2993d8dc7f51cf83d9",
     "method": "The SHA-256 identifies the logical index.html of this report. Counts and timings use final calls. Empty responses count as failed requests.",
     "scope": "16 methods on the same 530 historical tasks. The main ranking excludes the separate proxy and waiting-mode comparisons."
   },
@@ -181,40 +181,40 @@
           "mode": "Hosted API",
           "description": "On December 21, 2026, domstable waited for the DOM to stabilize and returned Markdown. Both methods used a 30-second timeout, left the proxy setting unspecified and retried failed tasks once.",
           "scores": {
-            "passRate": 52.5,
-            "requestRate": 79.4,
-            "passedMean": 6023,
-            "passedP50": 5447,
-            "passedP95": 13612,
-            "finalMean": 6856,
-            "finalP50": 5576,
-            "finalP95": 15343
+            "passRate": 55.3,
+            "requestRate": 81.3,
+            "passedMean": 7255,
+            "passedP50": 6485,
+            "passedP95": 14456,
+            "finalMean": 8485,
+            "finalP50": 6667,
+            "finalP95": 21183
           },
-          "passed": 278,
+          "passed": 293,
           "categoryPassed": {
-            "static": 78,
-            "dynamic": 55,
-            "popular": 36,
-            "antibot": 53,
-            "articles": 48,
+            "static": 80,
+            "dynamic": 60,
+            "popular": 35,
+            "antibot": 57,
+            "articles": 53,
             "document": 0,
             "embeddedMedia": 8,
             "directMedia": 0
           },
           "counts": {
             "passRate": {
-              "count": 278,
+              "count": 293,
               "total": 530
             },
             "requestRate": {
-              "count": 421,
+              "count": 431,
               "total": 530
             }
           },
           "samples": {
-            "passedMean": 278,
-            "passedP50": 278,
-            "passedP95": 278,
+            "passedMean": 293,
+            "passedP50": 293,
+            "passedP95": 293,
             "finalMean": 530,
             "finalP50": 530,
             "finalP95": 530
@@ -777,7 +777,7 @@
     {
       "id": "recorded-scorers",
       "section": "Scoring implementation SHA-256 in the task details",
-      "text": "Scoring implementation hashes across the 8,480 records, with task counts in parentheses. 0fe8931734e1ba7282e1e9c8303eea958d20fdcee83d84e87cdc7e08cd08169e (1590), 236f17d145ef44951650f82fac255ce4ed2464c362f70ffd91da558dd5f59301 (530), 45e323a40539a83625f2bd6de02d1943e78e519a2e7ceb8c2666f2692deb885c (530), d01ee571ff22394e7c2b0212522e763770b2195b187ad4583f33b07e1ce9ca8e (5300), d5e5cd98756abe17d2fa913a3bb6d09b642b392e93cbd1eca84f50f6ed2ee86d (530)."
+      "text": "Scoring implementation hashes across the 8,480 records, with task counts in parentheses. 0fe8931734e1ba7282e1e9c8303eea958d20fdcee83d84e87cdc7e08cd08169e (1590), 45e323a40539a83625f2bd6de02d1943e78e519a2e7ceb8c2666f2692deb885c (530), 813105b0a0dccba91b7fff87407dcf085a8ad73035075dcaf0e70e2467379fba (530), d01ee571ff22394e7c2b0212522e763770b2195b187ad4583f33b07e1ce9ca8e (5300), d5e5cd98756abe17d2fa913a3bb6d09b642b392e93cbd1eca84f50f6ed2ee86d (530)."
     }
   ],
   "translations": {
