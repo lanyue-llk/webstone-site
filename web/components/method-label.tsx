@@ -15,7 +15,9 @@ function splitMethod(name: string) {
 export function methodCaption(provider: Provider, product: string, track: string, t: (text:string)=>string) {
   const {name} = provider;
   const {detail} = splitMethod(name);
-  const suffix = name.startsWith(product+' ') ? name.slice(product.length+1) : '';
+  // Some catalog labels include a deployment qualifier absent from the measured name.
+  const prefix = name.startsWith(product+' ') ? product : product.replace(/ \([^)]+\)$/, '');
+  const suffix = name.startsWith(prefix+' ') ? name.slice(prefix.length+1) : '';
   if (track === 'webfetch-api') return t(detail);
   if (track === 'captcha') return '';
   if (track === 'webextract') return t((detail || suffix).replace(/^Open source \/ /,''));

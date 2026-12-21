@@ -1,0 +1,223 @@
+{
+  "id": "lexbench-headless-372-v4.0.0",
+  "version": "v4.0.0",
+  "release": {
+    "date": "2026-12-21",
+    "kind": "protocol",
+    "previous": "v3.1.0",
+    "summary": "Add four driver groups and per-attempt timings from the original v3.1.0 runs. Task scores are unchanged."
+  },
+  "datasetDifference": "The same 372 tasks as v3.0.0. Moli 0.1.1 failed each at least once in the original 1,928-task evaluation.",
+  "source": {
+    "kind": "report-page",
+    "url": "https://yours.lexmount.cn/artifact-site/s/uj4kIMQVjeNg",
+    "title": "LexBench Headless Browser",
+    "importedAt": "2026-12-18T18:53:59Z",
+    "method": "Count pass verdicts for each browser and task in model.json. Only three passes count as success. Use results, excluding original and intermediate attempts. Group tasks by driver. Compute the arithmetic mean and nearest-rank P50 and P95 from duration_ms for all 1,116 final attempts per browser, rounded to milliseconds.",
+    "scope": "372 tasks per browser, three attempts each, 5,580 attempts in total. SHA-256 covers model.json.",
+    "sha256": "a28b0c6d4d8a4b0377364e71e5930451134418b3cab3eb81d76f903c7a4a18b0"
+  },
+  "benchmarks": [
+    {
+      "id": "lexbench-headless-372",
+      "definitionId": "functional-by-driver",
+      "taskCount": 372,
+      "notes": [
+        "Each browser ran with 2 CPU cores and 4 GiB of memory. A task counts only if all three attempts pass. We set the viewport to 780 × 600 for the width check, enabled command-line access where required and fixed driver setup and element lookup. We replaced all three attempts for each affected browser and task, keeping the same seeds, time limits and checks.",
+        "Each browser has 1,116 attempts across 372 tasks. Times include failures, unsupported actions, driver waits and timeouts. P50 and P95 use nearest ranks. Different CPUs and early failures affect elapsed time."
+      ],
+      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/uj4kIMQVjeNg",
+      "providers": [
+        {
+          "id": "moli",
+          "name": "Moli 1.1.33 preview",
+          "description": "Moli 1.1.33 preview",
+          "mode": "Real-time layout · debugger",
+          "scores": {
+            "successRate": 100,
+            "passedSome": 0,
+            "passedNone": 0,
+            "meanTime": 566,
+            "p50Time": 408,
+            "p95Time": 2130
+          },
+          "passed": 372,
+          "counts": {
+            "successRate": {
+              "count": 372,
+              "total": 372
+            }
+          },
+          "samples": {
+            "tasks": 372,
+            "runs": 1116
+          },
+          "categoryPassed": {
+            "probes": 37,
+            "tools": 46,
+            "clients": 166,
+            "frameworks": 123
+          }
+        },
+        {
+          "id": "chromium",
+          "name": "Chromium 153.0.8010.47",
+          "description": "Chromium 153.0.8010.47",
+          "mode": "Chrome for Testing · headless",
+          "scores": {
+            "successRate": 100,
+            "passedSome": 0,
+            "passedNone": 0,
+            "meanTime": 2111,
+            "p50Time": 1600,
+            "p95Time": 6392
+          },
+          "passed": 372,
+          "counts": {
+            "successRate": {
+              "count": 372,
+              "total": 372
+            }
+          },
+          "samples": {
+            "tasks": 372,
+            "runs": 1116
+          },
+          "categoryPassed": {
+            "probes": 37,
+            "tools": 46,
+            "clients": 166,
+            "frameworks": 123
+          }
+        },
+        {
+          "id": "lightpanda",
+          "name": "Lightpanda 1.0.5",
+          "description": "Lightpanda 1.0.5",
+          "mode": "Local · CDP",
+          "scores": {
+            "successRate": 88.4,
+            "passedSome": 0,
+            "passedNone": 43,
+            "meanTime": 1517,
+            "p50Time": 356,
+            "p95Time": 8082
+          },
+          "passed": 329,
+          "counts": {
+            "successRate": {
+              "count": 329,
+              "total": 372
+            }
+          },
+          "samples": {
+            "tasks": 372,
+            "runs": 1116
+          },
+          "categoryPassed": {
+            "probes": 26,
+            "tools": 46,
+            "clients": 144,
+            "frameworks": 113
+          }
+        },
+        {
+          "id": "kitesurf-self-hosted",
+          "name": "Kitesurf 2026.11.12",
+          "description": "Kitesurf 2026.11.12",
+          "mode": "Self-hosted · V8",
+          "scores": {
+            "successRate": 67.2,
+            "passedSome": 0,
+            "passedNone": 122,
+            "meanTime": 5057,
+            "p50Time": 684,
+            "p95Time": 27099
+          },
+          "passed": 250,
+          "counts": {
+            "successRate": {
+              "count": 250,
+              "total": 372
+            }
+          },
+          "samples": {
+            "tasks": 372,
+            "runs": 1116
+          },
+          "categoryPassed": {
+            "probes": 31,
+            "tools": 44,
+            "clients": 75,
+            "frameworks": 100
+          }
+        },
+        {
+          "id": "obscura",
+          "name": "Obscura 0.2.7",
+          "description": "Obscura 0.2.7",
+          "mode": "Local · private network enabled",
+          "scores": {
+            "successRate": 64.5,
+            "passedSome": 0,
+            "passedNone": 132,
+            "meanTime": 4577,
+            "p50Time": 420,
+            "p95Time": 27088
+          },
+          "passed": 240,
+          "counts": {
+            "successRate": {
+              "count": 240,
+              "total": 372
+            }
+          },
+          "samples": {
+            "tasks": 372,
+            "runs": 1116
+          },
+          "categoryPassed": {
+            "probes": 25,
+            "tools": 23,
+            "clients": 93,
+            "frameworks": 99
+          }
+        }
+      ],
+      "categoryTotals": {
+        "probes": 37,
+        "tools": 46,
+        "clients": 166,
+        "frameworks": 123
+      },
+      "metricSamples": {
+        "meanTime": {
+          "sampleCount": 1116,
+          "note": "Each browser has 1,116 attempts across 372 tasks. Times include failures, unsupported actions, driver waits and timeouts. P50 and P95 use nearest ranks. Different CPUs and early failures affect elapsed time."
+        },
+        "p50Time": {
+          "sampleCount": 1116,
+          "note": "Each browser has 1,116 attempts across 372 tasks. Times include failures, unsupported actions, driver waits and timeouts. P50 and P95 use nearest ranks. Different CPUs and early failures affect elapsed time."
+        },
+        "p95Time": {
+          "sampleCount": 1116,
+          "note": "Each browser has 1,116 attempts across 372 tasks. Times include failures, unsupported actions, driver waits and timeouts. P50 and P95 use nearest ranks. Different CPUs and early failures affect elapsed time."
+        }
+      }
+    }
+  ],
+  "translations": {
+    "zh": {
+      "Moli 1.1.33 preview": "Moli 1.1.33 预览版",
+      "Real-time layout · debugger": "实时布局 · 调试接口",
+      "Chrome for Testing · headless": "Chrome for Testing · 无头模式",
+      "Local · CDP": "本地 · CDP",
+      "Self-hosted · V8": "自托管 · V8",
+      "Local · private network enabled": "本地 · 允许访问内网测试页",
+      "The same 372 tasks as v3.0.0. Moli 0.1.1 failed each at least once in the original 1,928-task evaluation.": "沿用 v3.0.0 的 372 题，均来自 Moli 0.1.1 在原始 1,928 题中至少失败过一次的任务。",
+      "Each browser ran with 2 CPU cores and 4 GiB of memory. A task counts only if all three attempts pass. We set the viewport to 780 × 600 for the width check, enabled command-line access where required and fixed driver setup and element lookup. We replaced all three attempts for each affected browser and task, keeping the same seeds, time limits and checks.": "每款浏览器限用 2 核 CPU、4 GiB 内存，每题三次都成功才算通过。视口题统一设置为 780 × 600，读取启动参数时按需启用自动化选项，并修正驱动初始化和元素查找问题。受影响的题目均整组替换三次记录，随机种子、时限和判分规则不变。",
+      "Add four driver groups and per-attempt timings from the original v3.1.0 runs. Task scores are unchanged.": "按驱动类型分为四组，补充 v3.1.0 原始记录中的单次耗时。任务得分不变。",
+      "Each browser has 1,116 attempts across 372 tasks. Times include failures, unsupported actions, driver waits and timeouts. P50 and P95 use nearest ranks. Different CPUs and early failures affect elapsed time.": "每款浏览器在 372 道题上各运行 1,116 次。耗时包括失败、不支持的操作、驱动等待和超时。P50 和 P95 按最近秩法计算。CPU 型号和提前失败都会影响耗时。"
+    }
+  }
+}

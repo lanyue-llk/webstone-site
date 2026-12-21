@@ -1615,6 +1615,91 @@
             "passedSome",
             "passedNone"
           ]
+        },
+        {
+          "id": "functional-by-driver",
+          "primaryMetric": "successRate",
+          "metrics": [
+            {
+              "id": "successRate",
+              "label": "Task success",
+              "unit": "percent",
+              "direction": "desc",
+              "description": "Share of tasks that passed on all three attempts."
+            },
+            {
+              "id": "passedSome",
+              "label": "Passed 1–2/3",
+              "unit": "count",
+              "direction": "asc",
+              "decimals": 0,
+              "highlightBest": false,
+              "description": "Tasks that passed once or twice. They do not count toward task success."
+            },
+            {
+              "id": "passedNone",
+              "label": "Passed 0/3",
+              "unit": "count",
+              "direction": "asc",
+              "decimals": 0,
+              "description": "Tasks that did not pass on any attempt."
+            },
+            {
+              "id": "meanTime",
+              "label": "Mean time",
+              "unit": "ms",
+              "direction": "asc",
+              "decimals": 0,
+              "description": "Elapsed time per attempt, including driver waits and timeouts. CPU models varied across hosts.",
+              "comparisonMode": "reported"
+            },
+            {
+              "id": "p50Time",
+              "label": "P50 time",
+              "unit": "ms",
+              "direction": "asc",
+              "decimals": 0,
+              "description": "Elapsed time per attempt, including driver waits and timeouts. CPU models varied across hosts.",
+              "comparisonMode": "reported"
+            },
+            {
+              "id": "p95Time",
+              "label": "P95 time",
+              "unit": "ms",
+              "direction": "asc",
+              "decimals": 0,
+              "description": "Elapsed time per attempt, including driver waits and timeouts. CPU models varied across hosts.",
+              "comparisonMode": "reported"
+            }
+          ],
+          "keyMetricIds": [
+            "successRate",
+            "passedSome",
+            "passedNone",
+            "meanTime"
+          ],
+          "categories": [
+            {
+              "id": "frameworks",
+              "name": "Frameworks",
+              "criterion": "Playwright, Puppeteer, Stagehand and Selenium."
+            },
+            {
+              "id": "clients",
+              "name": "CDP clients",
+              "criterion": "Thin CDP clients including chromedp, Ferrum and Rod."
+            },
+            {
+              "id": "tools",
+              "name": "Browser tools",
+              "criterion": "Agent Browser and Chrome DevTools MCP tasks."
+            },
+            {
+              "id": "probes",
+              "name": "Protocol probes",
+              "criterion": "Raw CDP and Node.js probe tasks."
+            }
+          ]
         }
       ],
       "example": {
@@ -3228,7 +3313,16 @@
       "Required media embedded in a webpage meets the recorded task-specific checks.": "网页内要求的嵌入媒体满足记录的任务检查。",
       "Direct media content meets the recorded task-specific checks.": "直接媒体内容满足记录的任务检查。",
       "Main content from popular websites meets the recorded task-specific checks.": "热门网站正文满足记录的任务检查。",
-      "Article main content meets the recorded task-specific reference checks.": "文章正文满足记录的任务参考检查。"
+      "Article main content meets the recorded task-specific reference checks.": "文章正文满足记录的任务参考检查。",
+      "Frameworks": "浏览器框架",
+      "Playwright, Puppeteer, Stagehand and Selenium.": "Playwright、Puppeteer、Stagehand 和 Selenium。",
+      "CDP clients": "CDP 客户端",
+      "Thin CDP clients including chromedp, Ferrum and Rod.": "包括 chromedp、Ferrum 和 Rod 等轻量 CDP 客户端。",
+      "Browser tools": "浏览器工具",
+      "Agent Browser and Chrome DevTools MCP tasks.": "Agent Browser 和 Chrome DevTools MCP 任务。",
+      "Protocol probes": "协议探测",
+      "Raw CDP and Node.js probe tasks.": "直接调用 CDP 和使用 Node.js 探测的任务。",
+      "Elapsed time per attempt, including driver waits and timeouts. CPU models varied across hosts.": "每次尝试的耗时包括驱动等待和超时。各主机的 CPU 型号不同。"
     },
     "en": {
       "全程关闭": "Layout off throughout",
