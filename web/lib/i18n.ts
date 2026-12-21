@@ -130,6 +130,8 @@ const chinese: Record<string, string> = {
   "Find a method": "搜索方案",
   "Select all": "全选",
   "Clear": "清空",
+  "Select matches": "全选搜索结果",
+  "Clear matches": "取消选中搜索结果",
   "Method ID": "方法 ID",
   "Test instance ID": "测试实例 ID",
   "Product ID": "产品 ID",

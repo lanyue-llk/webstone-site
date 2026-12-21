@@ -543,7 +543,7 @@ test('all overviews retain every published chart and keep wide-screen selectors 
     await page.locator('.chart-switch button').last().click();
     const headings=await page.locator('.quality-comparison h3').allTextContents();
     if(chartColumns.length===1) expect(headings[0]).toBe(await page.locator('thead .overview-benchmark-link').first().innerText().then(text=>text.trim()));
-    else expect(headings.slice(0,chartColumns.length)).toEqual(chartColumns.map(column=>column.info.name.replace(/^LexBench /,'')));
+    else expect([...new Set(headings.map(label=>label.split(' · ')[0]))]).toEqual(chartColumns.map(column=>column.info.name.replace(/^LexBench /,'')));
     const charts=await page.locator('.radar-figure').boundingBox(),selector=await page.locator('.radar-layout > .method-selector').boundingBox();
     const panel=await page.locator('#charts').boundingBox();
     expect(Math.abs(selector.x+selector.width-panel.x-panel.width)).toBeLessThan(2);
@@ -705,10 +705,25 @@ test('Every local overview compares the same product and benchmark matrix in bot
     await expect(buttons.first()).toHaveAttribute('aria-pressed','true');
     const labels=await charts.locator('.radar-axis + title').allTextContents();
     expect(labels.length).toBeGreaterThanOrEqual(3);
-    expect(labels.slice(0,names.length)).toEqual(names);
+    const groups=labels.map(label=>label.split(' · ')[0]);
+    if(names.length===1)expect(labels[0]).toBe(names[0]);
+    else expect(groups.filter((name,i)=>name!==groups[i-1])).toEqual(names);
+    const primaryLabels=names.map(name=>labels.find(label=>label===name||label.startsWith(name+' · ')));
     if(track.id==='trajectory-replay'){
       expect(labels).toContain('Headless Browser · '+(testInfo.project.metadata.language==='zh'?'平均耗时':'Mean time'));
       await expect(charts.locator('figcaption')).toContainText('CPU');
+      const zh=testInfo.project.metadata.language==='zh';
+      const success=zh?'任务成功率':'Task success';
+      expect(labels).toEqual(['Headless Browser · '+success,'Headless Browser · '+(zh?'浏览器框架':'Frameworks'),
+        'Headless Browser · '+(zh?'平均耗时':'Mean time'),'WebArena Replay · '+success,
+        'WebArena Replay · '+(zh?'任务平均耗时':'Task mean'),'WebArena Replay · '+(zh?'单步平均耗时':'Action mean')]);
+      const chromium=page.locator('tbody tr').filter({hasText:'Chromium'}).first();
+      const [headless,replay]=scores.map(col=>col.result.providers.find(p=>p.id==='chromium'));
+      const frameworks=headless.categoryPassed.frameworks/scores[0].result.categoryTotals.frameworks;
+      const seconds=value=>value.toFixed(3)+' s';
+      await expect(chromium.locator('.overview-measure span:last-child')).toHaveText([
+        (frameworks*100).toFixed(1)+'%',seconds(headless.scores.meanTime/1000),
+        seconds(replay.scores.taskMean),seconds(replay.scores.actionMean)]);
     }
     for(const row of rows)expect(labels).not.toContain(row.name);
     const choices=charts.locator('.radar-legend input');
@@ -728,7 +743,7 @@ test('Every local overview compares the same product and benchmark matrix in bot
     await buttons.last().click();
     expect(await charts.locator('.quality-comparison h3').allTextContents()).toEqual(labels);
     for(const [i,col] of scores.entries()){
-      const bars=charts.locator('.quality-comparison section').nth(i);
+      const bars=charts.locator('.quality-comparison section').nth(labels.indexOf(primaryLabels[i]));
       await expect(bars.locator('.quality-series')).toHaveCount(rows.filter(row=>numeric(col.value(row))).length);
     }
     if(rows.length>3){
@@ -1023,4 +1038,25 @@ test('a stale track response during a release recovers without mixing editions',
   await page.route('**/results/tracks/webextract.json*',route=>route.fulfill({json:{release:'stale'}}),{times:1});
   await open(page,'/?track=webextract',testInfo.project.metadata.language);
   await expect(page.locator('tbody tr').first()).toBeVisible();
+});
+
+test('selecting a timing exposes its raw value and filtering methods preserves other choices',async({page},testInfo)=>{
+  const lang=testInfo.project.metadata.language;
+  await open(page,'/?benchmark=webarena-verified',lang);
+  const menu=page.locator('#charts .metric-selector');
+  const tail=page.locator('th[data-column="metric:taskP95"]');
+  await expect(tail).toHaveCount(0);
+  await menu.locator('summary').click();
+  await menu.locator('label').filter({hasText:/P95/i}).first().locator('input').check();
+  await expect(tail).toBeVisible();
+  await page.keyboard.press('Escape');
+  const legend=page.locator('#charts .method-selector');
+  const search=legend.locator('input[type=search]');
+  const chosen=()=>legend.locator('label:has(input:checked)').allTextContents();
+  const before=await chosen();
+  await search.fill(' Chromium ');
+  await expect(legend.locator('.radar-legend label')).toHaveCount(1);
+  await legend.locator('button').last().click();
+  await search.fill('');
+  expect(await chosen()).toEqual(before.filter(name=>!name.includes('Chromium')));
 });

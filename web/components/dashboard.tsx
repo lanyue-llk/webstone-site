@@ -363,7 +363,10 @@ export default function Dashboard({home}: {home?: HomeData}) {
                 <EvaluationOrigin resultId={snapshot?.id} providerId={provider.id} t={t}/>
               </MethodCell>}
             />
-            <Insights key={`${benchmark.id}-${selection.version}`} benchmark={benchmark} t={t} />
+            <Insights key={`${benchmark.id}-${selection.version}`} benchmark={benchmark} t={t} onMetricsChange={ids=>{
+              if (ids.some(id=>id.startsWith("category:"))) setShowCategories(true);
+              if (ids.some(id=>!id.startsWith("category:") && !benchmark.keyMetricIds?.includes(id))) setMoreMetrics(true);
+            }} />
             <MethodDetails resultId={snapshot?.id} provider={selectedProvider} benchmark={benchmark} catalog={catalog} snapshots={snapshots} t={t} onClose={() => setSelectedProvider(null)} />
     </>;
   }

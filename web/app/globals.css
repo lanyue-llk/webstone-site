@@ -710,6 +710,12 @@ html:not([data-results]) [data-home-preview] > .loading-panel { display: none; }
 }
 .track-results .overview-benchmark-link { display: inline-flex; align-items: center; gap: 3px; color: #50675a; font-size: 11px; font-weight: 450; line-height: 1.4; }
 .track-results .overview-benchmark-link:hover { text-decoration: underline; }
+.overview-measure {
+  display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap;
+  gap: 2px 8px; margin-top: 5px; white-space: normal; text-align: left;
+  color: #486354; font-size: 12px; font-weight: 400; line-height: 1.4;
+}
+.overview-measure span:last-child { margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; color: #233d30; }
 .track-results .metric-heading { margin-bottom: 2px; }
 
 .track-results .numeric a { text-decoration: underline; text-decoration-color: #99b3a4; text-underline-offset: 3px; }
@@ -774,13 +780,15 @@ html:not([data-results]) [data-home-preview] > .loading-panel { display: none; }
 .method-search { display: grid; gap: 4px; font-size: 12px; color: #365b43; }
 .method-search input { min-width: 0; width: 100%; padding: 7px; border: 1px solid #c2d5c9; border-radius: 5px; background: #fff; }
 .method-selection-actions { display: flex; gap: 8px; }
+.method-selection-actions button:disabled { opacity: .55; cursor: default; }
 .method-selection-actions button { padding: 4px 8px; border: 1px solid #c2d5c9; border-radius: 5px; background: #fff; color: #315d43; font-size: 12px; }
 .method-selector .radar-legend { min-height: 0; overflow-y: auto; flex: 1; display: flex; flex-direction: column; flex-wrap: nowrap; }
 .method-selector .radar-legend label { overflow-wrap: anywhere; flex-shrink: 0; }
 .comparison-empty { padding: 16px; color: #596b60; font-size: 13px; }
 @media (max-width: 760px) {
-  .method-selector { grid-column: 1; grid-row: auto; max-height: 210px; }
-  .method-selector .radar-legend { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .method-selector { grid-column: 1; grid-row: auto; max-height: min(300px, 55vh); }
+  .method-selector .radar-legend { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); grid-auto-rows: max-content; }
+  .method-selector .radar-legend label { height: auto; min-width: 0; }
 }
 @media (max-width: 600px) {
   .track-list-expand { display: block; font-size: 12px; margin-top: 8px; color: #24563c; }
