@@ -2,7 +2,7 @@ import { methodTags, tagsForMethod } from "./method-tags.mjs";
 import { canonicalVersion, compareVersions, releaseDate } from "./result-version.mjs";
 export { canonicalVersion, compareVersions } from "./result-version.mjs";
 
-export type Metric = { measuredCost?: boolean; id: string; label: string; unit: string; direction: "asc" | "desc"; decimals?: number; description?: string; signed?: boolean; highlightBest?: boolean; comparisonMode?: "reported"; chartRange?: [number, number] };
+export type Metric = { reportedTimeNote?: string; measuredCost?: boolean; id: string; label: string; unit: string; direction: "asc" | "desc"; decimals?: number; description?: string; signed?: boolean; highlightBest?: boolean; comparisonMode?: "reported"; chartRange?: [number, number] };
 export type CategoryDefinition = { id: string; name: string; criterion: string };
 export type Category = CategoryDefinition & { total: number };
 export type MethodTag = keyof typeof methodTags;

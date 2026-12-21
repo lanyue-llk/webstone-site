@@ -137,6 +137,20 @@ test("published bench views draw meaningful profiles and retain methods with mis
   assert.equal((incomplete.match(/class="radar-shape"/g) ?? []).length, Math.min(3, benchmark.providers.length) - 1);
 });
 
+test("Headless Browser defaults to mean attempt time with faster results farther out", () => {
+  const { benchmark } = load("lexbench-headless-372", "v4.0.0");
+  const axes = radarAxes(benchmark);
+  const mean = axes.find(axis => axis.id === "meanTime");
+  assert.ok(mean?.defaultSelected);
+  const fastest = Math.min(...benchmark.providers.map(p => p.scores.meanTime));
+  for (const provider of benchmark.providers) {
+    const score = fastest / provider.scores.meanTime;
+    assert.deepEqual(mean.value(provider), [score, score]);
+  }
+  assert.ok(!axes.some(axis => ["p50Time", "p95Time"].includes(axis.id)));
+  assert.ok(!radarAxes({...benchmark, comparisonMode:"reported"}).some(axis => axis.id === "meanTime"));
+});
+
 test("radars include latency and memory while keeping quoted prices out of capability comparisons", () => {
   const { benchmark: headless } = load("lexbench-headless-372");
   assert.deepEqual(radarAxes(headless).map(axis => axis.id), ["successRate", "latency", "pss"]);

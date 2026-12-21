@@ -4,6 +4,7 @@ import { rankableMetric, comparableMetric, formatMetric, type Benchmark, type Me
 type Bounds = [number, number];
 export type Axis = {
   resource?: boolean;
+  reportedTimeNote?: string;
   defaultSelected: boolean;
   id: string;
   label: string;
@@ -20,6 +21,7 @@ function metricAxis(metric: Metric, keyIds: Set<string>): Axis {
     defaultSelected: keyIds.has(metric.id),
     id: metric.id,
     label: metric.label,
+    reportedTimeNote: metric.reportedTimeNote,
     value: provider => point(provider.scores[metric.id]),
     display: provider => formatMetric(provider.scores[metric.id], metric.unit, metric.decimals),
   };
@@ -48,7 +50,7 @@ function resourceAxis(axis: Axis, providers: Provider[]): Axis | null {
 
 export function radarAxes(benchmark: Benchmark): Axis[] {
   const keyIds = new Set(benchmark.keyMetricIds ?? [benchmark.primaryMetric]);
-  const comparable = (metric: Metric) => metric.direction==="asc" && !metric.signed && comparableMetric(benchmark, metric) && metric.highlightBest !== false;
+  const comparable = (metric: Metric, reportedTime = false) => metric.direction==="asc" && !metric.signed && comparableMetric(benchmark, reportedTime ? undefined : metric) && metric.highlightBest !== false;
   const categories: Axis[] = benchmark.categories.filter(category => rankableMetric(benchmark) && category.total > 0 &&
     benchmark.providers.some(provider => typeof provider.categoryPassed?.[category.id] === "number")).map(category => ({
     defaultSelected: false,
@@ -64,7 +66,8 @@ export function radarAxes(benchmark: Benchmark): Axis[] {
   const hasValues = (metric: Metric) => benchmark.providers.some(provider => typeof provider.scores[metric.id] === "number");
   const quality = qualityMetrics(benchmark).filter(metric => rankableMetric(benchmark) && metric.highlightBest !== false && hasValues(metric))
     .sort((a, b) => Number(b.id === benchmark.primaryMetric) - Number(a.id === benchmark.primaryMetric));
-  const timing = benchmark.metrics.filter(metric => ["ms", "seconds"].includes(metric.unit) && comparable(metric) && hasValues(metric));
+  const timing = benchmark.metrics.filter(metric => ["ms", "seconds"].includes(metric.unit) &&
+    comparable(metric, !!metric.reportedTimeNote?.trim()) && hasValues(metric));
   const cost = benchmark.metrics.find(metric => metric.unit === "usd" && metric.measuredCost === true && comparable(metric) && hasValues(metric));
   const resources: Axis[] = [
     ...timing.map(metric => metricAxis(metric, keyIds)),

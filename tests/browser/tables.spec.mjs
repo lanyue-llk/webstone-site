@@ -190,7 +190,9 @@ for(const report of reports) {
     await expect(page.locator('.insights-section')).toHaveCount(1);
     if(result.id==='lexbench-headless-372' && result.categoryTotals){
       await expect(page.locator('#charts .radar-series').first()).toBeVisible();
-      await expect(page.locator('#charts .radar-axis')).toHaveCount(1+Object.keys(result.categoryTotals).length);
+      await expect(page.locator('#charts .radar-axis')).toHaveCount(2+Object.keys(result.categoryTotals).length);
+      expect(await page.locator('#charts .radar-axis + title').allTextContents()).toContain(language==='zh'?'平均耗时':'Mean time');
+      await expect(page.locator('#charts figcaption')).toContainText('CPU');
       await expect(page.locator('.table-summary')).not.toContainText(/Mean time unavailable|未披露平均耗时/);
     }
     if(def.comparisonMode==='reported') {
@@ -704,6 +706,10 @@ test('Every local overview compares the same product and benchmark matrix in bot
     const labels=await charts.locator('.radar-axis + title').allTextContents();
     expect(labels.length).toBeGreaterThanOrEqual(3);
     expect(labels.slice(0,names.length)).toEqual(names);
+    if(track.id==='trajectory-replay'){
+      expect(labels).toContain('Headless Browser · '+(testInfo.project.metadata.language==='zh'?'平均耗时':'Mean time'));
+      await expect(charts.locator('figcaption')).toContainText('CPU');
+    }
     for(const row of rows)expect(labels).not.toContain(row.name);
     const choices=charts.locator('.radar-legend input');
     const total=await choices.count();

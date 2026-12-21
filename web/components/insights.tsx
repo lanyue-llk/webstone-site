@@ -166,6 +166,7 @@ export default function Insights({benchmark,t,overview,chartAxes}: Props) {
     return <p className="chart-empty" role="status">{t("Select at least one metric.")}</p>;
   }
 
+  const notes = new Set(axes.flatMap(axis=>axis.reportedTimeNote ? [t(axis.reportedTimeNote)] : []));
   let caption = "Quality score (% of maximum)";
   if (completeOnly) caption = "Only products with scores for all selected benchmarks appear.";
   else if (axes.some(axis=>axis.resource)) caption = "Higher is better on every axis. Lower time, memory and measured cost score higher relative to the best result.";
@@ -188,7 +189,7 @@ export default function Insights({benchmark,t,overview,chartAxes}: Props) {
         {renderChart()}
       </div>
       {status && <p role="status">{status}</p>}
-      <figcaption>{t(caption)}</figcaption>
+      <figcaption>{[t(caption), ...notes].join(" ")}</figcaption>
     </figure>
     </div>
   </section>;

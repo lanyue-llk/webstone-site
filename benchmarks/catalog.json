@@ -1651,6 +1651,7 @@
               "direction": "asc",
               "decimals": 0,
               "description": "Elapsed time per attempt, including driver waits and timeouts. CPU models varied across hosts.",
+              "reportedTimeNote": "Headless Browser used AMD EPYC 9965 CPUs for Moli, Kitesurf and Obscura, Intel Xeon E5-2696 v4 for Chromium, and both for Lightpanda.",
               "comparisonMode": "reported"
             },
             {
@@ -3322,6 +3323,7 @@
       "Agent Browser and Chrome DevTools MCP tasks.": "Agent Browser 和 Chrome DevTools MCP 任务。",
       "Protocol probes": "协议探测",
       "Raw CDP and Node.js probe tasks.": "直接调用 CDP 和使用 Node.js 探测的任务。",
+      "Headless Browser used AMD EPYC 9965 CPUs for Moli, Kitesurf and Obscura, Intel Xeon E5-2696 v4 for Chromium, and both for Lightpanda.": "Headless Browser 的测试 CPU 因浏览器而异，Moli、Kitesurf 和 Obscura 用 AMD EPYC 9965，Chromium 用 Intel Xeon E5-2696 v4，Lightpanda 两种都用。",
       "Elapsed time per attempt, including driver waits and timeouts. CPU models varied across hosts.": "每次尝试的耗时包括驱动等待和超时。各主机的 CPU 型号不同。"
     },
     "en": {
