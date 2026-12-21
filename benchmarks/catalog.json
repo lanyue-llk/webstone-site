@@ -250,7 +250,7 @@
             },
             {
               "id": "antibot",
-              "name": "Anti-bot",
+              "name": "Access-restricted",
               "criterion": "The target page is returned instead of a challenge page."
             },
             {
@@ -315,7 +315,7 @@
             },
             {
               "id": "antibot",
-              "name": "Anti-bot",
+              "name": "Access-restricted",
               "criterion": "The target page is returned instead of a challenge page."
             },
             {
@@ -400,7 +400,7 @@
             },
             {
               "id": "antibot",
-              "name": "Anti-bot",
+              "name": "Access-restricted",
               "criterion": "The target page is returned instead of a challenge page."
             },
             {
@@ -477,7 +477,7 @@
           "categories": [
             {
               "id": "web",
-              "name": "General web",
+              "name": "Static",
               "criterion": "Main content meets the recorded task-specific requirements for ordinary webpages."
             },
             {
@@ -486,9 +486,19 @@
               "criterion": "The required JavaScript-rendered main content meets the recorded task-specific checks."
             },
             {
+              "id": "popular",
+              "name": "Popular",
+              "criterion": "Main content from popular websites meets the recorded task-specific checks."
+            },
+            {
               "id": "accessRestrictions",
-              "name": "Access restrictions",
+              "name": "Access-restricted",
               "criterion": "The required main content is retrieved from pages with access restrictions under the recorded task rules."
+            },
+            {
+              "id": "articles",
+              "name": "Articles",
+              "criterion": "Article main content meets the recorded task-specific reference checks."
             },
             {
               "id": "document",
@@ -504,16 +514,6 @@
               "id": "directMedia",
               "name": "Direct media",
               "criterion": "Direct media content meets the recorded task-specific checks."
-            },
-            {
-              "id": "popular",
-              "name": "Popular",
-              "criterion": "Main content from popular websites meets the recorded task-specific checks."
-            },
-            {
-              "id": "articles",
-              "name": "Articles",
-              "criterion": "Article main content meets the recorded task-specific reference checks."
             }
           ],
           "keyMetricIds": [
@@ -2876,7 +2876,7 @@
             },
             {
               "id": "antibot",
-              "name": "Anti-bot",
+              "name": "Access-restricted",
               "criterion": "The returned target content passes the recorded checks."
             },
             {
@@ -2943,13 +2943,12 @@
       "Median total elapsed time (50th percentile), in milliseconds. Lower is better.": "总耗时中位数（第 50 百分位），单位毫秒，越低越好。",
       "P95 latency": "耗时 P95",
       "95th percentile of total elapsed time, in milliseconds. Lower is better.": "总耗时第 95 百分位，单位毫秒，越低越好。",
-      "Static": "静态网站",
+      "Static": "静态",
       "Complete main content is returned.": "完整正文",
-      "Dynamic": "动态网站",
+      "Dynamic": "动态",
       "The target JavaScript-rendered content is present.": "包含 JavaScript 渲染的目标内容",
-      "Popular": "热门网站",
+      "Popular": "热门",
       "Main content, item counts and link counts meet the thresholds.": "正文、条目数和链接数达到阈值",
-      "Anti-bot": "反爬网站",
       "The target page is returned instead of a challenge page.": "返回目标网页而非验证挑战页",
       "Documents": "文档",
       "PDF and DOCX titles and body text are recovered.": "恢复 PDF 或 DOCX 的标题和正文",
@@ -3297,8 +3296,7 @@
       "Compare retrieval APIs and local tools on live pages, documents and media.": "比较内容获取 API 和本地工具在真实网页、文档和媒体任务中的表现。",
       "Share of evaluated tasks with an explicit passing judgment under the recorded Main content scoring rules. Higher is better.": "按记录的 Main content 评分规则，明确判定为通过的任务占比。越高越好。",
       "Share of planned requests that returned normally. Returning a response does not establish task success. Higher is better.": "正常返回的请求占计划请求总数的比例。正常返回不等于任务通过。越高越好。",
-      "General web": "普通网页",
-      "Access restrictions": "访问限制",
+      "Access-restricted": "访问受限",
       "Mean final-call latency": "末次调用平均耗时",
       "P50 final-call latency": "末次调用 P50 耗时",
       "P95 final-call latency": "末次调用 P95 耗时",

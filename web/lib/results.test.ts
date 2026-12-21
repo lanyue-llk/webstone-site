@@ -101,6 +101,27 @@ const providers = snapshot.benchmarks[0].providers;
 const searchSnapshot = readSnapshot("lexbench-websearch/lexbench-websearch-v1-report.json");
 const search = { ...searchSnapshot, benchmarks: [...searchSnapshot.benchmarks, ...readSnapshot("simpleqa-verified/simpleqa-verified-v1-report.json").benchmarks] };
 
+test("Web Fetch browser and API tables use the dataset family order and labels", () => {
+  const families = [
+    ["Static", "静态"],
+    ["Dynamic", "动态"],
+    ["Popular", "热门"],
+    ["Access-restricted", "访问受限"],
+    ["Articles", "文章"],
+    ["Documents", "文档"],
+    ["Embedded media", "嵌入媒体"],
+    ["Direct media", "直链媒体"],
+  ];
+  const translate = translator("zh", catalog);
+  for (const id of ["lexbench-webfetch", "lexbench-webfetch-api"]) {
+    for (const file of resultFiles(id)) {
+      const { categories, taskCount } = readSnapshot(`${id}/${file}`).benchmarks[0];
+      const expected = taskCount === 430 ? families.filter(([name]) => name !== "Articles") : families;
+      assert.deepEqual(categories.map(({ name }) => [name, translate(name)]), expected, file);
+    }
+  }
+});
+
 test("Web Fetch v5 preserves the five local source rows and final-call timings", t => {
   const file = "lexbench-webfetch/lexbench-webfetch-v5.0.0-report.json";
   if (!existsSync(new URL(`../../results/${file}`, import.meta.url))) {
@@ -112,13 +133,13 @@ test("Web Fetch v5 preserves the five local source rows and final-call timings",
   assert.equal(report.release?.previous, "v2.1.0");
   assert.equal(result.definitionId, "main-content-v5");
   assert.equal(result.taskCount, 532);
-  assert.deepEqual(result.categories.map(category => category.total), [102,100,100,10,17,3,100,100]);
+  assert.deepEqual(result.categories.map(category => category.total), [102,100,100,100,100,10,17,3]);
   const expected = [
-    ["moli",75.6,97.4,402,11385,9797,30989,[91,80,72,0,13,3,53,90]],
-    ["chromium",58.6,97.4,312,5113,3916,10077,[89,71,15,0,10,1,57,69]],
-    ["lightpanda",57.9,95.1,308,15621,5946,40537,[83,57,24,0,9,3,55,77]],
-    ["obscura",56.6,94.9,301,11322,7844,36379,[87,44,16,0,11,3,56,84]],
-    ["kitesurf-self-hosted",43.4,96.1,231,12829,10399,30394,[71,30,18,1,11,1,22,77]],
+    ["moli",75.6,97.4,402,11385,9797,30989,[91,80,53,72,90,0,13,3]],
+    ["chromium",58.6,97.4,312,5113,3916,10077,[89,71,57,15,69,0,10,1]],
+    ["lightpanda",57.9,95.1,308,15621,5946,40537,[83,57,55,24,77,0,9,3]],
+    ["obscura",56.6,94.9,301,11322,7844,36379,[87,44,56,16,84,0,11,3]],
+    ["kitesurf-self-hosted",43.4,96.1,231,12829,10399,30394,[71,30,22,18,77,1,11,1]],
   ];
   assert.deepEqual(result.providers.map(provider => [provider.id,provider.scores.passRate,provider.scores.requestRate,provider.passed,
     provider.scores.totalMean,provider.scores.totalP50,provider.scores.totalP95,
