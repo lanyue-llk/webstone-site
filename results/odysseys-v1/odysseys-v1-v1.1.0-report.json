@@ -1,0 +1,152 @@
+{
+  "id": "odysseys-v1-v1.1.0",
+  "version": "v1.1.0",
+  "release": {
+    "date": "2026-12-21",
+    "kind": "results",
+    "previous": "v1.0.0",
+    "summary": "Update Lexmount Browser Agent to v2 (Onsight Web) on 200 Odysseys V1 tasks."
+  },
+  "datasetDifference": "Covers 200 Odysseys V1 tasks (1,225 rubrics). Lexmount Browser Agent v2 (Onsight Web) reaches 93.36% across 1,160 evaluable rubrics (1,083/1,225, or 88.41%, across all rubrics) at $0.0610 median cost per task. Peer rows reflect public odysseysbench.com rubric averages.",
+  "source": {
+    "kind": "report-page",
+    "url": "https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF?version=ver_29be6f6f1a294bcab4e133106cdfae94#comparison",
+    "title": "Onsight Web · Live Demos, Engine Architecture & 1,387-Task Evaluation | 实录演示与六大基准评测报告",
+    "importedAt": "2026-12-21T09:57:00Z",
+    "method": "Transcribed the five rows of the Odysseys comparison card from the public report and odysseysbench.com.",
+    "scope": "odysseys-v1 comparison card; Onsight Web public report snapshot ver_29be6f6f1a294bcab4e133106cdfae94.",
+    "sha256": "8fd18a34e39d2d148bb74dd8ffa10bb61cfb4275d9885672205380be208dec0b",
+    "references": [
+      {
+        "providerId": "skyvern-claude-opus-5-hybrid",
+        "row": [
+          "Skyvern + Claude Opus 5 (Hybrid)",
+          "98.10%",
+          "Not disclosed"
+        ],
+        "urls": [
+          "https://odysseysbench.com/"
+        ]
+      },
+      {
+        "providerId": "browsercode-gpt-5-6-luna",
+        "row": [
+          "BrowserCode + GPT-5.6 Luna",
+          "96.80%",
+          "Not disclosed"
+        ],
+        "urls": [
+          "https://odysseysbench.com/"
+        ]
+      },
+      {
+        "providerId": "lexmount-browser-agent",
+        "row": [
+          "Lexmount (Excl. 65 rubrics · $0.061)",
+          "93.36%",
+          "$0.061"
+        ],
+        "urls": [
+          "https://github.com/lexmount/BrowserAgent-benchmarks",
+          "https://github.com/lexmount/Onsight-web"
+        ]
+      },
+      {
+        "providerId": "browsercode-claude-opus-4-7",
+        "row": [
+          "BrowserCode + Claude Opus 4.7",
+          "87.40%",
+          "Not disclosed"
+        ],
+        "urls": [
+          "https://odysseysbench.com/"
+        ]
+      },
+      {
+        "providerId": "claude-opus-4-6-computer-use",
+        "row": [
+          "Claude Opus 4.6 (Computer-Use)",
+          "68.90%",
+          "Not disclosed"
+        ],
+        "urls": [
+          "https://odysseysbench.com/"
+        ]
+      }
+    ],
+    "dateNote": "The result release date records publication in this repository, not the measurement date."
+  },
+  "translations": {
+    "zh": {
+      "Browser agent evaluated on the published task set.": "浏览器智能体在所列任务集上的评测结果。",
+      "Covers 200 Odysseys V1 tasks (1,225 rubrics). Lexmount Browser Agent v2 (Onsight Web) reaches 93.36% across 1,160 evaluable rubrics (1,083/1,225, or 88.41%, across all rubrics) at $0.0610 median cost per task. Peer rows reflect public odysseysbench.com rubric averages.": "覆盖 200 道 Odysseys V1 任务（1,225 项评分细则）。Lexmount Browser Agent v2 (Onsight Web) 在 1,160 项可评价细则上得分 93.36%（全部 1,225 项细则通过 1,083 项，即 88.41%），中位单题成本 $0.0610；同行成绩来自 odysseysbench.com 公开榜单。",
+      "agent": "浏览器智能体"
+    }
+  },
+  "benchmarks": [
+    {
+      "id": "odysseys-v1",
+      "definitionId": "standard",
+      "taskCount": 200,
+      "notes": [],
+      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF",
+      "providers": [
+        {
+          "id": "skyvern-claude-opus-5-hybrid",
+          "name": "Skyvern + Claude Opus 5 (Hybrid)",
+          "description": "Skyvern + Claude Opus 5 (Hybrid)",
+          "mode": "agent",
+          "scores": {
+            "scoreRate": 98.1,
+            "costPerTask": null
+          },
+          "passed": null
+        },
+        {
+          "id": "browsercode-gpt-5-6-luna",
+          "name": "BrowserCode + GPT-5.6 Luna",
+          "description": "BrowserCode + GPT-5.6 Luna",
+          "mode": "agent",
+          "scores": {
+            "scoreRate": 96.8,
+            "costPerTask": null
+          },
+          "passed": null
+        },
+        {
+          "id": "lexmount-browser-agent",
+          "name": "Lexmount Browser Agent v2 (Onsight Web)",
+          "description": "Browser agent evaluated on the published task set.",
+          "mode": "agent",
+          "scores": {
+            "scoreRate": 93.36,
+            "costPerTask": 0.061
+          },
+          "passed": null
+        },
+        {
+          "id": "browsercode-claude-opus-4-7",
+          "name": "BrowserCode + Claude Opus 4.7",
+          "description": "BrowserCode + Claude Opus 4.7",
+          "mode": "agent",
+          "scores": {
+            "scoreRate": 87.4,
+            "costPerTask": null
+          },
+          "passed": null
+        },
+        {
+          "id": "claude-opus-4-6-computer-use",
+          "name": "Claude Opus 4.6 (Computer-Use)",
+          "description": "Claude Opus 4.6 (Computer-Use)",
+          "mode": "agent",
+          "scores": {
+            "scoreRate": 68.9,
+            "costPerTask": null
+          },
+          "passed": null
+        }
+      ]
+    }
+  ]
+}

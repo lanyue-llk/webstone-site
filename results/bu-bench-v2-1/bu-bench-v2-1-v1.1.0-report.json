@@ -1,0 +1,152 @@
+{
+  "id": "bu-bench-v2-1-v1.1.0",
+  "version": "v1.1.0",
+  "release": {
+    "date": "2026-12-21",
+    "kind": "results",
+    "previous": "v1.0.0",
+    "summary": "Update Lexmount Browser Agent to v2 (Onsight Web) on 200 BU Bench v2.1 tasks."
+  },
+  "datasetDifference": "Covers 200 BU Bench v2.1 tasks (20,000 weighted rubric points). Lexmount Browser Agent v2 (Onsight Web) scores 84.52% across evaluable rubrics (15,875/18,783), 79.77% across 199 judged tasks and 79.38% across all 200 tasks at $0.0586 median cost per task. Peer rows reflect public browser-use.com leaderboard scores.",
+  "source": {
+    "kind": "report-page",
+    "url": "https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF?version=ver_29be6f6f1a294bcab4e133106cdfae94#comparison",
+    "title": "Onsight Web · Live Demos, Engine Architecture & 1,387-Task Evaluation | 实录演示与六大基准评测报告",
+    "importedAt": "2026-12-21T09:57:00Z",
+    "method": "Transcribed the five rows of the BU Bench Weighted comparison card from the public report and browser-use.com.",
+    "scope": "bu-bench-v2-1 comparison card; Onsight Web public report snapshot ver_29be6f6f1a294bcab4e133106cdfae94.",
+    "sha256": "8fd18a34e39d2d148bb74dd8ffa10bb61cfb4275d9885672205380be208dec0b",
+    "references": [
+      {
+        "providerId": "lexmount-browser-agent",
+        "row": [
+          "Lexmount (Excl. blocks · $0.059)",
+          "84.52%",
+          "$0.059"
+        ],
+        "urls": [
+          "https://github.com/lexmount/BrowserAgent-benchmarks",
+          "https://github.com/lexmount/Onsight-web"
+        ]
+      },
+      {
+        "providerId": "browsercode-gpt-6-1-sol-high",
+        "row": [
+          "BrowserCode + GPT-6.1 Sol ($1.92)",
+          "81.30%",
+          "$1.92"
+        ],
+        "urls": [
+          "https://browser-use.com/"
+        ]
+      },
+      {
+        "providerId": "browsercode-claude-opus-5-5-high",
+        "row": [
+          "BrowserCode + Claude Opus 5.5",
+          "75.00%",
+          "Not disclosed"
+        ],
+        "urls": [
+          "https://browser-use.com/"
+        ]
+      },
+      {
+        "providerId": "browser-use-cloud-native",
+        "row": [
+          "Browser Use Cloud Native ($0.11)",
+          "72.90%",
+          "$0.11"
+        ],
+        "urls": [
+          "https://browser-use.com/"
+        ]
+      },
+      {
+        "providerId": "browsercode-claude-sonnet-5-5-high",
+        "row": [
+          "BrowserCode + Claude Sonnet 5.5",
+          "72.70%",
+          "Not disclosed"
+        ],
+        "urls": [
+          "https://browser-use.com/"
+        ]
+      }
+    ],
+    "dateNote": "The result release date records publication in this repository, not the measurement date."
+  },
+  "translations": {
+    "zh": {
+      "Browser agent evaluated on the published task set.": "浏览器智能体在所列任务集上的评测结果。",
+      "Covers 200 BU Bench v2.1 tasks (20,000 weighted rubric points). Lexmount Browser Agent v2 (Onsight Web) scores 84.52% across evaluable rubrics (15,875/18,783), 79.77% across 199 judged tasks and 79.38% across all 200 tasks at $0.0586 median cost per task. Peer rows reflect public browser-use.com leaderboard scores.": "覆盖 200 道 BU Bench v2.1 任务（20,000 加权分）。Lexmount Browser Agent v2 (Onsight Web) 在可评价评分项上得分 84.52%（15,875/18,783），已判 199 题均值 79.77%，全部 200 题 79.38%，中位单题成本 $0.0586；同行成绩来自 browser-use.com 公开榜单。",
+      "agent": "浏览器智能体"
+    }
+  },
+  "benchmarks": [
+    {
+      "id": "bu-bench-v2-1",
+      "definitionId": "standard",
+      "taskCount": 200,
+      "notes": [],
+      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF",
+      "providers": [
+        {
+          "id": "lexmount-browser-agent",
+          "name": "Lexmount Browser Agent v2 (Onsight Web)",
+          "description": "Browser agent evaluated on the published task set.",
+          "mode": "agent",
+          "scores": {
+            "scoreRate": 84.52,
+            "costPerTask": 0.059
+          },
+          "passed": null
+        },
+        {
+          "id": "browsercode-gpt-6-1-sol-high",
+          "name": "BrowserCode + GPT-6.1 Sol (high)",
+          "description": "BrowserCode + GPT-6.1 Sol (high)",
+          "mode": "agent",
+          "scores": {
+            "scoreRate": 81.3,
+            "costPerTask": 1.92
+          },
+          "passed": null
+        },
+        {
+          "id": "browsercode-claude-opus-5-5-high",
+          "name": "BrowserCode + Claude Opus 5.5 (high)",
+          "description": "BrowserCode + Claude Opus 5.5 (high)",
+          "mode": "agent",
+          "scores": {
+            "scoreRate": 75,
+            "costPerTask": null
+          },
+          "passed": null
+        },
+        {
+          "id": "browser-use-cloud-native",
+          "name": "Browser Use Cloud Native Agent",
+          "description": "Browser Use Cloud Native Agent",
+          "mode": "agent",
+          "scores": {
+            "scoreRate": 72.9,
+            "costPerTask": 0.11
+          },
+          "passed": null
+        },
+        {
+          "id": "browsercode-claude-sonnet-5-5-high",
+          "name": "BrowserCode + Claude Sonnet 5.5 (high)",
+          "description": "BrowserCode + Claude Sonnet 5.5 (high)",
+          "mode": "agent",
+          "scores": {
+            "scoreRate": 72.7,
+            "costPerTask": null
+          },
+          "passed": null
+        }
+      ]
+    }
+  ]
+}

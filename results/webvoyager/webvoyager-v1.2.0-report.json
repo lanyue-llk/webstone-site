@@ -1,0 +1,152 @@
+{
+  "id": "webvoyager-v1.2.0",
+  "version": "v1.2.0",
+  "release": {
+    "date": "2026-12-21",
+    "kind": "results",
+    "previous": "v1.1.0",
+    "summary": "Update Lexmount Browser Agent to v2 (Onsight Web) on the 512-task WebVoyager subset."
+  },
+  "datasetDifference": "Uses the 512-task WebVoyager subset across 13 websites. Lexmount Browser Agent v2 (Onsight Web) reaches 98.61% on 505 evaluable tasks (498/512, or 97.27%, across all executed tasks) at $0.0082 median cost per task.",
+  "source": {
+    "kind": "report-page",
+    "url": "https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF?version=ver_29be6f6f1a294bcab4e133106cdfae94#comparison",
+    "title": "Onsight Web · Live Demos, Engine Architecture & 1,387-Task Evaluation | 实录演示与六大基准评测报告",
+    "importedAt": "2026-12-21T09:57:00Z",
+    "method": "Transcribed the five rows of the WebVoyager comparison card without recalculating peer scores or costs.",
+    "scope": "webvoyager comparison card; Onsight Web public report snapshot ver_29be6f6f1a294bcab4e133106cdfae94.",
+    "sha256": "8fd18a34e39d2d148bb74dd8ffa10bb61cfb4275d9885672205380be208dec0b",
+    "references": [
+      {
+        "providerId": "browser-control-claude-fable-5",
+        "row": [
+          "browser-control + Claude ($1.36)",
+          "99.19%",
+          "$1.36"
+        ],
+        "urls": [
+          "https://github.com/omxyz/webvoyager#current-results"
+        ]
+      },
+      {
+        "providerId": "lexmount-browser-agent",
+        "row": [
+          "Lexmount (Excl. 7 blocks · $0.008)",
+          "98.61%",
+          "$0.008"
+        ],
+        "urls": [
+          "https://github.com/lexmount/BrowserAgent-benchmarks",
+          "https://github.com/lexmount/Onsight-web"
+        ]
+      },
+      {
+        "providerId": "alumnium-sonnet-4-6-gpt-5-nano",
+        "row": [
+          "Alumnium + Sonnet 4.6 + GPT-5n",
+          "98.50%",
+          "Not disclosed"
+        ],
+        "urls": [
+          "https://alumnium.ai/blog/webvoyager-benchmark/"
+        ]
+      },
+      {
+        "providerId": "h-company-surfer-2",
+        "row": [
+          "H Company Surfer 2",
+          "97.10%",
+          "Not disclosed"
+        ],
+        "urls": [
+          "https://hcompany.ai/newsroom/surfer-2"
+        ]
+      },
+      {
+        "providerId": "google-gemini-2-5-computer-use",
+        "row": [
+          "Google Gemini 2.5 Computer Use",
+          "88.90%",
+          "Not disclosed"
+        ],
+        "urls": [
+          "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Computer-Use-Model-Card.pdf"
+        ]
+      }
+    ],
+    "dateNote": "The result release date records publication in this repository, not the measurement date."
+  },
+  "translations": {
+    "zh": {
+      "Browser agent evaluated on the published task set.": "浏览器智能体在所列任务集上的评测结果。",
+      "Uses the 512-task WebVoyager subset across 13 websites. Lexmount Browser Agent v2 (Onsight Web) reaches 98.61% on 505 evaluable tasks (498/512, or 97.27%, across all executed tasks) at $0.0082 median cost per task.": "使用 13 个网站的 512 道 WebVoyager 任务。Lexmount Browser Agent v2 (Onsight Web) 在 505 道可评价题上通过率为 98.61%（全部执行题 498/512，即 97.27%），中位单题成本 $0.0082。",
+      "agent": "浏览器智能体"
+    }
+  },
+  "benchmarks": [
+    {
+      "id": "webvoyager",
+      "definitionId": "standard",
+      "taskCount": 512,
+      "notes": [],
+      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF",
+      "providers": [
+        {
+          "id": "browser-control-claude-fable-5",
+          "name": "browser-control + Claude Fable 5",
+          "description": "browser-control + Claude Fable 5",
+          "mode": "agent",
+          "scores": {
+            "successRate": 99.19,
+            "costPerTask": 1.36
+          },
+          "passed": null
+        },
+        {
+          "id": "lexmount-browser-agent",
+          "name": "Lexmount Browser Agent v2 (Onsight Web)",
+          "description": "Browser agent evaluated on the published task set.",
+          "mode": "agent",
+          "scores": {
+            "successRate": 98.61,
+            "costPerTask": 0.008
+          },
+          "passed": null
+        },
+        {
+          "id": "alumnium-sonnet-4-6-gpt-5-nano",
+          "name": "Alumnium + Claude Code Sonnet 4.6 + GPT-5 nano",
+          "description": "Alumnium + Claude Code Sonnet 4.6 + GPT-5 nano",
+          "mode": "agent",
+          "scores": {
+            "successRate": 98.5,
+            "costPerTask": null
+          },
+          "passed": null
+        },
+        {
+          "id": "h-company-surfer-2",
+          "name": "H Company Surfer 2",
+          "description": "H Company Surfer 2",
+          "mode": "agent",
+          "scores": {
+            "successRate": 97.1,
+            "costPerTask": null
+          },
+          "passed": null
+        },
+        {
+          "id": "google-gemini-2-5-computer-use",
+          "name": "Google Gemini 2.5 Computer Use",
+          "description": "Google Gemini 2.5 Computer Use",
+          "mode": "agent",
+          "scores": {
+            "successRate": 88.9,
+            "costPerTask": null
+          },
+          "passed": null
+        }
+      ]
+    }
+  ]
+}
