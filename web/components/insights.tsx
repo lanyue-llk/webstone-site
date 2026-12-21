@@ -42,12 +42,18 @@ export default function Insights({benchmark,t,overview,chartAxes}: Props) {
   const radar = preferred==="radar" && canRadar;
   const primaryOnly = overview && availableAxes.every(axis=>benchmark.metrics.some(metric=>metric.id===axis.id));
   const completeOnly = primaryOnly && radar;
-  const providers = completeOnly ? rows.filter(row=>row.values.every(value=>value!==null)) : rows;
+  const radarRows = primaryOnly && canRadar ? rows.filter(row=>row.values.every(value=>value!==null)) : rows;
+  const providers = completeOnly ? radarRows : rows;
   const hidden = selection?.hidden ?? (radar ? providers.slice(3).map(row=>row.provider.id) : []);
   const visible = providers.filter(({provider})=>!hidden.includes(provider.id));
   // Hidden products must not consume the most distinguishable colors.
   const ids = selection?.slots.filter(id=>visible.some(row=>row.provider.id===id)) ?? [];
   for (const {provider} of visible) if (!ids.includes(provider.id)) ids.push(provider.id);
+  // Bar-only products take the remaining colors after those shared with the radar.
+  if (!radar && radarRows.length < rows.length) {
+    const shared = new Set(radarRows.map(row=>row.provider.id));
+    ids.sort((a,b)=>Number(shared.has(b))-Number(shared.has(a)));
+  }
   function select(hidden:string[]) {
     const next = providers.map(row=>row.provider.id).filter(id=>!hidden.includes(id));
     // Reuse a vacated slot before assigning a new color.

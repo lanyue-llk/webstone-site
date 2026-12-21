@@ -4,7 +4,7 @@ const origin=process.env.SITE_ORIGIN;
 export default defineConfig({
   testDir:'./tests/browser',
   timeout:90_000,
-  globalTimeout:10*60_000,
+  globalTimeout:15*60_000,
   workers:2,
   forbidOnly:Boolean(process.env.CI),
   retries:0,

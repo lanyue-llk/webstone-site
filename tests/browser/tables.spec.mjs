@@ -60,16 +60,27 @@ async function open(page,url,language) {
 async function inspect(page,rows,columns,sort,direction,alphabetical,language) {
   assert(['en','zh'].includes(language),'project language is required');
   await page.mouse.move(0,0);
-  await page.locator('.wide-table').evaluate(async table=>{
+  // Read layout and table contents together after each sort settles.
+  const state=await page.locator('.wide-table').evaluate(async table=>{
     await Promise.all(table.getAnimations({subtree:true}).map(animation=>animation.finished.catch(()=>{})));
+    function bounds(selector) {
+      const matches=document.querySelectorAll(selector);
+      if(matches.length!==1 || !matches[0].checkVisibility({visibilityProperty:true})) throw new Error('Expected one visible '+selector);
+      const {x,width,height}=matches[0].getBoundingClientRect();
+      if(width<=0 || height<=0) throw new Error("Empty bounds for "+selector);
+      return {x,width};
+    }
+    return {
+      toolbar:bounds('.table-toolbar'),
+      scroll:bounds('.table-scroll'),
+      fits:document.documentElement.scrollWidth<=innerWidth,
+      headers:[...table.querySelectorAll('thead [data-column]')].map(cell=>({id:cell.dataset.column,sort:cell.getAttribute('aria-sort'),bg:getComputedStyle(cell).backgroundColor,font:getComputedStyle(cell.querySelector('.sort-button')??cell).fontWeight,color:getComputedStyle(cell.querySelector('.sort-button')??cell).color,position:getComputedStyle(cell).position})),
+      rows:[...table.querySelectorAll('tbody tr')].map(row=>({id:row.dataset.provider,
+        tags:[...row.querySelectorAll('.provider-label .method-tag')].map(tag=>tag.textContent),
+        rank:row.querySelector('.rank-cell')?.innerText,cells:[...row.querySelectorAll('td[data-column]')].map(cell=>({id:cell.dataset.column,text:cell.innerText,title:cell.getAttribute('title'),bg:getComputedStyle(cell).backgroundColor,color:getComputedStyle(cell.querySelector('a')??cell).color,font:getComputedStyle(cell.querySelector('a')??cell).fontWeight,position:getComputedStyle(cell).position,label:cell.querySelector('.sr-only')?.textContent.trim()??''}))})),
+    };
   });
-  const state=await page.locator('.wide-table').evaluate(table=>({
-    headers:[...table.querySelectorAll('thead [data-column]')].map(cell=>({id:cell.dataset.column,sort:cell.getAttribute('aria-sort'),bg:getComputedStyle(cell).backgroundColor,font:getComputedStyle(cell.querySelector('.sort-button')??cell).fontWeight,color:getComputedStyle(cell.querySelector('.sort-button')??cell).color,position:getComputedStyle(cell).position})),
-    rows:[...table.querySelectorAll('tbody tr')].map(row=>({id:row.dataset.provider,
-      tags:[...row.querySelectorAll('.provider-label .method-tag')].map(tag=>tag.textContent),
-      rank:row.querySelector('.rank-cell')?.innerText,cells:[...row.querySelectorAll('td[data-column]')].map(cell=>({id:cell.dataset.column,text:cell.innerText,title:cell.getAttribute('title'),bg:getComputedStyle(cell).backgroundColor,color:getComputedStyle(cell.querySelector('a')??cell).color,font:getComputedStyle(cell.querySelector('a')??cell).fontWeight,position:getComputedStyle(cell).position,label:cell.querySelector('.sr-only')?.textContent.trim()??''}))})),
-  }));
-  const toolbar=await page.locator('.table-toolbar').boundingBox(),scroll=await page.locator('.table-scroll').boundingBox();
+  const {toolbar,scroll}=state;
   assert(Math.abs(toolbar.x-scroll.x)<2,'toolbar and table left edges differ');
   assert(Math.abs(toolbar.x+toolbar.width-scroll.x-scroll.width)<2,'toolbar and table right edges differ');
   // Bulk assertions avoid recording hundreds of thousands of duplicate trace steps.
@@ -117,7 +128,7 @@ async function inspect(page,rows,columns,sort,direction,alphabetical,language) {
       } else {assert(![winnerBackground,hoverBackground].includes(cell.bg),context);assert.equal(cell.label,'',context);}
     }
   }
-  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'page overflows horizontally');
+  assert(state.fits,'page overflows horizontally');
 }
 async function sortEach(page,rows,columns,initial,alphabetical,language) {
   let active=initial.id,direction=initial.direction;
@@ -683,6 +694,12 @@ test('Every local overview compares the same product and benchmark matrix in bot
     const choices=charts.locator('.radar-legend input');
     const total=await choices.count();
     expect(await choices.evaluateAll(items=>items.map(el=>el.checked))).toEqual(Array.from({length:total},(_,i)=>i<3));
+    const legendColors=()=>charts.locator('.radar-legend label:has(input:checked)').evaluateAll(labels=>
+      Object.fromEntries(labels.map(label=>[label.textContent,getComputedStyle(label).color])));
+    const radarColors=await legendColors();
+    await buttons.last().click();
+    expect(await legendColors()).toMatchObject(radarColors);
+    await buttons.first().click();
     await charts.locator('.method-selection-actions button').first().click();
     if(scores.length<3){
       await expect(charts.locator('.radar-series')).toHaveCount(rows.length);
@@ -697,7 +714,9 @@ test('Every local overview compares the same product and benchmark matrix in bot
     if(rows.length>3){
       const product=charts.locator('.radar-legend input').first();
       await product.uncheck();
+      const barColors=await legendColors();
       await buttons.first().click();
+      expect(barColors).toMatchObject(await legendColors());
       await buttons.last().click();
       await expect(product).not.toBeChecked();
     }
