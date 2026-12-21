@@ -1801,3 +1801,36 @@ test("the standalone catalog, track bundles and individual downloads use the sam
       Object.hasOwn(bundle.definitions, report.benchmarks[0].id)));
   }
 });
+
+test("incomplete products ahead of the radar selection do not consume contrasting colors", () => {
+  const { benchmark } = load("lexbench-webfetch");
+  const providers = Array.from({length: 8}, (_, i) => ({...benchmark.providers[0], id: 'p'+i, name: 'Product '+i}));
+  const chartAxes = benchmark.metrics.slice(0,3).map(({id},i)=>({
+    id, label:id, defaultSelected:true, display:()=> '50%',
+    value:provider=>i===2 && !provider.complete ? null : [.5,.5],
+  }));
+  const complete = providers.slice(5).map(p=>({...p,complete:true}));
+  const win = new Window();
+  try {
+    function renderOverview(rows) {
+      win.document.body.innerHTML = renderToStaticMarkup(React.createElement(Insights,
+        {benchmark: {...benchmark, providers:rows}, overview:true, chartAxes, t:s=>s}));
+      return [...win.document.querySelectorAll('.radar-series')].map(line=>line.style.color);
+    }
+    const expected = renderOverview(complete);
+    assert.deepEqual(renderOverview([...providers.slice(0,5),...complete]), expected);
+    const series = [...win.document.querySelectorAll('.radar-series')];
+    assert.equal(series.length, 3);
+    const labels = [...win.document.querySelectorAll('.radar-legend label')];
+    const hues = series.map((line,i) => {
+      assert.equal(line.style.color, labels[i].style.color);
+      const [r,g,b] = line.style.color.match(/^[#]/) ? line.style.color.slice(1).match(/../g).map(x=>parseInt(x,16)) : line.style.color.match(/\d+/g).map(Number);
+      return Math.atan2(Math.sqrt(3)*(g-b),2*r-g-b)*180/Math.PI;
+    });
+    for (const [i,h] of hues.entries()) for (const other of hues.slice(i+1)) {
+      const delta = Math.abs(h-other);
+      assert.ok(Math.min(delta,360-delta) >= 70, 'separate hues for the default three series');
+    }
+    assert.equal(new Set(series.map(s=>s.querySelector('.radar-dot').tagName)).size,3);
+  } finally { win.close(); }
+});

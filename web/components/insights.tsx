@@ -8,12 +8,20 @@ import MetricSelector from "./metric-selector";
 import { radarAxes, type Axis } from "../lib/radar";
 import { sortProviders, type Benchmark, type Provider } from "../lib/results";
 
-type Props = { benchmark: Benchmark; t: (text:string)=>string; overview?: boolean; chartAxes?: Axis[]; colors?: Record<string,string> };
+type Props = { benchmark: Benchmark; t: (text:string)=>string; overview?: boolean; chartAxes?: Axis[] };
 const radius = 123;
 
-export default function Insights({benchmark,t,overview,chartAxes,colors}: Props) {
+function marker(index:number, x:number, y:number) {
+  switch (index % 3) {
+    case 1: return <rect className="radar-dot" x={x-2.6} y={y-2.6} width="5.2" height="5.2" />;
+    case 2: return <path className="radar-dot" d={`M${x} ${y-3.8}l3.8 3.8-3.8 3.8-3.8-3.8Z`} />;
+    default: return <circle className="radar-dot" cx={x} cy={y} r="2.7" />;
+  }
+}
+
+export default function Insights({benchmark,t,overview,chartAxes}: Props) {
   const [preferred,setPreferred]=useState<ChartView>("radar");
-  const [customHidden,setHidden]=useState<string[] | null>(null);
+  const [selection,setSelection]=useState<{hidden:string[]; slots:string[]} | null>(null);
   const sectionId=useId();
   const [selectedMetrics, setSelectedMetrics] = useState<string[] | null>(null);
   const descriptionId = useId();
@@ -29,15 +37,25 @@ export default function Insights({benchmark,t,overview,chartAxes,colors}: Props)
   const ordered = overview ? benchmark.providers : sortProviders(benchmark.providers, primary.id, primary.direction);
   const rows = ordered.map(provider=>({provider,values:axes.map(axis=>axis.value(provider))}));
   const name = (provider: Provider) => provider.name.split(" · ").map(t).join(" · ");
-  const palette = colors ?? Object.fromEntries(rows.map(({provider},i)=>[provider.id,methodColor(i)]));
 
   const canRadar = axes.length>=3;
   const radar = preferred==="radar" && canRadar;
   const primaryOnly = overview && availableAxes.every(axis=>benchmark.metrics.some(metric=>metric.id===axis.id));
   const completeOnly = primaryOnly && radar;
   const providers = completeOnly ? rows.filter(row=>row.values.every(value=>value!==null)) : rows;
-  const hidden = customHidden ?? (radar ? providers.slice(3).map(row=>row.provider.id) : []);
+  const hidden = selection?.hidden ?? (radar ? providers.slice(3).map(row=>row.provider.id) : []);
   const visible = providers.filter(({provider})=>!hidden.includes(provider.id));
+  // Hidden products must not consume the most distinguishable colors.
+  const ids = selection?.slots.filter(id=>visible.some(row=>row.provider.id===id)) ?? [];
+  for (const {provider} of visible) if (!ids.includes(provider.id)) ids.push(provider.id);
+  function select(hidden:string[]) {
+    const next = providers.map(row=>row.provider.id).filter(id=>!hidden.includes(id));
+    // Reuse a vacated slot before assigning a new color.
+    const slots = ids.slice(0,next.length);
+    const additions = next.filter(id=>!slots.includes(id));
+    setSelection({hidden, slots:next.map((_,i)=>next.includes(slots[i]) ? slots[i] : additions.shift()!)});
+  }
+  const palette = Object.fromEntries(ids.map((id,i)=>[id,methodColor(i)]));
   const labels = axes;
   const series = visible.map(({provider,values})=>({
     id:provider.id, color:palette[provider.id], values,
@@ -81,6 +99,7 @@ export default function Insights({benchmark,t,overview,chartAxes,colors}: Props)
             </g>;
           })}
           {series.map(({id,color,label,values}) => {
+            const index = ids.indexOf(id);
             const locations = values.map((value, i) => value && point(i, value[0] * radius));
             const isExact = values.map(value => value !== null && value[0] === value[1]);
             const complete = isExact.every(Boolean);
@@ -99,9 +118,9 @@ export default function Insights({benchmark,t,overview,chartAxes,colors}: Props)
                   {!complete && isExact[i] && isExact[nextIndex] && next && <line className="radar-edge" x1={x} y1={y} x2={next[0]} y2={next[1]} />}
                   {bounds[0] !== bounds[1] && <>
                     <line className="radar-range" x1={x} y1={y} x2={upperX} y2={upperY} />
-                    <circle className="radar-dot" cx={upperX} cy={upperY} r="2.5" />
+                    {marker(index,upperX,upperY)}
                   </>}
-                  <circle className="radar-dot" cx={x} cy={y} r="2.5" />
+                  {marker(index,x,y)}
                 </g>;
               })}
             </g>;
@@ -156,7 +175,7 @@ export default function Insights({benchmark,t,overview,chartAxes,colors}: Props)
         requiredIds={overview && selectedIds.length===1 ? selectedIds : []} defaultIds={defaultIds} onChange={setSelectedMetrics} t={t} />}
     </div>
     <div className="radar-layout">
-    <MethodSelector products={overview} providers={providers.map(item=>item.provider)} hidden={hidden} onChange={setHidden} t={t}
+    <MethodSelector products={overview} providers={providers.map(item=>item.provider)} hidden={hidden} onChange={select} t={t}
       colors={palette} coverage={coverage}/>
     <figure className="radar-figure">
       <div className="radar-scroll" tabIndex={0} role="region" aria-label={radar ? t("Capability profile") : title}>

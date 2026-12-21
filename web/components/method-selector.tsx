@@ -4,7 +4,7 @@ import { MethodTags } from "./method-label";
 import { useState } from 'react';
 import type { Provider } from '../lib/results';
 
-const colors = ['#007d64','#5163a8','#ad5229','#925c95','#247a9c','#926b18','#ac4e67','#507d35','#674bc1','#4d7373','#aa4944','#4e5c70'];
+const colors = ['#2149b8','#b54906','#117237','#873bb1','#b32257','#776100','#006d80','#543a25','#484184','#8c2828','#516726','#465362'];
 export function methodColor(index: number) {
   return index < colors.length ? colors[index] : `hsl(${(index*137.508)%360} 58% 36%)`;
 }

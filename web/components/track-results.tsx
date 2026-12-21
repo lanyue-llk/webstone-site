@@ -6,7 +6,6 @@ import { rankableMetric, bestValueLabel, canonicalVersion, formatMetric, type Ca
 import { comparisonAxes, chartable, coverage, orderComparison, trackComparison, type Choices, type ComparisonRow } from '../lib/track-comparison';
 import { benchmarkHref } from '../lib/overview';
 import Insights from './insights';
-import {methodColor} from './method-selector';
 import InfoTooltip from './info-tooltip';
 import ProductDetails from './product-details';
 import MethodCell, {methodCaption} from './method-label';
@@ -32,7 +31,6 @@ export default function TrackResults({catalog,snapshots,trackId,layer,t}:Props) 
   const comparableRows=ordered.filter(row=>coverage(row,chartColumns)>0);
   const byId = new Map(profile.providers.map(provider=>[provider.id,provider]));
   const providers = comparableRows.flatMap(row=>byId.get(row.id) ?? []);
-  const colors = Object.fromEntries([...rows].sort((a,b)=>a.id.localeCompare(b.id)).map((row,i)=>[row.id,methodColor(i)]));
   const product=rows.find(row=>row.id===selected);
   return <>
     <ResultsTable caption={`${comparison.track.name} ${t('Overview')}`} rows={ordered} columns={columns.map((col):TableColumn<ComparisonRow>=>({
@@ -64,7 +62,7 @@ export default function TrackResults({catalog,snapshots,trackId,layer,t}:Props) 
       </MethodCell>}
     />
     {chartColumns.length>0 && (providers.length
-      ? <Insights benchmark={{...profile,providers,providerCount:providers.length}} overview chartAxes={comparisonAxes(profile,chartColumns,rows)} colors={colors} t={t}/>
+      ? <Insights benchmark={{...profile,providers,providerCount:providers.length}} overview chartAxes={comparisonAxes(profile,chartColumns,rows)} t={t}/>
       : <p id="charts" role="status">{t('No products have results for every benchmark.')}</p>)}
     {product&&<ProductDetails row={product} catalog={catalog} t={t} onClose={()=>setSelected(null)}
       onChoose={(benchmark,provider)=>setChoices(previous=>({...previous,[benchmark]:{...previous[benchmark],[product.id]:provider}}))}/>}
