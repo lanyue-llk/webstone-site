@@ -10,7 +10,7 @@
   "datasetDifference": "The historical report has 530 tasks. At Hugging Face revision 847bc59008428e44238334ceb0c7ec529cea9834, the default category-balanced cohort has 532 tasks and shares 526 task IDs with this report: four historical IDs were replaced and two tasks added. Categories, references and acceptance definitions have also evolved. These scores retain each method's saved task contracts and scoring revision.",
   "source": {
     "kind": "report-page",
-    "url": "https://yours.lexmount.cn/artifact-site/s/8Scbpa0GS9Wm",
+    "url": "https://yours.lexmount.cn/artifact-site/s/8Scbpa0GS9Wm?version=ver_ac6d7feacb09415dab41940ef1b86760",
     "title": "Web Fetch 评测报告",
     "importedAt": "2026-12-21T16:12:53.685Z",
     "sha256": "82b5df72b9c0943922dcbad2c3e74e9cfa4f9b2bd9211a2993d8dc7f51cf83d9",
@@ -38,7 +38,7 @@
         "Timing uses the final call, excluding earlier retries and retry waits. Passed-task timings use each method's own passed set; all-task timings include failures.",
         "P50 is the median; P95 is the nearest-rank 95th percentile. Durations are rounded to the source report's millisecond precision."
       ],
-      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/8Scbpa0GS9Wm",
+      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/8Scbpa0GS9Wm?version=ver_ac6d7feacb09415dab41940ef1b86760",
       "providers": [
         {
           "id": "moli-fetch",
