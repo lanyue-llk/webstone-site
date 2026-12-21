@@ -74,13 +74,16 @@ export function trackComparison(catalog: Catalog, snapshots: Snapshot[], trackId
 
 // Preserve each source's units, eligibility and scale. A row supplies its selected
 // configuration, even when the same provider has results in several benchmarks.
-export function comparisonAxes(profile:Benchmark, columns:ComparisonColumn[], rows:ComparisonRow[]):Axis[] {
+type ComparisonAxis = Axis & {detail?:{benchmarkId:string; label:string}};
+export function comparisonAxes(profile:Benchmark, columns:ComparisonColumn[], rows:ComparisonRow[]):ComparisonAxis[] {
   const primary = radarAxes(profile);
   if (primary.length>=3) return primary;
-  if (columns.length===1 && primary.length===1) primary[0].label = columns[0].metric.label;
   const byId = new Map(rows.map(row=>[row.id,row]));
-  const extra = columns.flatMap(({benchmark,info,metric})=>{
-    if (!benchmark) return [];
+  return columns.flatMap(({benchmark,info,metric})=>{
+    const prefix=columns.length===1 ? '' : info.name.replace(/^LexBench /,'')+" · ";
+    const main=primary.filter(axis=>axis.id===info.id+":"+metric.id)
+      .map(axis=>({...axis,label:prefix+metric.label}));
+    if (!benchmark) return main;
     const measured = (product:Provider)=>byId.get(product.id)?.results[info.id]?.provider;
     const candidates = radarAxes(benchmark).filter(axis=>axis.id!==metric.id &&
       rows.some(row=>{
@@ -93,12 +96,12 @@ export function comparisonAxes(profile:Benchmark, columns:ComparisonColumn[], ro
     const multiColumnDefaults = [...(resources.length ? resources : regular.slice(0,1)),
       ...preferred.filter(axis=>axis.reportedTimeNote)];
     const defaults = columns.length===1 ? preferred : multiColumnDefaults;
-    return candidates.map((axis):Axis=>({
+    return [...main, ...candidates.map((axis):ComparisonAxis=>({
+      detail:{benchmarkId:info.id,label:axis.label},
       ...axis, id:info.id+":"+axis.id, defaultSelected:defaults.includes(axis),
-      label:columns.length===1 ? axis.label : info.name.replace(/^LexBench /,'')+" · "+axis.label,
+      label:prefix+axis.label,
       value:product=>{const p=measured(product);return p ? axis.value(p) : null;},
       display:product=>{const p=measured(product);return p ? axis.display(p) : "—";},
-    }));
+    }))];
   });
-  return [...primary,...extra];
 }

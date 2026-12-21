@@ -1,3 +1,4 @@
+import { radarAxes } from "./radar.ts";
 import { datasetProfile } from "./dataset-profile.ts";
 import test from "node:test";
 import { initialLanguage, translator } from "./i18n.ts";
@@ -529,7 +530,7 @@ test("source detail formatting retains native units and the original ratio scale
   assert.equal(formatMetric(-.15, "ms", 2, true, undefined, "source"), "-0.15 ms");
 });
 
-test("key views prioritize benchmark quality and expose one representative timing", () => {
+test("key views expose essential quality, representative timing and plotted measurements", () => {
   const qualityByBenchmark: Record<string, string[]> = {
     "lexbench-webfetch-api": ["passRate", "requestRate"],
     "lexbench-webfetch": ["passRate", "requestRate"],
@@ -569,8 +570,11 @@ test("key views prioritize benchmark quality and expose one representative timin
       const mean = (m: typeof visible[number]) => ["seconds", "ms"].includes(m.unit) && !/p50|p95/i.test(m.id);
       if (measured.some(mean)) assert.ok(visible.some(mean), name + " needs mean time");
       if (measured.some(m => m.unit === "usd")) assert.ok(visible.some(m => m.unit === "usd"), name + " needs cost");
-      assert.ok(visible.filter(metric => ["seconds", "ms"].includes(metric.unit)).length <= 1, `${info.id}: only one timing belongs in the default view`);
-      assert.ok(!ids.some(id => /p50|p95|meanChars|Delta|cpuDelta/.test(id)), `${info.id}: distribution tails and diagnostics belong in More metrics`);
+      const plotted = radarAxes(benchmark).filter(axis=>axis.defaultSelected).map(axis=>axis.id);
+      const columns = [...ids, ...benchmark.categories.map(category=>"category:"+category.id)];
+      for (const id of plotted) assert.ok(columns.includes(id), name+" missing "+id);
+      assert.ok(visible.filter(m=>mean(m) && !plotted.includes(m.id)).length <= 1);
+      assert.ok(!ids.some(id => /meanChars|Delta/.test(id) || (/p50|p95/i.test(id) && !plotted.includes(id))), name+" unplotted diagnostics belong in More metrics");
     }
   }
 });

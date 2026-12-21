@@ -18,6 +18,7 @@ export default function TrackResults({catalog,snapshots,trackId,layer,t}:Props) 
   const [choices,setChoices]=useState<Choices>({});
   const comparison = trackComparison(catalog,snapshots,trackId,layer,choices);
   const [sort,setSort] = useState<{id:string;direction:'asc'|'desc'}|null>(null);
+  const [metricIds,setMetricIds] = useState<string[]|null>(null);
   const [completeOnly,setCompleteOnly] = useState(false);
   const [selected,setSelected] = useState<string|null>(null);
   if (!comparison) return <p>{t('No results for this benchmark')}</p>;
@@ -28,6 +29,9 @@ export default function TrackResults({catalog,snapshots,trackId,layer,t}:Props) 
   const partial = rows.some(row=>coverage(row,columns)<columns.length);
   const chartColumns = columns.filter(chartable);
 
+  const axes=comparisonAxes(profile,chartColumns,rows);
+  const details=axes.filter(axis=>(metricIds?.includes(axis.id) ?? axis.defaultSelected) &&
+    axis.detail);
   const comparableRows=ordered.filter(row=>coverage(row,chartColumns)>0);
   const byId = new Map(profile.providers.map(provider=>[provider.id,provider]));
   const providers = comparableRows.flatMap(row=>byId.get(row.id) ?? []);
@@ -47,6 +51,11 @@ export default function TrackResults({catalog,snapshots,trackId,layer,t}:Props) 
           <a href={`${benchmarkHref(col.info.id)}&version=${canonicalVersion(col.snapshot!.version)}&metric=${col.metric.id}`} title={name} aria-label={`${name} · ${formatMetric(value,col.metric.unit,col.metric.decimals)}`}>{formatMetric(value,col.metric.unit,col.metric.decimals)}</a>
           {cell.variants.length>1?<button className="config-choice" aria-haspopup="dialog" onClick={()=>setSelected(row.id)} aria-label={`${row.name} · ${col.info.name} · ${t('Configuration')} · ${name}`}><SlidersHorizontal size={12}/>{config || (name===row.name?t('Default'):name)} ({cell.variants.length})</button>
             :config&&<small className="measured-configuration">{config}</small>}
+          {details.filter(axis=>axis.detail?.benchmarkId===col.info.id).map(axis=>
+            <span className="overview-measure" key={axis.id}>
+              <span>{t(axis.detail!.label)}</span>
+              <span>{axis.display(byId.get(row.id)!)}</span>
+            </span>)}
           <EvaluationOrigin resultId={col.snapshot?.id} providerId={cell.provider.id} t={t}/>
         </>;
       },
@@ -62,7 +71,7 @@ export default function TrackResults({catalog,snapshots,trackId,layer,t}:Props) 
       </MethodCell>}
     />
     {chartColumns.length>0 && (providers.length
-      ? <Insights benchmark={{...profile,providers,providerCount:providers.length}} overview chartAxes={comparisonAxes(profile,chartColumns,rows)} t={t}/>
+      ? <Insights benchmark={{...profile,providers,providerCount:providers.length}} overview chartAxes={axes} onMetricsChange={setMetricIds} t={t}/>
       : <p id="charts" role="status">{t('No products have results for every benchmark.')}</p>)}
     {product&&<ProductDetails row={product} catalog={catalog} t={t} onClose={()=>setSelected(null)}
       onChoose={(benchmark,provider)=>setChoices(previous=>({...previous,[benchmark]:{...previous[benchmark],[product.id]:provider}}))}/>}

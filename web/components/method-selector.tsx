@@ -14,10 +14,14 @@ export default function MethodSelector({providers,hidden,onChange,t,coverage,pro
 }) {
   const [query,setQuery]=useState('');
   const displayName=(provider: Pick<Provider,'name'>)=>provider.name.split(' · ').map(t).join(' · ');
-  const matches=providers.filter(provider=>[provider.name,displayName(provider)].some(name=>name.toLowerCase().includes(query.toLowerCase())));
+  const term=query.trim().toLowerCase();
+  const matches=providers.filter(provider=>[provider.name,displayName(provider)].some(name=>name.toLowerCase().includes(term)));
   return <div className="method-selector">
     <label className="method-search">{t(products?'Find a product':'Find a method')}<input value={query} onChange={event=>setQuery(event.currentTarget.value)} type="search"/></label>
-    <div className="method-selection-actions"><button onClick={()=>onChange(hidden.filter(id=>!providers.some(provider=>provider.id===id)))}>{t('Select all')}</button><button onClick={()=>onChange([...new Set([...hidden,...providers.map(provider=>provider.id)])])}>{t('Clear')}</button></div>
+    <div className="method-selection-actions">
+      <button disabled={!matches.length} onClick={()=>onChange(hidden.filter(id=>!matches.some(provider=>provider.id===id)))}>{t(term?'Select matches':'Select all')}</button>
+      <button disabled={!matches.length} onClick={()=>onChange([...new Set([...hidden,...matches.map(provider=>provider.id)])])}>{t(term?'Clear matches':'Clear')}</button>
+    </div>
     <div className="radar-legend" role="group" aria-label={t(products?'Products to compare':'Methods to compare')}>
       {matches.map(provider=><label key={provider.id} style={{color:colorMap?.[provider.id]??methodColor(providers.findIndex(item=>item.id===provider.id))}}>
         <input type="checkbox" checked={!hidden.includes(provider.id)} onChange={event=>onChange(event.currentTarget.checked?hidden.filter(id=>id!==provider.id):[...hidden,provider.id])}/>

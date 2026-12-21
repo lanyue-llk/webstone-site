@@ -1594,7 +1594,7 @@
             },
             {
               "id": "passedSome",
-              "label": "Passed 1–2/3",
+              "label": "Passed some attempts",
               "unit": "count",
               "direction": "asc",
               "decimals": 0,
@@ -1603,7 +1603,7 @@
             },
             {
               "id": "passedNone",
-              "label": "Passed 0/3",
+              "label": "Failed all attempts",
               "unit": "count",
               "direction": "asc",
               "decimals": 0,
@@ -1629,7 +1629,7 @@
             },
             {
               "id": "passedSome",
-              "label": "Passed 1–2/3",
+              "label": "Passed some attempts",
               "unit": "count",
               "direction": "asc",
               "decimals": 0,
@@ -1638,7 +1638,7 @@
             },
             {
               "id": "passedNone",
-              "label": "Passed 0/3",
+              "label": "Failed all attempts",
               "unit": "count",
               "direction": "asc",
               "decimals": 0,
@@ -1675,8 +1675,6 @@
           ],
           "keyMetricIds": [
             "successRate",
-            "passedSome",
-            "passedNone",
             "meanTime"
           ],
           "categories": [
@@ -1788,7 +1786,8 @@
           ],
           "keyMetricIds": [
             "successRate",
-            "taskMean"
+            "taskMean",
+            "actionMean"
           ]
         }
       ],
@@ -2596,6 +2595,7 @@
           "keyMetricIds": [
             "recaptcha-v3",
             "meanSeconds",
+            "p95Seconds",
             "costPer1000"
           ]
         }
@@ -2673,6 +2673,7 @@
           "keyMetricIds": [
             "perimeterx",
             "meanSeconds",
+            "p95Seconds",
             "costPer1000"
           ]
         }
@@ -2750,6 +2751,7 @@
           "keyMetricIds": [
             "text",
             "meanSeconds",
+            "p95Seconds",
             "costPer1000"
           ]
         }
@@ -2927,8 +2929,8 @@
       "Browser infrastructure benchmarks": "浏览器基础设施评测",
       "Compare how browsers retrieve content from live webpages, documents and media.": "比较浏览器从在线网页、文档和媒体中获取内容的表现。",
       "Task success": "任务成功率",
-      "Passed 1–2/3": "通过一至两次",
-      "Passed 0/3": "三次全未通过",
+      "Passed some attempts": "仅通过一两次的任务数",
+      "Failed all attempts": "三次均失败的任务数",
       "Share of tasks that passed on all three attempts.": "三次都通过的题目占全部题目的比例。",
       "Tasks that passed once or twice. They do not count toward task success.": "仅通过一至两次的题数。这些题不计入通过率。",
       "Tasks that did not pass on any attempt.": "三次均未通过的题数。",

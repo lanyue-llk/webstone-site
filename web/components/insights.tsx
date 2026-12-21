@@ -8,7 +8,7 @@ import MetricSelector from "./metric-selector";
 import { radarAxes, type Axis } from "../lib/radar";
 import { sortProviders, type Benchmark, type Provider } from "../lib/results";
 
-type Props = { benchmark: Benchmark; t: (text:string)=>string; overview?: boolean; chartAxes?: Axis[] };
+type Props = { benchmark: Benchmark; t: (text:string)=>string; overview?: boolean; chartAxes?: Axis[]; onMetricsChange?: (ids:string[])=>void };
 const radius = 123;
 
 function marker(index:number, x:number, y:number) {
@@ -19,7 +19,7 @@ function marker(index:number, x:number, y:number) {
   }
 }
 
-export default function Insights({benchmark,t,overview,chartAxes}: Props) {
+export default function Insights({benchmark,t,overview,chartAxes,onMetricsChange}: Props) {
   const [preferred,setPreferred]=useState<ChartView>("radar");
   const [selection,setSelection]=useState<{hidden:string[]; slots:string[]} | null>(null);
   const sectionId=useId();
@@ -78,7 +78,7 @@ export default function Insights({benchmark,t,overview,chartAxes}: Props) {
   else if (!visible.length) status = t(overview ? "Select a product to show its results." : "Select a method to show its results.");
 
   function renderChart() {
-    if (radar) return (<svg viewBox="-285 -188 570 376" role="img" aria-label={t("Capability profile")} aria-describedby={descriptionId}>
+    if (radar) return (<svg viewBox={overview && !primaryOnly ? "-285 -196 570 392" : "-285 -188 570 376"} role="img" aria-label={t("Capability profile")} aria-describedby={descriptionId}>
           <desc id={descriptionId}>{series.map(item=>item.label).join(". ")}</desc>
           {[.25, .5, .75, 1].map(level => <g key={level}>
             <polygon points={ring(level)} className="radar-grid" />
@@ -179,7 +179,7 @@ export default function Insights({benchmark,t,overview,chartAxes}: Props) {
     <div className="radar-heading">
       <h2 id={sectionId}>{title}</h2>
       {(!overview || availableAxes.length>1) && <MetricSelector label={primaryOnly?"Benchmarks":"Chart metrics"} options={availableAxes} selectedIds={selectedIds}
-        requiredIds={overview && selectedIds.length===1 ? selectedIds : []} defaultIds={defaultIds} onChange={setSelectedMetrics} t={t} />}
+        requiredIds={overview && selectedIds.length===1 ? selectedIds : []} defaultIds={defaultIds} onChange={ids=>{setSelectedMetrics(ids); onMetricsChange?.(ids);}} t={t} />}
     </div>
     <div className="radar-layout">
     <MethodSelector products={overview} providers={providers.map(item=>item.provider)} hidden={hidden} onChange={select} t={t}

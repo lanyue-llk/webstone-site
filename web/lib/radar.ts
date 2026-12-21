@@ -84,8 +84,8 @@ export function radarAxes(benchmark: Benchmark): Axis[] {
         return typeof score === "number" ? point(score / qualityScale(metric)) : null;
       } };
     }),
-    ...resources.flatMap(axis => resourceAxis(axis, benchmark.providers) ?? []),
     ...categories,
+    ...resources.flatMap(axis => resourceAxis(axis, benchmark.providers) ?? []),
   ];
   const selected = new Set(axes.filter(axis => axis.defaultSelected).map(axis => axis.id));
   if (selected.size < 3 && categories.length) {
