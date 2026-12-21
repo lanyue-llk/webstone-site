@@ -30,8 +30,8 @@
       "providers": [
         {
           "id": "chromium",
-          "name": "Chromium 153",
-          "description": "Two Chromium 153 builds",
+          "name": "Chromium 153.0.8010.47",
+          "description": "Both executables ran Chromium 153.0.8010.47. The executable hash verifies the version for 31 tasks. The benchmark maintainer confirmed the same version for the other 781 tasks.",
           "mode": "Headless",
           "passed": 812,
           "scores": {
@@ -140,5 +140,10 @@
         }
       ]
     }
-  ]
+  ],
+  "translations": {
+    "zh": {
+      "Both executables ran Chromium 153.0.8010.47. The executable hash verifies the version for 31 tasks. The benchmark maintainer confirmed the same version for the other 781 tasks.": "两组任务都使用 Chromium 153.0.8010.47。31 题的版本由可执行文件哈希核实，另 781 题的版本由评测维护者确认。"
+    }
+  }
 }
