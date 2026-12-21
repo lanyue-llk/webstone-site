@@ -188,6 +188,11 @@ for(const report of reports) {
     const primary=key.find(column=>column.id===`metric:${def.primaryMetric}`);
     await inspect(page,result.providers,key,primary,primary.direction,false,language);
     await expect(page.locator('.insights-section')).toHaveCount(1);
+    if(result.id==='lexbench-headless-372' && result.categoryTotals){
+      await expect(page.locator('#charts .radar-series').first()).toBeVisible();
+      await expect(page.locator('#charts .radar-axis')).toHaveCount(1+Object.keys(result.categoryTotals).length);
+      await expect(page.locator('.table-summary')).not.toContainText(/Mean time unavailable|未披露平均耗时/);
+    }
     if(def.comparisonMode==='reported') {
       await expect(page.locator('.table-summary')).toContainText(language==='zh'?'各来源评测口径':'Source-reported protocols');
       await expect(page.locator('.table-summary')).not.toContainText(language==='zh'?'条样本':'cases');
@@ -265,6 +270,15 @@ for(const {track,layer} of overviewViews) {
     const {columns,rows}=overview(track,layer);
     const names=await page.locator('tbody tr').evaluateAll(rows=>Object.fromEntries(rows.map(row=>[row.dataset.provider,row.querySelector('.provider-label strong').textContent])));
     for(const row of rows)expect(names[row.id]).toBe(row.name);
+    if(['webfetch','trajectory-replay'].includes(track.id)){
+      for(const column of columns)for(const provider of column.result.providers){
+        const version=provider.name.match(/\b\d+(?:\.\d+)+(?: preview)?\b/)?.[0];
+        if(!version)continue;
+        const product=catalog.methods.find(m=>m.providerIds.includes(provider.id)).productId;
+        const cell=page.locator('tr[data-provider="'+product+'"] '+columnSelector(column.id));
+        await expect(cell.locator('.measured-configuration')).toContainText(version);
+      }
+    }
     expect(await page.locator('.track-results thead').evaluate(el=>el.offsetHeight)).toBeLessThanOrEqual(66);
     await inspect(page,rows,columns,columns[0],columns[0].direction,true,language);
     const final=await sortEach(page,rows,columns,columns[0],true,language);
