@@ -375,6 +375,7 @@ test('retrieval and extraction link to their current reports and keep separate d
     await expect(links).toHaveCount(1);
     const target=new URL(await links.first().getAttribute('href'));
     expect(target.pathname).toBe('/artifact-site/s/'+slug);
+    if(id==='lexbench-webfetch-api')expect(target.searchParams.has('version')).toBe(false);
     const benchmark=catalog.benchmarks.find(item=>item.id===id);
     if(id!=='lexbench-swde')expect(new URL(benchmark.reportUrl).pathname).toBe(target.pathname);
   }

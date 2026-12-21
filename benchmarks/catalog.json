@@ -2773,7 +2773,7 @@
       "name": "LexBench Web Fetch",
       "datasetName": "LexBench-Web-Fetch",
       "datasetUrl": "https://huggingface.co/datasets/Lexmount/LexBench-Web-Fetch",
-      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/8Scbpa0GS9Wm?version=ver_e6b12a83c7aa49f59d67e80fb6a2a136",
+      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/8Scbpa0GS9Wm",
       "trackId": "webfetch-api",
       "description": "Compare retrieval APIs and local tools on live pages, documents and media.",
       "providerLabel": "Method",

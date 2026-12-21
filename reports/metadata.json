@@ -198,10 +198,9 @@
       "benchmarkIds": [
         "lexbench-webfetch-api"
       ],
-      "versionReport": true,
       "originalLanguage": "zh",
       "urls": {
-        "zh": "https://yours.lexmount.cn/artifact-site/s/8Scbpa0GS9Wm?version=ver_e6b12a83c7aa49f59d67e80fb6a2a136"
+        "zh": "https://yours.lexmount.cn/artifact-site/s/8Scbpa0GS9Wm"
       }
     }
   },
