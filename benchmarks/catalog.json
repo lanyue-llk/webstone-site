@@ -1811,7 +1811,7 @@
       "name": "LexBench Web Extract",
       "datasetName": "LexBench-Web-Extract",
       "datasetUrl": "https://huggingface.co/datasets/Lexmount/LexBench-Web-Extract",
-      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/-eNSiFI3n7XX",
+      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/fkqXF3TIH4dt",
       "trackId": "webextract",
       "description": "Extract structured answers from live web pages using a query and a JSON schema.",
       "providerLabel": "Method",
@@ -2773,7 +2773,7 @@
       "name": "LexBench Web Fetch",
       "datasetName": "LexBench-Web-Fetch",
       "datasetUrl": "https://huggingface.co/datasets/Lexmount/LexBench-Web-Fetch",
-      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/nVEOrN2XAk30",
+      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/8Scbpa0GS9Wm?version=ver_e6b12a83c7aa49f59d67e80fb6a2a136",
       "trackId": "webfetch-api",
       "description": "Compare retrieval APIs and local tools on live pages, documents and media.",
       "providerLabel": "Method",
@@ -3275,8 +3275,6 @@
       "The required readable document text is returned.": "返回要求的可读文档正文。",
       "The required media resources embedded in the page are returned.": "返回网页内嵌的指定媒体资源。",
       "The required media file bytes pass validation.": "要求的媒体文件字节通过校验。",
-      "Web Fetch services: task success and latency across 530 cases": "Web Fetch 服务：530 个案例的任务通过率与耗时",
-      "Thirteen retrieval methods across eight task categories, with per-task checks and final-call timing.": "比较 13 种方法在 8 类任务中的表现，附逐题检查和最终调用耗时。",
       "Query accuracy": "查询准确率",
       "Share of queries whose JSON answers satisfy both the schema and the reference checks. Failed requests count as misses.": "返回的 JSON 同时符合结构要求和参考答案的查询占比。请求失败计为未通过。",
       "All queries correct": "全对网页率",
@@ -3294,8 +3292,6 @@
       "Requests with no HTTP response. This does not apply to native agent runs.": "未收到 HTTP 响应的请求数。原生智能体任务不适用。",
       "Web Fetch across 530 tasks with 16 methods": "Web Fetch 评测：16 种方法完成 530 个任务",
       "Compare 14 APIs and two local tools across eight categories. Empty responses count as failed requests.": "比较 14 种 API 和两种本地工具在 8 类任务中的表现。空返回计为请求失败。",
-      "Lexmount API (DOM Stable · JSON)": "Lexmount API（DOM 稳定 · JSON）",
-      "Lexmount API (Auto · Markdown)": "Lexmount API（Auto · Markdown）",
       "Compare retrieval APIs and local tools on live pages, documents and media.": "比较内容获取 API 和本地工具在真实网页、文档和媒体任务中的表现。",
       "Share of evaluated tasks with an explicit passing judgment under the recorded Main content scoring rules. Higher is better.": "按记录的 Main content 评分规则，明确判定为通过的任务占比。越高越好。",
       "Share of planned requests that returned normally. Returning a response does not establish task success. Higher is better.": "正常返回的请求占计划请求总数的比例。正常返回不等于任务通过。越高越好。",
@@ -3569,7 +3565,7 @@
     "kimi": "Kimi",
     "lexmount-extract": "Lexmount Web Extract",
     "codex": "Codex",
-    "lexmount-fetch": "Lexmount API"
+    "lexmount-fetch": "Lexmount Web Fetch"
   },
   "methods": [
     {
@@ -4321,7 +4317,7 @@
     {
       "id": "lexmount-fetch-auto",
       "productId": "lexmount-fetch",
-      "name": "Lexmount API (Auto · Markdown)",
+      "name": "Lexmount Web Fetch (auto)",
       "providerIds": [
         "lexmount-fetch-auto"
       ]
@@ -4329,7 +4325,7 @@
     {
       "id": "lexmount-fetch-dom-stable",
       "productId": "lexmount-fetch",
-      "name": "Lexmount API (DOM Stable · JSON)",
+      "name": "Lexmount Web Fetch (domstable)",
       "providerIds": [
         "lexmount-fetch-dom-stable"
       ],
