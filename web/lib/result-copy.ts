@@ -1,19 +1,59 @@
 import type { Language } from "./i18n.ts";
 import { canonicalVersion } from "./result-version.mjs";
+import type { BenchmarkInfo, Snapshot } from "./results.ts";
 
-// Task populations from LexBench-Web-Fetch/VERSIONING.md. A result release
-// can change methods or scoring while retaining the same set of URLs.
-export const taskSetVersions: Readonly<Partial<Record<string, string>>> = {
+// Dataset tags identify the task population. A result release can change
+// methods or scoring independently of this version.
+const taskSetVersions: Readonly<Partial<Record<string, string>>> = {
   "lexbench-webfetch-v1": "v1.0.0",
   "lexbench-webfetch-v1.1.0": "v1.0.0",
   "lexbench-webfetch-v2.0.0": "v1.0.0",
   "lexbench-webfetch-v2.1.0": "v1.0.0",
   "lexbench-webfetch-v5.0.0": "v5.0.0",
   "lexbench-webfetch-api-v1.0.0": "v3.0.0",
-  "lexbench-webfetch-api-v1.3.0": "v3.0.0",
   "lexbench-webfetch-api-v1.2.0": "v3.0.0",
   "lexbench-webfetch-api-v1.1.0": "v3.0.0",
+  "lexbench-webfetch-api-v1.3.0": "v3.0.0",
+  "lexbench-swde-v1": "v1.0.0",
+  "lexbench-swde-v1.0.1": "v1.0.0",
+  "lexbench-zyte-product-extraction-v1": "v1.0.0",
+  "lexbench-zyte-product-extraction-v1.0.1": "v1.1.0",
+  "simpleqa-verified-v1": "v1.0.0",
+  "simpleqa-verified-v2": "v1.0.0",
+  "simpleqa-verified-v3.0.0": "v2.0.0",
+  "simpleqa-verified-excerpts-v1": "v1.0.0",
+  "simpleqa-verified-excerpts-v2.0.0": "v2.0.0",
+  "simpleqa-verified-answers-v1": "v1.0.0",
+  "simpleqa-verified-answers-v2.0.0": "v2.0.0",
 };
+
+// A named subset or upstream edition can exist without a release tag.
+// Keep it distinct from a pinned commit and the site's own result number.
+const populations: Partial<Record<string, string>> = {
+  "bu-bench-v1": "v1",
+  "bu-bench-v2-1": "v2.1",
+  "odysseys-v1": "v1",
+  "online-mind2web": "Online-Mind2Web · 300",
+  "webvoyager": "WebVoyager · 512",
+  "osworld": "OSWorld · 75",
+  "lexbench-headless-372": "Headless · 372",
+};
+
+export function taskSetLink(info: BenchmarkInfo, snapshot: Snapshot) {
+  const url = info.datasetUrl;
+  const version = taskSetVersions[snapshot.id];
+  if (version) return {label: version, href: url + "/tree/" + version};
+  if (snapshot.id === "lexbench-web-extract-v1.0.0")
+    return {label: "v1.2.0", href: url + "/tree/fef78a3900ad96eda8f25f8c482c41fed08dee79"};
+  const revision = snapshot.source?.revision;
+  if (revision && /^[0-9a-f]{40}$/.test(revision) && url.includes("/tree/main/"))
+    return {label: revision.slice(0, 8), href: url.replace("/tree/main/", "/tree/" + revision + "/")};
+  if (info.id === "webmainbench") return {label: "v1.0.0", href: url + "/tree/v1.0.0"};
+  if (info.id === "webarena-verified") return {label: "full-812-v1", href: url + "/viewer/full-812-v1"};
+  if (info.searchGroup === "scenarios") return {label: "scenarios-v2", href: url + "/viewer/scenarios-v2"};
+  const label = populations[info.id];
+  return label ? {label, href: url} : null;
+}
 
 type Copy = [english: string, chinese: string];
 

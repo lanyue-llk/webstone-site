@@ -159,6 +159,16 @@ for(const report of reports) {
     const language=testInfo.project.metadata.language;
     await open(page,`/?benchmark=${result.id}&version=${report.version}`,language);
     await expect(page.locator('label[for="result-version"]')).toHaveText(language==='en'?'Result version':'结果版本');
+    const inputLink=page.locator('.benchmark-links a').first();
+    await expect(inputLink).toHaveText(language==='zh'?/^题集 .+/:/^Task set .+/);
+    await expect(inputLink).toHaveAttribute('href',/^https:\/\//);
+    if(result.id==='lexbench-web-extract'){
+      await expect(inputLink).toContainText('v1.2.0');
+      await expect(inputLink).toHaveAttribute('href',info.datasetUrl+'/tree/fef78a3900ad96eda8f25f8c482c41fed08dee79');
+    }
+    if(result.id.startsWith('lexbench-captcha-')){
+      await expect(inputLink).toHaveAttribute('href',info.datasetUrl.replace('/main/', '/'+report.source.revision+'/'));
+    }
     if (result.id==='lexbench-webfetch-api'||result.id==='lexbench-webfetch') {
       let edition='v1.0.0';
       if (result.id==='lexbench-webfetch-api') edition='v3.0.0';
@@ -1185,5 +1195,29 @@ test('both Web Fetch benchmark pages link to the paper',async({page},testInfo)=>
     const paper=page.locator('.benchmark-links').getByRole('link',{name:language==='zh'?'论文':'Paper',exact:true});
     await expect(paper).toBeVisible();
     await expect(paper).toHaveAttribute('href','https://arxiv.org/abs/2612.28703');
+  }
+});
+
+test('Fetch modes have separate overview scores and chart choices',async({page},testInfo)=>{
+  await open(page,'/?track=webfetch-api',testInfo.project.metadata.language);
+  const result=reports.filter(r=>r.benchmarks[0].id==='lexbench-webfetch-api').sort(editionOrder).at(-1).benchmarks[0];
+  for(const [mode,id] of [['auto','lexmount-fetch-auto'],['domstable','lexmount-fetch-dom-stable']]){
+    const name='Lexmount Fetch ('+mode+')';
+    const row=page.locator('tr[data-provider]').filter({hasText:name});
+    await expect(row).toHaveCount(1);
+    await expect(row.locator('.config-choice')).toHaveCount(0);
+    const value=result.providers.find(p=>p.id===id).scores.passRate;
+    await expect(row.locator('.numeric a')).toHaveText(value.toFixed(1)+'%');
+    await expect(page.locator('.radar-legend label').filter({hasText:name})).toHaveCount(1);
+  }
+});
+
+test('changing the result edition switches the linked factual question set',async({page},testInfo)=>{
+  await open(page,'/?benchmark=simpleqa-verified&version=v3.0.0',testInfo.project.metadata.language);
+  const link=page.locator('.benchmark-links a').first();
+  for(const [result,version] of [['v3.0.0','v2.0.0'],['v2.0.0','v1.0.0']]){
+    await page.locator('#result-version').selectOption(result);
+    await expect(link).toContainText(version);
+    await expect(link).toHaveAttribute('href','https://huggingface.co/datasets/Lexmount/LexBench-SimpleQA-Verified/tree/'+version);
   }
 });

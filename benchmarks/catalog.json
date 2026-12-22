@@ -3568,7 +3568,8 @@
     "kimi": "Kimi",
     "lexmount-extract": "Lexmount Web Extract",
     "codex": "Codex",
-    "lexmount-fetch": "Lexmount Web Fetch"
+    "lexmount-fetch-auto": "Lexmount Fetch (auto)",
+    "lexmount-fetch-dom-stable": "Lexmount Fetch (domstable)"
   },
   "methods": [
     {
@@ -4319,20 +4320,19 @@
     },
     {
       "id": "lexmount-fetch-auto",
-      "productId": "lexmount-fetch",
-      "name": "Lexmount Web Fetch (auto)",
+      "productId": "lexmount-fetch-auto",
+      "name": "Lexmount Fetch (auto)",
       "providerIds": [
         "lexmount-fetch-auto"
       ]
     },
     {
       "id": "lexmount-fetch-dom-stable",
-      "productId": "lexmount-fetch",
-      "name": "Lexmount Web Fetch (domstable)",
+      "productId": "lexmount-fetch-dom-stable",
+      "name": "Lexmount Fetch (domstable)",
       "providerIds": [
         "lexmount-fetch-dom-stable"
-      ],
-      "variantOf": "lexmount-fetch-auto"
+      ]
     }
   ]
 }
