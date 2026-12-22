@@ -134,7 +134,14 @@ test("Web Fetch v5 preserves the five local source rows and final-call timings",
   assert.equal(result.definitionId, "main-content-v5");
   assert.equal(result.taskCount, 532);
   assert.deepEqual(result.categories.map(category => category.total), [102,100,100,100,100,10,17,3]);
-  const expected = [
+  const corrected = report.evidence.some(item => item.id === "direct-text-sections");
+  const expected = corrected ? [
+    ["moli",75.8,97.4,403,11385,9797,30989,[91,80,53,72,90,1,13,3]],
+    ["chromium",58.8,97.4,313,5113,3916,10077,[89,71,57,15,69,1,10,1]],
+    ["lightpanda",58.1,95.1,309,15621,5946,40537,[83,57,55,24,77,1,9,3]],
+    ["obscura",56.8,94.9,302,11322,7844,36379,[87,44,56,16,84,1,11,3]],
+    ["kitesurf-self-hosted",43.4,96.1,231,12829,10399,30394,[71,30,22,18,77,1,11,1]],
+  ] : [
     ["moli",75.6,97.4,402,11385,9797,30989,[91,80,53,72,90,0,13,3]],
     ["chromium",58.6,97.4,312,5113,3916,10077,[89,71,57,15,69,0,10,1]],
     ["lightpanda",57.9,95.1,308,15621,5946,40537,[83,57,55,24,77,0,9,3]],
@@ -146,6 +153,32 @@ test("Web Fetch v5 preserves the five local source rows and final-call timings",
     result.categories.map(category => provider.categoryPassed?.[category.id])]), expected);
   assert.ok(result.providers.every(provider => provider.mode === "Local"));
   assert.equal(result.providers.length, 5);
+});
+
+test("Web Fetch API v1.2 keeps the timing samples aligned with document passes", () => {
+  const report = readSnapshot("lexbench-webfetch-api/lexbench-webfetch-api-v1.2.0-report.json");
+  const corrected = report.evidence.some(item => item.id === "direct-text-sections");
+  const expected = corrected ? [
+    ["moli-fetch",386,1,8095,6031,25081],
+    ["cloudflare-markdown",313,1,7062,5572,18180],
+    ["lexmount-fetch-dom-stable",294,1,7245,6436,14456],
+    ["brightdata-unlocker",210,1,9725,6082,26669],
+    ["kimi-fetch",16,2,5380,5643,8695],
+  ] : [
+    ["moli-fetch",385,0,8113,6049,25081],
+    ["cloudflare-markdown",312,0,7080,5606,18180],
+    ["lexmount-fetch-dom-stable",293,0,7255,6485,14456],
+    ["brightdata-unlocker",209,0,9700,6052,26669],
+    ["kimi-fetch",15,1,5271,5621,8695],
+  ];
+  for (const [id, passed, documents, ...timing] of expected) {
+    const row = report.benchmarks[0].providers.find(provider => provider.id === id)!;
+    const metrics = ["passedMean", "passedP50", "passedP95"];
+    assert.equal(row.passed, passed);
+    assert.equal(row.categoryPassed?.document, documents);
+    assert.deepEqual(metrics.map(key => row.scores[key]), timing);
+    assert.ok(metrics.every(key => row.samples?.[key] === passed));
+  }
 });
 
 test("compact tables keep the ranking metric and charts preserve natural scales and missing data", () => {
