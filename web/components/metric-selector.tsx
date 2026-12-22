@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import DisclosureMenu from "./disclosure-menu";
 import { ChevronDown } from "lucide-react";
 
 type Props = {
@@ -14,22 +14,7 @@ type Props = {
 };
 
 export default function MetricSelector({ label, options, selectedIds, defaultIds, requiredIds = [], onChange, t }: Props) {
-  const menu = useRef<HTMLDetailsElement>(null);
-
-  useEffect(() => {
-    function closeOutside(event: PointerEvent) {
-      if (event.target !== null && !menu.current?.contains(event.target as Node)) menu.current?.removeAttribute("open");
-    }
-    document.addEventListener("pointerdown", closeOutside);
-    return () => document.removeEventListener("pointerdown", closeOutside);
-  }, []);
-
-  return <details ref={menu} className="metric-selector" onKeyDown={event => {
-    if (event.key === "Escape") {
-      menu.current?.removeAttribute("open");
-      menu.current?.querySelector("summary")?.focus();
-    }
-  }}>
+  return <DisclosureMenu className="metric-selector">
     <summary>{t(label)} <span>{selectedIds.length} / {options.length}</span><ChevronDown size={14} aria-hidden="true" /></summary>
     <div className="metric-selector-panel">
       <fieldset aria-label={t(label)}>
@@ -43,5 +28,5 @@ export default function MetricSelector({ label, options, selectedIds, defaultIds
       </fieldset>
       <button type="button" onClick={() => onChange(defaultIds)}>{t("Reset metrics")}</button>
     </div>
-  </details>;
+  </DisclosureMenu>;
 }

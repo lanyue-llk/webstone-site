@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowDownToLine, ArrowRight, ArrowUpRight, BookOpenText, ChevronUp, CircleDashed, Layers3, Menu } from "lucide-react";
 import { rankableMetric, canonicalVersion, benchmarkEntries, bestValueLabel, formatMetric, formatPricing, latestEntry, reportEntries, resolveBenchmark, selectEntry, type Catalog, type Entry, type Metric, type Provider, type ReportFile, type Snapshot } from "../lib/results";
+import DisclosureMenu from "./disclosure-menu";
 import DatasetStats from "./dataset-stats";
 import ExampleDialog from "./example-dialog";
 import InfoTooltip from "./info-tooltip";
@@ -440,7 +441,7 @@ export default function Dashboard({home}: {home?: HomeData}) {
       </div>)}</section>)}</nav>
       <div className="sidebar-footer">
         <div className="language-control" role="group" aria-label="Language / 语言"><button lang="en" aria-pressed={language === "en"} onClick={() => chooseLanguage("en")}>EN</button><button lang="zh" aria-pressed={language === "zh"} onClick={() => chooseLanguage("zh")}>中文</button></div>
-        <details className="sidebar-resources"><summary><BookOpenText size={14} aria-hidden="true" /><span>{t("Resources")}</span><ChevronUp size={12} aria-hidden="true" /></summary><div className="sidebar-guides">
+        <DisclosureMenu className="sidebar-resources"><summary><BookOpenText size={14} aria-hidden="true" /><span>{t("Resources")}</span><ChevronUp size={12} aria-hidden="true" /></summary><div className="sidebar-guides">
         <a href={EVALUATION_URL} target="_blank" rel="noreferrer" aria-label={`${t("Run an evaluation")} · lexmount/webstone`}>
           <Github /><span>{t("Run an evaluation")}<small>webstone</small></span><ArrowUpRight size={13} aria-hidden="true" />
         </a>
@@ -452,7 +453,7 @@ export default function Dashboard({home}: {home?: HomeData}) {
           <img src="/huggingface.svg" width="16" height="16" alt="" aria-hidden="true" /><span>{t("Datasets")}<small>Hugging Face</small></span><ArrowUpRight size={13} aria-hidden="true" />
         </a>
         <span className="site-updated">{t("Website updated")} <time dateTime={BUILT_AT}>{BUILT_AT.slice(0, 16).replace("T", " ")} UTC</time></span>
-      </div></details>
+      </div></DisclosureMenu>
       </div>
     </aside>
 
@@ -477,6 +478,7 @@ export default function Dashboard({home}: {home?: HomeData}) {
             {(details || hasChart || articles.length>0) && <div className="benchmark-links">
               {details && <>
               <a href={taskSet ? `${details.datasetUrl}/tree/${taskSet}` : details.datasetUrl} target="_blank" rel="noreferrer" aria-label={taskSet ? `${t("Task set")} ${taskSet} · ${details.datasetName}` : `${resourceLabel}: ${repository ? details.name : details.datasetName}`}>{repository ? <Github /> : <img src="/huggingface.svg" width={16} height={16} alt="" aria-hidden="true" />}{taskSet ? `${t("Task set")} ${taskSet}` : resourceLabel}<ArrowUpRight size={13} aria-hidden="true" /></a>
+              {details.paperUrl && <a href={details.paperUrl} target="_blank" rel="noreferrer">{t("Paper")}<ArrowUpRight size={13} aria-hidden="true" /></a>}
               {benchmark && snapshot && <DatasetStats key={snapshot.id} benchmark={benchmark} edition={snapshot.id} version={selection.version} t={t} />}
               {details.example && <button type="button" className="example-open" aria-haspopup="dialog" onClick={() => setShowExample(true)}>{t("See an example")}</button>}
               </>}

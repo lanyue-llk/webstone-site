@@ -1146,3 +1146,44 @@ test('source information stays available without stacking text in score cells',a
   await row.locator('.method-open').click();
   await expect(page.locator('.product-dialog .evaluation-source a').first()).toBeVisible();
 });
+
+test('Resources dismisses outside and Escape closes only the innermost menu',async({page},testInfo)=>{
+  await open(page,'/?track=webfetch',testInfo.project.metadata.language);
+  const nav=page.locator('.mobile-menu');
+  if(await nav.isVisible()) await nav.click();
+  const summary=page.locator('.sidebar-resources summary'),panel=page.locator('.sidebar-guides');
+  await summary.click();
+  await expect(panel).toBeVisible();
+  await panel.locator('.site-updated').click();
+  await expect(panel).toBeVisible();
+  await page.locator('.language-control button[aria-pressed=true]').click();
+  await expect(panel).toBeHidden();
+  await summary.click();
+  await panel.locator('a').first().press('Escape');
+  await expect(panel).toBeHidden();
+  await expect(summary).toBeFocused();
+});
+
+test('Web Fetch overview pairs task success with mean time and keeps request success optional',async({page},testInfo)=>{
+  const language=testInfo.project.metadata.language;
+  await open(page,'/?track=webfetch',language);
+  const mean=language==='zh'?'平均耗时':'Mean time',request=language==='zh'?'请求成功率':'Request success';
+  const header=page.locator('thead');
+  await expect(header).toContainText(mean);
+  await expect(header).not.toContainText(request);
+  await expect(page.locator('tbody tr').filter({hasText:'Moli'})).toContainText('11.385 s');
+  await expect(page.locator('.radar-label').filter({hasText:mean})).toHaveCount(1);
+  await page.locator('.metric-selector summary').click();
+  await page.locator('.metric-selector label').filter({hasText:request}).locator('input').check();
+  await expect(header).toContainText(request);
+});
+
+test('both Web Fetch benchmark pages link to the paper',async({page},testInfo)=>{
+  const language=testInfo.project.metadata.language;
+  for(const id of ['lexbench-webfetch','lexbench-webfetch-api']){
+    await open(page,'/?benchmark='+id,language);
+    const paper=page.locator('.benchmark-links').getByRole('link',{name:language==='zh'?'论文':'Paper',exact:true});
+    await expect(paper).toBeVisible();
+    await expect(paper).toHaveAttribute('href','https://arxiv.org/abs/2612.28703');
+  }
+});

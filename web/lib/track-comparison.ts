@@ -85,16 +85,16 @@ export function comparisonAxes(profile:Benchmark, columns:ComparisonColumn[], ro
       .map(axis=>({...axis,label:prefix+metric.label}));
     if (!benchmark) return main;
     const measured = (product:Provider)=>byId.get(product.id)?.results[info.id]?.provider;
-    const candidates = radarAxes(benchmark).filter(axis=>axis.id!==metric.id &&
+    const candidates = radarAxes(benchmark, {overview:true}).filter(axis=>axis.id!==metric.id &&
       rows.some(row=>{
         const provider=row.results[info.id]?.provider;
         return provider && axis.value(provider)!==null;
       }));
     const preferred=candidates.filter(axis=>axis.defaultSelected);
-    const regular=preferred.filter(axis=>!axis.reportedTimeNote);
+    const regular=preferred.filter(axis=>!axis.reportedTimeNote || benchmark.comparisonMode==="reported");
     const resources=regular.filter(axis=>axis.resource);
     const multiColumnDefaults = [...(resources.length ? resources : regular.slice(0,1)),
-      ...preferred.filter(axis=>axis.reportedTimeNote)];
+      ...preferred.filter(axis=>!regular.includes(axis))];
     const defaults = columns.length===1 ? preferred : multiColumnDefaults;
     return [...main, ...candidates.map((axis):ComparisonAxis=>({
       detail:{benchmarkId:info.id,id:axis.id,label:axis.label},

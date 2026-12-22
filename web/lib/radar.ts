@@ -48,9 +48,9 @@ function resourceAxis(axis: Axis, providers: Provider[]): Axis | null {
   };
 }
 
-export function radarAxes(benchmark: Benchmark): Axis[] {
+export function radarAxes(benchmark: Benchmark, { overview = false } = {}): Axis[] {
   const keyIds = new Set(benchmark.keyMetricIds ?? [benchmark.primaryMetric]);
-  const comparable = (metric: Metric, reportedTime = false) => metric.direction==="asc" && !metric.signed && comparableMetric(benchmark, reportedTime ? undefined : metric) && metric.highlightBest !== false;
+  const comparable = (metric: Metric, reportedTime = false) => metric.direction==="asc" && !metric.signed && (reportedTime && overview ? rankableMetric(benchmark) : comparableMetric(benchmark, reportedTime ? undefined : metric)) && metric.highlightBest !== false;
   const categories: Axis[] = benchmark.categories.filter(category => rankableMetric(benchmark) && category.total > 0 &&
     benchmark.providers.some(provider => typeof provider.categoryPassed?.[category.id] === "number")).map(category => ({
     defaultSelected: false,

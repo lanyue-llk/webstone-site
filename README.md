@@ -32,6 +32,8 @@ See the [PR guide](docs/submitting-results.md) for versioning and validation. Gi
 
 ### LexBench Web Fetch
 
+[Benchmark paper](https://arxiv.org/abs/2612.28703) · [BibTeX](https://github.com/lexmount/webstone#cite-webstone)
+
 Live websites, from URL to usable content. The published v1 result compares six browser versions and configurations on 430 cases across seven categories:
 
 | Category | Cases | Pass criterion |

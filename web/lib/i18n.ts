@@ -245,6 +245,7 @@ const chinese: Record<string, string> = {
   "Agent": "智能体",
   "Benchmark source": "基准来源",
   "Dataset": "数据集",
+  "Paper": "论文",
   "Datasets": "数据集",
   "Web Search APIs: retrieval quality, latency and cost": "Web Search APIs：检索质量、耗时与成本对比",
   "Evaluation report": "评测报告",
