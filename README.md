@@ -13,9 +13,10 @@ Run evaluations with [Webstone](https://github.com/lexmount/webstone); submit me
 | Task | Repository |
 | --- | --- |
 | Choose a Track and benchmark, prepare the environment, run inference, score results and generate a report | [lexmount/webstone](https://github.com/lexmount/webstone#for-agents) |
-| Submit measured results and public evidence through a PR, then display them on the leaderboard | [lexmount/webstone-site](https://github.com/lexmount/webstone-site#for-agents) |
+| Add a new method to the leaderboard | [Integrate it in Webstone](https://github.com/lexmount/webstone/blob/main/CONTRIBUTING.md#add-a-method). Maintainers run the comparison and publish the first result. |
+| Submit updated measurements and public evidence for a published method | [lexmount/webstone-site](https://github.com/lexmount/webstone-site#for-agents) |
 
-For a new evaluation, copy the prompt in the [Webstone README](https://github.com/lexmount/webstone#for-agents) to install its evaluation skill. After the run, that skill can hand result submission to this repository's submission skill.
+For a new evaluation, copy the prompt in the [Webstone README](https://github.com/lexmount/webstone#for-agents) to install its evaluation skill. For a first listing, follow the [new method process](docs/submitting-results.md#first-listing) even if you already have measurements.
 
 ## For agents
 

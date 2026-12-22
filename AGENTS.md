@@ -101,6 +101,8 @@ Serve a build with `python3 -m http.server 5173 --directory web/out`; never `nex
 
 ## Result submissions
 
+- Apply the [first listing review](docs/submitting-results.md#first-listing) to new methods, including catalog-only PRs. Check the integration and maintainer measurements before approval.
+
 - Internal and external result contributors use the same personal-fork PR flow. A Webstone installation is optional. The homepage offers a copyable submission prompt. Submission links open the agent instructions in the webstone-site README, and legacy `/submit` links redirect there.
 - Use a reviewed data PR for corrections to an existing edition. Document the reason, evidence and score or rank effects. Follow [result versioning](docs/result-versioning.md#correcting-a-published-report). Keep new measurements in separate editions.
 - `scripts/check-result-change.mjs` is the trusted base-branch PR boundary. It must inspect candidate Git blobs without running submitted code or receiving deployment credentials. Keep it separate from the ordinary unprivileged website build.

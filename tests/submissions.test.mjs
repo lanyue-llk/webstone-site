@@ -316,7 +316,7 @@ test("a result submission cannot register its own browser project identity", () 
   const candidate = report(2);
   candidate.benchmarks[0].providers[0].id = 'unreviewed-browser';
   const change = { ...addition(2), content: JSON.stringify(candidate) };
-  assert.throws(() => checkResultChange(catalog, updated, [change], published), /registered browser project/i);
+  assert.throws(() => checkResultChange(catalog, updated, [change], published), /registered browser project.*lexmount\/webstone.*maintainer/i);
   updated.browserProjects = { ...updated.browserProjects, unreviewed: ['https://example.com/browser'] };
   assert.throws(() => checkResultChange(catalog, updated, [change], published), /separate pull request/i);
 });

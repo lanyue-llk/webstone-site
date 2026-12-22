@@ -157,7 +157,7 @@ export function validateBrowserCohort(catalog, benchmark) {
   const projects = new Set();
   for (const provider of benchmark.providers) {
     const project = identities.get(browserProjectKey(catalog.providerUrls[provider.id]));
-    if (!project) throw new Error("A new browser or domain alias needs a registered browser project in a separate reviewed catalog pull request.");
+    if (!project) throw new Error("A registered browser project is required. For a new method, start at https://github.com/lexmount/webstone/blob/main/CONTRIBUTING.md#add-a-method. Maintainers run the comparison before opening a separate catalog PR. For a domain alias, see docs/submitting-results.md.");
     if (projects.has(project)) throw new Error("Public comparisons allow one configuration per browser.");
     projects.add(project);
   }

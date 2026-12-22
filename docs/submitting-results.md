@@ -2,6 +2,16 @@
 
 Results are pull requests in [lexmount/webstone-site](https://github.com/lexmount/webstone-site). Internal and external contributors use the same reviewed JSON contract. A GitHub account, Git and Node.js 22.13+ are sufficient; installing Webstone or Python is optional. There is no website account or upload database.
 
+## First listing
+
+Check published results across benchmarks, including earlier editions and participant aliases. A catalog entry alone does not count as a published result. A new release with the same setup can use the direct PR workflow below. A new configuration with its own method ID needs a first evaluation.
+
+**Contributors** should [integrate the method in Webstone](https://github.com/lexmount/webstone/blob/main/CONTRIBUTING.md#add-a-method) first. Include the version, setup and a runnable smoke test. If the setup already works, link it in a Webstone issue requesting evaluation. Self-reported measurements are welcome there. Leave registration and the first result PR to the maintainers.
+
+**Maintainers** run the comparison under the same protocol as the other participants. Link the Webstone integration and public evidence from that run in the first listing PRs. If the browser project or domain is missing from `browserProjects`, review that catalog change separately before submitting the result. Otherwise include permitted new identities with the result.
+
+**Reviewers** should hold any new listing without both links, including catalog-only proposals. Point the contributor to Webstone and resume review once the maintainer run is available.
+
 ## Ask your agent
 
 Use the [copyable instruction in the README](../README.md#for-agents). If your agent has no skill installer, copy the complete [SKILL.md](../.agents/skills/submit-webstone-result/SKILL.md) into its `submit-webstone-result/` skills directory and ask it to follow the file. Inspect an existing installation before replacing it.
@@ -14,7 +24,7 @@ Use the same registry across benchmarks. Check the official project, deployment,
 - **Method** — reuse the method ID for a new release with the same setup. Register participant aliases in `providerIds`. A different model, tier or execution configuration gets its own method ID under the same product. Set `variantOf` to the original method ID. Only one method per product can omit it.
 - **Test instance** — the result ID and participant ID together identify one measurement. The site displays them as `resultId/providerId`, with each part URL-encoded. Record the build and settings in the result. A new edition can reuse a participant ID. Two aliases for the same method cannot compete in one new edition.
 
-For an independent new project, use the same stable, version-free ID for the product, method and first participant. For a new alias, configuration or distinct offering at an existing project URL, submit a catalog PR first. Link the official evidence and explain which IDs you reused and why. Run `npm run prepare:data` and `npm test` before submitting. Reviewers should check the resulting product rows and the configurations available for each benchmark.
+For an independent new project, use the same stable, version-free ID for the product, method and first participant. For a new alias, configuration or distinct offering at an existing project URL, review the catalog change separately before the result PR. For a new method, complete the [first evaluation](#first-listing) before opening either PR. Link the official evidence and explain which IDs you reused and why. Run `npm run prepare:data` and `npm test` before submitting. Reviewers should check the resulting product rows and the configurations available for each benchmark.
 
 ## Direct PR workflow
 
@@ -22,7 +32,7 @@ For an independent new project, use the same stable, version-free ID for the pro
 gh auth status
 git switch -c results/my-method
 # Add a new JSON file under results/<benchmark>/ using the catalog and version guide.
-# For a new method, add its official HTTPS URL to catalog.providerUrls
+# For a first listing after the maintainer run, add its official HTTPS URL to catalog.providerUrls
 # and a catalog.methods entry: id, productId, name and providerIds: [id].
 npm ci --ignore-scripts
 npm test

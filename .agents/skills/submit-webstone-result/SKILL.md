@@ -1,11 +1,19 @@
 ---
 name: submit-webstone-result
-description: Submit measured benchmark results to the Webstone leaderboard through a GitHub pull request, fix review or version collisions, and verify publication. Use with public result files and evidence; does not require the Webstone CLI.
+description: Route new methods to Webstone and submit measured benchmark results to the Webstone leaderboard through a GitHub pull request, fix review or version collisions, and verify publication. Use with public result files and evidence; does not require the Webstone CLI.
 ---
 
 # Submit a Webstone result
 
 Use GitHub PRs in **lexmount/webstone-site**. Git, GitHub CLI and Node.js 22.13+ are sufficient. Do not require Python or Webstone. Never fabricate measurements or silently convert billing ranges into point costs.
+
+## Check for a first listing
+
+Before requesting evidence or editing files, check the upstream catalog and published results across editions for each method, including aliases. Follow [First listing](https://github.com/lexmount/webstone-site/blob/main/docs/submitting-results.md#first-listing). An unused catalog ID or a new configuration with its own method ID still needs a maintainer evaluation.
+
+For an unpublished method, direct the contributor to [Webstone](https://github.com/lexmount/webstone/blob/main/CONTRIBUTING.md#add-a-method) with the version, setup and smoke test. If already supported, link the setup in an evaluation request there. Stop before opening any site PR, even if the contributor supplies scores. Proceed with a first listing only on behalf of maintainers with the integration link and public evidence from their comparison. Include both links in each PR. If browser project registration is required, complete its separate review before the result PR.
+
+## Submit results
 
 Before a public commit or upload, apply the [public disclosure review](../../../docs/references/review-guidelines.md#public-disclosure-review) in the site checkout to the proposed data, generated files and linked evidence. Stop on unresolved exposure. Never paste matched values into a PR.
 
