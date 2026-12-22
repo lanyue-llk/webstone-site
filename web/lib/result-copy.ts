@@ -10,6 +10,7 @@ export const taskSetVersions: Readonly<Partial<Record<string, string>>> = {
   "lexbench-webfetch-v2.1.0": "v1.0.0",
   "lexbench-webfetch-v5.0.0": "v5.0.0",
   "lexbench-webfetch-api-v1.0.0": "v3.0.0",
+  "lexbench-webfetch-api-v1.3.0": "v3.0.0",
   "lexbench-webfetch-api-v1.2.0": "v3.0.0",
   "lexbench-webfetch-api-v1.1.0": "v3.0.0",
 };
