@@ -1,6 +1,19 @@
 {
-  "publicationDateSource": "Yours site.createdAt (first upload), UTC",
+  "publicationDateSource": "Publisher-supplied date when specified, otherwise Yours site.createdAt (first upload), UTC",
   "reports": {
+    "lexbench-webfetch-v5.0.0": {
+      "publishedAt": "2026-12-22",
+      "title": "What does a successful web request deliver to an agent?",
+      "summary": "We evaluated five browsers on live web retrieval and main-content extraction using LexBench-Web-Fetch v5.0.0 and LexBench-WebMainBench.",
+      "benchmarkIds": [
+        "lexbench-webfetch",
+        "webmainbench"
+      ],
+      "originalLanguage": "en",
+      "urls": {
+        "en": "https://yours.lexmount.cn/artifact-site/s/G1KXtiJv-_ii"
+      }
+    },
     "webmainbench-v1": {
       "publishedAt": "2026-10-16T14:13:21.880Z",
       "title": "Moli Ranks First in Web Fetch with an 89.8% Pass Rate",

@@ -62,7 +62,9 @@ export function reportDestination(metadata: Pick<ReportMetadata, "urls" | "origi
   const available = metadata.urls?.[language];
   if (available) return { href: available, language };
   const originalLanguage = metadata.originalLanguage;
-  if (originalLanguage === "en" || originalLanguage === "zh") return { href: fallback, language: originalLanguage };
+  if (originalLanguage === "en" || originalLanguage === "zh") {
+    return { href: metadata.urls?.[originalLanguage] ?? fallback, language: originalLanguage };
+  }
   return { href: fallback, language: undefined };
 }
 

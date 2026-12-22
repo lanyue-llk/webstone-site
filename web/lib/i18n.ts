@@ -173,6 +173,8 @@ const chinese: Record<string, string> = {
   "Previous": "上一页",
   "Next": "下一页",
   "Evaluation scope": "评测范围",
+  "What does a successful web request deliver to an agent?": "请求成功后，智能体得到了什么？",
+  "We evaluated five browsers on live web retrieval and main-content extraction using LexBench-Web-Fetch v5.0.0 and LexBench-WebMainBench.": "使用 LexBench-Web-Fetch v5.0.0 和 LexBench-WebMainBench，评测五款浏览器从实时网页获取到正文提取的表现。",
   "Web Search: result lists, source excerpts and generated answers": "Web Search：搜索列表、补充原文与生成答案",
   "Moli leads Web Fetch with an 89.8% pass rate": "Moli 以 89.8% 通过率拿下 Web Fetch 第一",
   "Lexmount Web Search: retrieval quality, speed and cost": "Lexmount Web Search 发布：兼顾检索质量、速度与成本",

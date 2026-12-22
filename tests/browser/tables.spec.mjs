@@ -948,10 +948,12 @@ test('reports stay below results and belong to the active view through repeated 
         const source=await article.getAttribute('data-report');
         seen.push(source);
         const language=testInfo.project.metadata.language;
-        const url=reportMetadata.reports[source].urls?.[language];
+        const report=reportMetadata.reports[source];
+        const edition=report.urls?.[language] ? language : report.originalLanguage;
+        const url=report.urls?.[edition];
         if(url){
           await expect(article.locator('h3 a')).toHaveAttribute('href',url);
-          await expect(article.locator('h3 a')).toHaveAttribute('hreflang',language);
+          await expect(article.locator('h3 a')).toHaveAttribute('hreflang',edition);
         }
       }
     }
