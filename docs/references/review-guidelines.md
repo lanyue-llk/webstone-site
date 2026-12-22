@@ -1,5 +1,12 @@
 # Website review guide
 
+Write PR comments in English by default. This covers preliminary reviews
+(including LexReview), independent maintainer verdicts, inline findings,
+follow-up reviews, corrections and author replies. Use another language only
+when the target branch explicitly requires it for review discussions. The
+language of a PR, earlier comments or a private conversation does not set
+this policy. Preserve quotations, identifiers and commands verbatim.
+
 Use this guide with [AGENTS.md](../../AGENTS.md) and the [website specification](../spec.md).
 AGENTS owns exact data and rendering rules; this guide describes how to verify
 them. Submission, versioning and deployment procedures remain in their existing
