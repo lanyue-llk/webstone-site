@@ -107,8 +107,9 @@ and model settings of the same product share a row. Each cell starts with the fi
 in catalog order that has a primary score. Readers can switch configurations
 independently for each benchmark. Show the tested configuration and link the
 score to its exact edition. Keep missing cells empty and show product coverage
-across all constituent benchmarks. Rank by one primary score at a time, starting
-with the first benchmark and placing missing values last. Bar charts follow the
+across all constituent benchmarks. Rank by the first benchmark’s primary score by default, with missing values last.
+Group selected chart measurements under their benchmark. Each has its own
+sortable column. Hiding the active column restores the default sort. Bar charts follow the
 same selections. Radar comes first when three or more metrics are selected.
 Start with the first three eligible entries in ranking order, or all if fewer qualify.
 Keep manual selections when switching charts.

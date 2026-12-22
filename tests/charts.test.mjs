@@ -1473,7 +1473,7 @@ test('overview defaults expose coverage, tested configurations and an actual sco
       assert.equal(Boolean(win.document.querySelector('.track-results col.rank-column')),true,'published results retain a rank column');
       const firstRank=win.document.querySelector('.track-results tbody .rank-cell');
       assert.equal(firstRank?.textContent,'1','published values retain their numeric rank');
-      assert.equal(win.document.querySelector('th[aria-sort="descending"] .sort-button').textContent,comparison.columns[0].info.name.replace(/^LexBench /,''));
+      assert.equal(win.document.querySelector('th[aria-sort="descending"]').dataset.column,'benchmark:'+comparison.columns[0].info.id);
       const rows=[...win.document.querySelectorAll('.track-results tbody tr')];
       const values=rows.map(row=>row.querySelector('td.numeric a')?.textContent.replace(/Best in this column/g,'').trim()).filter(Boolean);
       assert.ok(rows.every(row=>row.querySelector('.method-coverage')),'coverage is visible for each method');
@@ -1481,7 +1481,7 @@ test('overview defaults expose coverage, tested configurations and an actual sco
         const versionPattern = /\bv?\d+(?:\.\d+)+\b/;
         for (const row of rows) {
           const product = row.dataset.provider;
-          const cells = row.querySelectorAll('td.numeric');
+          const cells = row.querySelectorAll('td[data-column^="benchmark:"]');
           for (const [index, column] of browserColumns.entries()) {
             const selected = column.scores.get(product);
             const version = selected?.name.match(versionPattern)?.[0];
@@ -1640,9 +1640,9 @@ test('every overview column keeps its sort and winner styles through reversal an
           else await React.act(async()=>filters[1].click());
         }
         for(const [index,col] of comparison.columns.entries()) {
-          const button=container.querySelectorAll('.track-results .sort-button')[index];
+          const button=container.querySelectorAll('.track-results th[data-column^="benchmark:"] .sort-button')[index];
           // Switch away first so each column starts with its declared best-first direction.
-          if(index===0 && comparison.columns.length>1) await React.act(async()=>container.querySelectorAll('.track-results .sort-button')[1].click());
+          if(index===0 && comparison.columns.length>1) await React.act(async()=>container.querySelectorAll('.track-results th[data-column^="benchmark:"] .sort-button')[1].click());
           const priorSort=button.closest('th').getAttribute('aria-sort');
           let firstDirection=col.metric.direction;
           if(priorSort==='ascending') firstDirection='desc';
@@ -1651,7 +1651,7 @@ test('every overview column keeps its sort and winner styles through reversal an
           for(let reverse=0;reverse<2;reverse++) {
             const table=container.querySelector('.track-results');
             checkTableStyles(win,table,`${trackId}/${layer}/${language}`);
-            const header=table.querySelectorAll('thead th[data-column]')[index];
+            const header=table.querySelectorAll('thead th[data-column^="benchmark:"]')[index];
             const direction=header.getAttribute('aria-sort')==='ascending'?'asc':'desc';
             let expectedDirection=firstDirection;
             if(reverse>0 && firstDirection==='asc') expectedDirection='desc';
@@ -1671,7 +1671,7 @@ test('every overview column keeps its sort and winner styles through reversal an
               const best=column.metric.direction==='asc'?Math.min(...values):Math.max(...values);
               rows.forEach(row=>{
                 const value=candidates.find(item=>item.id===row.dataset.provider).results[column.info.id]?.provider.scores[column.metric.id];
-                assert.equal(row.querySelectorAll('td.numeric')[ci].classList.contains('best-value'),eligible&&value===best);
+                assert.equal(row.querySelectorAll('td[data-column^="benchmark:"]')[ci].classList.contains('best-value'),eligible&&value===best);
               });
             }
             await React.act(async()=>button.click());
@@ -1702,14 +1702,14 @@ test('switching overview columns starts lower-is-better metrics ascending', asyn
   try {
     await React.act(async()=>root.render(React.createElement(TrackResults,{catalog:lowerIsBetter,snapshots,trackId:'webextract',layer:'L1',onLayer:()=>{},t:x=>x,language:'en'})));
     const index=lowerIsBetter.benchmarks.filter(bench=>bench.trackId==='webextract').indexOf(info);
-    const button=win.document.querySelectorAll('.track-results .sort-button')[index];
+    const button=win.document.querySelectorAll('.track-results th[data-column^="benchmark:"] .sort-button')[index];
     await React.act(async()=>button.click());
     assert.equal(button.closest('th').getAttribute('aria-sort'),'ascending');
-    const winners=()=>[...win.document.querySelectorAll('.track-results tbody tr')].map(row=>row.querySelectorAll('td.numeric')[index]).filter(cell=>cell.classList.contains('best-value')).map(cell=>cell.querySelector('a').textContent);
+    const winners=()=>[...win.document.querySelectorAll('.track-results tbody tr')].map(row=>row.querySelectorAll('td[data-column^="benchmark:"]')[index]).filter(cell=>cell.classList.contains('best-value')).map(cell=>cell.querySelector('a').textContent);
     assert.deepEqual(winners(),['45.71%']);
     const rows=[...win.document.querySelectorAll('.track-results tbody tr')];
-    assert.equal(rows[0].querySelectorAll('td.numeric')[index].querySelector('a').textContent,'45.71%');
-    assert.equal(rows.at(-1).querySelectorAll('td.numeric')[index].textContent,'—');
+    assert.equal(rows[0].querySelectorAll('td[data-column^="benchmark:"]')[index].querySelector('a').textContent,'45.71%');
+    assert.equal(rows.at(-1).querySelectorAll('td[data-column^="benchmark:"]')[index].textContent,'—');
     await React.act(async()=>button.click());
     assert.equal(button.closest('th').getAttribute('aria-sort'),'descending');
     assert.deepEqual(winners(),['45.71%'],'lower-is-better winner remains highlighted when order reverses');

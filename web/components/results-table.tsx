@@ -21,6 +21,7 @@ type Props<Row extends {id: string}> = {
   caption: string;
   rows: Row[];
   columns: TableColumn<Row>[];
+  groups?: {id:string; heading:ReactNode; span:number}[];
   sortId: string;
   direction: SortDirection;
   onSort: (id: string, direction: SortDirection) => void;
@@ -34,9 +35,10 @@ type Props<Row extends {id: string}> = {
   tie?: (a: Row, b: Row) => number;
 };
 
-export default function ResultsTable<Row extends {id: string}>({caption, rows, columns, sortId, direction, onSort, method, summary, controls, t, identity, overview = false, empty, tie}: Props<Row>) {
+export default function ResultsTable<Row extends {id: string}>({caption, rows, columns, groups, sortId, direction, onSort, method, summary, controls, t, identity, overview = false, empty, tie}: Props<Row>) {
   const state = tableComparison(rows, columns, sortId, direction, tie);
   const showRanks = state.selected.rankable !== false;
+  const identityCells = <>{showRanks && <th rowSpan={groups ? 2 : 1} className="rank-cell" scope="col" aria-label={`${t('Rank by')} ${columns.find(column => column.id === state.selected.id)!.label}`}>#</th>}<th rowSpan={groups ? 2 : 1} className="provider-heading method-cell" scope="col">{t(overview ? 'Product' : 'Method')}</th></>;
   return <section id="results" className={`leaderboard table-panel${overview ? ' overview-leaderboard' : ''}`} style={{'--data-columns': columns.length, '--rank-width': showRanks ? undefined : '0px'} as CSSProperties} aria-label={caption}>
     {!overview && <h2 className="sr-only">{t(showRanks ? 'Leaderboard' : 'Published results')}</h2>}
     <div className="table-toolbar">
@@ -46,8 +48,13 @@ export default function ResultsTable<Row extends {id: string}>({caption, rows, c
     <div key={identity} className="table-scroll" tabIndex={0} role="region" aria-label={t(overview || !showRanks ? 'Results comparison' : 'Leaderboard')}>
       <table className={`wide-table${overview ? ' track-results' : ''}`}>
         <caption className="sr-only">{caption}</caption>
-        <colgroup>{showRanks && <col className="rank-column"/>}<col className="provider-column"/>{columns.map(column => <col key={column.id}/>)}</colgroup>
-        <thead><tr>{showRanks && <th className="rank-cell" scope="col" aria-label={`${t('Rank by')} ${columns.find(column => column.id === state.selected.id)!.label}`}>#</th>}<th className="provider-heading method-cell" scope="col">{t(overview ? 'Product' : 'Method')}</th>
+        <colgroup>{showRanks && <col className="rank-column"/>}<col className="provider-column"/></colgroup>
+        {groups ? groups.map(group=><colgroup key={group.id} span={group.span}/>) : <colgroup span={columns.length}/>}
+        <thead>
+          {groups && <tr className="column-groups">{identityCells}
+            {groups.map(group=><th key={group.id} scope="colgroup" colSpan={group.span}>{group.heading}</th>)}
+          </tr>}
+          <tr>{!groups && identityCells}
           {columns.map(column => {
             const active = column.id === state.selected.id;
             let ariaSort: 'ascending' | 'descending' | 'none' | undefined;

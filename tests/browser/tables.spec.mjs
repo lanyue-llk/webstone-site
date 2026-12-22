@@ -282,6 +282,24 @@ for(const {track,layer} of overviewViews) {
       }
     }
     expect(await page.locator('.track-results thead').evaluate(el=>el.offsetHeight)).toBeLessThanOrEqual(66);
+    const toggle=page.locator('.table-summary button[aria-expanded]');
+    if(await toggle.count()){
+      if(columns.length===1){
+        await expect(toggle).toHaveAttribute('aria-expanded','false');
+        await toggle.click();
+      }
+      const measures=await page.locator('th[data-column^="measure:"]').count();
+      const configs=page.locator('tbody .measured-configuration, tbody .config-choice');
+      const count=await configs.count();
+      expect(measures+count).toBeGreaterThan(0);
+      await toggle.click();
+      await expect(configs).toHaveCount(columns.length===1?count:0);
+      await expect(page.locator('th[data-column^="measure:"]')).toHaveCount(0);
+      await toggle.click();
+      await expect(page.locator('th[data-column^="measure:"]')).toHaveCount(measures);
+      await expect(configs).toHaveCount(count);
+      await toggle.click();
+    }
     await inspect(page,rows,columns,columns[0],columns[0].direction,true,language);
     const final=await sortEach(page,rows,columns,columns[0],true,language);
     const complete=rows.filter(row=>columns.every(column=>numeric(column.value(row))));
@@ -735,7 +753,8 @@ test('Every local overview compares the same product and benchmark matrix in bot
       const [headless,replay]=scores.map(col=>col.result.providers.find(p=>p.id==='chromium'));
       const frameworks=headless.categoryPassed.frameworks/scores[0].result.categoryTotals.frameworks;
       const seconds=value=>value.toFixed(3)+' s';
-      await expect(chromium.locator('.overview-measure span:last-child')).toHaveText([
+      const measures=chromium.locator('td[data-column^="measure:"]');
+      expect(await measures.evaluateAll(cells=>cells.map(cell=>cell.firstChild.textContent.trim()))).toEqual([
         (frameworks*100).toFixed(1)+'%',seconds(headless.scores.meanTime/1000),
         seconds(replay.scores.taskMean),seconds(replay.scores.actionMean)]);
     }
@@ -1073,4 +1092,55 @@ test('selecting a timing exposes its raw value and filtering methods preserves o
   await legend.locator('button').last().click();
   await search.fill('');
   expect(await chosen()).toEqual(before.filter(name=>!name.includes('Chromium')));
+});
+
+test('overview timings rank independently and removing the sorted axis restores the primary rank',async({page},testInfo)=>{
+  await open(page,'/?track=trajectory-replay',testInfo.project.metadata.language);
+  const table=page.locator('.track-results');
+  const group=table.locator('th[scope=colgroup] a');
+  await expect(group).toHaveText(['Headless Browser','WebArena Replay']);
+  const scroll=page.locator('.table-scroll');
+  for(const index of [0,1]){
+    await scroll.evaluate((el,i)=>el.scrollLeft=i*el.scrollWidth,index);
+    const box=await group.nth(index).boundingBox(),product=await table.locator('thead .method-cell').boundingBox();
+    expect(box.x).toBeGreaterThanOrEqual(product.x+product.width-1);
+    expect(box.x+box.width).toBeLessThanOrEqual(page.viewportSize().width);
+  }
+  const timing=table.locator('th[data-column$=":meanTime"]');
+  await expect(timing).toHaveCount(1);
+  await timing.locator('.sort-button').click();
+  await expect(timing).toHaveAttribute('aria-sort','ascending');
+  await expect(table.locator('tbody tr:first-child')).toHaveAttribute('data-provider','moli');
+  await expect(table.locator('tbody tr:first-child td[data-column$=":meanTime"]')).toHaveText(/0\.566 s/);
+  await timing.locator('.sort-button').click();
+  await expect(table.locator('tbody tr:first-child .rank-cell')).toHaveText('5');
+  const menu=page.locator('#charts .metric-selector');
+  await menu.locator('summary').click();
+  await menu.locator('label').filter({hasText:/Headless Browser · (Mean time|平均耗时)/}).locator('input').uncheck();
+  await expect(timing).toHaveCount(0);
+  await expect(table.locator('th[data-column]').first()).toHaveAttribute('aria-sort','descending');
+});
+
+test('source information stays available without stacking text in score cells',async({page},testInfo)=>{
+  await open(page,'/?track=browser-use',testInfo.project.metadata.language);
+  const row=page.locator('.track-results tbody tr').filter({hasText:'Lexmount Browser Agent'}).first();
+  await expect(row.locator('.numeric .evaluation-source-label')).toHaveCount(0);
+  await expect(row.locator('.method-coverage')).toHaveText(/^6\/6 (benchmarks|个评测基准)$/);
+  const {columns}=overview({id:'browser-use'},'L1');
+  for(const column of columns){
+    const source=reportMetadata.evaluations[column.report.id]['lexmount-browser-agent'];
+    const button=row.locator(columnSelector(column.id)).getByRole('button',{name:/Evaluation source|评测来源/});
+    await button.scrollIntoViewIfNeeded();
+    await button.click();
+    const panel=page.locator('.info-tooltip[role=dialog]');
+    await expect(panel).toContainText(column.info.name);
+    await expect(panel).toContainText(source.publisher);
+    await expect(panel.locator('a')).toHaveCount(source.links.length);
+    for(const [index,link] of source.links.entries())await expect(panel.locator('a').nth(index)).toHaveAttribute('href',link.url);
+    await page.keyboard.press('Escape');
+    await expect(panel).toHaveCount(0);
+  }
+  if(page.viewportSize().width>760)expect((await row.boundingBox()).height).toBeLessThan(70);
+  await row.locator('.method-open').click();
+  await expect(page.locator('.product-dialog .evaluation-source a').first()).toBeVisible();
 });

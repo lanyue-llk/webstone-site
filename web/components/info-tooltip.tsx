@@ -2,9 +2,9 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { CircleHelp } from "lucide-react";
+import { CircleHelp, type LucideIcon } from "lucide-react";
 
-export default function InfoTooltip({ label, description, detailsLabel = "details", sources = [], sourcesLabel = "Official pricing" }: { label: string; description: string; detailsLabel?: string; sources?: { label: string; url: string }[]; sourcesLabel?: string }) {
+export default function InfoTooltip({ icon:Icon = CircleHelp, label, description, detailsLabel = "details", sources = [], sourcesLabel = "Official pricing" }: { icon?: LucideIcon; label: string; description: string; detailsLabel?: string; sources?: { label: string; url: string }[]; sourcesLabel?: string }) {
   const id = useId();
   const button = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
@@ -66,7 +66,7 @@ export default function InfoTooltip({ label, description, detailsLabel = "detail
           event.preventDefault(); panel.current?.querySelector<HTMLAnchorElement>("a")?.focus({ preventScroll: true });
         }
       }} onMouseEnter={show} onMouseLeave={hideSoon} onFocus={show} onBlur={event => { if (!panel.current?.contains(event.relatedTarget as Node)) hideSoon(); }} onClick={show}>
-      <CircleHelp size={13} strokeWidth={1.5} aria-hidden="true" />
+      <Icon size={13} strokeWidth={1.5} aria-hidden="true" />
     </button>
     {position && createPortal(<div ref={panel} id={id} role={sources.length > 0 ? "dialog" : "tooltip"} aria-label={sources.length > 0 ? `${label} ${detailsLabel}` : undefined} className="info-tooltip"
       style={{ left: position.left, top: position.top, width: position.width, transform: position.above ? "translateY(-100%)" : undefined }}
