@@ -1,4 +1,9 @@
 {
+  "include": [
+    "**/*.test.{js,jsx,ts,tsx,mts,cts}",
+    "**/*.spec.{js,jsx,ts,tsx,mts,cts}",
+    "**/__tests__/**/*.{js,jsx,ts,tsx,mts,cts,mjs,cjs}"
+  ],
   "rules": [
     {
       "path": "**",
