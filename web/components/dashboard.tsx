@@ -21,7 +21,7 @@ import Analytics from "./analytics";
 import { RELEASE, BUILT_AT } from "../lib/release.generated";
 import { translator } from "../lib/i18n";
 import { useLanguage } from "../lib/use-language";
-import { evaluationScopeCopy, taskSetVersions } from "../lib/result-copy";
+import { evaluationScopeCopy, taskSetLink } from "../lib/result-copy";
 import { decisionMetrics, hasPricingInformation } from "../lib/comparisons";
 
 import Home, { EvaluationReports, TRACK_ICONS } from "./home";
@@ -162,10 +162,10 @@ export default function Dashboard({home}: {home?: HomeData}) {
   const result = snapshot?.benchmarks.find(item => item.id === selection.benchmark);
   const benchmark = catalog && result ? resolveBenchmark(catalog, result) : null;
   const evaluationScope = snapshot ? evaluationScopeCopy(snapshot, language, snapshots) : null;
-  const taskSet = snapshot && taskSetVersions[snapshot.id];
   const details = catalog?.benchmarks.find(item => item.id === selection.benchmark);
+  const taskSet = snapshot && details && taskSetLink(details, snapshot);
   const repository = details && new URL(details.datasetUrl).hostname === "github.com";
-  const resourceLabel = repository ? t("Benchmark source") : t("Dataset");
+  const resourceLabel = taskSet ? `${t("Task set")} ${taskSet.label}` : repository ? t("Benchmark source") : t("Dataset");
   const groups = navigation ? navigationGroups(navigation) : [];
   const tracks = groups.flatMap(group => group.tracks);
   const track = tracks.find(item => item.id === (overviewTrack || details?.trackId));
@@ -477,7 +477,11 @@ export default function Dashboard({home}: {home?: HomeData}) {
             {details && <p className="benchmark-description">{t(details.description)}</p>}
             {(details || hasChart || articles.length>0) && <div className="benchmark-links">
               {details && <>
-              <a href={taskSet ? `${details.datasetUrl}/tree/${taskSet}` : details.datasetUrl} target="_blank" rel="noreferrer" aria-label={taskSet ? `${t("Task set")} ${taskSet} · ${details.datasetName}` : `${resourceLabel}: ${repository ? details.name : details.datasetName}`}>{repository ? <Github /> : <img src="/huggingface.svg" width={16} height={16} alt="" aria-hidden="true" />}{taskSet ? `${t("Task set")} ${taskSet}` : resourceLabel}<ArrowUpRight size={13} aria-hidden="true" /></a>
+              <a href={taskSet?.href ?? details.datasetUrl} target="_blank" rel="noreferrer"
+                aria-label={`${resourceLabel} · ${repository ? details.name : details.datasetName}`}>
+                {repository ? <Github /> : <img src="/huggingface.svg" width={16} height={16} alt="" aria-hidden="true" />}
+                {resourceLabel}<ArrowUpRight size={13} aria-hidden="true" />
+              </a>
               {details.paperUrl && <a href={details.paperUrl} target="_blank" rel="noreferrer">{t("Paper")}<ArrowUpRight size={13} aria-hidden="true" /></a>}
               {benchmark && snapshot && <DatasetStats key={snapshot.id} benchmark={benchmark} edition={snapshot.id} version={selection.version} t={t} />}
               {details.example && <button type="button" className="example-open" aria-haspopup="dialog" onClick={() => setShowExample(true)}>{t("See an example")}</button>}
