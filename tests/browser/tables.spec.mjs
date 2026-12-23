@@ -266,7 +266,7 @@ function overview(track,layer) {
   for(const column of columns)for(const provider of [...(column.result?.providers??[])].sort((a,b)=>catalog.methods.findIndex(m=>m.providerIds.includes(a.id))-catalog.methods.findIndex(m=>m.providerIds.includes(b.id)))){
     const method=catalog.methods.find(method=>method.providerIds.includes(provider.id));
     expect(method,provider.id).toBeTruthy();
-    const row=rows.get(method.productId)??{id:method.productId,name:catalog.productNames[method.productId]??method.productId,values:{}};
+    const row=rows.get(method.productId)??{id:method.productId,name:catalog.productNames[method.productId]??method.name,values:{}};
     row.values[column.info.id]??=provider.scores[column.metric.id];rows.set(row.id,row);
   }
   return {columns,rows:[...rows.values()]};
