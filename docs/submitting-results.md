@@ -26,6 +26,14 @@ Use the same registry across benchmarks. Check the official project, deployment,
 
 For an independent new project, use the same stable, version-free ID for the product, method and first participant. For a new alias, configuration or distinct offering at an existing project URL, review the catalog change separately before the result PR. For a new method, complete the [first evaluation](#first-listing) before opening either PR. Link the official evidence and explain which IDs you reused and why. Run `npm run prepare:data` and `npm test` before submitting. Reviewers should check the resulting product rows and the configurations available for each benchmark.
 
+## Choose a Web Fetch track
+
+Web Tools includes local libraries and command-line tools, self-hosted services and hosted APIs. Use it when the measured product is a retrieval pipeline, including one that delegates rendering to a browser.
+
+Use Browser Capabilities when the comparison runs a specific browser engine directly, including its native output. A headless browser can expose an API or MCP interface. Record the engine, version and actual render mode. A wrapper that selects among engines cannot stand in for a specific engine.
+
+Classify the measured configuration. If a product offers both modes, keep their evidence separate and publish each measurement once.
+
 ## Direct PR workflow
 
 ```sh

@@ -103,7 +103,7 @@
     {
       "id": "web-tools",
       "name": "Web Tools",
-      "description": "Search, extraction and content retrieval APIs."
+      "description": "Local tools, self-hosted services and hosted APIs for search, extraction and content retrieval."
     },
     {
       "id": "browsers",
@@ -127,7 +127,7 @@
     {
       "id": "webfetch-api",
       "name": "Web Fetch",
-      "description": "Content retrieval services",
+      "description": "Content retrieval tools and services",
       "groupId": "web-tools",
       "overview": {}
     },
@@ -2781,7 +2781,7 @@
       "datasetUrl": "https://huggingface.co/datasets/Lexmount/LexBench-Web-Fetch",
       "reportUrl": "https://yours.lexmount.cn/artifact-site/s/8Scbpa0GS9Wm",
       "trackId": "webfetch-api",
-      "description": "Compare retrieval APIs and local tools on live pages, documents and media.",
+      "description": "Compare local tools, self-hosted services and hosted APIs on live pages, documents and media.",
       "providerLabel": "Method",
       "definitions": [
         {
@@ -3109,13 +3109,13 @@
       "Percentage change in mean CPU time against the Moli 1.1.4 baseline with layout off.": "相对 Moli 1.1.4 关闭布局基线的平均 CPU 时间变化百分比。",
       "Median of per-call peak proportional set size (PSS), in MiB, on the frozen common-pass resource sample.": "在固定的共同通过任务样本上，统计每次调用峰值 PSS 的中位数，单位为 MiB。",
       "Web Tools": "Web Tools",
-      "Search, extraction and content retrieval APIs.": "搜索、结构化提取与网页获取 API。",
+      "Local tools, self-hosted services and hosted APIs for search, extraction and content retrieval.": "用于搜索、结构化提取和网页内容获取的本地工具、自托管服务及托管 API。",
       "Headless Browsers": "无头浏览器",
       "Compare browsers on page retrieval and recorded tasks.": "比较浏览器的网页获取与任务回放能力。",
       "Browser Automation": "Browser Automation",
       "Browser agents and end-to-end testing.": "浏览器智能体与端到端测试。",
       "Execute fixed action sequences": "让浏览器执行固定操作序列",
-      "Content retrieval services": "网页内容获取服务",
+      "Content retrieval tools and services": "网页内容获取工具与服务",
       "Browser Use": "Browser Use",
       "Browser agents": "浏览器智能体",
       "End-to-end Testing": "端到端测试",
@@ -3297,7 +3297,7 @@
       "Requests with no HTTP response. This does not apply to native agent runs.": "未收到 HTTP 响应的请求数。原生智能体任务不适用。",
       "Web Fetch across 530 tasks with 16 methods": "Web Fetch 评测：16 种方法完成 530 个任务",
       "Compare 14 APIs and two local tools across eight categories. Empty responses count as failed requests.": "比较 14 种 API 和两种本地工具在 8 类任务中的表现。空返回计为请求失败。",
-      "Compare retrieval APIs and local tools on live pages, documents and media.": "比较内容获取 API 和本地工具在真实网页、文档和媒体任务中的表现。",
+      "Compare local tools, self-hosted services and hosted APIs on live pages, documents and media.": "比较本地工具、自托管服务和托管 API 获取真实网页、文档和媒体的表现。",
       "Share of evaluated tasks with an explicit passing judgment under the recorded Main content scoring rules. Higher is better.": "按记录的 Main content 评分规则，明确判定为通过的任务占比。越高越好。",
       "Share of planned requests that returned normally. Returning a response does not establish task success. Higher is better.": "正常返回的请求占计划请求总数的比例。正常返回不等于任务通过。越高越好。",
       "Access-restricted": "访问受限",

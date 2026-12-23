@@ -7,6 +7,8 @@ description: Route new methods to Webstone and submit measured benchmark results
 
 Use GitHub PRs in **lexmount/webstone-site**. Git, GitHub CLI and Node.js 22.13+ are sufficient. Do not require Python or Webstone. Never fabricate measurements or silently convert billing ranges into point costs.
 
+For Web Fetch, [choose the track](https://github.com/lexmount/webstone-site/blob/main/docs/submitting-results.md#choose-a-web-fetch-track) from the measured configuration. Web Tools accepts local tools and self-hosted services as well as hosted APIs. Verify the actual engine and render mode for a browser entry.
+
 ## Check for a first listing
 
 Before requesting evidence or editing files, check the upstream catalog and published results across editions for each method, including aliases. Follow [First listing](https://github.com/lexmount/webstone-site/blob/main/docs/submitting-results.md#first-listing). An unused catalog ID or a new configuration with its own method ID still needs a maintainer evaluation.
