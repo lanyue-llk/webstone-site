@@ -96,7 +96,8 @@
     "scrapfly-json": "https://scrapfly.io/",
     "moli-fetch": "https://github.com/lexmount/moli",
     "lexmount-fetch-auto": "https://browser.lexmount.com/",
-    "lexmount-fetch-dom-stable": "https://browser.lexmount.com/"
+    "lexmount-fetch-dom-stable": "https://browser.lexmount.com/",
+    "diting": "https://github.com/yinnho/diting"
   },
   "navigationGroups": [
     {
@@ -3501,6 +3502,9 @@
     ],
     "kitesurf-self-hosted": [
       "https://github.com/cloudflare/kitesurf"
+    ],
+    "diting": [
+      "https://github.com/yinnho/diting"
     ]
   },
   "productNames": {
@@ -3621,6 +3625,15 @@
       "name": "Kitesurf (self-hosted)",
       "providerIds": [
         "kitesurf-self-hosted"
+      ]
+    },
+    {
+      "id": "diting",
+      "tags": ["local"],
+      "productId": "diting",
+      "name": "Diting",
+      "providerIds": [
+        "diting"
       ]
     },
     {
