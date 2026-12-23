@@ -1,4 +1,4 @@
-import { taskSetLink } from "./result-copy.ts";
+import { resultVersionLabel, taskSetLink } from "./result-copy.ts";
 import { radarAxes } from "./radar.ts";
 import { datasetProfile } from "./dataset-profile.ts";
 import test from "node:test";
@@ -697,4 +697,10 @@ test("task links distinguish dataset commits from code revisions", () => {
   }
   assert.equal(link(tree), tree);
   assert.equal(link(tree + "/definitions/evaluation"), tree);
+});
+
+test("the version picker distinguishes content scopes while keeping historical version labels", () => {
+  assert.equal(resultVersionLabel("v7.0.0", "main-content-v5"), "Main content · v7.0.0");
+  assert.equal(resultVersionLabel("v6.1.0", "full-content"), "Full content · v6.1.0");
+  assert.equal(resultVersionLabel("v1"), "v1.0.0");
 });

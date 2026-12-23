@@ -21,7 +21,7 @@ import Analytics from "./analytics";
 import { RELEASE, BUILT_AT } from "../lib/release.generated";
 import { translator } from "../lib/i18n";
 import { useLanguage } from "../lib/use-language";
-import { evaluationScopeCopy, taskSetLink } from "../lib/result-copy";
+import { evaluationScopeCopy, resultVersionLabel, taskSetLink } from "../lib/result-copy";
 import { decisionMetrics, hasPricingInformation } from "../lib/comparisons";
 
 import Home, { EvaluationReports, TRACK_ICONS } from "./home";
@@ -319,7 +319,10 @@ export default function Dashboard({home}: {home?: HomeData}) {
               <label htmlFor="result-version">{t("Result version")}</label>
               <select id="result-version" value={selection.version} onChange={event => chooseVersion(event.target.value)}>
                 {selection.version && !versions.includes(selection.version) && <option value={selection.version}>{selection.version} ({t("no results")})</option>}
-                {[...versionEntries].reverse().map(item => <option key={item.version} value={canonicalVersion(item.version)}>{canonicalVersion(item.version)}</option>)}
+                {[...versionEntries].reverse().map(item => {
+                  const result = snapshots.find(report => report.id === item.id)?.benchmarks.find(row => row.id === selection.benchmark);
+                  return <option key={item.version} value={canonicalVersion(item.version)}>{resultVersionLabel(item.version, result?.definitionId)}</option>;
+                })}
               </select>
             </div>}
             {snapshot?.release && <span className="result-published">{t("Released")} <time dateTime={snapshot.release.date}>{snapshot.release.date}</time></span>}

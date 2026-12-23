@@ -2,6 +2,13 @@ import type { Language } from "./i18n.ts";
 import { canonicalVersion } from "./result-version.mjs";
 import type { BenchmarkInfo, Snapshot } from "./results.ts";
 
+export function resultVersionLabel(version: string, definitionId?: string) {
+  const value = canonicalVersion(version);
+  if (definitionId === "main-content-v5") return `Main content · ${value}`;
+  if (definitionId === "full-content") return `Full content · ${value}`;
+  return value;
+}
+
 // Dataset tags identify the task population. A result release can change
 // methods or scoring independently of this version.
 const taskSetVersions: Readonly<Partial<Record<string, string>>> = {
@@ -92,7 +99,7 @@ const scopes: Record<string, Copy> = {
   "lexbench-webfetch-v1.1.0": webFetch,
   "lexbench-webfetch-v2.0.0": webFetch,
   "lexbench-webfetch-v2.1.0": webFetch,
-  "lexbench-webfetch-v6.0.0": ["Full content covers text, resources and files across 532 tasks. For Main content results, select v5.0.0.", "Full content 共 532 项任务，覆盖正文、资源和文件。查看 Main content 成绩请切换到 v5.0.0。"],
+  "lexbench-webfetch-v6.0.0": ["Diting’s original Full content results cover text, resources and files across 532 tasks.", "Diting 首次发布的 Full content 成绩涵盖 532 项任务，考查正文、资源和文件。"],
   "lexbench-webfetch-v5.0.0": ["532 Main content tasks across eight categories. Each browser runs locally. Latency uses the final saved call, including failures.", "共 8 类 532 道 Main content 任务，五款浏览器均为本地部署。耗时取已保存的末次调用，包含失败任务。"],
   "webmainbench-v1": webMain,
   "webmainbench-v1.1.0": webMain,
