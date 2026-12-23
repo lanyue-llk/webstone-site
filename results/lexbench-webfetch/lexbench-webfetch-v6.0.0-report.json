@@ -1,0 +1,129 @@
+{
+  "id": "lexbench-webfetch-v6.0.0",
+  "version": "v6.0.0",
+  "datasetDifference": "Full content covers text, resources and files across 532 tasks. Select v5.0.0 for the earlier Main content comparison.",
+  "source": {
+    "kind": "benchmark-results",
+    "url": "https://yours.lexmount.cn/artifact-site/s/fHj-T5GeDnRR",
+    "title": "Diting 0.18.2 · LexBench Web Fetch · Full content",
+    "method": "Diting ran locally in browser mode over MCP with full_document enabled and native Markdown output. Each request had a 45-second timeout and at most one retry.",
+    "scope": "All 532 results received independent review. Five revised prompts required new requests. The remaining 527 responses retained their original timings.",
+    "revision": "f0ddb11f6d8e07e04645a958f2be7f770c379df8",
+    "dataset": "https://huggingface.co/datasets/Lexmount/LexBench-Web-Fetch/tree/f0ddb11f6d8e07e04645a958f2be7f770c379df8/definitions/evaluation/full-content-review",
+    "datasetSha256": "1b5ba6173a793dc54139110c4b7b19be006eaff2cb2096d36bba1b4a9e4ecbdf",
+    "scorer": "https://github.com/lexmount/webstone/tree/072a54d5051af098af8e99b67b269f401f85fd67/src/lexbench_webfetch"
+  },
+  "release": {
+    "previous": "v5.0.0",
+    "kind": "protocol",
+    "date": "2026-12-23",
+    "summary": "Start the Full content series with Diting 0.18.2 on 532 tasks."
+  },
+  "benchmarks": [
+    {
+      "id": "lexbench-webfetch",
+      "definitionId": "full-content",
+      "taskCount": 532,
+      "categoryTotals": {
+        "web": 102,
+        "dynamic": 100,
+        "accessRestrictions": 100,
+        "document": 10,
+        "embeddedMedia": 17,
+        "directMedia": 3,
+        "popular": 100,
+        "articles": 100
+      },
+      "notes": [
+        "Diting returned 519 responses and passed 365 of the 532 tasks. It passed all 10 document tasks, 14 of 17 embedded media tasks and none of the three direct media tasks.",
+        "Independent review covered every task. Of 34 disputed verdicts, 15 changed to a pass, 14 changed to a failure and five stayed the same.",
+        "The mean and percentiles use the last call for every task, including failures. Earlier calls and waits are excluded.",
+        "This diagnostic report covers one local configuration and carries no benchmark certification. Its score cannot be ranked against the Main content results in v5.0.0."
+      ],
+      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/fHj-T5GeDnRR",
+      "providers": [
+        {
+          "id": "diting",
+          "name": "Diting 0.18.2",
+          "description": "Local web retrieval engine that returns native Markdown over MCP.",
+          "mode": "Local",
+          "passed": 365,
+          "categoryPassed": {
+            "web": 91,
+            "embeddedMedia": 14,
+            "dynamic": 62,
+            "popular": 65,
+            "accessRestrictions": 65,
+            "articles": 58,
+            "document": 10,
+            "directMedia": 0
+          },
+          "counts": {
+            "passRate": {
+              "count": 365,
+              "total": 532
+            },
+            "requestRate": {
+              "count": 519,
+              "total": 532
+            }
+          },
+          "scores": {
+            "passRate": 68.6,
+            "requestRate": 97.6,
+            "totalMean": 7149,
+            "totalP50": 5653,
+            "totalP95": 18520
+          }
+        }
+      ],
+      "metricSamples": {
+        "passRate": {
+          "sampleCount": 532,
+          "note": "All 532 planned tasks have saved results and explicit judgments."
+        },
+        "requestRate": {
+          "sampleCount": 532,
+          "note": "All 532 planned tasks have saved results and explicit judgments."
+        },
+        "totalMean": {
+          "sampleCount": 532,
+          "note": "All 532 planned tasks have invoked, saved and explicitly scored results; latency uses only the final saved call, including failures."
+        },
+        "totalP50": {
+          "sampleCount": 532,
+          "note": "All 532 planned tasks have invoked, saved and explicitly scored results; latency uses only the final saved call, including failures."
+        },
+        "totalP95": {
+          "sampleCount": 532,
+          "note": "All 532 planned tasks have invoked, saved and explicitly scored results; latency uses only the final saved call, including failures."
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "full-content-results",
+      "section": "Diting 0.18.2 · Full content",
+      "text": "web: 91/102\ndynamic: 62/100\naccessRestrictions: 65/100\ndocument: 10/10\nembeddedMedia: 14/17\ndirectMedia: 0/3\npopular: 65/100\narticles: 58/100"
+    },
+    {
+      "id": "independent-review",
+      "section": "Independent review",
+      "text": "532 reviewed, 0 unreviewed passes. The raw score was 364/532. The corrected score is 365/532. The task set preserves all 532 URLs."
+    }
+  ],
+  "translations": {
+    "zh": {
+      "All 532 planned tasks have saved results and explicit judgments.": "全部 532 道计划任务均有已保存结果和明确判定。",
+      "All 532 planned tasks have invoked, saved and explicitly scored results; latency uses only the final saved call, including failures.": "532 道计划任务均已调用、保存并有明确评分；耗时仅取已保存的末次调用，包含失败任务。",
+      "Start the Full content series with Diting 0.18.2 on 532 tasks.": "Full content 首期收录 Diting 0.18.2 的 532 项评测结果。",
+      "Full content covers text, resources and files across 532 tasks. Select v5.0.0 for the earlier Main content comparison.": "Full content 覆盖 532 项任务，评测正文、资源和文件。查看此前的 Main content 对比请切换至 v5.0.0。",
+      "Local web retrieval engine that returns native Markdown over MCP.": "本地网页抓取引擎，通过 MCP 返回原生 Markdown。",
+      "Diting returned 519 responses and passed 365 of the 532 tasks. It passed all 10 document tasks, 14 of 17 embedded media tasks and none of the three direct media tasks.": "Diting 在 532 项任务中正常返回 519 项，通过 365 项。文档 10 项全部通过，网页内嵌媒体通过 14/17，直接媒体文件通过 0/3。",
+      "Independent review covered every task. Of 34 disputed verdicts, 15 changed to a pass, 14 changed to a failure and five stayed the same.": "全部任务均经独立审查。34 项争议中，15 项改判通过，14 项改判失败，5 项维持原判。",
+      "The mean and percentiles use the last call for every task, including failures. Earlier calls and waits are excluded.": "均值和分位数按每项任务的最后一次调用计算，包含失败请求，不计此前的调用和等待时间。",
+      "This diagnostic report covers one local configuration and carries no benchmark certification. Its score cannot be ranked against the Main content results in v5.0.0.": "这份诊断报告仅覆盖一种本地配置，未经基准认证。成绩与 v5.0.0 的 Main content 分开排名。"
+    }
+  }
+}
