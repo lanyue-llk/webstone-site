@@ -525,6 +525,104 @@
             "totalMean"
           ],
           "comparisonMode": "reported"
+        },
+        {
+          "id": "full-content",
+          "primaryMetric": "passRate",
+          "metrics": [
+            {
+              "id": "passRate",
+              "label": "Task success",
+              "unit": "percent",
+              "direction": "desc",
+              "decimals": 1,
+              "description": "Share of tasks that pass all required Full content checks. A successful request alone does not count as a pass."
+            },
+            {
+              "id": "requestRate",
+              "label": "Request success",
+              "unit": "percent",
+              "direction": "desc",
+              "decimals": 1,
+              "description": "Share of planned requests that returned normally. Returning a response does not establish task success. Higher is better."
+            },
+            {
+              "id": "totalMean",
+              "label": "Mean time",
+              "reportedTimeNote": "Web Fetch uses the last call for each task, including failures. Browsers ran in different batches on different dates.",
+              "unit": "ms",
+              "direction": "asc",
+              "decimals": 0,
+              "description": "Mean elapsed time of the final saved call, including passing and failing tasks, in milliseconds. Earlier retries and waits are excluded. Lower is better."
+            },
+            {
+              "id": "totalP50",
+              "label": "P50 final-call latency",
+              "unit": "ms",
+              "direction": "asc",
+              "decimals": 0,
+              "description": "Median (50th percentile) elapsed time of the final saved call, including passing and failing tasks, in milliseconds. Earlier retries and waits are excluded. Lower is better."
+            },
+            {
+              "id": "totalP95",
+              "label": "P95 final-call latency",
+              "unit": "ms",
+              "direction": "asc",
+              "decimals": 0,
+              "description": "95th percentile elapsed time of the final saved call, including passing and failing tasks, in milliseconds. Earlier retries and waits are excluded. Lower is better."
+            }
+          ],
+          "leadingMetricIds": [
+            "requestRate"
+          ],
+          "categories": [
+            {
+              "id": "web",
+              "name": "Static",
+              "criterion": "The page includes the required text, links and resources."
+            },
+            {
+              "id": "dynamic",
+              "name": "Dynamic",
+              "criterion": "The rendered page includes the required content after JavaScript runs."
+            },
+            {
+              "id": "popular",
+              "name": "Popular",
+              "criterion": "The returned page meets the task requirements for the selected popular site."
+            },
+            {
+              "id": "accessRestrictions",
+              "name": "Access-restricted",
+              "criterion": "The response contains the required page content despite access restrictions."
+            },
+            {
+              "id": "articles",
+              "name": "Articles",
+              "criterion": "The article includes the required text and resources."
+            },
+            {
+              "id": "document",
+              "name": "Documents",
+              "criterion": "The document meets the task’s file and content checks."
+            },
+            {
+              "id": "embeddedMedia",
+              "name": "Embedded media",
+              "criterion": "The response includes the media required by the page task."
+            },
+            {
+              "id": "directMedia",
+              "name": "Direct media",
+              "criterion": "The returned media file meets the task requirements."
+            }
+          ],
+          "keyMetricIds": [
+            "passRate",
+            "requestRate",
+            "totalMean"
+          ],
+          "comparisonMode": "reported"
         }
       ],
       "example": {
@@ -2922,6 +3020,15 @@
   ],
   "translations": {
     "zh": {
+      "Share of tasks that pass all required Full content checks. A successful request alone does not count as a pass.": "通过全部 Full content 验收项的任务占比。请求成功并不代表任务通过。",
+      "The page includes the required text, links and resources.": "页面包含任务要求的文字、链接和资源。",
+      "The rendered page includes the required content after JavaScript runs.": "执行 JavaScript 后，页面包含任务要求的内容。",
+      "The returned page meets the task requirements for the selected popular site.": "返回的热门网站页面符合该任务的验收要求。",
+      "The response contains the required page content despite access restrictions.": "页面有访问限制时，仍能取回任务要求的内容。",
+      "The article includes the required text and resources.": "文章包含任务要求的正文和资源。",
+      "The document meets the task’s file and content checks.": "文档通过任务指定的文件和内容检查。",
+      "The response includes the media required by the page task.": "返回结果包含网页任务要求的媒体资源。",
+      "The returned media file meets the task requirements.": "取回的媒体文件符合任务要求。",
       "Web Fetch": "Web Fetch",
       "Web Search": "Web Search",
       "Trajectory Replay": "Trajectory Replay",
