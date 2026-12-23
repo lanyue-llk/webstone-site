@@ -1,3 +1,4 @@
+import { taskSetLink } from "./result-copy.ts";
 import { radarAxes } from "./radar.ts";
 import { datasetProfile } from "./dataset-profile.ts";
 import test from "node:test";
@@ -681,4 +682,19 @@ test("dataset distributions use the selected edition and a valid denominator", (
       assert.equal(pages.rows.reduce((sum,[queries,n])=>sum+Number(queries)*n,0),b.taskCount);
     }
   }
+});
+
+test("task links distinguish dataset commits from code revisions", () => {
+  const datasetUrl = "https://huggingface.co/datasets/example/tasks";
+  const info = { id: "webmainbench", datasetUrl } as import("./results.ts").BenchmarkInfo;
+  const revision = "a".repeat(40);
+  const tree = datasetUrl + "/tree/" + revision;
+  const link = (dataset?: string) => taskSetLink(info, {
+    id: "sample-v1", source: { revision, dataset },
+  } as Snapshot)?.href;
+  for (const dataset of [undefined, datasetUrl + "/tree/" + "b".repeat(40), tree + "extra"]) {
+    assert.equal(link(dataset), datasetUrl + "/tree/v1.0.0");
+  }
+  assert.equal(link(tree), tree);
+  assert.equal(link(tree + "/definitions/evaluation"), tree);
 });

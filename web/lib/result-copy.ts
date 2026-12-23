@@ -46,6 +46,11 @@ export function taskSetLink(info: BenchmarkInfo, snapshot: Snapshot) {
   if (snapshot.id === "lexbench-web-extract-v1.0.0")
     return {label: "v1.2.0", href: url + "/tree/fef78a3900ad96eda8f25f8c482c41fed08dee79"};
   const revision = snapshot.source?.revision;
+  const dataset = snapshot.source?.dataset;
+  const tree = url + "/tree/" + revision;
+  if (revision && /^[0-9a-f]{40}$/.test(revision) && /^https:\/\/huggingface\.co\/datasets\/[^/]+\/[^/?#]+$/.test(url) &&
+      (dataset === tree || dataset?.startsWith(tree + "/")))
+    return {label: revision.slice(0, 8), href: tree};
   if (revision && /^[0-9a-f]{40}$/.test(revision) && url.includes("/tree/main/"))
     return {label: revision.slice(0, 8), href: url.replace("/tree/main/", "/tree/" + revision + "/")};
   if (info.id === "webmainbench") return {label: "v1.0.0", href: url + "/tree/v1.0.0"};
@@ -87,6 +92,7 @@ const scopes: Record<string, Copy> = {
   "lexbench-webfetch-v1.1.0": webFetch,
   "lexbench-webfetch-v2.0.0": webFetch,
   "lexbench-webfetch-v2.1.0": webFetch,
+  "lexbench-webfetch-v6.0.0": ["Full content covers text, resources and files across 532 tasks. For Main content results, select v5.0.0.", "Full content 共 532 项任务，覆盖正文、资源和文件。查看 Main content 成绩请切换到 v5.0.0。"],
   "lexbench-webfetch-v5.0.0": ["532 Main content tasks across eight categories. Each browser runs locally. Latency uses the final saved call, including failures.", "共 8 类 532 道 Main content 任务，五款浏览器均为本地部署。耗时取已保存的末次调用，包含失败任务。"],
   "webmainbench-v1": webMain,
   "webmainbench-v1.1.0": webMain,

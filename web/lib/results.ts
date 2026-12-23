@@ -62,7 +62,7 @@ export type Snapshot = {
   id: string; version: string; datasetDifference: string;
   release?: { date: string; kind: "protocol" | "results" | "metadata"; previous: string | null; summary: string };
   translations?: { zh: Record<string, string>; en?: Record<string, string> };
-  source: { revision?: string; url: string; title: string; kind?: string; sha256?: string; linkLabel?: string; importedAt: string; method: string; scope: string; dateNote: string };
+  source: { revision?: string; dataset?: string; url: string; title: string; kind?: string; sha256?: string; linkLabel?: string; importedAt: string; method: string; scope: string; dateNote: string };
   benchmarks: BenchmarkResult[];
   evidence: { id: string; section: string; text: string }[];
 };

@@ -1,6 +1,19 @@
 {
   "publicationDateSource": "Publisher-supplied date when specified, otherwise Yours site.createdAt (first upload), UTC",
   "reports": {
+    "lexbench-webfetch-v6.0.0": {
+      "publishedAt": "2026-12-23",
+      "title": "Diting 0.18.2 on LexBench Web Fetch · Full content",
+      "summary": "Diting passed 365 of 532 tasks, including all 10 documents and 14 of 17 pages with embedded media. It missed all three direct media files.",
+      "benchmarkIds": [
+        "lexbench-webfetch"
+      ],
+      "versionReport": true,
+      "originalLanguage": "zh",
+      "urls": {
+        "zh": "https://yours.lexmount.cn/artifact-site/s/fHj-T5GeDnRR"
+      }
+    },
     "lexbench-webfetch-v5.0.0": {
       "publishedAt": "2026-12-22",
       "title": "What does a successful web request deliver to an agent?",

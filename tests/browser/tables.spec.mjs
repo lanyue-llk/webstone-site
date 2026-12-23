@@ -173,9 +173,10 @@ for(const report of reports) {
       let edition='v1.0.0';
       if (result.id==='lexbench-webfetch-api') edition='v3.0.0';
       else if (report.version==='v5.0.0') edition='v5.0.0';
+      else if (report.source?.revision) edition=report.source.revision;
       await expect(page.locator('h1')).toHaveText('LexBench Web Fetch');
       const dataset=page.locator('.benchmark-links a').first();
-      await expect(dataset).toContainText(edition);
+      await expect(dataset).toContainText(edition.slice(0,8));
       await expect(dataset).toHaveAttribute('href','https://huggingface.co/datasets/Lexmount/LexBench-Web-Fetch/tree/'+edition);
     }
     if (page.viewportSize().width<=390) {
@@ -940,7 +941,7 @@ test('reports stay below results and belong to the active view through repeated 
     if(benchmarkId)expect(current).toBeDefined();
     const eligible=benches.filter(b=>!current||b===current||(current.searchGroup&&current.searchGroup===b.searchGroup));
     const expected=Object.entries(reportMetadata.reports)
-      .filter(([,report])=>eligible.some(b=>report.benchmarkIds.includes(b.id)))
+      .filter(([source,report])=>reports.some(item=>item.id===source)&&eligible.some(b=>report.benchmarkIds.includes(b.id)))
       .map(([source])=>source).sort();
     await expect(page.locator('tbody tr').first()).toBeVisible();
     await expect(page.locator('#reports')).toHaveCount(1);
@@ -1181,7 +1182,14 @@ test('Web Fetch overview pairs task success with mean time and keeps request suc
   const header=page.locator('thead');
   await expect(header).toContainText(mean);
   await expect(header).not.toContainText(request);
-  await expect(page.locator('tbody tr').filter({hasText:'Moli'})).toContainText('11.385 s');
+  const current=reports.filter(report=>report.benchmarks[0].id==='lexbench-webfetch').sort(editionOrder).at(-1);
+  const timed=current.benchmarks[0].providers.filter(provider=>numeric(provider.scores.totalMean));
+  expect(timed.length).toBeGreaterThan(0);
+  for(const provider of timed){
+    const product=catalog.methods.find(method=>method.providerIds.includes(provider.id)).productId;
+    const row=page.locator('tbody tr[data-provider="'+product+'"]');
+    await expect(row).toContainText((provider.scores.totalMean/1000).toFixed(3)+' s');
+  }
   await expect(page.locator('.radar-label').filter({hasText:mean})).toHaveCount(1);
   await page.locator('.metric-selector summary').click();
   await page.locator('.metric-selector label').filter({hasText:request}).locator('input').check();

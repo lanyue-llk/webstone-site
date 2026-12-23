@@ -174,6 +174,8 @@ const chinese: Record<string, string> = {
   "Next": "下一页",
   "Evaluation scope": "评测范围",
   "What does a successful web request deliver to an agent?": "请求成功后，智能体得到了什么？",
+  "Diting 0.18.2 on LexBench Web Fetch · Full content": "Diting 0.18.2 的 LexBench Web Fetch 评测 · Full content",
+  "Diting passed 365 of 532 tasks, including all 10 documents and 14 of 17 pages with embedded media. It missed all three direct media files.": "Diting 通过了 532 项任务中的 365 项。10 份文档全部通过，17 个含内嵌媒体的网页通过 14 个，3 个直接媒体文件均未通过。",
   "We evaluated five browsers on live web retrieval and main-content extraction using LexBench-Web-Fetch v5.0.0 and LexBench-WebMainBench.": "使用 LexBench-Web-Fetch v5.0.0 和 LexBench-WebMainBench，评测五款浏览器从实时网页获取到正文提取的表现。",
   "Web Search: result lists, source excerpts and generated answers": "Web Search：搜索列表、补充原文与生成答案",
   "Moli leads Web Fetch with an 89.8% pass rate": "Moli 以 89.8% 通过率拿下 Web Fetch 第一",
