@@ -497,8 +497,8 @@ export default function Dashboard({home}: {home?: HomeData}) {
       </div>
     </aside>
 
-    <div className="main-shell" inert={menuOpen}>
-      <div className="benchmark-tabs-bar"><button className="mobile-menu icon-button" aria-expanded={menuOpen} aria-label={t("Open navigation")} onClick={() => setMenuOpen(true)}><Menu size={20} /></button>          {track && <div className="benchmark-navigation" role="group" aria-label={t("Benchmarks")}>
+    <div className="main-shell" suppressHydrationWarning inert={menuOpen}>
+      <div className="benchmark-tabs-bar"><button className="mobile-menu icon-button" suppressHydrationWarning aria-expanded={menuOpen} aria-label={t("Open navigation")} onClick={() => setMenuOpen(true)}><Menu size={20} /></button>          {track && <div className="benchmark-navigation" role="group" aria-label={t("Benchmarks")}>
             {track.overview && <button aria-current={overviewTrack ? 'page' : undefined} onClick={()=>chooseTrack(track.id)}>{t('Overview')}</button>}
             {benchmarkTabs(track.benchmarks).map(bench => {
               const active = bench.searchGroup ? details?.searchGroup === bench.searchGroup : selection.benchmark === bench.id;

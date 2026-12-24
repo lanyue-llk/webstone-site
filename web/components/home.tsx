@@ -140,10 +140,12 @@ function AgentPrompt({ id, prompt, t }: { id: string; prompt: string; t: Props["
   const [copyStatus, setCopyStatus] = useState("");
   const promptRef = useRef<HTMLTextAreaElement>(null);
 
-  async function copyPrompt() {
-    try {
-      await navigator.clipboard.writeText(prompt);
-    } catch {
+  async function copyPrompt({currentTarget}: React.MouseEvent<HTMLButtonElement>) {
+    const button = currentTarget as HTMLButtonElement & {earlyCopy?: Promise<boolean>};
+    const early = button.earlyCopy;
+    delete button.earlyCopy;
+    const copied = early ?? Promise.resolve().then(() => navigator.clipboard.writeText(prompt)).then(() => true, () => false);
+    if (!await copied) {
       setCopyStatus("Select and copy the prompt below.");
       promptRef.current?.focus();
       promptRef.current?.select();
@@ -154,7 +156,7 @@ function AgentPrompt({ id, prompt, t }: { id: string; prompt: string; t: Props["
 
   return (
     <div className="prompt-panel">
-      <button type="button" onClick={copyPrompt}><Clipboard size={16} aria-hidden="true" />{t(copyStatus === "Prompt copied" ? copyStatus : "Copy prompt")}</button>
+      <button type="button" data-prompt={prompt} onClick={copyPrompt}><Clipboard size={16} aria-hidden="true" />{t(copyStatus === "Prompt copied" ? copyStatus : "Copy prompt")}</button>
       <span className="sr-only" role="status">{copyStatus && t(copyStatus)}</span>
       {copyStatus === "Select and copy the prompt below." && <textarea ref={promptRef} id={id} aria-label={t("Copy prompt")} readOnly value={prompt} autoFocus onFocus={event => event.currentTarget.select()} />}
       {copyStatus === "Select and copy the prompt below." && <p className="copy-hint">{t("Prompt selected. Use your device’s copy command.")}</p>}
