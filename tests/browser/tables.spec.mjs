@@ -870,8 +870,39 @@ test('two selected participants share one legend, a scale and aligned bars on bo
   }
 });
 
+test('a transient connection reset recovers on the selected results page',async({page})=>{
+  let attempts=0;
+  await page.route('**/results/tracks/*.json*',route=>
+    ++attempts===1 ? route.abort('connectionreset') : route.continue());
+  await page.goto('/?track=webfetch&scope=main');
+  await expect(page.locator('.wide-table')).toBeVisible();
+  await expect(page.locator('.results-controls .layer-control button').filter({hasText:'Main content'})).toHaveAttribute('aria-pressed','true');
+  expect(attempts).toBe(2);
+});
+
+test('a truncated 200 response recovers without a page reload',async({page})=>{
+  await page.route('**/results/tracks/*.json*',route=>
+    route.fulfill({status:200,contentType:'application/json',body:'{"release":'}),{times:1});
+  await page.goto('/?benchmark=lexbench-web-extract');
+  await expect(page.locator('.wide-table tbody tr').first()).toBeVisible();
+  expect(await page.evaluate(()=>performance.getEntriesByType('navigation')[0].type)).toBe('navigate');
+});
+
+test('a missing result file is not retried',async({page})=>{
+  let attempts=0;
+  await page.route('**/results/tracks/*.json*',route=>{
+    attempts++;
+    return route.fulfill({status:404});
+  });
+  await page.goto('/?track=webextract');
+  await expect(page.locator('main').getByRole('alert')).toBeVisible();
+  expect(attempts).toBe(1);
+});
+
 test('the same sidebar link retries a failed result load',async({page})=>{
-  await page.route('**/results/tracks/*.json*',route=>route.abort(),{times:1});
+  let attempts=0;
+  await page.route('**/results/tracks/*.json*',route=>
+    ++attempts<=2 ? route.abort('connectionreset') : route.continue());
   await page.goto('/');
   await page.locator('.track-card .example-open').first().click();
   await expect(page.getByRole('dialog')).toBeVisible();
@@ -885,6 +916,7 @@ test('the same sidebar link retries a failed result load',async({page})=>{
   const target=await page.locator('.nav-track a').first().getAttribute('href');
   await openTrack();
   await expect(error).toBeVisible();
+  expect(attempts).toBe(2);
   expect(new URL(page.url()).search).toBe(new URL(target,page.url()).search);
   await openTrack();
   await expect(page.locator('.wide-table')).toBeVisible();

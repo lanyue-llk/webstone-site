@@ -78,18 +78,27 @@ export default function Dashboard({home}: {home?: HomeData}) {
       try {
         const id = home?.catalog.tracks.find(item=>item.overview && item.id===params.get("track"))?.id
           ?? home?.catalog.benchmarks.find(item=>item.id===params.get("benchmark"))?.trackId;
-        async function read(path: string, retry = false) {
-          const response = await fetch(path + "?release=" + RELEASE + (retry ? "&retry=" + Date.now() : ""), {signal:controller.signal});
-          if (!response.ok) throw new Error("Unable to load result data.");
-          return response.json();
+        async function read(path: string, verifyRelease = false) {
+          const url = path + "?release=" + RELEASE;
+          async function request(target: string) {
+            const response = await fetch(target, {signal:controller.signal});
+            if (!response.ok) throw new Error("Unable to load result data.");
+            return response.json();
+          }
+          try {
+            const result = await request(url);
+            if (!verifyRelease || result.release === RELEASE) return result;
+          } catch (error) {
+            // A dropped stream can leave a partial JSON body even after a 200.
+            if (controller.signal.aborted || !(error instanceof TypeError || error instanceof SyntaxError)) throw error;
+          }
+          // A rollout mismatch and a transport failure share a single retry.
+          return request(url + "&retry=" + Date.now());
         }
         let data = id && cache.current.get(id);
         if (!data && id && home) {
           const path = "/results/tracks/" + id + ".json";
-          const bundle = await read(path);
-          // During a Pages rollout consecutive requests can reach different releases.
-          const current = bundle.release === RELEASE ? bundle : await read(path, true);
-          const {release, definitions, reports, ...registry} = current;
+          const {release, definitions, reports, ...registry} = await read(path, true);
           if (release !== RELEASE) throw new Error("Release changed");
           const benchmarks = home.catalog.benchmarks.map(item=>({...item, definitions: definitions[item.id] ?? []}));
           data = {catalog: {...home.catalog, ...registry, benchmarks}, files: reports};
