@@ -35,3 +35,20 @@ test('persistent startup failures stop after one reload',async({page})=>{
   await expect(page.locator('.track-card h3 a').first()).toBeVisible();
   expect(documents).toBe(2);
 });
+
+test('a script reset before the stylesheet arrives still recovers',async({page})=>{
+  const documents=[];
+  page.on('request',r=>{if(r.isNavigationRequest())documents.push(r.url());});
+  // Keep the first stylesheet pending while the browser reports the script error.
+  await page.route('**/_next/static/chunks/*.css',async route=>{
+    await new Promise(resolve=>setTimeout(resolve,600));
+    await route.continue();
+  },{times:1});
+  const html=await (await page.request.get('/')).text();
+  const entry=html.match(/<script src="([^"]+)"/)[1];
+  await page.route('**'+entry,route=>route.abort('connectionreset'),{times:1});
+  await page.goto('/?track=webfetch',{waitUntil:'commit'});
+  await expect(page.locator('.wide-table')).toBeVisible();
+  expect(documents).toHaveLength(2);
+  expect(documents[1]).toBe(documents[0]);
+});

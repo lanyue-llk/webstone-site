@@ -34,7 +34,7 @@ const recoverStartup = `
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="en" suppressHydrationWarning>
-    <head><script dangerouslySetInnerHTML={{__html: recoverStartup}} /></head>
+    <head><script id="startup-recovery" dangerouslySetInnerHTML={{__html: recoverStartup}} /></head>
     <body>{children}</body>
   </html>;
 }
