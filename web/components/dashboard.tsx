@@ -318,6 +318,14 @@ export default function Dashboard({home}: {home?: HomeData}) {
     return () => window.removeEventListener("resize", revealTab);
   }, [track?.id, selection.benchmark, overviewTrack, language]);
 
+  const scopeControl = scoped && full && main && <div className="column-views layer-control" role="group" aria-label={t("Web Fetch content")}>
+    {[full,main].map(edition => <button key={edition.id} type="button"
+      aria-pressed={activeScope?.id === edition.id}
+      onClick={() => overviewTrack ? setMainContent(edition===main) : chooseVersion(canonicalVersion(edition.version))}>
+      {edition===full ? t("Full content") : t("Main content")}
+    </button>)}
+  </div>;
+
   function renderResults() {
     if (showHome && home) return <Home catalog={home.catalog} snapshots={home.reports} t={t} language={language}/>;
     if (!entries || !catalog) return null;
@@ -334,13 +342,7 @@ export default function Dashboard({home}: {home?: HomeData}) {
                 const target=siblings.find(item=>item.outputLayer===layer);
                 if(target) chooseBenchmark(target.id);
               }}/>}
-            {scoped && full && main && <div className="column-views layer-control" role="group" aria-label={t("Web Fetch content")}>
-              {[full,main].map(edition => <button key={edition.id} type="button"
-                aria-pressed={activeScope?.id === edition.id}
-                onClick={() => overviewTrack ? setMainContent(edition===main) : chooseVersion(canonicalVersion(edition.version))}>
-                {edition===full ? t("Full content") : t("Main content")}
-              </button>)}
-            </div>}
+            {scopeControl}
             {versions.length > 0 && <div className="version-control">
               <label htmlFor="result-version">{t("Result version")}</label>
               <select id="result-version" value={selection.version} onChange={event => chooseVersion(event.target.value)}>
@@ -360,7 +362,7 @@ export default function Dashboard({home}: {home?: HomeData}) {
 
   function renderTable() {
     if (!catalog) return null;
-    if (overviewTrack) return <TrackResults key={overviewTrack+overviewLayer} catalog={catalog} snapshots={displayed}
+    if (overviewTrack) return <TrackResults scopeControl={scopeControl} key={overviewTrack+overviewLayer} catalog={catalog} snapshots={displayed}
             trackId={overviewTrack} layer={overviewLayer} t={t}/>;
     if (!benchmark || !metric) return <div className="empty-state">
             <h2>{t(versions.length > 0 ? "No results for this version" : "No results for this benchmark")}</h2>
@@ -393,7 +395,7 @@ export default function Dashboard({home}: {home?: HomeData}) {
                 <EvaluationOrigin resultId={snapshot?.id} providerId={provider.id} t={t}/>
               </MethodCell>}
             />
-            <Insights key={`${benchmark.id}-${selection.version}`} benchmark={benchmark} t={t} onMetricsChange={ids=>{
+            <Insights scopeControl={scopeControl} key={scoped && (snapshot===main || snapshot===full) ? benchmark.id : `${benchmark.id}-${selection.version}`} benchmark={benchmark} t={t} onMetricsChange={ids=>{
               if (ids.some(id=>id.startsWith("category:"))) setShowCategories(true);
               if (ids.some(id=>!id.startsWith("category:") && !benchmark.keyMetricIds?.includes(id))) setMoreMetrics(true);
             }} />

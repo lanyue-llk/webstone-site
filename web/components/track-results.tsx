@@ -13,9 +13,9 @@ import {evaluationOrigin,evaluationSource} from '../lib/evaluation-source';
 import {tableComparison} from '../lib/table-comparison';
 import ResultsTable, {type TableColumn} from './results-table';
 
-type Props = {catalog:Catalog; snapshots:Snapshot[]; trackId:string; layer:string; t:(text:string)=>string;};
+type Props = {scopeControl?: React.ReactNode; catalog:Catalog; snapshots:Snapshot[]; trackId:string; layer:string; t:(text:string)=>string;};
 
-export default function TrackResults({catalog,snapshots,trackId,layer,t}:Props) {
+export default function TrackResults({scopeControl,catalog,snapshots,trackId,layer,t}:Props) {
   const [choices,setChoices]=useState<Choices>({});
   const comparison = trackComparison(catalog,snapshots,trackId,layer,choices);
   const [sort,setSort] = useState<{id:string;direction:'asc'|'desc'}|null>(null);
@@ -103,7 +103,7 @@ export default function TrackResults({catalog,snapshots,trackId,layer,t}:Props) 
       </MethodCell>}
     />
     {chartColumns.length>0 && (providers.length
-      ? <Insights benchmark={{...profile,providers,providerCount:providers.length}} overview chartAxes={axes} onMetricsChange={ids=>{
+      ? <Insights scopeControl={scopeControl} benchmark={{...profile,providers,providerCount:providers.length}} overview chartAxes={axes} onMetricsChange={ids=>{
         setMetricIds(ids);
         if(axes.some(axis=>axis.detail && ids.includes(axis.id)))setCompact(false);
         if(sort?.id.startsWith('measure:') && !ids.some(id=>'measure:'+id===sort.id))setSort(null);

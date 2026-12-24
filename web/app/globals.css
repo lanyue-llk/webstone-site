@@ -755,6 +755,8 @@ html:not([data-results]) [data-home-preview] > .loading-panel { display: none; }
 .product-dialog input { accent-color: #17694d; }
 .product-dialog b { margin-left: auto; white-space: nowrap; }
 #charts .chart-switch { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.chart-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 24px; margin-bottom: 14px; }
+#charts .chart-controls .chart-switch { margin-bottom: 0; }
 .chart-switch button { min-height: 36px; }
 .chart-switch button:disabled { color: #596b60; border-color: #d6e0da; background: #f5f7f5; cursor: not-allowed; }
 .chart-switch span { font-size: 12px; color: #50675a; }

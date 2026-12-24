@@ -8,7 +8,7 @@ import MetricSelector from "./metric-selector";
 import { radarAxes, type Axis } from "../lib/radar";
 import { sortProviders, type Benchmark, type Provider } from "../lib/results";
 
-type Props = { benchmark: Benchmark; t: (text:string)=>string; overview?: boolean; chartAxes?: Axis[]; onMetricsChange?: (ids:string[])=>void };
+type Props = { scopeControl?: React.ReactNode; benchmark: Benchmark; t: (text:string)=>string; overview?: boolean; chartAxes?: Axis[]; onMetricsChange?: (ids:string[])=>void };
 const radius = 123;
 
 function marker(index:number, x:number, y:number) {
@@ -19,7 +19,7 @@ function marker(index:number, x:number, y:number) {
   }
 }
 
-export default function Insights({benchmark,t,overview,chartAxes,onMetricsChange}: Props) {
+export default function Insights({scopeControl,benchmark,t,overview,chartAxes,onMetricsChange}: Props) {
   const [preferred,setPreferred]=useState<ChartView>("radar");
   const [selection,setSelection]=useState<{hidden:string[]; slots:string[]} | null>(null);
   const sectionId=useId();
@@ -174,8 +174,11 @@ export default function Insights({benchmark,t,overview,chartAxes,onMetricsChange
   const coverage = primaryOnly ? Object.fromEntries(rows.map(({provider,values})=>
     [provider.id,values.filter(v=>v!==null).length+"/"+axes.length])) : undefined;
   return <section id="charts" className={overview?"insights-section overview-comparisons":"insights-section"} aria-labelledby={sectionId}>
-    <ChartSwitch view={radar?"radar":"bars"} canRadar={canRadar} t={t}
-      onChange={setPreferred}/>
+    <div className={scopeControl ? "chart-controls" : undefined}>
+      <ChartSwitch view={radar?"radar":"bars"} canRadar={canRadar} t={t}
+        onChange={setPreferred}/>
+      {scopeControl}
+    </div>
     <div className="radar-heading">
       <h2 id={sectionId}>{title}</h2>
       {(!overview || availableAxes.length>1) && <MetricSelector label={primaryOnly?"Benchmarks":"Chart metrics"} options={availableAxes} selectedIds={selectedIds}

@@ -21,21 +21,39 @@ test('Web Fetch shares the selected scope between overview and benchmark', async
   }
   const buttons = control.getByRole('button');
   await expect(buttons).toHaveText(['Full content', 'Main content']);
+  const chartButtons=page.locator('#charts .layer-control button');
+  const modes=page.locator('#charts .chart-switch button');
+  const rate = report => report.benchmarks.find(b => b.id === benchmark).providers.find(p => p.id === 'diting').scores.passRate.toFixed(1)+'%';
   async function check(report) {
-    const row = report.benchmarks.find(b => b.id === benchmark).providers.find(p => p.id === 'diting');
     await expect(buttons.nth(report===full?0:1)).toHaveAttribute('aria-pressed','true');
     await expect(page.locator('#reports .article-card').first()).toHaveAttribute('data-report',report.id);
-    await expect(score).toContainText(row.scores.passRate.toFixed(1)+'%');
+    await expect(chartButtons.nth(report===full?0:1)).toHaveAttribute('aria-pressed','true');
+    await expect(score).toContainText(rate(report));
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   }
+  const radar=page.locator('#charts svg desc').first();
   await check(full);
+  await expect(radar).toContainText(rate(full));
   await buttons.nth(1).click();
   await check(main);
+  await expect(radar).toContainText(rate(main));
+  await modes.last().click();
+  await chartButtons.first().click();
+  await check(full);
+  await expect(page.locator('.quality-series[title^="Diting"]').first()).toContainText(rate(full));
+  await chartButtons.last().click();
+  await check(main);
+  await expect(page.locator('.quality-series[title^="Diting"]').first()).toContainText(rate(main));
   await page.reload();
   await check(main);
   await page.locator('a.overview-benchmark-link[href*="benchmark=lexbench-webfetch&"]').first().click();
   await check(main);
-  await buttons.first().click();
+  await modes.last().click();
+  const moli=page.locator('.radar-legend label').filter({hasText:'Moli'}).locator('input').first();
+  await moli.uncheck();
+  await chartButtons.first().click();
+  await expect(page.locator('.quality-comparison')).toBeVisible();
+  await expect(moli).not.toBeChecked();
   await check(full);
   await expect(page.locator('#result-version')).toHaveValue(full.version);
   await buttons.nth(1).click();
