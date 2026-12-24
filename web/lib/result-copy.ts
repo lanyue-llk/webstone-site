@@ -92,7 +92,7 @@ const editionScopes: Record<string, Copy> = {
 };
 
 const scopes: Record<string, Copy> = {
-  "lexbench-webfetch-api-v1.3.0": ["530 historical tasks. Four methods explicitly scored Full content. The other twelve used earlier rules. Scoring varies by method.", "共 530 项历史任务。4 款明确按 Full content 评分，其余 12 款沿用早期规则。各款评分标准有差异。"],
+  "lexbench-webfetch-api-v1.3.0": ["Across 530 tasks, Kimi Fetch API, Z.AI Web Reader, Claude Web Fetch and Firecrawl Local recorded Full content. The other 12 methods did not record a content scope.", "共 530 项任务。Kimi Fetch API、Z.AI Web Reader、Claude Web Fetch 和 Firecrawl Local 的评分记录均标明 Full content，其余 12 款未注明评分范围。"],
   "lexbench-webfetch-api-v1.2.0": ["530 tasks across eight categories. Empty responses count as failed requests. Each method retains its recorded scoring rules and final-call latency.", "共 8 类 530 个任务。空返回计为请求失败。各方法沿用原评分规则，耗时取最后一次调用。"],
   "lexbench-webfetch-api-v1.1.0": ["530 tasks across eight categories. Empty responses count as failed requests. Each method retains its recorded scoring rules and final-call latency.", "共 8 类 530 个任务。空返回计为请求失败。各方法沿用原评分规则，耗时取最后一次调用。"],
   "lexbench-webfetch-api-v1.0.0": ["530 tasks across eight categories. Recorded scoring revisions differ by method; latency uses the final call and excludes earlier retries.", "8 类任务共 530 题，各方法保留原评分版本；耗时取最终一次调用，不含此前重试。"],

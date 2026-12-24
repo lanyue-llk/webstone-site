@@ -20,6 +20,7 @@ test('Web Fetch shares the selected scope between overview and benchmark', async
     return;
   }
   const buttons = control.getByRole('button');
+  await expect(buttons).toHaveText(['Full content', 'Main content']);
   async function check(report) {
     const row = report.benchmarks.find(b => b.id === benchmark).providers.find(p => p.id === 'diting');
     await expect(buttons.nth(report===full?0:1)).toHaveAttribute('aria-pressed','true');
