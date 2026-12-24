@@ -86,8 +86,8 @@ test('visits and report clicks survive page navigation without counting table co
 
   const nav=page.getByRole('button',{name:'Open navigation',exact:true});
   if(await nav.isVisible())await nav.click();
-  await page.getByRole('link',{name:'Web Fetch Content retrieval',exact:true}).click();
-  await expect(page.locator('h1')).toHaveText('Web Fetch · Overview');
+  await page.getByRole('link',{name:'Local Web Fetch Browsers and retrieval engines',exact:true}).click();
+  await expect(page.locator('h1')).toHaveText('Local Web Fetch · Overview');
   await expect.poll(()=>events.filter(event=>!event.name).length).toBe(2);
   expect(events.at(-1).url).toBe('/?track=webfetch');
   await page.getByRole('button',{name:'LexBench Web Fetch',exact:true}).click();
@@ -145,8 +145,8 @@ test('activity before the delayed tracker loads keeps its original page context'
   const homePopup=page.waitForEvent('popup');await first.locator('h3 a').press('Enter');await (await homePopup).close();
   const nav=page.getByRole('button',{name:'Open navigation',exact:true});
   if(await nav.isVisible())await nav.click();
-  await page.getByRole('link',{name:'Web Fetch Content retrieval',exact:true}).click();
-  await expect(page.locator('h1')).toHaveText('Web Fetch · Overview');
+  await page.getByRole('link',{name:'Local Web Fetch Browsers and retrieval engines',exact:true}).click();
+  await expect(page.locator('h1')).toHaveText('Local Web Fetch · Overview');
   await page.getByRole('button',{name:'LexBench Web Fetch',exact:true}).click();
   await expect(page.locator('h1')).toHaveText('LexBench Web Fetch');
   const second=page.locator('.article-card').first(),secondId=await second.getAttribute('data-report');

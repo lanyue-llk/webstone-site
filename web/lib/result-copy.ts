@@ -92,6 +92,7 @@ const editionScopes: Record<string, Copy> = {
 };
 
 const scopes: Record<string, Copy> = {
+  "lexbench-webfetch-api-v1.3.0": ["530 historical tasks. Four methods explicitly scored Full content. The other twelve used earlier rules. Scoring varies by method.", "共 530 项历史任务。4 款明确按 Full content 评分，其余 12 款沿用早期规则。各款评分标准有差异。"],
   "lexbench-webfetch-api-v1.2.0": ["530 tasks across eight categories. Empty responses count as failed requests. Each method retains its recorded scoring rules and final-call latency.", "共 8 类 530 个任务。空返回计为请求失败。各方法沿用原评分规则，耗时取最后一次调用。"],
   "lexbench-webfetch-api-v1.1.0": ["530 tasks across eight categories. Empty responses count as failed requests. Each method retains its recorded scoring rules and final-call latency.", "共 8 类 530 个任务。空返回计为请求失败。各方法沿用原评分规则，耗时取最后一次调用。"],
   "lexbench-webfetch-api-v1.0.0": ["530 tasks across eight categories. Recorded scoring revisions differ by method; latency uses the final call and excludes earlier retries.", "8 类任务共 530 题，各方法保留原评分版本；耗时取最终一次调用，不含此前重试。"],
@@ -99,8 +100,10 @@ const scopes: Record<string, Copy> = {
   "lexbench-webfetch-v1.1.0": webFetch,
   "lexbench-webfetch-v2.0.0": webFetch,
   "lexbench-webfetch-v2.1.0": webFetch,
+  "lexbench-webfetch-v7.0.0": ["Main content covers the core requirements of 532 tasks. Switch to Full content for the same answers under the complete requirements.", "Main content 考查 532 项任务的核心内容。切换到 Full content，可查看同一批回答在完整任务要求下的成绩。"],
+  "lexbench-webfetch-v8.0.0": ["Full content covers text, resources and files across 532 tasks. Switch to Main content to compare the same answers on core task requirements.", "Full content 共 532 项任务，覆盖正文、资源和文件。切换到 Main content，可查看同一批回答在核心任务要求下的成绩。"],
   "lexbench-webfetch-v6.0.0": ["Diting’s original Full content results cover text, resources and files across 532 tasks.", "Diting 首次发布的 Full content 成绩涵盖 532 项任务，考查正文、资源和文件。"],
-  "lexbench-webfetch-v5.0.0": ["532 Main content tasks across eight categories. Each browser runs locally. Latency uses the final saved call, including failures.", "共 8 类 532 道 Main content 任务，五款浏览器均为本地部署。耗时取已保存的末次调用，包含失败任务。"],
+  "lexbench-webfetch-v5.0.0": ["532 Main content tasks across eight categories. Obscura used a different scorer version from the other four browsers. Latency includes failed final calls.", "共 8 类 532 道 Main content 任务，Obscura 的评分器版本与其他四款不同。耗时取末次调用，包含失败任务。"],
   "webmainbench-v1": webMain,
   "webmainbench-v1.1.0": webMain,
   "webmainbench-v2.0.0": webMain,

@@ -823,9 +823,12 @@ test('home links are usable before scripts and only result views download scores
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.keyboard.press('Escape');
   expect(requests).toEqual([]);
-  await page.locator('.track-card h3 a').first().click();
+  const link=page.locator('.track-card h3 a').first();
+  const track=new URL(await link.getAttribute('href'),page.url()).searchParams.get('track');
+  expect(track).toBeTruthy();
+  await link.click();
   await expect(page.locator('.wide-table')).toBeVisible();
-  expect(requests).toEqual(['/results/tracks/webfetch-api.json']);
+  expect(requests).toEqual(['/results/tracks/'+track+'.json']);
 });
 
 test('single and selectable configurations share geometry and retain their roles',async({page},testInfo)=>{

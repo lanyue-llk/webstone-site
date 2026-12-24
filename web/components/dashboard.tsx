@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowDownToLine, ArrowRight, ArrowUpRight, BookOpenText, ChevronUp, CircleDashed, Layers3, Menu } from "lucide-react";
-import { rankableMetric, canonicalVersion, benchmarkEntries, bestValueLabel, formatMetric, formatPricing, latestEntry, reportEntries, resolveBenchmark, selectEntry, type Catalog, type Entry, type Metric, type Provider, type ReportFile, type Snapshot } from "../lib/results";
+import { rankableMetric, canonicalVersion, compareVersions, benchmarkEntries, bestValueLabel, formatMetric, formatPricing, latestEntry, reportEntries, resolveBenchmark, selectEntry, type Catalog, type Entry, type Metric, type Provider, type ReportFile, type Snapshot } from "../lib/results";
 import DisclosureMenu from "./disclosure-menu";
 import DatasetStats from "./dataset-stats";
 import ExampleDialog from "./example-dialog";
@@ -39,6 +39,7 @@ export default function Dashboard({home}: {home?: HomeData}) {
   const [snapshots, setSnapshots] = useState<Snapshot[]>([]);
   const [selection, setSelection] = useState<Selection>({ benchmark: "", version: "", metric: "" });
   const [overviewTrack,setOverviewTrack] = useState("");
+  const [mainContent,setMainContent] = useState(false);
   const [overviewLayer,setOverviewLayer] = useState("L1");
   const [direction, setDirection] = useState<"asc" | "desc">("desc");
   const [error, setError] = useState("");
@@ -110,6 +111,7 @@ export default function Dashboard({home}: {home?: HomeData}) {
         if(requestedTrack) {
           const layers=outputLayers(benchmarkCatalog.benchmarks.filter(item=>item.trackId===requestedTrack.id));
           setOverviewTrack(requestedTrack.id);
+          setMainContent(requestedTrack.id === "webfetch" && params.get("scope") === "main");
           setOverviewLayer(layers.find(layer=>layer===params.get('layer')) ?? layers[0] ?? 'L1');
           return;
         }
@@ -122,6 +124,7 @@ export default function Dashboard({home}: {home?: HomeData}) {
           : latestEntry(resultEntries, benchmark);
         const version = selectedEntry ? canonicalVersion(selectedEntry.version) : requestedVersion ?? "";
         const selectedResult = records.find(record => record.id === selectedEntry?.id)?.benchmarks.find(item => item.id === benchmark);
+        setMainContent(benchmark === "lexbench-webfetch" && selectedResult?.definitionId === "main-content-v5");
         const selectedBenchmark = selectedResult ? resolveBenchmark(benchmarkCatalog, selectedResult) : null;
         const selectedMetric = (selectedBenchmark ? decisionMetrics(selectedBenchmark, true, selectedBenchmark.primaryMetric) : []).find(item => item.id === params.get("metric")) ?? selectedBenchmark?.metrics.find(item => item.id === selectedBenchmark.primaryMetric);
         setSelection({
@@ -143,6 +146,7 @@ export default function Dashboard({home}: {home?: HomeData}) {
     if (!entries) return;
     if (overviewTrack) {
       const params = new URLSearchParams({track:overviewTrack});
+      if (overviewTrack === "webfetch" && mainContent) params.set("scope","main");
       if(overviewLayer!=='L1')params.set('layer',overviewLayer);
       window.history.replaceState(null,'',`${window.location.pathname}?${params}`);
       return;
@@ -152,7 +156,7 @@ export default function Dashboard({home}: {home?: HomeData}) {
     if (selection.version) params.set("version", selection.version);
     params.set("metric", selection.metric);
     window.history.replaceState(null, "", `${window.location.pathname}?${params}`);
-  }, [selection, entries, overviewTrack, overviewLayer]);
+  }, [selection, entries, overviewTrack, overviewLayer, mainContent]);
 
   const entry = entries ? selectEntry(entries, selection.version, selection.benchmark) : null;
   const snapshot = snapshots.find(item => item.id === entry?.id) ?? null;
@@ -170,9 +174,22 @@ export default function Dashboard({home}: {home?: HomeData}) {
   const tracks = groups.flatMap(group => group.tracks);
   const track = tracks.find(item => item.id === (overviewTrack || details?.trackId));
   const siblings=track?.benchmarks.filter(item=>item.searchGroup===details?.searchGroup)??[];
+  const fetchId = "lexbench-webfetch";
+  const editions = snapshots.filter(s=>s.benchmarks.some(b=>b.id===fetchId))
+    .sort((a,b)=>compareVersions(b.version,a.version));
+  const latestScope = (id:string) => editions.find(s=>s.benchmarks.some(b=>b.id===fetchId && b.definitionId===id));
+  const full = latestScope("full-content");
+  const main = latestScope("main-content-v5");
+  const paired = full && main && full.source.revision && full.source.revision===main.source.revision;
+  const scoped = paired && (overviewTrack==="webfetch" || selection.benchmark===fetchId);
+  const activeScope = overviewTrack ? (mainContent ? main : full) : snapshot;
+  const displayed = scoped && activeScope ? snapshots.filter(s=>!editions.includes(s) || s.id===activeScope.id) : snapshots;
   const articles=catalog && track ? evaluationReports(catalog,snapshots,details,language).filter(article=>article.track.id===track.id) : [];
+  if (scoped && activeScope) {
+    articles.sort((a,b)=>Number(b.source===activeScope.id)-Number(a.source===activeScope.id));
+  }
   const hasChart=overviewTrack && catalog
-    ? comparisonColumns(catalog,snapshots,overviewTrack,overviewLayer).some(chartable)
+    ? comparisonColumns(catalog,displayed,overviewTrack,overviewLayer).some(chartable)
     : benchmark && benchmark.providers.length>0 && radarAxes(benchmark).length>0;
   const metric = benchmark?.metrics.find(item => item.id === selection.metric) ?? benchmark?.metrics.find(item => item.id === benchmark.primaryMetric) ?? benchmark?.metrics[0];
   const versionEntries = entries ? benchmarkEntries(entries, selection.benchmark) : [];
@@ -197,6 +214,7 @@ export default function Dashboard({home}: {home?: HomeData}) {
   function chooseTrack(id: string) {
     window.scrollTo({top:0,left:0,behavior:'instant'});
     const layer = track?.id === id ? details?.outputLayer ?? overviewLayer : outputLayers(tracks.find(item=>item.id===id)?.benchmarks??[])[0] ?? 'L1';
+    if (id !== "webfetch") setMainContent(false);
     setOverviewTrack(id);setSelection({benchmark:'',version:'',metric:''});setOverviewLayer(layer);
     setMenuOpen(false);setSelectedProvider(null);setShowExample(false);
   }
@@ -206,7 +224,7 @@ export default function Dashboard({home}: {home?: HomeData}) {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     setShowCategories(true);
     setMoreMetrics(false);
-    const latest = entries ? latestEntry(entries, id) : null;
+    const latest = id===fetchId && paired ? (mainContent ? main : full) : entries ? latestEntry(entries, id) : null;
     const version = latest ? canonicalVersion(latest.version) : "";
     const selectedResult = snapshots.find(record => record.id === latest?.id)?.benchmarks.find(item => item.id === id);
     const selected = catalog && selectedResult ? resolveBenchmark(catalog, selectedResult) : null;
@@ -225,6 +243,7 @@ export default function Dashboard({home}: {home?: HomeData}) {
     setShowExample(false);
     const selectedEntry = entries ? selectEntry(entries, version, selection.benchmark) : null;
     const selectedResult = snapshots.find(record => record.id === selectedEntry?.id)?.benchmarks.find(item => item.id === selection.benchmark);
+    if (selection.benchmark===fetchId) setMainContent(selectedResult?.definitionId==="main-content-v5");
     const selected = catalog && selectedResult ? resolveBenchmark(catalog, selectedResult) : null;
     const selectedMetric = (selected ? decisionMetrics(selected, true, selected.primaryMetric) : []).find(item => item.id === selection.metric) ?? selected?.metrics.find(item => item.id === selected.primaryMetric);
     setSelection(current => ({ ...current, version, metric: selectedMetric?.id ?? current.metric }));
@@ -315,6 +334,13 @@ export default function Dashboard({home}: {home?: HomeData}) {
                 const target=siblings.find(item=>item.outputLayer===layer);
                 if(target) chooseBenchmark(target.id);
               }}/>}
+            {scoped && full && main && <div className="column-views layer-control" role="group" aria-label={t("Web Fetch content")}>
+              {[full,main].map(edition => <button key={edition.id} type="button"
+                aria-pressed={activeScope?.id === edition.id}
+                onClick={() => overviewTrack ? setMainContent(edition===main) : chooseVersion(canonicalVersion(edition.version))}>
+                {edition===full ? t("Full content") : t("Main content")}
+              </button>)}
+            </div>}
             {versions.length > 0 && <div className="version-control">
               <label htmlFor="result-version">{t("Result version")}</label>
               <select id="result-version" value={selection.version} onChange={event => chooseVersion(event.target.value)}>
@@ -334,7 +360,7 @@ export default function Dashboard({home}: {home?: HomeData}) {
 
   function renderTable() {
     if (!catalog) return null;
-    if (overviewTrack) return <TrackResults key={overviewTrack+overviewLayer} catalog={catalog} snapshots={snapshots}
+    if (overviewTrack) return <TrackResults key={overviewTrack+overviewLayer} catalog={catalog} snapshots={displayed}
             trackId={overviewTrack} layer={overviewLayer} t={t}/>;
     if (!benchmark || !metric) return <div className="empty-state">
             <h2>{t(versions.length > 0 ? "No results for this version" : "No results for this benchmark")}</h2>
@@ -505,7 +531,7 @@ export default function Dashboard({home}: {home?: HomeData}) {
         {!entries && !error && <div className="loading-panel" role="status">{t("Loading…")}</div>}
         {error && <div className="empty-state" role="alert"><p>{t(error)}</p><button className="text-button" onClick={() => window.location.reload()}>{t("Retry")}</button></div>}
         {renderResults()}
-        {catalog && articles.length>0 && <EvaluationReports key={`reports:${overviewTrack || selection.benchmark}`} catalog={catalog} snapshots={snapshots} articles={articles} t={t} language={language} />}
+        {catalog && articles.length>0 && <EvaluationReports key={`reports:${overviewTrack || selection.benchmark}:${scoped ? activeScope?.id : ""}`} catalog={catalog} snapshots={snapshots} articles={articles} t={t} language={language} />}
         {showExample && details && <ExampleDialog key={`example:${details.id}`} title={details.name} description={details.description} benchmarks={[details]} onClose={() => setShowExample(false)} t={t} />}
       </main>
     </div>

@@ -108,7 +108,7 @@
     {
       "id": "browsers",
       "name": "Browser Capabilities",
-      "description": "Browser retrieval and task replay."
+      "description": "Task replay, browser infrastructure and CAPTCHA handling."
     },
     {
       "id": "browser-automation",
@@ -119,9 +119,9 @@
   "tracks": [
     {
       "id": "webfetch",
-      "name": "Web Fetch",
-      "description": "Content retrieval",
-      "groupId": "browsers",
+      "name": "Local Web Fetch",
+      "description": "Browsers and retrieval engines",
+      "groupId": "web-tools",
       "overview": {}
     },
     {
@@ -183,7 +183,7 @@
       "datasetUrl": "https://huggingface.co/datasets/Lexmount/LexBench-Web-Fetch",
       "reportUrl": "https://yours.lexmount.cn/artifact-site/s/sBygxmqjB5wc",
       "trackId": "webfetch",
-      "description": "Compare how browsers retrieve content from live webpages, documents and media.",
+      "description": "Compare browsers and retrieval engines on live webpages, documents and media.",
       "providerLabel": "Method",
       "definitions": [
         {
@@ -451,7 +451,7 @@
             {
               "id": "totalMean",
               "label": "Mean time",
-              "reportedTimeNote": "Web Fetch uses the last call for each task, including failures. Browsers ran in different batches on different dates.",
+              "reportedTimeNote": "Web Fetch uses the last call for each task, including failures. Products ran in different batches on different dates.",
               "unit": "ms",
               "direction": "asc",
               "decimals": 0,
@@ -549,7 +549,7 @@
             {
               "id": "totalMean",
               "label": "Mean time",
-              "reportedTimeNote": "Web Fetch uses the last call for each task, including failures. Browsers ran in different batches on different dates.",
+              "reportedTimeNote": "Web Fetch uses the last call for each task, including failures. Products ran in different batches on different dates.",
               "unit": "ms",
               "direction": "asc",
               "decimals": 0,
@@ -3033,12 +3033,13 @@
       "Web Search": "Web Search",
       "Trajectory Replay": "Trajectory Replay",
       "Web Extract": "Web Extract",
-      "Content retrieval": "网页内容获取",
+      "Local Web Fetch": "本地 Web Fetch",
+      "Browsers and retrieval engines": "浏览器与内容抓取引擎",
       "Search retrieval": "搜索结果",
       "Recorded browser actions": "回放浏览器操作",
       "Structured field extraction": "提取结构化字段",
       "Browser infrastructure benchmarks": "浏览器基础设施评测",
-      "Compare how browsers retrieve content from live webpages, documents and media.": "比较浏览器从在线网页、文档和媒体中获取内容的表现。",
+      "Compare browsers and retrieval engines on live webpages, documents and media.": "比较浏览器和抓取引擎从在线网页、文档和媒体中获取内容的表现。",
       "Task success": "任务成功率",
       "Passed some attempts": "仅通过一两次的任务数",
       "Failed all attempts": "三次均失败的任务数",
@@ -3408,7 +3409,7 @@
       "Share of evaluated tasks with an explicit passing judgment under the recorded Main content scoring rules. Higher is better.": "按记录的 Main content 评分规则，明确判定为通过的任务占比。越高越好。",
       "Share of planned requests that returned normally. Returning a response does not establish task success. Higher is better.": "正常返回的请求占计划请求总数的比例。正常返回不等于任务通过。越高越好。",
       "Access-restricted": "访问受限",
-      "Web Fetch uses the last call for each task, including failures. Browsers ran in different batches on different dates.": "Web Fetch 统计每项任务最后一次调用的耗时，含失败任务。各浏览器的测试批次和日期不同。",
+      "Web Fetch uses the last call for each task, including failures. Products ran in different batches on different dates.": "Web Fetch 统计每项任务最后一次调用的耗时，含失败任务。各产品的测试批次和日期不同。",
       "P50 final-call latency": "末次调用 P50 耗时",
       "P95 final-call latency": "末次调用 P95 耗时",
       "Mean elapsed time of the final saved call, including passing and failing tasks, in milliseconds. Earlier retries and waits are excluded. Lower is better.": "已保存末次调用耗时的平均值，单位为毫秒，包含通过与失败任务，不含此前重试和等待。越低越好。",
