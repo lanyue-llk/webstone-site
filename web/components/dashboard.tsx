@@ -79,7 +79,7 @@ export default function Dashboard({home}: {home?: HomeData}) {
         const id = home?.catalog.tracks.find(item=>item.overview && item.id===params.get("track"))?.id
           ?? home?.catalog.benchmarks.find(item=>item.id===params.get("benchmark"))?.trackId;
         async function read(path: string, verifyRelease = false) {
-          const url = path + "?release=" + RELEASE;
+          const url = verifyRelease ? path : path + "?release=" + RELEASE;
           async function request(target: string) {
             const response = await fetch(target, {signal:controller.signal});
             if (!response.ok) throw new Error("Unable to load result data.");
@@ -93,11 +93,11 @@ export default function Dashboard({home}: {home?: HomeData}) {
             if (controller.signal.aborted || !(error instanceof TypeError || error instanceof SyntaxError)) throw error;
           }
           // A rollout mismatch and a transport failure share a single retry.
-          return request(url + "&retry=" + Date.now());
+          return request(url + (verifyRelease ? "?" : "&") + "retry=" + Date.now());
         }
         let data = id && cache.current.get(id);
         if (!data && id && home) {
-          const path = "/results/tracks/" + id + ".json";
+          const path = "/bundles/" + RELEASE + "/" + id + ".json";
           const {release, definitions, reports, ...registry} = await read(path, true);
           if (release !== RELEASE) throw new Error("Release changed");
           const benchmarks = home.catalog.benchmarks.map(item=>({...item, definitions: definitions[item.id] ?? []}));

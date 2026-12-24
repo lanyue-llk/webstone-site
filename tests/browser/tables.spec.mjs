@@ -9,6 +9,7 @@ test.beforeEach(async({page})=>{
 
 // Use published inputs as the oracle; do not import the renderer's sort or winner helpers.
 const catalog=JSON.parse(readFileSync('web/public/benchmarks/catalog.json','utf8'));
+const {release}=JSON.parse(readFileSync('web/public/release.json','utf8'));
 const reports=JSON.parse(readFileSync('web/public/results/reports.json','utf8')).map(item=>item.report);
 const reportMetadata=JSON.parse(readFileSync('reports/metadata.json','utf8'));
 const sortedBackground='rgb(234, 244, 238)';
@@ -558,7 +559,7 @@ test('ties, zero, negative deltas, missing values and diagnostic tables render c
   }));
   const result={id:info.id,definitionId:def.id,taskCount:4,categoryTotals:{static:4},providers,notes:[]};
   const snapshot={id:`${info.id}-v99.0.0`,version:'v99.0.0',datasetDifference:'Browser regression fixture.',benchmarks:[result]};
-  await page.route('**/results/tracks/webfetch.json*',async route=>{
+  await page.route('**/bundles/*/webfetch.json*',async route=>{
     const response=await route.fetch();
     const data=await response.json();
     data.definitions[info.id]=info.definitions;
@@ -806,7 +807,7 @@ test('home links are usable before scripts and only result views download scores
   const requests=[];
   page.on('request',request=>{
     const path=new URL(request.url()).pathname;
-    if(path.startsWith('/results/')||path.startsWith('/benchmarks/'))requests.push(path);
+    if(path.startsWith('/bundles/')||path.startsWith('/results/')||path.startsWith('/benchmarks/'))requests.push(path);
   });
   const scripts='**/_next/static/**/*.js*';
   await page.route(scripts,route=>route.abort());
@@ -828,7 +829,7 @@ test('home links are usable before scripts and only result views download scores
   expect(track).toBeTruthy();
   await link.click();
   await expect(page.locator('.wide-table')).toBeVisible();
-  expect(requests).toEqual(['/results/tracks/'+track+'.json']);
+  expect(requests).toEqual(['/bundles/'+release+'/'+track+'.json']);
 });
 
 test('single and selectable configurations share geometry and retain their roles',async({page},testInfo)=>{
@@ -872,7 +873,7 @@ test('two selected participants share one legend, a scale and aligned bars on bo
 
 test('a transient connection reset recovers on the selected results page',async({page})=>{
   let attempts=0;
-  await page.route('**/results/tracks/*.json*',route=>
+  await page.route('**/bundles/*/*.json*',route=>
     ++attempts===1 ? route.abort('connectionreset') : route.continue());
   await page.goto('/?track=webfetch&scope=main');
   await expect(page.locator('.wide-table')).toBeVisible();
@@ -881,7 +882,7 @@ test('a transient connection reset recovers on the selected results page',async(
 });
 
 test('a truncated 200 response recovers without a page reload',async({page})=>{
-  await page.route('**/results/tracks/*.json*',route=>
+  await page.route('**/bundles/*/*.json*',route=>
     route.fulfill({status:200,contentType:'application/json',body:'{"release":'}),{times:1});
   await page.goto('/?benchmark=lexbench-web-extract');
   await expect(page.locator('.wide-table tbody tr').first()).toBeVisible();
@@ -890,7 +891,7 @@ test('a truncated 200 response recovers without a page reload',async({page})=>{
 
 test('a missing result file is not retried',async({page})=>{
   let attempts=0;
-  await page.route('**/results/tracks/*.json*',route=>{
+  await page.route('**/bundles/*/*.json*',route=>{
     attempts++;
     return route.fulfill({status:404});
   });
@@ -901,7 +902,7 @@ test('a missing result file is not retried',async({page})=>{
 
 test('the same sidebar link retries a failed result load',async({page})=>{
   let attempts=0;
-  await page.route('**/results/tracks/*.json*',route=>
+  await page.route('**/bundles/*/*.json*',route=>
     ++attempts<=2 ? route.abort('connectionreset') : route.continue());
   await page.goto('/');
   await page.locator('.track-card .example-open').first().click();
@@ -953,7 +954,7 @@ test('switching tracks only downloads each visited track once',async({page})=>{
   const requests=[];
   page.on('request',request=>{
     const path=new URL(request.url()).pathname;
-    if(path.startsWith('/results/')||path.startsWith('/benchmarks/'))requests.push(path);
+    if(path.startsWith('/bundles/')||path.startsWith('/results/')||path.startsWith('/benchmarks/'))requests.push(path);
   });
   await page.goto('/?benchmark=lexbench-web-extract');
   await expect(page.locator('tbody tr').first()).toBeVisible();
@@ -965,7 +966,7 @@ test('switching tracks only downloads each visited track once',async({page})=>{
     await expect(page.locator('tbody tr').first()).toBeVisible();
     await expect(page.locator('.nav-track a[aria-current]')).toHaveAttribute('href','/?track='+id);
   }
-  expect(requests).toEqual(['/results/tracks/webextract.json','/results/tracks/webfetch-api.json']);
+  expect(requests).toEqual(['/bundles/'+release+'/webextract.json','/bundles/'+release+'/webfetch-api.json']);
 });
 
 test('reports stay below results and belong to the active view through repeated navigation',async({page},testInfo)=>{
@@ -1116,7 +1117,7 @@ test('method tags accompany configuration choices, history and chart selectors',
 });
 
 test('a stale track response during a release recovers without mixing editions',async({page},testInfo)=>{
-  await page.route('**/results/tracks/webextract.json*',route=>route.fulfill({json:{release:'stale'}}),{times:1});
+  await page.route('**/bundles/*/webextract.json*',route=>route.fulfill({json:{release:'stale'}}),{times:1});
   await open(page,'/?track=webextract',testInfo.project.metadata.language);
   await expect(page.locator('tbody tr').first()).toBeVisible();
 });

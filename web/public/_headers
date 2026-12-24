@@ -17,6 +17,5 @@
   Cache-Control: no-store, max-age=0
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
-/cache-reset
-  Cache-Control: no-store, max-age=0
-  Clear-Site-Data: "cache"
+/bundles/*
+  Cache-Control: public, max-age=31536000, immutable

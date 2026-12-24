@@ -1814,6 +1814,7 @@ test("the standalone catalog, track bundles and individual downloads use the sam
   for (const {file, report} of entries) assert.deepEqual(read("results/" + file), report);
   for (const track of registry.tracks.filter(t => !t.url)) {
     const bundle = read("results/tracks/" + track.id + ".json");
+    assert.deepEqual(read("bundles/" + read("release.json").release + "/" + track.id + ".json"), bundle);
     for (const key of ["providerUrls", "methods", "productNames"]) {
       assert.deepEqual(bundle[key], registry[key]);
     }

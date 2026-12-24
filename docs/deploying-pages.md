@@ -47,7 +47,7 @@ SITE_ORIGIN=https://lexmount-webstone.pages.dev node scripts/verify-public-site.
 
 `--force` keeps these commands on the original Pages service; Wrangler 4.167 otherwise delegates Pages commands to the newer Workers flow. It does not bypass account permissions. `wrangler.jsonc` supplies the project name and export directory. Updates deploy to the existing project; they do not recreate it.
 
-The export contains `_headers`, `_redirects` and the cache-reset file. HTML, catalogs, reports and the release manifest are fetched again after a release. Fingerprinted assets keep an immutable cache. `/submit` redirects to the submission instructions in the site repository.
+The export includes `_headers` and `_redirects`. Keep HTML, catalogs, fixed-name reports and the release manifest uncached. Browsers can cache fingerprinted assets and leaderboard data under `/bundles/<release>/` for one year. `/submit` redirects to the submission instructions in the site repository.
 
 A successful upload is not the final check. Run the verification script against the public address and open the homepage, a benchmark, its report and the downloaded result without signing in. If a release fails, fix it and publish a new tag; use the previous verified Pages deployment for an urgent rollback.
 

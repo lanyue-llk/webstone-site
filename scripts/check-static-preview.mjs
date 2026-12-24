@@ -26,12 +26,6 @@ assert.equal(asset.status, 200);
 assert.match(asset.headers.get("content-type"), /text\/css/);
 assert.match(asset.headers.get("cache-control"), /max-age=31536000, immutable/);
 
-const reset = await request("/cache-reset");
-assert.equal(reset.status, 204);
-assert.equal(reset.headers.get("clear-site-data"), '"cache"');
-assert.match(reset.headers.get("cache-control"), /no-store/);
-assert.equal(await reset.text(), "");
-
 const versioning = await request("/versioning");
 assert.equal(versioning.status, 200);
 assert.match(versioning.headers.get("content-type"), /text\/html/);
@@ -45,5 +39,10 @@ for (const path of ["/submit", "/submit/"]) {
 const release = await request("/release.json");
 assert.equal(release.status, 200);
 assert.match(release.headers.get("cache-control"), /no-store/);
-assert.match((await release.json()).release, /^[a-f0-9]{64}$/);
-console.log("Nginx entry, static assets, deep links, release and cache reset passed.");
+const {release: id} = await release.json();
+assert.match(id, /^[a-f0-9]{64}$/);
+const bundle = await request("/bundles/" + id + "/webfetch.json");
+assert.equal(bundle.status, 200);
+assert.match(bundle.headers.get("cache-control"), /immutable/);
+assert.equal((await bundle.json()).release, id);
+console.log("Nginx entry, static assets, deep links and release bundles passed.");

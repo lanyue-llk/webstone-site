@@ -382,7 +382,7 @@ export async function releaseFingerprint(files, sourceRoot = root) {
   async function visit(relative) {
     for (const name of (await readdir(path.join(sourceRoot, relative))).sort()) {
       if (name === "release.generated.ts" || /\.test\./.test(name)) continue;
-      if (relative === "web/public" && ["benchmarks", "results", "release.json"].includes(name)) continue;
+      if (relative === "web/public" && ["benchmarks", "results", "bundles", "release.json"].includes(name)) continue;
       const child = path.join(relative, name);
       if ((await lstat(path.join(sourceRoot, child))).isDirectory()) await visit(child);
       else await add(child);
@@ -527,6 +527,9 @@ export async function prepareData({ write = true } = {}) {
     await mkdir(path.join(root, "web/public/benchmarks"), { recursive: true });
     await writeFile(path.join(root, "web/public/benchmarks/catalog.json"), JSON.stringify(catalog) + "\n");
     await writeFile(path.join(outputRoot, "reports.json"), JSON.stringify(files) + "\n");
+    const bundles = path.join(root, "web/public/bundles");
+    await rm(bundles, { recursive: true, force: true });
+    await mkdir(path.join(bundles, release), { recursive: true });
     await mkdir(path.join(outputRoot, "tracks"), { recursive: true });
     for (const track of catalog.tracks.filter(track => !track.url)) {
       if (!/^[a-z0-9-]+$/.test(track.id)) throw new Error("Invalid track ID");
@@ -535,7 +538,10 @@ export async function prepareData({ write = true } = {}) {
       const reports = files.filter(file => Object.hasOwn(definitions, file.report.benchmarks[0].id));
       const { methods, productNames, providerUrls, pricingSources } = catalog;
       const bundle = { release, definitions, reports, methods, productNames, providerUrls, pricingSources };
-      await writeFile(path.join(outputRoot, "tracks", track.id + ".json"), JSON.stringify(bundle));
+      const bytes = JSON.stringify(bundle);
+      await writeFile(path.join(bundles, release, track.id + ".json"), bytes);
+      // Keep the original, uncached URLs available to clients from earlier releases.
+      await writeFile(path.join(outputRoot, "tracks", track.id + ".json"), bytes);
     }
     for (const file of files) {
       const target = path.join(outputRoot, file.file);

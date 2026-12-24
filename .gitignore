@@ -9,6 +9,7 @@ web/next-env.d.ts
 *.tsbuildinfo
 
 # generated result copies (built from results/ by prepare:data)
+web/public/bundles/
 web/public/results/
 web/public/benchmarks/
 

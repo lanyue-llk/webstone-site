@@ -33,7 +33,7 @@ export default function Page() {
           link.rel = "preload";
           link.as = "fetch";
           link.crossOrigin = "anonymous";
-          link.href = "/results/tracks/" + id + ".json?release=${RELEASE}";
+          link.href = "/bundles/${RELEASE}/" + id + ".json";
           document.head.append(link);
         }
       }

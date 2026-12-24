@@ -22,10 +22,11 @@ for (let attempt = 0; attempt < 36; attempt++) {
     const track = trackIds[attempt % trackIds.length];
     const [page, bundle] = await Promise.all([
       request("/?track=" + track),
-      request("/results/tracks/" + track + ".json?release=" + expected.release),
+      request("/bundles/" + expected.release + "/" + track + ".json"),
     ]);
     assert.equal(page.status, 200);
     assert.ok((await page.text()).includes(expected.builtAt), "Stale page");
+    assert.match(bundle.headers.get("cache-control") ?? "", /immutable/);
     assert.equal((await bundle.json()).release, expected.release);
     matches++;
     if (matches === trackIds.length) break;
@@ -73,7 +74,4 @@ const redirect = await request("/submit", { redirect: "manual" });
 assert.equal(redirect.status, 302);
 const redirects = await readFile(new URL("../web/public/_redirects", import.meta.url), "utf8");
 assert.equal(redirect.headers.get("location"), redirects.split("\n").find(line => line.startsWith("/submit ")).trim().split(/\s+/)[1]);
-const reset = await request("/cache-reset");
-assert.ok([200, 204].includes(reset.status));
-assert.equal(reset.headers.get("clear-site-data"), '"cache"');
 console.log(`Verified ${reports.length} downloadable result editions, public navigation, cache headers and release ${expected.release}.`);

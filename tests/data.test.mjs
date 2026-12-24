@@ -468,6 +468,8 @@ test("static brand changes update the release while generated delivery files do 
     assert.notEqual(second, first);
     await mkdir(path.join(folder, "web/public/results"), { recursive: true });
     await writeFile(path.join(folder, "web/public/results/reports.json"), "generated data");
+    await mkdir(path.join(folder, "web/public/bundles"));
+    await writeFile(path.join(folder, "web/public/bundles/example.json"), "generated bundle");
     await writeFile(path.join(folder, "web/public/release.json"), "generated release");
     assert.equal(await releaseFingerprint([], folder), second);
   } finally { await rm(folder, { recursive: true, force: true }); }
