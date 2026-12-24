@@ -188,7 +188,7 @@ test("the home overview counts search layers as views and shares articles with t
   assert.ok(articles.some(article => article.date === "2026-11-10"));
   assert.equal(articles.at(-1).date, "2026-09-20");
   assert.ok(articles.every(report => Number.isFinite(Date.parse(report.publishedAt))));
-  assert.deepEqual(tracks.map(track => track.id), ["webfetch", "webfetch-api", "webextract", "websearch", "trajectory-replay", "captcha", "browser-use"]);
+  assert.deepEqual(tracks.map(track => track.id), ["webfetch-api", "webextract", "websearch", "webfetch", "trajectory-replay", "captcha", "browser-use"]);
   assert.deepEqual(tracks.find(track => track.id === "webextract").benchmarks.map(bench => bench.id),
     ["lexbench-web-extract", "lexbench-swde", "lexbench-zyte-product-extraction"]);
   assert.deepEqual(tracks.find(track => track.id === "trajectory-replay").benchmarks.map(bench => bench.id),
@@ -430,7 +430,7 @@ test("the dashboard exposes two repository guides and preserves each pricing val
     assert.equal(container.querySelector(".brand img").getAttribute("src"), "/brand/stone-64.png");
     const groups = [...container.querySelectorAll(".grouped-navigation > .nav-group")];
     assert.deepEqual(groups.map(group => group.querySelector("h2").textContent), ["Web Tools", "Browser Capabilities", "Browser Automation"]);
-    assert.deepEqual(groups.map(group => group.querySelectorAll(".nav-track").length), [4, 2, 1]);
+    assert.deepEqual(groups.map(group => group.querySelectorAll(".nav-track").length), [3, 3, 1]);
     assert.deepEqual(groups.map(group => group.querySelectorAll(".nav-upcoming").length), [0, 0, 0]);
     assert.equal(container.querySelectorAll(".grouped-navigation details").length, 0);
     assert.equal(container.querySelectorAll(".nav-upcoming a, .nav-upcoming button").length, 0);
@@ -684,12 +684,12 @@ test("inline script hashes use HTML attributes and browser script text", async (
 });
 
 
-test("navigation groups separate browser retrieval from web APIs without counting planned tracks", () => {
+test("navigation groups separate browser retrieval from web tools without counting planned tracks", () => {
   const {navigationGroups}=require('../web/lib/overview.ts');
   const groups=navigationGroups(catalog);
   assert.deepEqual(groups.map(group=>group.id),["web-tools","browsers","browser-automation"]);
-  assert.deepEqual(groups[0].tracks.map(track=>track.id),["webfetch","webfetch-api","webextract","websearch"]);
-  assert.deepEqual(groups[1].tracks.map(track=>track.id),["trajectory-replay","browserarena","captcha"]);
+  assert.deepEqual(groups[0].tracks.map(track=>track.id),["webfetch-api","webextract","websearch"]);
+  assert.deepEqual(groups[1].tracks.map(track=>track.id),["webfetch","trajectory-replay","browserarena","captcha"]);
   assert.deepEqual(groups[2].tracks.map(track=>track.id),["browser-use"]);
   assert.deepEqual(groups[0].upcoming.map(track=>track.id),[]);
   assert.deepEqual(groups[2].upcoming.map(track=>track.id),[]);

@@ -108,7 +108,7 @@
     {
       "id": "browsers",
       "name": "Browser Capabilities",
-      "description": "Task replay, browser infrastructure and CAPTCHA handling."
+      "description": "Content retrieval, task replay, browser infrastructure and CAPTCHA handling."
     },
     {
       "id": "browser-automation",
@@ -119,9 +119,9 @@
   "tracks": [
     {
       "id": "webfetch",
-      "name": "Local Web Fetch",
-      "description": "Browsers and retrieval engines",
-      "groupId": "web-tools",
+      "name": "Web Fetch",
+      "description": "Content retrieval",
+      "groupId": "browsers",
       "overview": {}
     },
     {
@@ -3033,8 +3033,7 @@
       "Web Search": "Web Search",
       "Trajectory Replay": "Trajectory Replay",
       "Web Extract": "Web Extract",
-      "Local Web Fetch": "本地 Web Fetch",
-      "Browsers and retrieval engines": "浏览器与内容抓取引擎",
+      "Content retrieval": "网页内容获取",
       "Search retrieval": "搜索结果",
       "Recorded browser actions": "回放浏览器操作",
       "Structured field extraction": "提取结构化字段",

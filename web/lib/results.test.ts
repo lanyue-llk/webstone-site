@@ -436,7 +436,7 @@ test("benchmark titles, dataset names and links follow the public dataset catalo
     "lexbench-captcha-access": { name: "Protected Page Access", datasetName: "captcha", datasetUrl: "https://github.com/lexmount/browserarena/tree/main/src/benchmarks/captcha" },
     "lexbench-captcha-text": { name: "CAPTCHA Text Demo", datasetName: "captcha", datasetUrl: "https://github.com/lexmount/browserarena/tree/main/src/benchmarks/captcha" },
   };
-  assert.deepEqual(catalog.tracks.map(track => track.name), ["Local Web Fetch", "Web Fetch", "Web Extract", "Web Search", "Trajectory Replay", "BrowserArena", "Browser Use", "CAPTCHA"]);
+  assert.deepEqual(catalog.tracks.map(track => track.name), ["Web Fetch", "Web Fetch", "Web Extract", "Web Search", "Trajectory Replay", "BrowserArena", "Browser Use", "CAPTCHA"]);
   for (const benchmark of catalog.benchmarks) {
     assert.equal(benchmark.name, expected[benchmark.id].name);
     assert.equal(benchmark.datasetName, expected[benchmark.id].datasetName);
