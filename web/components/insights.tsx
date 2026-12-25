@@ -90,6 +90,15 @@ export default function Insights({scopeControl,benchmark,t,overview,chartAxes,on
             const lines=axis.label.split(" · ").flatMap(part=>{
               const words=part.split(" ");
               if (part.length<=14 || words.length===1) return [part];
+              if (Math.abs(labelX)>10) {
+                const wrapped: string[]=[];
+                for (const word of words) {
+                  const last=wrapped.at(-1);
+                  if (last && last.length+1+word.length<=14) wrapped[wrapped.length-1]+=" "+word;
+                  else wrapped.push(word);
+                }
+                return wrapped;
+              }
               const split=Math.ceil(words.length/2);
               return [words.slice(0,split).join(" "),words.slice(split).join(" ")];
             });

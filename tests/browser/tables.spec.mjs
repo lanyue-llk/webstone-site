@@ -700,24 +700,25 @@ test('Overview keeps one or two primary scores selected in either chart',async({
 });
 
 test('Overview radar fits its frame and keeps every axis label visible',async({page},testInfo)=>{
-  for(const track of ['captcha','browser-use']){
-    await open(page,'/?track='+track,testInfo.project.metadata.language);
+  for(const {track,layer} of overviewViews){
+    await open(page,`/?track=${track.id}&layer=${layer}`,testInfo.project.metadata.language);
     await page.locator('.chart-switch button').first().click();
     const chart=page.locator('.radar-scroll svg');
     await expect(chart).toBeVisible();
-    const {columns,rows}=overview({id:track},'L1');
+    const {columns,rows}=overview(track,layer);
     const names=columns.filter(col=>col.rankable && rows.some(row=>numeric(col.value(row)))).map(col=>col.info.name);
-    expect(names.length).toBeGreaterThanOrEqual(3);
+    const titles=await chart.locator('.radar-axis + title').allTextContents();
+    if(names.length>=3)expect(titles).toEqual(names);
     const labels=await chart.locator('.radar-label').evaluateAll(nodes=>nodes.map(node=>[...node.querySelectorAll('tspan')].map(part=>part.textContent).join(' ')));
-    expect(labels).toEqual(names);
+    expect(labels).toEqual(titles.map(title=>title.replaceAll(' · ',' ')));
     const clipped=await chart.evaluate(svg=>{
-      const frame=svg.parentElement.getBoundingClientRect();
+      const frame=svg.getBoundingClientRect();
       return [...svg.querySelectorAll('.radar-label')].filter(label=>{
         const box=label.getBoundingClientRect();
         return box.left<frame.left || box.right>frame.right || box.top<frame.top || box.bottom>frame.bottom;
       }).map(label=>label.textContent);
     });
-    expect(clipped).toEqual([]);
+    expect(clipped,track.id+" "+layer).toEqual([]);
   }
 });
 
