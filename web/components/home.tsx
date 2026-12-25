@@ -87,6 +87,28 @@ export default function Home({ catalog, snapshots, t, language = "en" }: Props) 
         <div><dt>{t("Benchmarks")}</dt><dd>{count}</dd></div>
         <div><dt>{t("Reports")}</dt><dd>{evaluationReports(catalog, snapshots).length}</dd></div>
       </dl>
+      <div className="overview-about">
+        <div>
+          <h2>{t("About the name")}</h2>
+          <p>{t("Webstone takes its name from “touchstone”. It gives browsers and web tools the same tasks so you can compare their results.")}</p>
+        </div>
+        <div>
+          <h2>{t("About Lexmount")}</h2>
+          <p>{t("We build agent apps and infrastructure, starting with browser and computer use.")}</p>
+        </div>
+        <nav aria-label={t("Lexmount projects")}>
+          {[
+            ["Lexmount Browser", "https://browser.lexmount.com/", t("Run browser sessions in the cloud.")],
+            ["Moli", "https://github.com/lexmount/moli", t("An agent-native browser for fast, precise actions with less memory.")],
+            ["LiveStage", language === "zh" ? "https://livestage.lexmount.io/zh" : "https://livestage.lexmount.io/", t("Compare how Skydive and Freefall use apps, play games and respond to interruptions.")],
+          ].map(([name, href, description]) => (
+            <a key={name} href={href} target="_blank" rel="noopener" referrerPolicy="origin">
+              <strong>{name} <ArrowUpRight size={13} aria-hidden="true" /></strong>
+              {description}
+            </a>
+          ))}
+        </nav>
+      </div>
     </section>
     <section className="getting-started" aria-label={t("Get started")}>
       <article id="run-evaluation" className="getting-started-card">

@@ -37,7 +37,7 @@ export default function TrackResults({scopeControl,catalog,snapshots,trackId,lay
     cell=>cell.variants.length>1 || methodCaption(cell.provider,row.name,trackId,t)));
   const grouped=!compact && details.length>0;
   const groups=columns.map(col=>{
-    const name=col.info.name.replace(/^LexBench /,'');
+    const name=col.info.name;
     const link=<a className="overview-benchmark-link" href={`${benchmarkHref(col.info.id)}${col.snapshot?'&version='+canonicalVersion(col.snapshot.version):''}`}><span>{grouped?name:t(col.metric.label)}</span><ArrowUpRight size={11} aria-hidden="true"/></a>;
     const primary:TableColumn<ComparisonRow>={
       id:`benchmark:${col.info.id}`,label:grouped?t(col.metric.label):name,direction:col.metric.direction,value:row=>row.results[col.info.id]?.provider.scores[col.metric.id],rankable:rankableMetric(col.benchmark??{}),

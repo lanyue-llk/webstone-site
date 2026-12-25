@@ -424,7 +424,7 @@ test("the dashboard exposes two repository guides and preserves each pricing val
   try {
     await React.act(async () => root.render(React.createElement(Dashboard)));
     const links = [...container.querySelectorAll(".sidebar-guides a")];
-    assert.deepEqual(links.map(link => link.getAttribute("href")), [EVALUATION_URL, SUBMISSION_URL, FEEDBACK_URL, "https://huggingface.co/datasets?author=Lexmount"]);
+    assert.deepEqual(links.map(link => link.getAttribute("href")), [EVALUATION_URL, SUBMISSION_URL, "https://huggingface.co/datasets?author=Lexmount", "https://github.com/lexmount/webstone#cite-webstone", FEEDBACK_URL]);
     assert.ok(links.every(link => link.querySelector("svg") && link.textContent.trim()));
     assert.equal(container.querySelectorAll(".sidebar-footer > a").length, 0);
     assert.equal(container.querySelector(".brand img").getAttribute("src"), "/brand/stone-64.png");
@@ -741,9 +741,19 @@ test("homepage counts reports instead of historical result editions and uses the
     for (const language of ['en', 'zh']) {
       const t = translator(language, catalog);
       win.document.body.innerHTML = renderToStaticMarkup(React.createElement(Home, { catalog, snapshots, t, language }));
+      for (const [url, label] of [
+        ['https://browser.lexmount.com/', /Lexmount Browser/],
+        ['https://github.com/lexmount/moli', /Moli/],
+        ['https://livestage.lexmount.io/' + (language === 'zh' ? 'zh' : ''), /LiveStage.*Skydive.*Freefall/s],
+      ]) {
+        const link = win.document.querySelector(`.overview-hero a[href="${url}"]`);
+        assert.ok(link, url);
+        assert.match(link.textContent, label);
+        assert.equal(link.target, '_blank');
+      }
       const hero = win.document.querySelector('.overview-hero').textContent;
       assert.ok(hero.includes(t("Find the right tools for your agent to browse the web.")));
-      assert.ok(!hero.includes(t("The touchstone")));
+      assert.ok(!win.document.querySelector(".overview-hero > div").textContent.includes(t("The touchstone")));
       assert.equal(win.document.querySelector('h1').textContent, 'Webstone');
       assert.ok(hero.includes(t("If Webstone helps, give it a star.")));
       assert.equal(win.document.querySelector('.overview-feedback a').getAttribute('href'), 'https://github.com/lexmount/webstone-site/issues');

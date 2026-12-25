@@ -25,7 +25,7 @@ import { evaluationScopeCopy, resultVersionLabel, taskSetLink } from "../lib/res
 import { decisionMetrics, hasPricingInformation } from "../lib/comparisons";
 
 import Home, { EvaluationReports, TRACK_ICONS } from "./home";
-import { type ReportReference, benchmarkTabs, outputLayers, evaluationReports, benchmarkHref, trackHref, DATASETS_URL, EVALUATION_URL, SUBMISSION_URL, FEEDBACK_URL, navigationGroups } from "../lib/overview";
+import { type ReportReference, benchmarkTabs, outputLayers, evaluationReports, benchmarkHref, trackHref, DATASETS_URL, WEBSTONE_REPOSITORY_URL, EVALUATION_URL, SUBMISSION_URL, FEEDBACK_URL, navigationGroups } from "../lib/overview";
 type Selection = { benchmark: string; version: string; metric: string };
 
 type HomeData = {catalog: Catalog; reports: ReportReference[]};
@@ -481,17 +481,20 @@ export default function Dashboard({home}: {home?: HomeData}) {
       </div>)}</section>)}</nav>
       <div className="sidebar-footer">
         <div className="language-control" role="group" aria-label="Language / 语言"><button lang="en" aria-pressed={language === "en"} onClick={() => chooseLanguage("en")}>EN</button><button lang="zh" aria-pressed={language === "zh"} onClick={() => chooseLanguage("zh")}>中文</button></div>
-        <DisclosureMenu className="sidebar-resources"><summary><BookOpenText size={14} aria-hidden="true" /><span>{t("Resources")}</span><ChevronUp size={12} aria-hidden="true" /></summary><div className="sidebar-guides">
+        <DisclosureMenu className="sidebar-resources"><summary><BookOpenText size={14} aria-hidden="true" /><span>{t("Guides & data")}</span><ChevronUp size={12} aria-hidden="true" /></summary><div className="sidebar-guides">
         <a href={EVALUATION_URL} target="_blank" rel="noreferrer" aria-label={`${t("Run an evaluation")} · lexmount/webstone`}>
           <Github /><span>{t("Run an evaluation")}<small>webstone</small></span><ArrowUpRight size={13} aria-hidden="true" />
         </a>
         <a href={SUBMISSION_URL} target="_blank" rel="noreferrer" aria-label={`${t("Submit results")} · lexmount/webstone-site`}>
           <Github /><span>{t("Submit results")}<small>webstone-site</small></span><ArrowUpRight size={13} aria-hidden="true" />
         </a>
-        <a href={FEEDBACK_URL} target="_blank" rel="noreferrer"><Github /><span>{t("Feedback")}<small>GitHub Issues</small></span><ArrowUpRight size={13} aria-hidden="true" /></a>
         <a href={DATASETS_URL} target="_blank" rel="noreferrer" aria-label={t("Datasets")}>
           <img src="/huggingface.svg" width="16" height="16" alt="" aria-hidden="true" /><span>{t("Datasets")}<small>Hugging Face</small></span><ArrowUpRight size={13} aria-hidden="true" />
         </a>
+        <a href={WEBSTONE_REPOSITORY_URL + "#cite-webstone"} target="_blank" rel="noreferrer">
+          <BookOpenText aria-hidden="true" /><span>{t("Cite Webstone")}<small>BibTeX · CITATION.cff</small></span><ArrowUpRight size={13} aria-hidden="true" />
+        </a>
+        <a href={FEEDBACK_URL} target="_blank" rel="noreferrer"><Github /><span>{t("Feedback")}<small>GitHub Issues</small></span><ArrowUpRight size={13} aria-hidden="true" /></a>
         <span className="site-updated">{t("Website updated")} <time dateTime={BUILT_AT}>{BUILT_AT.slice(0, 16).replace("T", " ")} UTC</time></span>
       </div></DisclosureMenu>
       </div>

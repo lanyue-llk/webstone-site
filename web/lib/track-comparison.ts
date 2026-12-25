@@ -56,7 +56,7 @@ export function trackComparison(catalog: Catalog, snapshots: Snapshot[], trackId
     }
   }
   const rows = orderComparison([...grouped.values()],columns[0],columns[0].metric.direction);
-  const metrics = columns.filter(({benchmark}) => rankableMetric(benchmark??{})).map(({info,metric,benchmark}) => ({...metric,comparisonMode:benchmark?.comparisonMode ?? metric.comparisonMode,id:`${info.id}:${metric.id}`,label:info.name.replace(/^LexBench /,'')}));
+  const metrics = columns.filter(({benchmark}) => rankableMetric(benchmark??{})).map(({info,metric,benchmark}) => ({...metric,comparisonMode:benchmark?.comparisonMode ?? metric.comparisonMode,id:`${info.id}:${metric.id}`,label:info.name}));
   const providers: Provider[] = rows.map(row => ({
     id:row.id,name:row.name,description:'',mode:'',passed:null,
     tags:[...new Set(Object.values(row.results).flatMap(cell=>cell.provider.tags ?? []))],
@@ -80,7 +80,7 @@ export function comparisonAxes(profile:Benchmark, columns:ComparisonColumn[], ro
   if (primary.length>=3) return primary;
   const byId = new Map(rows.map(row=>[row.id,row]));
   return columns.flatMap(({benchmark,info,metric})=>{
-    const prefix=columns.length===1 ? '' : info.name.replace(/^LexBench /,'')+" · ";
+    const prefix=columns.length===1 ? '' : info.name+" · ";
     const main=primary.filter(axis=>axis.id===info.id+":"+metric.id)
       .map(axis=>({...axis,label:prefix+metric.label}));
     if (!benchmark) return main;
