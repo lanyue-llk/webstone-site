@@ -21,6 +21,7 @@ const taskSetVersions: Readonly<Partial<Record<string, string>>> = {
   "lexbench-webfetch-api-v1.2.0": "v3.0.0",
   "lexbench-webfetch-api-v1.1.0": "v3.0.0",
   "lexbench-webfetch-api-v1.3.0": "v3.0.0",
+  "lexbench-webfetch-api-v1.4.0": "v3.0.0",
   "lexbench-swde-v1": "v1.0.0",
   "lexbench-swde-v1.0.1": "v1.0.0",
   "lexbench-zyte-product-extraction-v1": "v1.0.0",
@@ -83,6 +84,7 @@ const zyte: Copy = ["140 product pages, with six empty reference fields across s
 
 // Attempt counts and missing denominators apply only to the reported edition.
 const editionScopes: Record<string, Copy> = {
+  "lexbench-webfetch-api-v1.4.0": ["530 tasks across eight categories. EveryInfra used Full content. The other 16 methods retain their recorded scoring rules and timings.", "共 530 题，分为八类。EveryInfra 按完整内容评分，其他 16 种方法沿用各自的评分规则和耗时记录。"],
   "lexbench-headless-372-v4.0.0": ["372 tasks in four driver groups. All three attempts must pass. Times cover all 1,116 attempts per browser, including failures and timeouts. CPU models varied across hosts.", "372 道题按驱动类型分成四组，每题三次都成功才算通过。每款浏览器的耗时统计包含全部 1,116 次尝试，包括失败和超时。各主机的 CPU 型号不同。"],
   "lexbench-headless-372-v3.1.0": ["372 tasks, three attempts each, 2 CPU cores and 4 GiB per browser. Only three passes count. The retests cover launch settings, driver compatibility and timeouts.", "共 372 题，每款浏览器限用 2 核 CPU 和 4 GiB 内存。每题三次全过才算通过。复测覆盖启动设置、驱动兼容性和超时问题。"],
   "lexbench-headless-372-v3.0.0": ["372 tasks, three attempts per task. Each browser ran with 2 CPU cores and 4 GiB of memory.", "共 372 题，每题运行三次。每款浏览器限用 2 核 CPU 和 4 GiB 内存。"],
