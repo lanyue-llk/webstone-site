@@ -32,7 +32,7 @@ function latestResult(id) {
 
 const browserResults = ['lexbench-webfetch', 'webmainbench'].map(latestResult);
 const [currentWebFetchVersion, currentWebMainVersion] = browserResults.map(report => report.version);
-function browserColumn(report) {
+function resultColumn(report) {
   const benchmark = resolveBenchmark(catalog, report.benchmarks[0]);
   const metric = benchmark.metrics.find(item => item.id === benchmark.primaryMetric);
   const groups = new Map();
@@ -50,7 +50,7 @@ function browserColumn(report) {
   return { id: benchmark.id, metric, groups, scores };
 }
 
-const browserColumns = browserResults.map(browserColumn);
+const browserColumns = browserResults.map(resultColumn);
 const browserProducts = [...new Set(browserColumns.flatMap(col => [...col.groups.keys()]))].sort();
 const browserScoreCount = browserColumns.reduce((total, col) => total + col.scores.size, 0);
 
@@ -1199,7 +1199,7 @@ test('browser overview uses catalog order and skips missing scores in either rep
       api.scores.passRate = second;
       const cell = trackComparison(catalog, [snapshot], 'webfetch').rows[0].results[bench.id];
       assert.equal(cell.provider.id, selected ?? 'moli');
-      assert.equal(browserColumn(snapshot).scores.get('moli')?.id, selected);
+      assert.equal(resultColumn(snapshot).scores.get('moli')?.id, selected);
       const win = new Window();
       try {
         win.document.body.innerHTML = renderToStaticMarkup(React.createElement(TrackResults, {
@@ -1254,7 +1254,9 @@ test('track overviews join published methods across the latest benchmark edition
   assert.equal(radarAxes(fetch.profile).length,2);
   const search=trackComparison(catalog,snapshots,'websearch','L1');
   assert.equal(search.columns.length,2);
-  assert.equal(search.rows.length,8);
+  const products = ['lexbench-websearch','simpleqa-verified'].flatMap(id =>
+    [...resultColumn(latestResult(id)).groups.keys()]);
+  assert.deepEqual(search.rows.map(row => row.id).sort(), [...new Set(products)].sort());
   assert.equal(search.rows.find(row=>row.id==='yuanbao-search').results['lexbench-websearch'].variants.length,2);
   assert.equal(radarAxes(search.profile).length,2);
   assert.equal(trackComparison(catalog,snapshots,'browserarena'),null);
@@ -1308,13 +1310,20 @@ test('track overview URLs, individual tabs and search layers retain the correct 
   const buBenches=catalog.benchmarks.filter(b=>b.trackId==='browser-use');
   const buColumns=Object.fromEntries(buBenches.map(b=>[b.id,[latestFor(b.id)?.version??null,b.definitions[0].primaryMetric]]));
   const buPopulated=buBenches.filter(b=>latestFor(b.id));
+  const {canonicalVersion}=require('../web/lib/result-version.mjs');
   const expectedColumns={
     'browser-use':buColumns,
     webfetch:{'lexbench-webfetch':[currentWebFetchVersion,'passRate'],webmainbench:[currentWebMainVersion,'overall']},
-    L1:{'lexbench-websearch':['v2.0.0','ndcg5'],'simpleqa-verified':['v3.0.0','mrr5']},
-    L2:{'lexbench-websearch-excerpts':['v1.0.0','ndcg5'],'simpleqa-verified-excerpts':['v2.0.0','excerptMatch5']},
-    L3:{'lexbench-websearch-answers':['v1.0.0','usefulness'],'simpleqa-verified-answers':['v2.0.0','answerAccuracy']},
   };
+  const expectedScoreCounts={webfetch:browserScoreCount};
+  for (const layer of ['L1', 'L2', 'L3']) {
+    const benchmarks = catalog.benchmarks.filter(b => b.trackId === 'websearch' && b.outputLayer === layer);
+    const editions = benchmarks.map(b => latestResult(b.id));
+    const columns = editions.map(resultColumn);
+    expectedColumns[layer] = Object.fromEntries(columns.map(({id, metric}, i) =>
+      [id, [canonicalVersion(editions[i].version), metric.id]]));
+    expectedScoreCounts[layer] = columns.reduce((total, col) => total + col.scores.size, 0);
+  }
   try{for(const [trackId,initialLayer] of views)for(const language of ['en','zh']){
     const params=new URLSearchParams({track:trackId});
     if(initialLayer!=='L1')params.set('layer',initialLayer);
@@ -1341,8 +1350,7 @@ test('track overview URLs, individual tabs and search layers retain the correct 
       assert.deepEqual([...container.querySelectorAll('.track-results thead a')].map(anchor=>new URL(anchor.href).searchParams.get('benchmark')),Object.keys(columns));
       const scoreLinks=[...container.querySelectorAll('.track-results tbody td.numeric a')];
       const buScoreCount=buPopulated.reduce((sum,b)=>sum+new Set(latestFor(b.id).benchmarks[0].providers.map(p=>catalog.methods.find(m=>m.providerIds.includes(p.id)).productId)).size,0);
-      const expectedScoreCounts={'browser-use':buScoreCount,webfetch:browserScoreCount,L1:16,L2:8,L3:2};
-      assert.equal(scoreLinks.length,expectedScoreCounts[columnKey]);
+      assert.equal(scoreLinks.length,columnKey==='browser-use' ? buScoreCount : expectedScoreCounts[columnKey]);
       for(const anchor of scoreLinks){
         const target=new URL(anchor.href).searchParams;
         const expected=columns[target.get('benchmark')];
