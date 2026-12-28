@@ -1,6 +1,32 @@
 {
   "publicationDateSource": "Publisher-supplied date when specified, otherwise Yours site.createdAt (first upload), UTC",
   "reports": {
+    "lexbench-webfetch-v12.0.0": {
+      "publishedAt": "2026-12-28",
+      "title": "Web Fetch on 524 common tasks · Full content",
+      "summary": "All six methods use the same 524 saved tasks. The scorecard lists eight English-page checks separately.",
+      "benchmarkIds": [
+        "lexbench-webfetch"
+      ],
+      "versionReport": true,
+      "originalLanguage": "zh",
+      "urls": {
+        "zh": "https://yours.lexmount.cn/artifact-site/s/a71A8lqjrb2r"
+      }
+    },
+    "lexbench-webfetch-v11.0.0": {
+      "publishedAt": "2026-12-28",
+      "title": "Web Fetch on 524 common tasks · Main content",
+      "summary": "All six methods use the same 524 saved tasks. The scorecard lists eight English-page checks separately.",
+      "benchmarkIds": [
+        "lexbench-webfetch"
+      ],
+      "versionReport": true,
+      "originalLanguage": "zh",
+      "urls": {
+        "zh": "https://yours.lexmount.cn/artifact-site/s/gc79EzKDuKZr"
+      }
+    },
     "lexbench-webfetch-v10.0.0": {
       "publishedAt": "2026-12-27",
       "title": "Web Fetch scores with Moli 1.1.37 · Full content",
