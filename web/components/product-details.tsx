@@ -2,7 +2,7 @@
 
 import { MethodTags } from "./method-label";
 import ResultDialog from "./result-dialog";
-import {canonicalVersion, formatMetric, type Catalog} from '../lib/results';
+import {canonicalVersion, formatMeasurement, type Catalog} from '../lib/results';
 import {instanceId,methodIdentity} from '../lib/methods';
 import {benchmarkHref} from '../lib/overview';
 import {evaluationSource} from '../lib/evaluation-source';
@@ -32,7 +32,7 @@ export default function ProductDetails({row,catalog,t,onChoose,onClose}:Props) {
             <label>
               {variants.length>1&&<input type="radio" name={info.id} checked={provider.id===item.id} disabled={typeof value!=='number'} onChange={()=>onChoose(info.id,item.id)}/>}
               <strong>{item.name.split(' · ').map(t).join(' · ')}<MethodTags tags={item.tags} t={t}/></strong>
-              <b>{formatMetric(value,metric.unit,metric.decimals)}</b>
+              <b>{formatMeasurement(value,metric)}</b>
             </label>
             <div>{t('Method ID')} · <code>{methodIdentity(catalog,item.id).id}</code></div>
             <div>{t('Test instance ID')} · <code>{instanceId(snapshot!.id,item.id)}</code></div>

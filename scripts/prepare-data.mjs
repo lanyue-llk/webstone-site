@@ -187,6 +187,7 @@ export function validateCatalog(catalog) {
       if (definition.categories) uniqueIds(definition.categories, "category");
       for (const metric of definition.metrics) {
         if (!["percent", "score", "seconds", "usd", "ratio", "ms", "mib", "points", "count", "characters"].includes(metric.unit)) throw new Error("Invalid metric unit");
+        if (metric.displayUnit !== undefined && ![metric.unit,metric.displayUnit].every(unit => ["ms","seconds"].includes(unit))) throw new Error("Invalid duration display unit");
         if (metric.measuredCost !== undefined && (metric.measuredCost !== true || metric.unit !== "usd" ||
             metric.direction !== "asc" || metric.comparisonMode === "reported" || metric.highlightBest === false))
           throw new Error("Invalid measured cost metric");

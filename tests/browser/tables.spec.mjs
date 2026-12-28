@@ -144,7 +144,13 @@ async function sortEach(page,rows,columns,initial,alphabetical,language) {
   return {column:columns.find(column=>column.id===active),direction};
 }
 function definition(info,result){return info.definitions.find(definition=>definition.id===result.definitionId);}
-function displayPrecision({unit,decimals}) {
+function displayScale({unit,displayUnit}) {
+  if (unit==='ratio') return 100;
+  if (unit==='ms') return displayUnit==='ms'?1:0.001;
+  return displayUnit==='ms'?1000:1;
+}
+function displayPrecision({unit,decimals,displayUnit}) {
+  if (displayUnit) return decimals;
   if (unit==='ratio') return Math.max(0,decimals-2);
   if (unit==='ms') return Math.min(6,decimals+3);
   if (unit==='seconds') return Math.max(3,decimals);
@@ -155,7 +161,7 @@ function benchmarkColumns(info,result,expanded,categories=true) {
   const def=definition(info,result);
   const metrics=def.metrics.filter(metric=>metric.id===def.primaryMetric||result.providers.some(provider=>numeric(provider.scores[metric.id]))).filter(metric=>expanded||def.keyMetricIds.includes(metric.id));
   return [
-    ...metrics.map(metric=>({id:`metric:${metric.id}`,rankable:def.rankable!==false,direction:metric.direction,value:provider=>provider.scores[metric.id],allowed:def.rankable!==false,descriptive:metric.highlightBest===false,reported:def.comparisonMode==='reported'||metric.comparisonMode==='reported',scale:metric.unit==='ratio'?100:metric.unit==='ms'?0.001:1,precision:displayPrecision(metric)})),
+    ...metrics.map(metric=>({id:`metric:${metric.id}`,rankable:def.rankable!==false,direction:metric.direction,value:provider=>provider.scores[metric.id],allowed:def.rankable!==false,descriptive:metric.highlightBest===false,reported:def.comparisonMode==='reported'||metric.comparisonMode==='reported',scale:displayScale(metric),precision:displayPrecision(metric)})),
     ...(categories?(def.categories??[]).map(category=>({id:`category:${category.id}`,direction:'desc',value:provider=>provider.categoryPassed?.[category.id],displayValue:provider=>provider.categoryPassed[category.id]/result.categoryTotals[category.id]*100,precision:1,reported:def.comparisonMode==='reported',allowed:def.rankable!==false,sortable:false})):[]),
     ...(result.providers.some(provider=>provider.pricing&&(numeric(provider.pricing.min)&&numeric(provider.pricing.max)||numeric(provider.pricing.softwareCost)))?[{id:'pricing',pricing:true,sortable:false,allowed:false,value:()=>null}]:[]),
     ...(categories&&result.providers.some(provider=>numeric(provider.passed))?[{id:'passed',direction:'desc',value:provider=>provider.passed,reported:def.comparisonMode==='reported',allowed:def.rankable!==false,sortable:false}]:[]),
@@ -269,7 +275,7 @@ function overview(track,layer) {
   const columns=catalog.benchmarks.filter(info=>info.trackId===track.id&&(!info.outputLayer||info.outputLayer===layer)).map(info=>{
     const report=reports.filter(report=>report.benchmarks[0].id===info.id).sort(editionOrder).at(-1),result=report?.benchmarks[0];
     const def=result?definition(info,result):info.definitions.at(-1),metric=def.metrics.find(metric=>metric.id===def.primaryMetric);
-    return {id:`benchmark:${info.id}`,info,report,result,metric,direction:metric.direction,rankable:def.rankable!==false,allowed:def.rankable!==false,reported:def.comparisonMode==='reported',scale:metric.unit==='ratio'?100:metric.unit==='ms'?0.001:1,precision:displayPrecision(metric),value:row=>row.values[info.id]};
+    return {id:`benchmark:${info.id}`,info,report,result,metric,direction:metric.direction,rankable:def.rankable!==false,allowed:def.rankable!==false,reported:def.comparisonMode==='reported',scale:displayScale(metric),precision:displayPrecision(metric),value:row=>row.values[info.id]};
   });
   const rows=new Map();
   for(const column of columns)for(const provider of [...(column.result?.providers??[])].sort((a,b)=>catalog.methods.findIndex(m=>m.providerIds.includes(a.id))-catalog.methods.findIndex(m=>m.providerIds.includes(b.id)))){

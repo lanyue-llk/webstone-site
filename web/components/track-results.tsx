@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { ArrowUpRight, FileText, SlidersHorizontal } from 'lucide-react';
-import { rankableMetric, bestValueLabel, canonicalVersion, formatMetric, type Catalog, type Snapshot } from '../lib/results';
+import { rankableMetric, bestValueLabel, canonicalVersion, formatMeasurement, type Catalog, type Snapshot } from '../lib/results';
 import { comparisonAxes, chartable, coverage, trackComparison, type Choices, type ComparisonRow } from '../lib/track-comparison';
 import { benchmarkHref } from '../lib/overview';
 import Insights from './insights';
@@ -54,7 +54,7 @@ export default function TrackResults({scopeControl,catalog,snapshots,trackId,lay
           {source && <InfoTooltip icon={FileText} label={row.name+' · '+col.info.name} detailsLabel={t('Evaluation source')}
             description={source.publisher+' · '+t(evaluationOrigin(source))} sourcesLabel={t('Evaluation source')}
             sources={source.links.map(link=>({label:t(link.label),url:link.url}))}/>}
-          <a href={`${benchmarkHref(col.info.id)}&version=${canonicalVersion(col.snapshot!.version)}&metric=${col.metric.id}`} title={name} aria-label={`${name} · ${formatMetric(value,col.metric.unit,col.metric.decimals)}`}>{formatMetric(value,col.metric.unit,col.metric.decimals)}</a>
+          <a href={`${benchmarkHref(col.info.id)}&version=${canonicalVersion(col.snapshot!.version)}&metric=${col.metric.id}`} title={name} aria-label={`${name} · ${formatMeasurement(value,col.metric)}`}>{formatMeasurement(value,col.metric)}</a>
           {(!compact || columns.length===1) && (cell.variants.length>1?<button className="config-choice" aria-haspopup="dialog" onClick={()=>setSelected(row.id)} aria-label={`${row.name} · ${col.info.name} · ${t('Configuration')} · ${name}`}><SlidersHorizontal size={12}/>{config || (name===row.name?t('Default'):name)} ({cell.variants.length})</button>
             :config&&<small className="measured-configuration">{config}</small>)}
         </>;

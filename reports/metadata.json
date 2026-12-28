@@ -4,7 +4,7 @@
     "blood-browser-benchmarks-v1.0.0": {
       "publishedAt": "2026-12-28",
       "title": "Browser speed and memory on Apple M4 Pro",
-      "summary": "Moli finished the 933-page crawl in 5.14 seconds. Blood Browser used the least CPU time and memory and captured the first screenshot fastest.",
+      "summary": "Moli finished the 933-page crawl in 5.1 seconds. Blood Browser used the least CPU time and memory and captured the first screenshot fastest.",
       "benchmarkIds": [
         "blood-browser-benchmarks"
       ],

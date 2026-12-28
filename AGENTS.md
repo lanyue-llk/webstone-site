@@ -92,7 +92,7 @@ Serve a build with `python3 -m http.server 5173 --directory web/out`; never `nex
 - Keep the dependency surface small; prefer plain CSS in `globals.css` over new UI packages.
 - A definition with `comparisonMode: "reported"` displays published values from source evaluations: retain original values, numeric ranks, extrema, quality charts and source attribution. Numeric order does not certify a common evaluation protocol. It cannot also be diagnostic.
 - A definition with `rankable: false` is diagnostic: show values and allow inspection, but render no ranks or best-value highlights, including category and passed-count cells.
-- Presentation uses percentages for percent and 0–1 ratio metrics, seconds for durations, and the original units for counts, scores, MiB and percentage-point deltas. Preserve stored units, precision, numerators and denominators in downloadable results. Keep fractions in cell details instead of repeating them beside every percentage. Official pricing links are catalog resources, not evidence that historical quoted prices equal current rates.
+- Presentation uses percentages for percent and 0–1 ratio metrics, seconds for durations unless a metric sets a column-wide displayUnit, and the original units for counts, scores, MiB and percentage-point deltas. Preserve stored units, precision, numerators and denominators in downloadable results. Keep fractions in cell details instead of repeating them beside every percentage. Official pricing links are catalog resources, not evidence that historical quoted prices equal current rates.
 
 ## Security
 

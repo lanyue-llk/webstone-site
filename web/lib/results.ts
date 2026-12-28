@@ -2,7 +2,7 @@ import { methodTags, tagsForMethod } from "./method-tags.mjs";
 import { canonicalVersion, compareVersions, releaseDate } from "./result-version.mjs";
 export { canonicalVersion, compareVersions } from "./result-version.mjs";
 
-export type Metric = { reportedTimeNote?: string; measuredCost?: boolean; id: string; label: string; unit: string; direction: "asc" | "desc"; decimals?: number; description?: string; signed?: boolean; highlightBest?: boolean; comparisonMode?: "reported"; chartRange?: [number, number] };
+export type Metric = { displayUnit?: "ms" | "seconds"; reportedTimeNote?: string; measuredCost?: boolean; id: string; label: string; unit: string; direction: "asc" | "desc"; decimals?: number; description?: string; signed?: boolean; highlightBest?: boolean; comparisonMode?: "reported"; chartRange?: [number, number] };
 export type CategoryDefinition = { id: string; name: string; criterion: string };
 export type Category = CategoryDefinition & { total: number };
 export type MethodTag = keyof typeof methodTags;
@@ -160,6 +160,14 @@ export function sumCategoryPasses(provider: Provider, categories: Category[]) {
     total += value;
   }
   return total;
+}
+
+/** A column keeps one display unit. Ranking and downloads use the stored value. */
+export function formatMeasurement(value: number | null | undefined, metric: Metric, counts?: {count: number; total: number}) {
+  const {unit, displayUnit, decimals, signed} = metric;
+  if (!displayUnit || value == null) return formatMetric(value, unit, decimals, signed, counts);
+  const shown = unit === displayUnit ? value : displayUnit === "ms" ? value * 1000 : value / 1000;
+  return formatMetric(shown, displayUnit, decimals, signed, counts, "source");
 }
 
 export function formatMetric(value: number | null | undefined, unit: string, decimals = unit === "percent" ? 1 : 2, signed = false, counts?: { count: number; total: number }, presentation: "compact" | "source" = "compact") {

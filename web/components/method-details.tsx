@@ -6,7 +6,7 @@ import { instanceId, methodIdentity, methodResults } from "../lib/methods";
 import { benchmarkHref } from "../lib/overview";
 import EvaluationSource from "./evaluation-source";
 import { evaluationSource } from "../lib/evaluation-source";
-import { formatMetric, formatPricing, type Benchmark, type Provider, type Catalog, type Snapshot } from "../lib/results";
+import { formatMeasurement, formatMetric, formatPricing, type Benchmark, type Provider, type Catalog, type Snapshot } from "../lib/results";
 
 export default function MethodDetails({ provider, benchmark, catalog, snapshots = [], showScores = true, resultId, t, onClose }: { provider: Provider | null; benchmark: Benchmark; catalog?: Catalog; snapshots?: Snapshot[]; showScores?: boolean; resultId?: string; t: (text: string) => string; onClose: () => void }) {
   if (!provider) return null;
@@ -27,14 +27,14 @@ export default function MethodDetails({ provider, benchmark, catalog, snapshots 
       {showScores&&<dl className="method-metrics">{scoredMetrics.map(metric => {
         const counts = provider.counts?.[metric.id];
         const interval = provider.confidenceIntervals?.[metric.id];
-        const converted = metric.unit === "ms" || metric.unit === "ratio";
+        const converted = metric.displayUnit ? metric.unit !== metric.displayUnit : metric.unit === "ms" || metric.unit === "ratio";
         return <div key={metric.id}><dt>{t(metric.label)}</dt><dd>
-          {formatMetric(provider.scores[metric.id], metric.unit, metric.decimals, metric.signed, counts)}
+          {formatMeasurement(provider.scores[metric.id], metric, counts)}
           {converted && <small>{t("Source value")}: {formatMetric(provider.scores[metric.id], metric.unit, metric.decimals, metric.signed, undefined, "source")}{metric.unit === "ratio" && " (0–1)"}
             {interval && <> · {t("95% confidence interval")}: {formatMetric(interval.lower, metric.unit, metric.decimals, false, undefined, "source")}–{formatMetric(interval.upper, metric.unit, metric.decimals, false, undefined, "source")}</>}
           </small>}
           {metric.unit !== "count" && counts && <small>{t("Count / total")}: {counts.count} / {counts.total}</small>}
-          {interval && <small>{t("95% confidence interval")}: {formatMetric(interval.lower, metric.unit, metric.decimals)}–{formatMetric(interval.upper, metric.unit, metric.decimals)}</small>}
+          {interval && <small>{t("95% confidence interval")}: {formatMeasurement(interval.lower, metric)}–{formatMeasurement(interval.upper, metric)}</small>}
         </dd></div>;
       })}</dl>}
   </ResultDialog>;

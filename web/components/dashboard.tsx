@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowDownToLine, ArrowRight, ArrowUpRight, BookOpenText, ChevronUp, CircleDashed, Layers3, Menu } from "lucide-react";
-import { rankableMetric, canonicalVersion, compareVersions, benchmarkEntries, bestValueLabel, formatMetric, formatPricing, latestEntry, reportEntries, resolveBenchmark, selectEntry, type Catalog, type Entry, type Metric, type Provider, type ReportFile, type Snapshot } from "../lib/results";
+import { rankableMetric, canonicalVersion, compareVersions, benchmarkEntries, bestValueLabel, formatMeasurement, formatPricing, latestEntry, reportEntries, resolveBenchmark, selectEntry, type Catalog, type Entry, type Metric, type Provider, type ReportFile, type Snapshot } from "../lib/results";
 import DisclosureMenu from "./disclosure-menu";
 import DatasetStats from "./dataset-stats";
 import ExampleDialog from "./example-dialog";
@@ -281,7 +281,7 @@ export default function Dashboard({home}: {home?: HomeData}) {
         if (counts) details.push(`${counts.count} / ${counts.total}`);
         return details.join(" · ") || undefined;
       },
-      render: provider => item.unit === "usd" && catalog?.pricingSources?.[provider.id]?.length ? <div className="metric-heading"><span>{formatMetric(provider.scores[item.id], item.unit, item.decimals, item.signed)}</span><InfoTooltip label={`${provider.name} · ${t("Billing basis")}`} description={t(provider.billingDescription ?? "The table retains the evaluation report’s quoted price. Official rates may change.")} sources={catalog.pricingSources[provider.id]} sourcesLabel={t("Official pricing")} detailsLabel={t("details")} /></div> : formatMetric(provider.scores[item.id], item.unit, item.decimals, item.signed, provider.counts?.[item.id]),
+      render: provider => item.unit === "usd" && catalog?.pricingSources?.[provider.id]?.length ? <div className="metric-heading"><span>{formatMeasurement(provider.scores[item.id], item)}</span><InfoTooltip label={`${provider.name} · ${t("Billing basis")}`} description={t(provider.billingDescription ?? "The table retains the evaluation report’s quoted price. Official rates may change.")} sources={catalog.pricingSources[provider.id]} sourcesLabel={t("Official pricing")} detailsLabel={t("details")} /></div> : formatMeasurement(provider.scores[item.id], item, provider.counts?.[item.id]),
     });
     return [
       ...leadingMetrics.map(metricColumn),

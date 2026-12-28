@@ -1,5 +1,5 @@
 import { categoryRate, qualityMetrics, qualityScale } from "./comparisons.ts";
-import { rankableMetric, comparableMetric, formatMetric, type Benchmark, type Metric, type Provider } from "./results.ts";
+import { rankableMetric, comparableMetric, formatMeasurement, type Benchmark, type Metric, type Provider } from "./results.ts";
 
 type Bounds = [number, number];
 export type Axis = {
@@ -23,7 +23,7 @@ function metricAxis(metric: Metric, keyIds: Set<string>): Axis {
     label: metric.label,
     reportedTimeNote: metric.reportedTimeNote,
     value: provider => point(provider.scores[metric.id]),
-    display: provider => formatMetric(provider.scores[metric.id], metric.unit, metric.decimals),
+    display: provider => formatMeasurement(provider.scores[metric.id], metric),
   };
 }
 

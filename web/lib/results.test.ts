@@ -8,7 +8,7 @@ import { categoryRate, costBounds, decisionMetrics, quotedCost, qualityScale } f
 import assert from "node:assert/strict";
 import { tableComparison } from './table-comparison.ts';
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { benchmarkEntries, bestValue, compareVersions, isBestValue, latestEntry, selectEntry, reportEntries, formatMetric, formatPricing, sumCategoryPasses, resolveBenchmark, sortProviders, type Catalog, type Provider, type Snapshot } from "./results.ts";
+import { benchmarkEntries, bestValue, compareVersions, isBestValue, latestEntry, selectEntry, reportEntries, formatMeasurement, formatMetric, formatPricing, sumCategoryPasses, resolveBenchmark, sortProviders, type Catalog, type Provider, type Snapshot } from "./results.ts";
 
 function resultFiles(id: string) {
   const directory = new URL(`../../results/${id}/`, import.meta.url);
@@ -431,13 +431,13 @@ test("benchmark titles, dataset names and links follow the public dataset catalo
     osworld: { name: "OSWorld", datasetName: "OSWorld", datasetUrl: "https://github.com/xlang-ai/OSWorld" },
     "bu-bench-v2-1": { name: "BU Bench v2.1", datasetName: "benchmark", datasetUrl: "https://github.com/browser-use/benchmark" },
     "odysseys-v1": { name: "Odysseys V1", datasetName: "Odysseys", datasetUrl: "https://github.com/ljang0/Odysseys" },
-    "blood-browser-benchmarks": { name: "Blood Browser Benchmarks", datasetName: "bench", datasetUrl: "https://github.com/context-dot-dev/blood-browser/tree/cef8ae911829962dbe3bb9b825526a9039ddd0e2/bench" },
+    "blood-browser-benchmarks": { name: "Blood Bench", datasetName: "bench", datasetUrl: "https://github.com/context-dot-dev/blood-browser/tree/cef8ae911829962dbe3bb9b825526a9039ddd0e2/bench" },
     "lexbench-captcha-services": { name: "CAPTCHA Services", datasetName: "captcha", datasetUrl: "https://github.com/lexmount/browserarena/tree/main/src/benchmarks/captcha" },
     "lexbench-captcha-risk": { name: "CAPTCHA Risk", datasetName: "captcha", datasetUrl: "https://github.com/lexmount/browserarena/tree/main/src/benchmarks/captcha" },
     "lexbench-captcha-access": { name: "Protected Page Access", datasetName: "captcha", datasetUrl: "https://github.com/lexmount/browserarena/tree/main/src/benchmarks/captcha" },
     "lexbench-captcha-text": { name: "CAPTCHA Text Demo", datasetName: "captcha", datasetUrl: "https://github.com/lexmount/browserarena/tree/main/src/benchmarks/captcha" },
   };
-  assert.deepEqual(catalog.tracks.map(track => track.name), ["Web Fetch", "Web Fetch", "Web Extract", "Web Search", "Trajectory Replay", "BrowserArena", "Browser Use", "CAPTCHA", "Browser Engine"]);
+  assert.deepEqual(catalog.tracks.map(track => track.name), ["Web Fetch", "Web Fetch", "Web Extract", "Web Search", "Trajectory Replay", "BrowserArena", "Browser Use", "CAPTCHA", "Performance & Standards"]);
   for (const benchmark of catalog.benchmarks) {
     assert.equal(benchmark.name, expected[benchmark.id].name);
     assert.equal(benchmark.datasetName, expected[benchmark.id].datasetName);
@@ -676,7 +676,7 @@ test("the version picker distinguishes content scopes while keeping historical v
 });
 
 for (const file of resultFiles("blood-browser-benchmarks").filter(name => name === "blood-browser-benchmarks-v1.0.0-report.json")) {
-  test("the first Browser Engine edition retains all six measurements and their sample counts", () => {
+  test("the first Performance & Standards edition retains all six measurements and their sample counts", () => {
     const b = readSnapshot("blood-browser-benchmarks/" + file).benchmarks[0];
     const keys = ["crawl", "cpu", "rss", "automation", "capture", "size"];
     assert.equal(b.taskCount, 27);
@@ -688,3 +688,10 @@ for (const file of resultFiles("blood-browser-benchmarks").filter(name => name =
     });
   });
 }
+
+test("timing columns keep the chosen scale on both sides of one second", () => {
+  const metric: import("./results.ts").Metric = { id:"duration",label:"Time",unit:"ms",displayUnit:"seconds",direction:"asc",decimals:1 };
+  assert.deepEqual([699,2103,4694].map(v=>formatMeasurement(v,metric)),["0.7 s","2.1 s","4.7 s"]);
+  assert.equal(formatMeasurement(53.6109,{...metric,displayUnit:"ms"}),"53.6 ms");
+  assert.equal(formatMeasurement(6.85986,{...metric,unit:"seconds"}),"6.9 s");
+});
