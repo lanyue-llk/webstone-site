@@ -77,3 +77,13 @@ After merge, verify the public site deployed the actual merge commit, then check
 Pending PRs are public too. Keep credentials, private raw logs, customer data and large evidence artifacts outside Git. Supply public evidence links instead. Reports must open without signing in; run `npm run check:reports` to check the page and any embedded preview. Use your contributor identity, never Rainbond's read-only deployment credential.
 
 Keep pull requests, required checks, conversation resolution and protection against direct pushes, force pushes and deletion. Branch protection determines which checks are required. Check anonymous report access for every public submission, even when GitHub lists it as optional. Human approval counts are a maintainer setting; this repository currently does not require a separate human approval. A workflow or this document alone does not configure branch protection. PyPI software publication has its own protected environment and is independent of result submissions.
+
+### Restricted reports
+
+Website publication does not authorize changing access on Yours. Keep organization
+reports, delivery URLs and their receipts out of public commits and discussions.
+For an authorized public result, publish the approved measurements, units, sample
+counts and reproduction link under a `## Measurement report` heading in the
+merged integration PR. Link to its `#measurement-report` section. The anonymous
+check reads that public table through GitHub. A separately approved public
+Yours report follows the existing preview and download checks.

@@ -416,3 +416,17 @@ test("a language landing page must resolve to a readable file in the same delive
     await assert.rejects(check(sample.request({ ...routes, [sample.entry]: () => html(unsafe + landing) })), /HTML refresh/);
   }
 });
+
+test("public measurement reports require an anonymous merged PR with a measurement table", async () => {
+  const url = "https://github.com/example/evaluations/pull/17";
+  const report = {html_url:url, merged:true, body:"## Measurement report\n\n| Method | Time |\n| --- | --- |\n| Example | 16 |"};
+  const verify = data => checkReportAccess(url+"#measurement-report",{resolve, request: async (address, options) => {
+    assert.equal(address,"https://api.github.com/repos/example/evaluations/pulls/17");
+    assert.equal(options.credentials, "omit");
+    return Response.json(data);
+  }});
+  await verify(report);
+  for (const patch of [{merged:false},{body:"Sign in"},{body:"## Measurement report"},{html_url:url+"0"}]) {
+    await assert.rejects(verify({...report,...patch}), /measurement report/);
+  }
+});

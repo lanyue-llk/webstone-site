@@ -144,11 +144,18 @@ async function sortEach(page,rows,columns,initial,alphabetical,language) {
   return {column:columns.find(column=>column.id===active),direction};
 }
 function definition(info,result){return info.definitions.find(definition=>definition.id===result.definitionId);}
+function displayPrecision({unit,decimals}) {
+  if (unit==='ratio') return Math.max(0,decimals-2);
+  if (unit==='ms') return Math.min(6,decimals+3);
+  if (unit==='seconds') return Math.max(3,decimals);
+  return decimals;
+}
+
 function benchmarkColumns(info,result,expanded,categories=true) {
   const def=definition(info,result);
   const metrics=def.metrics.filter(metric=>metric.id===def.primaryMetric||result.providers.some(provider=>numeric(provider.scores[metric.id]))).filter(metric=>expanded||def.keyMetricIds.includes(metric.id));
   return [
-    ...metrics.map(metric=>({id:`metric:${metric.id}`,rankable:def.rankable!==false,direction:metric.direction,value:provider=>provider.scores[metric.id],allowed:def.rankable!==false,descriptive:metric.highlightBest===false,reported:def.comparisonMode==='reported'||metric.comparisonMode==='reported',scale:metric.unit==='ratio'?100:metric.unit==='ms'?0.001:1,precision:metric.unit==='ratio'?Math.max(0,metric.decimals-2):metric.unit==='ms'?Math.min(6,metric.decimals+3):metric.unit==='seconds'?Math.max(3,metric.decimals):metric.decimals})),
+    ...metrics.map(metric=>({id:`metric:${metric.id}`,rankable:def.rankable!==false,direction:metric.direction,value:provider=>provider.scores[metric.id],allowed:def.rankable!==false,descriptive:metric.highlightBest===false,reported:def.comparisonMode==='reported'||metric.comparisonMode==='reported',scale:metric.unit==='ratio'?100:metric.unit==='ms'?0.001:1,precision:displayPrecision(metric)})),
     ...(categories?(def.categories??[]).map(category=>({id:`category:${category.id}`,direction:'desc',value:provider=>provider.categoryPassed?.[category.id],displayValue:provider=>provider.categoryPassed[category.id]/result.categoryTotals[category.id]*100,precision:1,reported:def.comparisonMode==='reported',allowed:def.rankable!==false,sortable:false})):[]),
     ...(result.providers.some(provider=>provider.pricing&&(numeric(provider.pricing.min)&&numeric(provider.pricing.max)||numeric(provider.pricing.softwareCost)))?[{id:'pricing',pricing:true,sortable:false,allowed:false,value:()=>null}]:[]),
     ...(categories&&result.providers.some(provider=>numeric(provider.passed))?[{id:'passed',direction:'desc',value:provider=>provider.passed,reported:def.comparisonMode==='reported',allowed:def.rankable!==false,sortable:false}]:[]),
@@ -262,7 +269,7 @@ function overview(track,layer) {
   const columns=catalog.benchmarks.filter(info=>info.trackId===track.id&&(!info.outputLayer||info.outputLayer===layer)).map(info=>{
     const report=reports.filter(report=>report.benchmarks[0].id===info.id).sort(editionOrder).at(-1),result=report?.benchmarks[0];
     const def=result?definition(info,result):info.definitions.at(-1),metric=def.metrics.find(metric=>metric.id===def.primaryMetric);
-    return {id:`benchmark:${info.id}`,info,report,result,metric,direction:metric.direction,rankable:def.rankable!==false,allowed:def.rankable!==false,reported:def.comparisonMode==='reported',scale:metric.unit==='ratio'?100:metric.unit==='ms'?0.001:1,precision:metric.unit==='ratio'?Math.max(0,metric.decimals-2):metric.decimals,value:row=>row.values[info.id]};
+    return {id:`benchmark:${info.id}`,info,report,result,metric,direction:metric.direction,rankable:def.rankable!==false,allowed:def.rankable!==false,reported:def.comparisonMode==='reported',scale:metric.unit==='ratio'?100:metric.unit==='ms'?0.001:1,precision:displayPrecision(metric),value:row=>row.values[info.id]};
   });
   const rows=new Map();
   for(const column of columns)for(const provider of [...(column.result?.providers??[])].sort((a,b)=>catalog.methods.findIndex(m=>m.providerIds.includes(a.id))-catalog.methods.findIndex(m=>m.providerIds.includes(b.id)))){
@@ -277,11 +284,16 @@ const overviewViews=catalog.tracks.filter(track=>track.overview).flatMap(track=>
   const layers=new Set(catalog.benchmarks.filter(b=>b.trackId===track.id).map(b=>b.outputLayer??'L1'));
   return [...layers].map(layer=>({track,layer}));
 });
+const populatedOverviews=overviewViews.filter(({track,layer})=>overview(track,layer).rows.length>0);
 for(const {track,layer} of overviewViews) {
   test(`${track.id} ${layer}: all Overview columns and coverage filters`,async({page},testInfo)=>{
     const language=testInfo.project.metadata.language;
     await open(page,`/?track=${track.id}&layer=${layer}`,language);
     const {columns,rows}=overview(track,layer);
+    if(!rows.length){
+      await expect(page.locator(".comparison-empty")).toBeVisible();
+      await expect(page.locator(".chart-switch, #reports article")).toHaveCount(0);
+    }
     const names=await page.locator('tbody tr').evaluateAll(rows=>Object.fromEntries(rows.map(row=>[row.dataset.provider,row.querySelector('.provider-label strong').textContent])));
     for(const row of rows)expect(names[row.id]).toBe(row.name);
     if(['webfetch','trajectory-replay'].includes(track.id)){
@@ -584,7 +596,7 @@ test('ties, zero, negative deltas, missing values and diagnostic tables render c
 
 test('all overviews retain every published chart and keep wide-screen selectors beside the charts',async({page},testInfo)=>{
   await page.setViewportSize({width:3840,height:1500});
-  for(const {track,layer} of overviewViews) {
+  for(const {track,layer} of populatedOverviews) {
     await open(page,`/?track=${track.id}&layer=${layer}`,testInfo.project.metadata.language);
     const overflow=await page.locator('thead th').evaluateAll(cells=>cells.filter(cell=>cell.scrollWidth>cell.clientWidth+1).map(cell=>cell.innerText));
     expect(overflow).toEqual([]);
@@ -700,7 +712,7 @@ test('Overview keeps one or two primary scores selected in either chart',async({
 });
 
 test('Overview radar fits its frame and keeps every axis label visible',async({page},testInfo)=>{
-  for(const {track,layer} of overviewViews){
+  for(const {track,layer} of populatedOverviews){
     await open(page,`/?track=${track.id}&layer=${layer}`,testInfo.project.metadata.language);
     await page.locator('.chart-switch button').first().click();
     const chart=page.locator('.radar-scroll svg');
@@ -741,7 +753,7 @@ test('dragging product details onto the backdrop keeps the dialog open',async({p
 });
 
 test('Every local overview compares the same product and benchmark matrix in both charts',async({page},testInfo)=>{
-  for(const {track,layer} of overviewViews){
+  for(const {track,layer} of populatedOverviews){
     await open(page,'/?track='+track.id+'&layer='+layer,testInfo.project.metadata.language);
     const charts=page.locator('#charts'),buttons=charts.locator('.chart-switch button');
     const {columns,rows}=overview(track,layer);
@@ -986,6 +998,11 @@ test('reports stay below results and belong to the active view through repeated 
     const expected=Object.entries(reportMetadata.reports)
       .filter(([source,report])=>reports.some(item=>item.id===source)&&eligible.some(b=>report.benchmarkIds.includes(b.id)))
       .map(([source])=>source).sort();
+    if(!eligible.some(b=>reports.some(r=>r.benchmarks[0].id===b.id))){
+      await expect(page.locator(".comparison-empty, .empty-state h2").first()).toBeVisible();
+      await expect(page.locator("#reports article, tbody tr")).toHaveCount(0);
+      return;
+    }
     await expect(page.locator('tbody tr').first()).toBeVisible();
     await expect(page.locator('#reports')).toHaveCount(1);
     const articles=page.locator('#reports article');

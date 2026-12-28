@@ -219,3 +219,28 @@ headers and recovery. A successful upload is not delivery: open the deployed
 domain and verify the changed flows, data and selected-edition downloads. A host
 change must retain deep links, report access and cache behavior before retiring
 the previous host.
+
+## Extending the catalog
+
+Use the [Webstone extension workflow](https://github.com/lexmount/webstone/blob/main/docs/spec.md#extending-webstone-and-the-website)
+to locate the change before editing data. A navigation group organizes tracks.
+A track collects related benchmarks. A benchmark definition describes what a
+metric means. A dataset supplies its inputs. A product can have several methods,
+and each result records the participant and build that ran.
+
+1. Check existing IDs in the catalog and across historical editions. Reuse the
+   group, method and product when their meaning is unchanged. Add a track only
+   for a distinct evaluation contract. Keep Overview, charts, tables, examples,
+   versions and downloads on the shared path.
+2. For a new benchmark, link the public input revision and report. Describe one
+   real task, define units, ranking direction and precision, and translate the
+   reader-facing text. Test the empty state before the first result arrives.
+3. Follow [first listing](submitting-results.md#first-listing) for new methods
+   and [versioning](result-versioning.md) for results. Land required definitions
+   and project identities before the result PR. Import the scored export without
+   retyping data. Keep sample counts and source qualifications with the edition.
+4. From a clean checkout run `npm ci`, `npm test`, `npm run check:reports` and
+   `npm run build`. Open Overview and the exact benchmark edition in English
+   and Chinese on desktop and phone. Trace a metric through its source, visible
+   value, rank and downloaded JSON. Check the live release against the same
+   edition after [deployment](deploying-pages.md).

@@ -112,3 +112,15 @@ rules in AGENTS; review readiness alone grants neither permission.
    published results, merge participants or rely on changing a visible label.
    Compare corrected scores, samples and ranks with the cited evidence.
    Verify the deployed files and old links after an authorized correction.
+
+## Check the extension boundary
+
+Use [Extending the catalog](../spec.md#extending-the-catalog). Identify the
+smallest layer that owns the change. Ask what a second track, benchmark,
+method or edition would need to edit. Request changes for copied views,
+instance-specific branches in shared components, scoring in presentation code,
+or missing upstream integration and evidence. Give a concrete failing example
+and identify the reusable owner. Test both the empty catalog entry and a
+populated edition when introducing a new track.
+
+Check the evidence audience independently of website approval. Never broaden access to satisfy a link check. Use the [restricted report workflow](../submitting-results.md#restricted-reports) when only the measurements are public.

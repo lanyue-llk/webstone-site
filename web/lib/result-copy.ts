@@ -54,6 +54,8 @@ export function taskSetLink(info: BenchmarkInfo, snapshot: Snapshot) {
   if (snapshot.id === "lexbench-web-extract-v1.0.0")
     return {label: "v1.2.0", href: url + "/tree/fef78a3900ad96eda8f25f8c482c41fed08dee79"};
   const revision = snapshot.source?.revision;
+  if (revision && /^[0-9a-f]{40}$/.test(revision) && url.includes("/tree/" + revision + "/"))
+    return {label: revision.slice(0, 8), href: url};
   const dataset = snapshot.source?.dataset;
   const tree = url + "/tree/" + revision;
   if (revision && /^[0-9a-f]{40}$/.test(revision) && /^https:\/\/huggingface\.co\/datasets\/[^/]+\/[^/?#]+$/.test(url) &&
@@ -84,6 +86,7 @@ const zyte: Copy = ["140 product pages, with six empty reference fields across s
 
 // Attempt counts and missing denominators apply only to the reported edition.
 const editionScopes: Record<string, Copy> = {
+  "blood-browser-benchmarks-v1.0.0": ["27 trials per browser on Apple M4 Pro. Three crawls of 933 URLs, three batches of 100 product checks, 20 screenshots and one size measurement.", "每款浏览器在 Apple M4 Pro 上测 27 次。爬取 933 个网址和连续检查 100 次商品页各测 3 轮，另测 20 次截图和 1 次解压体积。"],
   "lexbench-webfetch-api-v1.4.0": ["530 tasks across eight categories. EveryInfra used Full content. The other 16 methods retain their recorded scoring rules and timings.", "共 530 题，分为八类。EveryInfra 按完整内容评分，其他 16 种方法沿用各自的评分规则和耗时记录。"],
   "lexbench-headless-372-v4.0.0": ["372 tasks in four driver groups. All three attempts must pass. Times cover all 1,116 attempts per browser, including failures and timeouts. CPU models varied across hosts.", "372 道题按驱动类型分成四组，每题三次都成功才算通过。每款浏览器的耗时统计包含全部 1,116 次尝试，包括失败和超时。各主机的 CPU 型号不同。"],
   "lexbench-headless-372-v3.1.0": ["372 tasks, three attempts each, 2 CPU cores and 4 GiB per browser. Only three passes count. The retests cover launch settings, driver compatibility and timeouts.", "共 372 题，每款浏览器限用 2 核 CPU 和 4 GiB 内存。每题三次全过才算通过。复测覆盖启动设置、驱动兼容性和超时问题。"],

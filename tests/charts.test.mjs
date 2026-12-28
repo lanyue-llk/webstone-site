@@ -21,7 +21,7 @@ const { evaluationReports, trackOverview } = require("../web/lib/overview.ts");
 const { resolveBenchmark, formatMetric } = require("../web/lib/results.ts");
 const { evaluationScopeCopy } = require("../web/lib/result-copy.ts");
 const catalog = JSON.parse(readFileSync(new URL("../benchmarks/catalog.json", import.meta.url)));
-const expectedCatalogCounts = { trackEntries: 20, views: 24, uniqueHomeNames: 19 };
+const expectedCatalogCounts = { trackEntries: 21, views: 25, uniqueHomeNames: 20 };
 function latestResult(id) {
   const directory = new URL('../results/' + id + '/', import.meta.url);
   const { compareVersions } = require('../web/lib/result-version.mjs');
@@ -179,7 +179,7 @@ test("the home overview counts search layers as views and shares articles with t
   const reports = await discoverResults(fileURLToPath(new URL("../results", import.meta.url)), catalog);
   const snapshots = reports.map(({ file }) => JSON.parse(readFileSync(new URL(`../results/${file}`, import.meta.url))));
   const tracks = trackOverview(catalog);
-  assert.equal(tracks.length, 7);
+  assert.equal(tracks.length, 8);
   assert.equal(tracks.flatMap(track => track.benchmarks).length, expectedCatalogCounts.trackEntries);
   assert.equal(tracks.flatMap(track => track.views).length, expectedCatalogCounts.views);
   const articles = evaluationReports(catalog, snapshots);
@@ -188,7 +188,7 @@ test("the home overview counts search layers as views and shares articles with t
   assert.ok(articles.some(article => article.date === "2026-11-10"));
   assert.equal(articles.at(-1).date, "2026-09-20");
   assert.ok(articles.every(report => Number.isFinite(Date.parse(report.publishedAt))));
-  assert.deepEqual(tracks.map(track => track.id), ["webfetch-api", "webextract", "websearch", "webfetch", "trajectory-replay", "captcha", "browser-use"]);
+  assert.deepEqual(tracks.map(track => track.id), ["webfetch-api", "webextract", "websearch", "webfetch", "trajectory-replay", "captcha", "browser-engine", "browser-use"]);
   assert.deepEqual(tracks.find(track => track.id === "webextract").benchmarks.map(bench => bench.id),
     ["lexbench-web-extract", "lexbench-swde", "lexbench-zyte-product-extraction"]);
   assert.deepEqual(tracks.find(track => track.id === "trajectory-replay").benchmarks.map(bench => bench.id),
@@ -430,7 +430,7 @@ test("the dashboard exposes two repository guides and preserves each pricing val
     assert.equal(container.querySelector(".brand img").getAttribute("src"), "/brand/stone-64.png");
     const groups = [...container.querySelectorAll(".grouped-navigation > .nav-group")];
     assert.deepEqual(groups.map(group => group.querySelector("h2").textContent), ["Web Tools", "Browser Capabilities", "Browser Automation"]);
-    assert.deepEqual(groups.map(group => group.querySelectorAll(".nav-track").length), [3, 3, 1]);
+    assert.deepEqual(groups.map(group => group.querySelectorAll(".nav-track").length), [3, 4, 1]);
     assert.deepEqual(groups.map(group => group.querySelectorAll(".nav-upcoming").length), [0, 0, 0]);
     assert.equal(container.querySelectorAll(".grouped-navigation details").length, 0);
     assert.equal(container.querySelectorAll(".nav-upcoming a, .nav-upcoming button").length, 0);
@@ -689,12 +689,12 @@ test("navigation groups separate browser retrieval from web tools without counti
   const groups=navigationGroups(catalog);
   assert.deepEqual(groups.map(group=>group.id),["web-tools","browsers","browser-automation"]);
   assert.deepEqual(groups[0].tracks.map(track=>track.id),["webfetch-api","webextract","websearch"]);
-  assert.deepEqual(groups[1].tracks.map(track=>track.id),["webfetch","trajectory-replay","browserarena","captcha"]);
+  assert.deepEqual(groups[1].tracks.map(track=>track.id),["webfetch","trajectory-replay","browserarena","captcha","browser-engine"]);
   assert.deepEqual(groups[2].tracks.map(track=>track.id),["browser-use"]);
   assert.deepEqual(groups[0].upcoming.map(track=>track.id),[]);
   assert.deepEqual(groups[2].upcoming.map(track=>track.id),[]);
   const published=trackOverview(catalog);
-  assert.equal(published.length,7);assert.equal(published.flatMap(track=>track.benchmarks).length, expectedCatalogCounts.trackEntries);
+  assert.equal(published.length,8);assert.equal(published.flatMap(track=>track.benchmarks).length, expectedCatalogCounts.trackEntries);
   assert.ok(groups.flatMap(group=>group.upcoming).every(item=>!published.some(track=>track.id===item.id)));
 });
 
@@ -709,7 +709,7 @@ test("the homepage offers the evaluation repository star and publishes Web Fetch
     assert.equal(win.document.querySelector('.overview-star-note'), null);
     assert.ok(win.document.querySelector('.track-card[data-track="webfetch-api"] a[href="/?track=webfetch-api"]'));
     assert.match(win.document.querySelector('.track-card[data-track="webfetch-api"]').textContent,/Web Fetch/);
-    assert.equal(win.document.querySelectorAll('.track-card[data-track]').length,7);
+    assert.equal(win.document.querySelectorAll('.track-card[data-track]').length,8);
     assert.equal(win.document.querySelectorAll('.track-overview-grid > .track-card.upcoming-track').length,0);
   } finally {await win.happyDOM.close();}
 });
@@ -733,7 +733,7 @@ test("homepage counts reports instead of historical result editions and uses the
   try {
     win.document.body.innerHTML=renderToStaticMarkup(React.createElement(Home,{catalog,snapshots,t:translator('zh',catalog)}));
     const stats=[...win.document.querySelectorAll('.overview-stats > div')].map(item=>[item.querySelector('dt').textContent,Number(item.querySelector('dd').textContent)]);
-    assert.deepEqual(stats,[['评测方向',7],['评测基准',expectedCatalogCounts.uniqueHomeNames],['评测报告',evaluationReports(catalog,snapshots).length]]);
+    assert.deepEqual(stats,[['评测方向',8],['评测基准',expectedCatalogCounts.uniqueHomeNames],['评测报告',evaluationReports(catalog,snapshots).length]]);
     const logo=readFileSync(new URL('../web/public/brand/webstone.png',import.meta.url));
     assert.deepEqual([...logo.subarray(0, 8)], [137,80,78,71,13,10,26,10]);
     assert.match(readFileSync(new URL('../README.md',import.meta.url),'utf8'),/web\/public\/brand\/webstone\.png/);
@@ -1294,7 +1294,7 @@ test('single-dimension results still draw an honest comparison with zero and mis
 test('track overview links open the combined view without increasing benchmark counts', async () => {
   const Home=require('../web/components/home.tsx').default;
   const html=renderToStaticMarkup(React.createElement(Home,{catalog,snapshots:[],t:text=>text}));
-  for(const track of ['webfetch','websearch','browser-use']) assert.ok(html.includes('href="/?track='+track+'"'),track);
+  for(const track of ['webfetch','websearch','browser-use','browser-engine']) assert.ok(html.includes('href="/?track='+track+'"'),track);
   assert.equal(trackOverview(catalog).flatMap(track=>track.benchmarks).length, expectedCatalogCounts.trackEntries);
 });
 

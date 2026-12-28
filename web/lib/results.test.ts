@@ -431,12 +431,13 @@ test("benchmark titles, dataset names and links follow the public dataset catalo
     osworld: { name: "OSWorld", datasetName: "OSWorld", datasetUrl: "https://github.com/xlang-ai/OSWorld" },
     "bu-bench-v2-1": { name: "BU Bench v2.1", datasetName: "benchmark", datasetUrl: "https://github.com/browser-use/benchmark" },
     "odysseys-v1": { name: "Odysseys V1", datasetName: "Odysseys", datasetUrl: "https://github.com/ljang0/Odysseys" },
+    "blood-browser-benchmarks": { name: "Blood Browser Benchmarks", datasetName: "bench", datasetUrl: "https://github.com/context-dot-dev/blood-browser/tree/cef8ae911829962dbe3bb9b825526a9039ddd0e2/bench" },
     "lexbench-captcha-services": { name: "CAPTCHA Services", datasetName: "captcha", datasetUrl: "https://github.com/lexmount/browserarena/tree/main/src/benchmarks/captcha" },
     "lexbench-captcha-risk": { name: "CAPTCHA Risk", datasetName: "captcha", datasetUrl: "https://github.com/lexmount/browserarena/tree/main/src/benchmarks/captcha" },
     "lexbench-captcha-access": { name: "Protected Page Access", datasetName: "captcha", datasetUrl: "https://github.com/lexmount/browserarena/tree/main/src/benchmarks/captcha" },
     "lexbench-captcha-text": { name: "CAPTCHA Text Demo", datasetName: "captcha", datasetUrl: "https://github.com/lexmount/browserarena/tree/main/src/benchmarks/captcha" },
   };
-  assert.deepEqual(catalog.tracks.map(track => track.name), ["Web Fetch", "Web Fetch", "Web Extract", "Web Search", "Trajectory Replay", "BrowserArena", "Browser Use", "CAPTCHA"]);
+  assert.deepEqual(catalog.tracks.map(track => track.name), ["Web Fetch", "Web Fetch", "Web Extract", "Web Search", "Trajectory Replay", "BrowserArena", "Browser Use", "CAPTCHA", "Browser Engine"]);
   for (const benchmark of catalog.benchmarks) {
     assert.equal(benchmark.name, expected[benchmark.id].name);
     assert.equal(benchmark.datasetName, expected[benchmark.id].datasetName);
@@ -575,6 +576,7 @@ test("key views expose essential quality, representative timing and plotted meas
     "osworld": ["scoreRate"],
     "bu-bench-v2-1": ["scoreRate"],
     "odysseys-v1": ["scoreRate"],
+    "blood-browser-benchmarks": ["crawl", "cpu", "rss", "automation", "capture", "size"],
     "lexbench-captcha-services": ["turnstile", "recaptcha", "hcaptcha", "geetest"],
     "lexbench-captcha-risk": ["recaptcha-v3"],
     "lexbench-captcha-access": ["perimeterx"],
@@ -672,3 +674,17 @@ test("the version picker distinguishes content scopes while keeping historical v
   assert.equal(resultVersionLabel("v6.1.0", "full-content"), "Full content · v6.1.0");
   assert.equal(resultVersionLabel("v1"), "v1.0.0");
 });
+
+for (const file of resultFiles("blood-browser-benchmarks").filter(name => name === "blood-browser-benchmarks-v1.0.0-report.json")) {
+  test("the first Browser Engine edition retains all six measurements and their sample counts", () => {
+    const b = readSnapshot("blood-browser-benchmarks/" + file).benchmarks[0];
+    const keys = ["crawl", "cpu", "rss", "automation", "capture", "size"];
+    assert.equal(b.taskCount, 27);
+    assert.deepEqual(keys.map(key => b.metricSamples?.[key]?.sampleCount), [3, 3, 3, 3, 20, 1]);
+    assert.deepEqual(Object.fromEntries(b.providers.map(p => [p.id, keys.map(key => p.scores[key])])), {
+      "blood-browser": [6287.485040986212, 1.230481596, 62.46875, 699, 10.820416995557025, 23.662704467773438],
+      moli: [5137.156667013187, 6.859861578, 138.921875, 2103, 53.6109790118644, 102.028076171875],
+      chromium: [6470.245957985753, 12.856264397, 1134.078125, 4694, 141.09731250209734, 195.76550388336182],
+    });
+  });
+}

@@ -97,7 +97,8 @@
     "moli-fetch": "https://github.com/lexmount/moli",
     "lexmount-fetch-auto": "https://browser.lexmount.com/",
     "lexmount-fetch-dom-stable": "https://browser.lexmount.com/",
-    "diting": "https://github.com/yinnho/diting"
+    "diting": "https://github.com/yinnho/diting",
+    "blood-browser": "https://github.com/context-dot-dev/blood-browser"
   },
   "navigationGroups": [
     {
@@ -170,6 +171,13 @@
       "id": "captcha",
       "name": "CAPTCHA",
       "description": "Browser challenge handling",
+      "groupId": "browsers",
+      "overview": {}
+    },
+    {
+      "id": "browser-engine",
+      "name": "Browser Engine",
+      "description": "Browser speed and resource use",
       "groupId": "browsers",
       "overview": {}
     }
@@ -3016,6 +3024,92 @@
         "output": "A cartoon intro to WebAssembly\nLin Clark",
         "check": "The title alone is not a pass. The task checks the required article content; latency is recorded separately."
       }
+    },
+    {
+      "id": "blood-browser-benchmarks",
+      "name": "Blood Browser Benchmarks",
+      "datasetName": "bench",
+      "datasetUrl": "https://github.com/context-dot-dev/blood-browser/tree/cef8ae911829962dbe3bb9b825526a9039ddd0e2/bench",
+      "reportUrl": "https://github.com/lexmount/webstone/pull/545#measurement-report",
+      "trackId": "browser-engine",
+      "description": "Compare browsers on the Lightpanda demo, a cold screenshot and installed size.",
+      "providerLabel": "Browser",
+      "definitions": [
+        {
+          "id": "local-arm64",
+          "primaryMetric": "crawl",
+          "metrics": [
+            {
+              "id": "crawl",
+              "label": "Crawl time",
+              "unit": "ms",
+              "direction": "asc",
+              "decimals": 2,
+              "description": "Median time to visit 933 distinct URLs in sequence. The crawler waits for a link on each page."
+            },
+            {
+              "id": "cpu",
+              "label": "Crawl CPU time",
+              "unit": "seconds",
+              "direction": "asc",
+              "decimals": 2,
+              "description": "Median CPU seconds across the browser process tree during a crawl."
+            },
+            {
+              "id": "rss",
+              "label": "Peak RSS",
+              "unit": "mib",
+              "direction": "asc",
+              "decimals": 2,
+              "description": "Median peak resident memory across the browser tree. Shared pages may count more than once."
+            },
+            {
+              "id": "automation",
+              "label": "Puppeteer × 100",
+              "unit": "ms",
+              "direction": "asc",
+              "decimals": 2,
+              "description": "Median script time for 100 fresh shopping sessions with price, image, related item and review checks."
+            },
+            {
+              "id": "capture",
+              "label": "Cold screenshot",
+              "unit": "ms",
+              "direction": "asc",
+              "decimals": 2,
+              "description": "Median time from process launch to a complete 800 × 600 PNG of the local news page."
+            },
+            {
+              "id": "size",
+              "label": "Installed size",
+              "unit": "mib",
+              "direction": "asc",
+              "decimals": 2,
+              "description": "Uncompressed browser executable or required distribution directory."
+            }
+          ],
+          "keyMetricIds": [
+            "crawl",
+            "cpu",
+            "rss",
+            "automation",
+            "capture",
+            "size"
+          ]
+        }
+      ],
+      "example": {
+        "taskId": "campfire-commerce",
+        "input": "Open the local Campfire Commerce product page.",
+        "outputLabel": "Expected product checks",
+        "output": "Price $244.99, image images/nomad_000.jpg, three related products and three reviews.",
+        "check": "All 100 sessions must pass the original assertions.",
+        "steps": [
+          "Create a fresh browser context.",
+          "Wait for the price and reviews, then read the product fields."
+        ],
+        "sourceUrl": "https://github.com/lightpanda-io/demo/blob/eabe73fa9cf795cf48d8faaacc849489fd5bbe6e/puppeteer/cdp.js"
+      }
     }
   ],
   "translations": {
@@ -3431,7 +3525,31 @@
       "Protocol probes": "协议探测",
       "Raw CDP and Node.js probe tasks.": "直接调用 CDP 和使用 Node.js 探测的任务。",
       "Headless Browser used AMD EPYC 9965 CPUs for Moli, Kitesurf and Obscura, Intel Xeon E5-2696 v4 for Chromium, and both for Lightpanda.": "Headless Browser 的测试 CPU 因浏览器而异，Moli、Kitesurf 和 Obscura 用 AMD EPYC 9965，Chromium 用 Intel Xeon E5-2696 v4，Lightpanda 两种都用。",
-      "Elapsed time per attempt, including driver waits and timeouts. CPU models varied across hosts.": "每次尝试的耗时包括驱动等待和超时。各主机的 CPU 型号不同。"
+      "Elapsed time per attempt, including driver waits and timeouts. CPU models varied across hosts.": "每次尝试的耗时包括驱动等待和超时。各主机的 CPU 型号不同。",
+      "Browser Engine": "Browser Engine",
+      "Browser speed and resource use": "浏览器速度与资源消耗",
+      "Crawl time": "爬取用时",
+      "Median time to visit 933 distinct URLs in sequence. The crawler waits for a link on each page.": "串行访问 933 个不同网址的用时中位数。每页都要等到链接出现。",
+      "Crawl CPU time": "爬取 CPU 时间",
+      "Median CPU seconds across the browser process tree during a crawl.": "爬取期间整个浏览器进程树消耗的 CPU 秒数，取中位数。",
+      "Peak RSS": "峰值 RSS",
+      "Median peak resident memory across the browser tree. Shared pages may count more than once.": "各轮浏览器进程树的常驻内存峰值，取中位数。共享页可能重复计入。",
+      "Puppeteer × 100": "商品脚本 100 次",
+      "Median script time for 100 fresh shopping sessions with price, image, related item and review checks.": "连续新建 100 个会话，核对价格、图片、关联商品和评论。取各轮脚本总用时的中位数。",
+      "Cold screenshot": "启动到截图",
+      "Median time from process launch to a complete 800 × 600 PNG of the local news page.": "从启动浏览器到本地新闻页完整输出 800 × 600 PNG 的用时中位数。",
+      "Installed size": "解压体积",
+      "Uncompressed browser executable or required distribution directory.": "浏览器可执行文件或所需发行目录解压后的大小。",
+      "Blood Browser Benchmarks": "Blood Browser Benchmarks",
+      "Compare browsers on the Lightpanda demo, a cold screenshot and installed size.": "比较浏览器运行 Lightpanda 示例的表现、启动截图用时和解压体积。",
+      "Open the local Campfire Commerce product page.": "打开本地 Campfire Commerce 商品页。",
+      "Expected product checks": "商品检查项",
+      "Price $244.99, image images/nomad_000.jpg, three related products and three reviews.": "价格 244.99 美元，图片路径 images/nomad_000.jpg，3 个关联商品和 3 条评论。",
+      "All 100 sessions must pass the original assertions.": "100 个会话都须通过原脚本的断言。",
+      "Create a fresh browser context.": "新建浏览器上下文。",
+      "Wait for the price and reviews, then read the product fields.": "等待价格和评论出现，再读取商品字段。",
+      "Browser speed and memory on Apple M4 Pro": "三款浏览器在 Apple M4 Pro 上的速度与内存占用",
+      "Moli finished the 933-page crawl in 5.14 seconds. Blood Browser used the least CPU time and memory and captured the first screenshot fastest.": "Moli 用 5.14 秒抓完 933 页。Blood Browser 的 CPU 用时最短，内存占用最低，从启动到截出第一张图也最快。"
     },
     "en": {
       "全程关闭": "Layout off throughout",
@@ -3612,6 +3730,9 @@
     ],
     "diting": [
       "https://github.com/yinnho/diting"
+    ],
+    "blood-browser": [
+      "https://github.com/context-dot-dev/blood-browser"
     ]
   },
   "productNames": {
@@ -3680,7 +3801,8 @@
     "lexmount-extract": "Lexmount Web Extract",
     "codex": "Codex",
     "lexmount-fetch-auto": "Lexmount Fetch (auto)",
-    "lexmount-fetch-dom-stable": "Lexmount Fetch (domstable)"
+    "lexmount-fetch-dom-stable": "Lexmount Fetch (domstable)",
+    "blood-browser": "Blood Browser"
   },
   "methods": [
     {
@@ -4452,6 +4574,17 @@
       "name": "Lexmount Fetch (domstable)",
       "providerIds": [
         "lexmount-fetch-dom-stable"
+      ]
+    },
+    {
+      "id": "blood-browser",
+      "tags": [
+        "local"
+      ],
+      "productId": "blood-browser",
+      "name": "Blood Browser",
+      "providerIds": [
+        "blood-browser"
       ]
     }
   ]

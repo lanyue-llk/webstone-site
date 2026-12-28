@@ -31,7 +31,7 @@ test("every published report uses valid public report destinations and separates
     for (const url of Object.values(report.urls ?? {})) {
       const target = new URL(url);
       assert.equal(target.protocol, "https:");
-      assert.match(target.pathname, /\/s\/[A-Za-z0-9_-]+$/);
+      assert.match(target.href, /^(?:https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/pull\/[1-9]\d*#measurement-report|https:\/\/[^?#]+\/s\/[A-Za-z0-9_-]+)$/);
     }
   }
 });

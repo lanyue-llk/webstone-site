@@ -30,7 +30,7 @@ export function reportLinks(catalog, snapshots, metadata) {
 
 export function anonymousRequest(address, options, transport = httpsRequest) {
   return new Promise((resolve, reject) => {
-    const req = transport(address, { lookup: options.lookup, signal: options.signal }, response => {
+    const req = transport(address, { headers: new URL(address).hostname === "api.github.com" ? {"User-Agent": "Webstone-Report-Check"} : undefined, lookup: options.lookup, signal: options.signal }, response => {
       if ([301, 302, 303, 307, 308].includes(response.statusCode)) {
         resolve(new Response(null, { status: response.statusCode, headers: response.headers }));
         response.on("error", () => {});
@@ -248,6 +248,16 @@ export async function checkReportAccess(address, { request = anonymousRequest, r
       const otherFrames = page.frames.filter(frame => frame.srcdoc !== undefined || !previews.some(target => target.href === new URL(frame.src, base).href));
       await embedded({ ...page, frames: otherFrames }, page.url, depth);
     });
+  }
+  const pull = /^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/pull\/([1-9]\d*)#measurement-report$/.exec(address);
+  if (pull) {
+    const result = await retrieve("https://api.github.com/repos/"+pull[1]+"/pulls/"+pull[2], "json");
+    const section = result?.body?.split(/^## Measurement report\s*$/m)[1]?.split(/^## /m)[0];
+    if (result?.merged !== true || result.html_url+"#measurement-report" !== address ||
+        !section || !/^\|[^\n]+\|\r?\n\|[ :|-]+\|\r?\n\|[^\n]*\d[^\n]*\|/m.test(section)) {
+      throw new Error("Missing public measurement report on the merged pull request");
+    }
+    return;
   }
   await share(address, 0);
 }

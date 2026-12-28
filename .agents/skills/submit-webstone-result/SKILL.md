@@ -9,6 +9,7 @@ Use GitHub PRs in **lexmount/webstone-site**. Git, GitHub CLI and Node.js 22.13+
 
 For Web Fetch, [choose the track](https://github.com/lexmount/webstone-site/blob/main/docs/submitting-results.md#choose-a-web-fetch-track) from the measured configuration. Web Tools accepts local tools and self-hosted services as well as hosted APIs. Use Browser Capabilities → Web Fetch for the direct comparison of local browsers and retrieval engines. Keep the engine and render mode explicit. For paired Full and Main results, verify that both use the same task set and saved responses. Check the default Full view and both scope buttons on the overview and benchmark pages.
 
+For new groups, tracks, benchmarks or datasets, follow the [catalog workflow](https://github.com/lexmount/webstone-site/blob/main/docs/spec.md#extending-the-catalog) before preparing any result file.
 ## Check for a first listing
 
 Before requesting evidence or editing files, check the upstream catalog and published results across editions for each method, including aliases. Follow [First listing](https://github.com/lexmount/webstone-site/blob/main/docs/submitting-results.md#first-listing). An unused catalog ID or a new configuration with its own method ID still needs a maintainer evaluation.
@@ -29,3 +30,5 @@ Before a public commit or upload, apply the [public disclosure review](../../../
 8. After an authorized merge, check the deployed commit and release manifest, live selected result, report links and downloaded JSON. Report PR URL, tested source SHA, version and publication status separately. Do not claim a merged PR is already live.
 
 Optional: when Webstone is already installed, `webstone results --help` offers template/validate/submit/status/rebase helpers for the same contract. Never make installation a prerequisite for this skill. Evaluating systems and building reports belong to [Webstone](https://github.com/lexmount/webstone); publishing dataset definitions belongs to Hugging Face PRs, not this leaderboard PR.
+
+Keep Yours access unchanged. Follow [restricted reports](../../../docs/submitting-results.md#restricted-reports) for public measurements with an internal report. Never grant anonymous access to satisfy a website check.
