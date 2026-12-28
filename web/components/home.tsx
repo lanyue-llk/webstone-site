@@ -109,6 +109,7 @@ export default function Home({ catalog, snapshots, t, language = "en" }: Props) 
     const frame = requestAnimationFrame(() => document.getElementById("community")?.scrollIntoView({ behavior: "instant" }));
     return () => cancelAnimationFrame(frame);
   }, []);
+  const overviewImage = `/community/overview-${language}-20261228.webp`;
   const [projectType, setProjectType] = useState("");
   const tracks = trackOverview(catalog);
   const [exampleTrack, setExampleTrack] = useState<(typeof tracks)[number] | null>(null);
@@ -204,6 +205,20 @@ export default function Home({ catalog, snapshots, t, language = "en" }: Props) 
     <EvaluationReports catalog={catalog} snapshots={snapshots} t={t} language={language} />
     <section className="community" id="community" aria-labelledby="community-heading">
       <h2 id="community-heading">{t("Webstone in the community")}</h2>
+      <p className="community-lead">{t("Four tools joined the benchmarks. Four projects used the tests to improve page reading. Webfold reran the browser suite, and Benchmark Almanac and ScrapingBee cited the results.")}</p>
+      <div className="community-overview">
+        <a href={overviewImage} target="_blank" rel="noreferrer">
+          <img src={overviewImage} width="1536" height="1024" loading="lazy" alt={t("Webstone community overview. In the 30 days ending December 28, 2026, 14 Hugging Face datasets had 54,856 downloads and the PyPI package had 749.")} />
+          <span className="sr-only"> ({t("opens in a new tab")})</span>
+        </a>
+        <div>
+          <strong>{t("8 → 18 of 30 pages")}</strong>
+          <p>{t("On the same 30 pages, full-page reading preserved the required content more often than main-content extraction. oh-my-pi made it the default.")}</p>
+          <strong>{t("3 tests behind Chrome")}</strong>
+          <p>{t("Webfold passed 1,925 of 1,928 tests on the same machine as Chrome. Two waits timed out in Rod and one style query returned nothing.")}</p>
+          <a href={`/community/projects-${language}-20261228.webp`} target="_blank" rel="noreferrer">{t("View all 11 projects in one image")} <ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only"> ({t("opens in a new tab")})</span></a>
+        </div>
+      </div>
       <div className="community-options">
         <time dateTime="2026-12-28">{t("GitHub stars as of December 28, 2026")}</time>
         <label>{t("Project type")} <select value={projectType} onChange={event => setProjectType(event.target.value)}>

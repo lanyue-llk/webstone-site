@@ -1296,6 +1296,13 @@ test('homepage community examples link to the work in both languages', async ({p
   await page.goto('/#community');
   const examples=page.getByRole('region',{name:language==='zh'?'社区实践':'Webstone in the community'});
   await expect(examples.getByRole('heading',{level:2})).toBeInViewport();
+  const overview=examples.getByRole('img',{name:/54,856/});
+  await expect(overview).toBeInViewport();
+  await expect.poll(()=>overview.evaluate(image=>image.naturalWidth)).toBeGreaterThan(0);
+  await expect(overview).toHaveAttribute('src',new RegExp('-'+language+'-'));
+  const chart=examples.getByRole('link',{name:language==='zh'?/项目速览图/:/11 projects/});
+  const image=await page.request.get(await chart.getAttribute('href'));
+  expect(image.headers()['content-type']).toMatch(/^image\//);
   const comparison=examples.getByRole('heading',{name:language==='zh'?/对比浏览器兼容性/:/Compare browser compatibility/});
   await expect(comparison.locator('..').getByRole('link',{name:/^Webfold (?!GitHub)/})).toBeVisible();
   await expect(examples).toContainText(language==='zh'?'默认读取整页':'full-page reading');
