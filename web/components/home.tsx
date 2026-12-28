@@ -11,6 +11,46 @@ import type { BenchmarkInfo, Catalog } from "../lib/results";
 type Props = { catalog: Catalog; snapshots: ReportReference[]; language?: Language; t: (value: string) => string };
 export const TRACK_ICONS: Record<string, typeof Globe2> = { webfetch: Globe2, websearch: Search, "trajectory-replay": Bot, webextract: FileJson2, "browser-use": MousePointerClick };
 
+type CommunityProject = { name: string; type: string; href: string; use: string } & (
+  | { repo: string; stars: number }
+  | { repo?: never; stars?: never }
+);
+const communityExamples: { title: string; projects: CommunityProject[] }[] = [
+  {
+    title: "Improve page reading",
+    projects: [
+      { name: "All-Crawl-System", type: "Web toolkit", repo: "ratneshdagli/All-Crawl-System", stars: 0, href: "https://github.com/ratneshdagli/All-Crawl-System/blob/5e3313251a71cad242572a005dd98700f1156171/benchmarks/lexbench_score.py", use: "Scores saved pages against Webstone’s main content requirements." },
+      { name: "oh-my-pi", type: "Coding agent", repo: "can1357/oh-my-pi", stars: 42090, href: "https://github.com/can1357/oh-my-pi/commit/4ff706c0e8be1d9c7349fca9f66944db3f98910b", use: "Made full-page reading the default after comparing both modes on LexBench-Web-Fetch." },
+      { name: "Lightpanda", type: "Browser engine", repo: "lightpanda-io/browser", stars: 43943, href: "https://github.com/lightpanda-io/browser/pull/5364", use: "Fixed missing iframe content in Markdown and semantic trees after Webstone tasks failed." },
+      { name: "pageon", type: "Browser engine", repo: "hupe1980/pageon", stars: 1, href: "https://github.com/hupe1980/pageon/pull/21", use: "Retested Webstone pages after fixing incomplete reads on scrollable pages." },
+    ],
+  },
+  {
+    title: "Evaluate search, fetch and extraction APIs",
+    projects: [
+      { name: "Diting", type: "Browser engine", repo: "yinnho/diting", stars: 29, href: "https://github.com/lexmount/webstone/pull/537", use: "Added its self-hosted search API to Web Search." },
+      { name: "EveryInfra", type: "Web API", href: "https://github.com/lexmount/webstone/pull/527", use: "Integrated its search and page reader APIs with Web Search and Web Fetch." },
+      { name: "TinyFish", type: "Web API", href: "https://github.com/lexmount/webstone/pull/504", use: "Connected TinySearch to the Web Search scorer to evaluate the first five results." },
+      { name: "MrScraper", type: "Web API", href: "https://github.com/lexmount/webstone/pull/473", use: "Added its JSON API to Web Extract to check fields against a supplied schema." },
+    ],
+  },
+  {
+    title: "Compare browser compatibility",
+    projects: [
+      { name: "Webfold", type: "Browser engine", repo: "webfold-ai/webfold", stars: 2, href: "https://webfold.ai/benchmarks/browser-compatibility/", use: "Ran the upstream LexBench-Headless-Browser suite against Webfold and Chrome on the same host." },
+    ],
+  },
+  {
+    title: "Compile and cite published results",
+    projects: [
+      { name: "Benchmark Almanac", type: "Benchmark catalog", repo: "brianlzhou/benchmark-almanac", stars: 12, href: "https://github.com/brianlzhou/benchmark-almanac/pull/1005", use: "Compiled published LexBench results and separated changes in scoring from new runs." },
+      { name: "ScrapingBee", type: "Technical blog", href: "https://www.scrapingbee.com/blog/moli-headless-browser/", use: "Cited LexBench results in a guide to switching browsers for web scraping." },
+    ],
+  },
+];
+
+const projectTypes = Array.from(new Set(communityExamples.flatMap(group => group.projects.map(project => project.type))));
+
 export function EvaluationReports({ catalog, snapshots, t, current, language = "en", articles }: Props & { current?: BenchmarkInfo; articles?: ReturnType<typeof evaluationReports> }) {
   const reports = articles ?? evaluationReports(catalog, snapshots, current, language);
   const [page, setPage] = useState(0);
@@ -63,6 +103,13 @@ export function EvaluationReports({ catalog, snapshots, t, current, language = "
 }
 
 export default function Home({ catalog, snapshots, t, language = "en" }: Props) {
+  // The report grid changes height when it measures its columns on mount.
+  useEffect(() => {
+    if (window.location.hash !== "#community") return;
+    const frame = requestAnimationFrame(() => document.getElementById("community")?.scrollIntoView({ behavior: "instant" }));
+    return () => cancelAnimationFrame(frame);
+  }, []);
+  const [projectType, setProjectType] = useState("");
   const tracks = trackOverview(catalog);
   const [exampleTrack, setExampleTrack] = useState<(typeof tracks)[number] | null>(null);
   const count = new Set(tracks.flatMap(track => track.benchmarks.map(benchmark => benchmark.name))).size;
@@ -155,6 +202,31 @@ export default function Home({ catalog, snapshots, t, language = "en" }: Props) 
     </section>
     {exampleTrack && <ExampleDialog key={exampleTrack.id} title={exampleTrack.name} description={exampleTrack.description} benchmarks={exampleTrack.benchmarks.filter(item => item.example)} onClose={() => setExampleTrack(null)} t={t} />}
     <EvaluationReports catalog={catalog} snapshots={snapshots} t={t} language={language} />
+    <section className="community" id="community" aria-labelledby="community-heading">
+      <h2 id="community-heading">{t("Webstone in the community")}</h2>
+      <div className="community-options">
+        <time dateTime="2026-12-28">{t("GitHub stars as of December 28, 2026")}</time>
+        <label>{t("Project type")} <select value={projectType} onChange={event => setProjectType(event.target.value)}>
+          <option value="">{t("All types")}</option>
+          {projectTypes.map(type => <option key={type} value={type}>{t(type)}</option>)}
+        </select></label>
+      </div>
+      {communityExamples.map(({ title, projects: all }) => {
+        const projects = all.filter(project => !projectType || project.type === projectType);
+        if (!projects.length) return null;
+        return <div key={title}>
+          <h3>{t(title)} <span>({projects.length})</span></h3>
+          <dl>
+            {projects.map(({ name, href, use, type, repo, stars }) => <div key={name}>
+              <dt><a href={href} target="_blank" rel="noreferrer">{name} <ArrowUpRight size={14} aria-hidden="true" /><span className="sr-only"> ({t("opens in a new tab")})</span></a>
+                <small>{t(type)} {repo && <a href={`https://github.com/${repo}`} target="_blank" rel="noreferrer"><span className="sr-only">{name} GitHub </span>★{"\u00a0"}{stars.toLocaleString("en-US")}<span className="sr-only"> ({t("opens in a new tab")})</span></a>}</small>
+              </dt>
+              <dd>{t(use)}</dd>
+            </div>)}
+          </dl>
+        </div>;
+      })}
+    </section>
   </div>;
 }
 

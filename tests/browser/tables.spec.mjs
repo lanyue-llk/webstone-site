@@ -1272,3 +1272,27 @@ test('changing the result edition switches the linked factual question set',asyn
     await expect(link).toHaveAttribute('href','https://huggingface.co/datasets/Lexmount/LexBench-SimpleQA-Verified/tree/'+version);
   }
 });
+
+test('homepage community examples link to the work in both languages', async ({page}, info) => {
+  const language=info.project.metadata.language;
+  await page.addInitScript(language=>localStorage.setItem('webstone-language',language),language);
+  await page.goto('/#community');
+  const examples=page.getByRole('region',{name:language==='zh'?'社区实践':'Webstone in the community'});
+  await expect(examples.getByRole('heading',{level:2})).toBeInViewport();
+  const comparison=examples.getByRole('heading',{name:language==='zh'?/对比浏览器兼容性/:/Compare browser compatibility/});
+  await expect(comparison.locator('..').getByRole('link',{name:/^Webfold (?!GitHub)/})).toBeVisible();
+  await expect(examples).toContainText(language==='zh'?'默认读取整页':'full-page reading');
+  await expect(examples.getByRole('link',{name:/^Lightpanda (?!GitHub)/})).toHaveAttribute('href','https://github.com/lightpanda-io/browser/pull/5364');
+  const filter=examples.getByRole('combobox',{name:language==='zh'?'项目类型':'Project type'});
+  await filter.selectOption({label:language==='zh'?'浏览器引擎':'Browser engine'});
+  await expect(examples.getByRole('link',{name:/Lightpanda GitHub/})).toHaveAttribute('href','https://github.com/lightpanda-io/browser');
+  await expect(examples).toContainText('Diting');
+  await expect(examples).toContainText('Webfold');
+  await expect(examples).not.toContainText('TinyFish');
+  await filter.selectOption('');
+  await expect(examples).toContainText('TinyFish');
+  await expect(examples.getByRole('link',{name:/All-Crawl-System GitHub/})).toContainText(/★\s*[0-9]/);
+  expect(await examples.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
+  await open(page,'/?benchmark=lexbench-webfetch',language);
+  await expect(examples).toHaveCount(0);
+});

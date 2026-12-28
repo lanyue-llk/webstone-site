@@ -466,8 +466,20 @@ a.result-published { display: inline-flex; align-items: center; gap: 4px; }
 .overview-stats > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; border-top: 1px solid #ffffff45; padding-top: 9px; }
 .overview-stats dt { order: 1; color: #d4e7d9; font-size: 13px; }
 .overview-stats dd { margin: 0; font-size: clamp(27px, 4vw, 48px); font-variant-numeric: tabular-nums; line-height: 1.1; }
-.track-overview, .evaluation-articles, .overview-submit { margin-top: clamp(28px, 4.8vw, 54px); }
-.track-overview h2, .evaluation-articles h2, .overview-submit h2 { margin: 0 0 13px; color: #224534; font-size: clamp(21px, 2.1vw, 29px); line-height: 1.2; letter-spacing: -.025em; }
+.community-options, .community small { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; color: #53665b; }
+.community-options { justify-content: space-between; }
+.community-options select { width: auto; margin-left: 4px; }
+.community small { font-size: 13px; }
+.community h3 { margin: 20px 0 6px; color: #224534; font-size: 1rem; }
+.community h3 span { color: #53665b; font-weight: 400; }
+.community dl > div { display: grid; grid-template-columns: 205px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); line-height: 1.5; }
+.community a { display: inline-flex; align-items: center; gap: 3px; color: #1b6b45; font-weight: 600; }
+.community a:hover { text-decoration: underline; }
+@media (max-width: 760px) {
+  .community dl > div { grid-template-columns: 1fr; gap: 3px; }
+}
+.community, .track-overview, .evaluation-articles, .overview-submit { margin-top: clamp(28px, 4.8vw, 54px); }
+.community h2, .track-overview h2, .evaluation-articles h2, .overview-submit h2 { margin: 0 0 13px; color: #224534; font-size: clamp(21px, 2.1vw, 29px); line-height: 1.2; letter-spacing: -.025em; }
 .track-overview-grid, .article-grid { display: grid; gap: 12px; }
 .track-overview-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: auto; }
 @media (max-width: 1280px) { .track-overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -806,7 +818,7 @@ html:not([data-results]) [data-home-preview] > .loading-panel { display: none; }
 .method-history li { display: grid; gap: 4px; }
 .method-history a { color: #17694d; text-decoration: underline; }
 .method-history span { color: #596b60; }
-#charts, #reports { scroll-margin-top: 76px; }
+#charts, #reports, #community { scroll-margin-top: 76px; }
 .method-selector { grid-column: 2; grid-row: 1; min-width: 0; max-height: 430px; display: flex; flex-direction: column; gap: 8px; }
 .method-search { display: grid; gap: 4px; font-size: 12px; color: #365b43; }
 .method-search input { min-width: 0; width: 100%; padding: 7px; border: 1px solid #c2d5c9; border-radius: 5px; background: #fff; }
