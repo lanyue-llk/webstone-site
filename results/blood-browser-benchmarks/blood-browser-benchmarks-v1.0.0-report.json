@@ -1,0 +1,107 @@
+{
+  "release": {
+    "kind": "results",
+    "date": "2026-12-28",
+    "summary": "Three native browsers on Apple M4 Pro. Each completed 27 measurements across four local workloads.",
+    "previous": null
+  },
+  "datasetDifference": "Lightpanda demo on Apple Silicon. Three fresh sessions each for a serial crawl of 933 URLs and 100 product checks, 20 cold screenshots and one unpacked size observation. Peak RSS includes shared mappings. The private 240-page replay is excluded.",
+  "source": {
+    "kind": "report-page",
+    "url": "https://github.com/lexmount/webstone/pull/545#measurement-report",
+    "title": "browser-engine report",
+    "method": "webstone browser-engine export from scored results",
+    "scope": "Lightpanda demo on Apple Silicon. Three fresh sessions each for a serial crawl of 933 URLs and 100 product checks, 20 cold screenshots and one unpacked size observation. Peak RSS includes shared mappings. The private 240-page replay is excluded.",
+    "importedAt": "2026-12-28T04:36:40+00:00",
+    "dateNote": "Export time, not evaluation time.",
+    "revision": "cef8ae911829962dbe3bb9b825526a9039ddd0e2",
+    "inputHashes": {
+      "inventory.json": "b9709489c302eb36b45819a2687496d657f1d0df7cbb7aca37fade76dfa92b3b"
+    }
+  },
+  "benchmarks": [
+    {
+      "id": "blood-browser-benchmarks",
+      "definitionId": "local-arm64",
+      "taskCount": 27,
+      "metricSamples": {
+        "crawl": {
+          "sampleCount": 3,
+          "scope": "Crawl · 933 URLs observations per browser."
+        },
+        "cpu": {
+          "sampleCount": 3,
+          "scope": "Crawl CPU observations per browser."
+        },
+        "rss": {
+          "sampleCount": 3,
+          "scope": "Peak RSS observations per browser."
+        },
+        "automation": {
+          "sampleCount": 3,
+          "scope": "Puppeteer × 100 observations per browser."
+        },
+        "capture": {
+          "sampleCount": 20,
+          "scope": "Cold screenshot observations per browser."
+        },
+        "size": {
+          "sampleCount": 1,
+          "scope": "Installed size observations per browser."
+        }
+      },
+      "notes": [],
+      "reportUrl": "https://github.com/lexmount/webstone/pull/545#measurement-report",
+      "providers": [
+        {
+          "id": "blood-browser",
+          "name": "Blood Browser",
+          "description": "Blood Browser 0.1.1 · Apple M4 Pro",
+          "mode": "local",
+          "scores": {
+            "crawl": 6287.485040986212,
+            "cpu": 1.230481596,
+            "rss": 62.46875,
+            "automation": 699,
+            "capture": 10.820416995557025,
+            "size": 23.662704467773438
+          },
+          "passed": null
+        },
+        {
+          "id": "moli",
+          "name": "Moli",
+          "description": "Moli 1.1.37 · Apple M4 Pro",
+          "mode": "local",
+          "scores": {
+            "crawl": 5137.156667013187,
+            "cpu": 6.859861578,
+            "rss": 138.921875,
+            "automation": 2103,
+            "capture": 53.6109790118644,
+            "size": 102.028076171875
+          },
+          "passed": null
+        },
+        {
+          "id": "chromium",
+          "name": "Headless Chromium",
+          "description": "Headless Chromium 151.0.7922.108 · Apple M4 Pro",
+          "mode": "local",
+          "scores": {
+            "crawl": 6470.245957985753,
+            "cpu": 12.856264397,
+            "rss": 1134.078125,
+            "automation": 4694,
+            "capture": 141.09731250209734,
+            "size": 195.76550388336182
+          },
+          "passed": null
+        }
+      ]
+    }
+  ],
+  "evidence": [],
+  "id": "blood-browser-benchmarks-v1.0.0",
+  "version": "v1.0.0"
+}
