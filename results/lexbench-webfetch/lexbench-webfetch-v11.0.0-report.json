@@ -1,0 +1,320 @@
+{
+  "id": "lexbench-webfetch-v11.0.0",
+  "version": "v11.0.0",
+  "datasetDifference": "Compared with the 532-task image-variants suite, this edition excludes Vant 2, Vant 4, Huawei, Yuque, WhatsApp, Wikipedia, Discord and Zoom. Scoring requirements are unchanged.",
+  "source": {
+    "kind": "benchmark-results",
+    "url": "https://yours.lexmount.cn/artifact-site/s/gc79EzKDuKZr",
+    "title": "Six local configurations on LexBench Web Fetch · Main content",
+    "method": "Subset of saved Main content judgments. Latency uses the last call, including failures.",
+    "scope": "The same 524 retained tasks for all six configurations. Eight language-sensitive requests were tested separately and do not enter this ranking.",
+    "revision": "d1d962928d1ebe7ba99ef804c6bebdd16a2f66fc",
+    "dataset": "https://huggingface.co/datasets/Lexmount/LexBench-Web-Fetch/tree/d1d962928d1ebe7ba99ef804c6bebdd16a2f66fc/definitions/evaluation/image-variants",
+    "datasetSha256": "50d6827725eda9f95f085d44db435eae4fa9e7e03c996b4afc1c6cc4ee40762b",
+    "scorer": "https://github.com/lexmount/webstone/tree/c7d5212c0df3495af8a62e6595cadfcafb9e95ed/src/lexbench_webfetch"
+  },
+  "release": {
+    "previous": "v10.0.0",
+    "kind": "protocol",
+    "date": "2026-12-28",
+    "summary": "Compare Main content on 524 unchanged tasks and report eight localized requests separately."
+  },
+  "benchmarks": [
+    {
+      "id": "lexbench-webfetch",
+      "definitionId": "main-content-v5",
+      "taskCount": 524,
+      "categoryTotals": {
+        "accessRestrictions": 100,
+        "web": 102,
+        "articles": 100,
+        "dynamic": 98,
+        "popular": 94,
+        "document": 10,
+        "embeddedMedia": 17,
+        "directMedia": 3
+      },
+      "notes": [
+        "All six methods use the same 524 saved tasks. The scorecard lists eight English-page checks separately.",
+        "The saved calls date from December 14–27, 2026. The common subset retains the original verdicts and final-call timings, including failed requests.",
+        "The December 28 checks used English pages. Chromium returned HTML directly in those checks. The older configuration combined Chromium with a Markdown converter.",
+        "Diting used Full content for retries and the browsers used Main content. This comparison is uncertified."
+      ],
+      "reportUrl": "https://yours.lexmount.cn/artifact-site/s/gc79EzKDuKZr",
+      "providers": [
+        {
+          "id": "diting",
+          "name": "Diting 0.18.2",
+          "description": "Local web retrieval engine that returns native Markdown over MCP.",
+          "mode": "Local",
+          "passed": 435,
+          "categoryPassed": {
+            "accessRestrictions": 77,
+            "web": 92,
+            "articles": 91,
+            "dynamic": 80,
+            "popular": 70,
+            "document": 10,
+            "embeddedMedia": 15,
+            "directMedia": 0
+          },
+          "counts": {
+            "passRate": {
+              "count": 435,
+              "total": 524
+            },
+            "requestRate": {
+              "count": 511,
+              "total": 524
+            }
+          },
+          "scores": {
+            "passRate": 83.0,
+            "requestRate": 97.5,
+            "totalMean": 7171,
+            "totalP50": 5677,
+            "totalP95": 18520
+          }
+        },
+        {
+          "id": "moli",
+          "name": "Moli 1.1.37",
+          "description": "Local browser deployment.",
+          "mode": "Local",
+          "scores": {
+            "passRate": 81.3,
+            "requestRate": 97.7,
+            "totalMean": 7219,
+            "totalP50": 6081,
+            "totalP95": 18457
+          },
+          "counts": {
+            "passRate": {
+              "count": 426,
+              "total": 524
+            },
+            "requestRate": {
+              "count": 512,
+              "total": 524
+            }
+          },
+          "passed": 426,
+          "categoryPassed": {
+            "web": 92,
+            "dynamic": 89,
+            "accessRestrictions": 72,
+            "document": 1,
+            "embeddedMedia": 17,
+            "directMedia": 3,
+            "popular": 64,
+            "articles": 88
+          }
+        },
+        {
+          "id": "lightpanda",
+          "name": "Lightpanda 1.0.6",
+          "description": "Local browser deployment.",
+          "mode": "Local",
+          "scores": {
+            "passRate": 63.7,
+            "requestRate": 95.0,
+            "totalMean": 15689,
+            "totalP50": 5913,
+            "totalP95": 40537
+          },
+          "counts": {
+            "passRate": {
+              "count": 334,
+              "total": 524
+            },
+            "requestRate": {
+              "count": 498,
+              "total": 524
+            }
+          },
+          "passed": 334,
+          "categoryPassed": {
+            "web": 87,
+            "embeddedMedia": 11,
+            "dynamic": 73,
+            "popular": 53,
+            "accessRestrictions": 28,
+            "articles": 78,
+            "document": 1,
+            "directMedia": 3
+          }
+        },
+        {
+          "id": "chromium",
+          "name": "Chromium 156.0.8078.108",
+          "description": "Local browser deployment.",
+          "mode": "Local",
+          "scores": {
+            "passRate": 61.1,
+            "requestRate": 97.3,
+            "totalMean": 5117,
+            "totalP50": 3907,
+            "totalP95": 10077
+          },
+          "counts": {
+            "passRate": {
+              "count": 320,
+              "total": 524
+            },
+            "requestRate": {
+              "count": 510,
+              "total": 524
+            }
+          },
+          "passed": 320,
+          "categoryPassed": {
+            "web": 91,
+            "dynamic": 79,
+            "accessRestrictions": 16,
+            "document": 1,
+            "embeddedMedia": 11,
+            "directMedia": 1,
+            "popular": 52,
+            "articles": 69
+          }
+        },
+        {
+          "id": "obscura",
+          "name": "Obscura 0.2.8",
+          "description": "Local browser deployment.",
+          "mode": "Local",
+          "scores": {
+            "passRate": 59.4,
+            "requestRate": 95.2,
+            "totalMean": 11178,
+            "totalP50": 7784,
+            "totalP95": 35160
+          },
+          "counts": {
+            "passRate": {
+              "count": 311,
+              "total": 524
+            },
+            "requestRate": {
+              "count": 499,
+              "total": 524
+            }
+          },
+          "passed": 311,
+          "categoryPassed": {
+            "web": 88,
+            "document": 1,
+            "embeddedMedia": 13,
+            "directMedia": 3,
+            "dynamic": 52,
+            "popular": 52,
+            "accessRestrictions": 16,
+            "articles": 86
+          }
+        },
+        {
+          "id": "kitesurf-self-hosted",
+          "name": "Kitesurf Beta · 2026.11.15",
+          "description": "Kitesurf Beta local deployment; source build 2026.11.15.",
+          "mode": "Local",
+          "scores": {
+            "passRate": 46.6,
+            "requestRate": 96.4,
+            "totalMean": 12748,
+            "totalP50": 10391,
+            "totalP95": 30079
+          },
+          "counts": {
+            "passRate": {
+              "count": 244,
+              "total": 524
+            },
+            "requestRate": {
+              "count": 505,
+              "total": 524
+            }
+          },
+          "passed": 244,
+          "categoryPassed": {
+            "web": 73,
+            "dynamic": 41,
+            "accessRestrictions": 18,
+            "document": 1,
+            "embeddedMedia": 14,
+            "directMedia": 1,
+            "popular": 19,
+            "articles": 77
+          }
+        }
+      ],
+      "metricSamples": {
+        "passRate": {
+          "sampleCount": 524,
+          "note": "All 524 tasks have saved results."
+        },
+        "requestRate": {
+          "sampleCount": 524,
+          "note": "All 524 tasks have saved results."
+        },
+        "totalMean": {
+          "sampleCount": 524,
+          "note": "All 524 tasks have saved results."
+        },
+        "totalP50": {
+          "sampleCount": 524,
+          "note": "All 524 tasks have saved results."
+        },
+        "totalP95": {
+          "sampleCount": 524,
+          "note": "All 524 tasks have saved results."
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "main-diting",
+      "section": "Diting 0.18.2 · Main content",
+      "text": "accessRestrictions: 77/100\nweb: 92/102\narticles: 91/100\ndynamic: 80/98\npopular: 70/94\ndocument: 10/10\nembeddedMedia: 15/17\ndirectMedia: 0/3"
+    },
+    {
+      "id": "main-moli",
+      "section": "Moli 1.1.37 · Main content",
+      "text": "web: 92/102\ndynamic: 89/98\naccessRestrictions: 72/100\ndocument: 1/10\nembeddedMedia: 17/17\ndirectMedia: 3/3\npopular: 64/94\narticles: 88/100"
+    },
+    {
+      "id": "main-lightpanda",
+      "section": "Lightpanda 1.0.6 · Main content",
+      "text": "web: 87/102\nembeddedMedia: 11/17\ndynamic: 73/98\npopular: 53/94\naccessRestrictions: 28/100\narticles: 78/100\ndocument: 1/10\ndirectMedia: 3/3"
+    },
+    {
+      "id": "main-chromium",
+      "section": "Chromium 156.0.8078.108 · Main content",
+      "text": "web: 91/102\ndynamic: 79/98\naccessRestrictions: 16/100\ndocument: 1/10\nembeddedMedia: 11/17\ndirectMedia: 1/3\npopular: 52/94\narticles: 69/100"
+    },
+    {
+      "id": "main-obscura",
+      "section": "Obscura 0.2.8 · Main content",
+      "text": "web: 88/102\ndocument: 1/10\nembeddedMedia: 13/17\ndirectMedia: 3/3\ndynamic: 52/98\npopular: 52/94\naccessRestrictions: 16/100\narticles: 86/100"
+    },
+    {
+      "id": "main-kitesurf-self-hosted",
+      "section": "Kitesurf Beta · 2026.11.15 · Main content",
+      "text": "web: 73/102\ndynamic: 41/98\naccessRestrictions: 18/100\ndocument: 1/10\nembeddedMedia: 14/17\ndirectMedia: 1/3\npopular: 19/94\narticles: 77/100"
+    }
+  ],
+  "translations": {
+    "zh": {
+      "Local web retrieval engine that returns native Markdown over MCP.": "本地网页抓取引擎，通过 MCP 返回原生 Markdown。",
+      "Local browser deployment.": "浏览器本地部署。",
+      "Kitesurf Beta local deployment; source build 2026.11.15.": "Kitesurf Beta 本地部署，来源构建为 2026.11.15。",
+      "Compare Main content on 524 unchanged tasks and report eight localized requests separately.": "按主要内容比较 524 项未改动的任务，8 项语言复测单独列出。",
+      "Compared with the 532-task image-variants suite, this edition excludes Vant 2, Vant 4, Huawei, Yuque, WhatsApp, Wikipedia, Discord and Zoom. Scoring requirements are unchanged.": "从 532 道题中单列 Vant 2、Vant 4、华为、语雀、WhatsApp、维基百科、Discord 和 Zoom。其余 524 道题的评分要求不变。",
+      "All six methods use the same 524 saved tasks. The scorecard lists eight English-page checks separately.": "六款工具使用相同的 524 道题，沿用原始回答。8 道英文页面复测题在成绩表中单列。",
+      "The saved calls date from December 14–27, 2026. The common subset retains the original verdicts and final-call timings, including failed requests.": "原始回答采集于 2026 年 12 月 14 日至 27 日。沿用原判定和末次调用耗时，包含失败请求。",
+      "The December 28 checks used English pages. Chromium returned HTML directly in those checks. The older configuration combined Chromium with a Markdown converter.": "12 月 28 日的复测使用英文页面。Chromium 在复测中直接交付 HTML，历史配置搭配了 Markdown 转换器。",
+      "Diting used Full content for retries and the browsers used Main content. This comparison is uncertified.": "Diting 按完整内容决定是否重试，浏览器按主要内容决定。该比较未经基准认证。",
+      "All 524 tasks have saved results.": "524 道题均有存档结果。"
+    }
+  }
+}
