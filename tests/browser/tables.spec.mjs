@@ -423,8 +423,10 @@ test('retrieval and extraction link to their current reports and keep separate d
   for(const [id,slug] of [['lexbench-webfetch-api','8Scbpa0GS9Wm'],['lexbench-web-extract','fkqXF3TIH4dt'],['lexbench-swde',language==='zh'?'-eNSiFI3n7XX':'4zbCPswr0h1N']]){
     await open(page,'/?benchmark='+id,language);
     const links=page.locator('#reports article h3 a');
-    await expect(links).toHaveCount(1);
-    const target=new URL(await links.first().getAttribute('href'));
+    const agentEdition=id==='lexbench-web-extract' && reports.some(r=>r.id==='lexbench-web-extract-v1.1.0');
+    await expect(links).toHaveCount(agentEdition?2:1);
+    if(agentEdition)await expect(links.first()).toHaveAttribute('href','https://github.com/lexmount/lexmount-examples/pull/15#measurement-report');
+    const target=new URL(await links.last().getAttribute('href'));
     expect(target.pathname).toBe('/artifact-site/s/'+slug);
     if(id==='lexbench-webfetch-api')expect(target.searchParams.has('version')).toBe(false);
     const benchmark=catalog.benchmarks.find(item=>item.id===id);

@@ -51,7 +51,7 @@ export function taskSetLink(info: BenchmarkInfo, snapshot: Snapshot) {
   const url = info.datasetUrl;
   const version = taskSetVersions[snapshot.id];
   if (version) return {label: version, href: url + "/tree/" + version};
-  if (snapshot.id === "lexbench-web-extract-v1.0.0")
+  if (snapshot.id === "lexbench-web-extract-v1.0.0" || snapshot.id === "lexbench-web-extract-v1.1.0")
     return {label: "v1.2.0", href: url + "/tree/fef78a3900ad96eda8f25f8c482c41fed08dee79"};
   const revision = snapshot.source?.revision;
   if (revision && /^[0-9a-f]{40}$/.test(revision) && url.includes("/tree/" + revision + "/"))
@@ -133,6 +133,7 @@ const scopes: Record<string, Copy> = {
   "webarena-verified-v1": replay,
   "webarena-verified-v1.1.0": replay,
   "webarena-verified-v1.2.0": replay,
+  "lexbench-web-extract-v1.1.0": ["811 queries on 434 pages. The four agent runs used supplied URLs on December 27. The other 11 methods retain their earlier results.", "434 个网页，共 811 道题。四组 Agent 在 12 月 27 日读取指定网址，其余 11 种方法沿用此前的结果。"],
   "lexbench-web-extract-v1.0.0": ["811 queries on 434 live pages. A page passes when all its queries pass.", "434 个在线网页，共 811 道题。每页所有题均通过才算该页全对。"],
   "lexbench-swde-v1": swde,
   "lexbench-swde-v1.0.1": swde,
