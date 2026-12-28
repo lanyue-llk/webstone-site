@@ -31,7 +31,8 @@ export function datasetProfile(b: Benchmark, edition: string): Breakdown[] {
     }
     add("Pages scored by metric · groups overlap", rows, count);
   }
-  const profile = profiles[edition];
+  // Both editions use the same 434 pages from Web Extract v1.2.0.
+  const profile = profiles[edition === "lexbench-web-extract-v1.1.0" ? "lexbench-web-extract-v1.0.0" : edition];
   if (profile?.benchmark === b.id && profile.taskCount === count) groups.push(...profile.groups);
   const calls = samples.responseTime;
   if (calls?.scope === "all-search-calls" && calls.sampleCount) {

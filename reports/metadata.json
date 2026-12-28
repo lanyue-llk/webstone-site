@@ -319,6 +319,19 @@
       "urls": {
         "zh": "https://yours.lexmount.cn/artifact-site/s/8Scbpa0GS9Wm"
       }
+    },
+    "lexbench-web-extract-v1.1.0": {
+      "publishedAt": "2026-12-28T11:03:17.000Z",
+      "title": "Web Extract with Codex and Claude Code",
+      "summary": "Compare built-in readers and Moli Web Fetch on 811 queries. Each query supplies the URL. Neither pair used keyword search.",
+      "benchmarkIds": [
+        "lexbench-web-extract"
+      ],
+      "versionReport": true,
+      "originalLanguage": "en",
+      "urls": {
+        "en": "https://github.com/lexmount/lexmount-examples/pull/15#measurement-report"
+      }
     }
   },
   "evaluations": {

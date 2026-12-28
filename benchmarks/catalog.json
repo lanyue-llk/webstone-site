@@ -98,7 +98,10 @@
     "lexmount-fetch-auto": "https://browser.lexmount.com/",
     "lexmount-fetch-dom-stable": "https://browser.lexmount.com/",
     "diting": "https://github.com/yinnho/diting",
-    "blood-browser": "https://github.com/context-dot-dev/blood-browser"
+    "blood-browser": "https://github.com/context-dot-dev/blood-browser",
+    "codex-moli-web-search": "https://openai.com/codex/",
+    "claude-code": "https://github.com/anthropics/claude-code",
+    "claude-code-moli-web-fetch": "https://github.com/anthropics/claude-code"
   },
   "navigationGroups": [
     {
@@ -3553,7 +3556,9 @@
       "Create a fresh browser context.": "新建浏览器上下文。",
       "Wait for the price and reviews, then read the product fields.": "等待价格和评论出现，再读取商品字段。",
       "Browser speed and memory on Apple M4 Pro": "三款浏览器在 Apple M4 Pro 上的速度与内存占用",
-      "Moli finished the 933-page crawl in 5.14 seconds. Blood Browser used the least CPU time and memory and captured the first screenshot fastest.": "Moli 用 5.14 秒抓完 933 页。Blood Browser 的 CPU 用时最短，内存占用最低，从启动到截出第一张图也最快。"
+      "Moli finished the 933-page crawl in 5.14 seconds. Blood Browser used the least CPU time and memory and captured the first screenshot fastest.": "Moli 用 5.14 秒抓完 933 页。Blood Browser 的 CPU 用时最短，内存占用最低，从启动到截出第一张图也最快。",
+      "Web Extract with Codex and Claude Code": "Codex 和 Claude Code 网页提取实测",
+      "Compare built-in readers and Moli Web Fetch on 811 queries. Each query supplies the URL. Neither pair used keyword search.": "用 811 道题对比内置网页工具和 Moli Web Fetch。每题都给出网址，两组对比均未调用关键词搜索。"
     },
     "en": {
       "全程关闭": "Layout off throughout",
@@ -3806,7 +3811,8 @@
     "codex": "Codex",
     "lexmount-fetch-auto": "Lexmount Fetch (auto)",
     "lexmount-fetch-dom-stable": "Lexmount Fetch (domstable)",
-    "blood-browser": "Blood Browser"
+    "blood-browser": "Blood Browser",
+    "claude-code": "Claude Code"
   },
   "methods": [
     {
@@ -4545,6 +4551,32 @@
       "providerIds": [
         "codex-subagent-json"
       ]
+    },
+    {
+      "id": "codex-moli-web-search",
+      "productId": "codex",
+      "name": "Codex + Moli Web Search",
+      "providerIds": [
+        "codex-moli-web-search"
+      ],
+      "variantOf": "codex-subagent-json"
+    },
+    {
+      "id": "claude-code",
+      "productId": "claude-code",
+      "name": "Claude Code",
+      "providerIds": [
+        "claude-code"
+      ]
+    },
+    {
+      "id": "claude-code-moli-web-fetch",
+      "productId": "claude-code",
+      "name": "Claude Code + Moli Web Fetch",
+      "providerIds": [
+        "claude-code-moli-web-fetch"
+      ],
+      "variantOf": "claude-code"
     },
     {
       "id": "scrapfly-json",

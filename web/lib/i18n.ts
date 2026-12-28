@@ -296,6 +296,7 @@ const chinese: Record<string, string> = {
   "View website source on GitHub": "在 GitHub 查看网站源码",
   "Local": "本地",
   "Agent": "智能体",
+  "Subagent": "子代理",
   "Benchmark source": "基准来源",
   "Dataset": "数据集",
   "Paper": "论文",
