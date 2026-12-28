@@ -15,18 +15,19 @@ type CommunityProject = { name: string; type: string; href: string; use: string 
   | { repo: string; stars: number }
   | { repo?: never; stars?: never }
 );
+const communityAsOf = "2026-12-28";
 const communityExamples: { title: string; projects: CommunityProject[] }[] = [
   {
-    title: "Improve page reading",
+    title: "Page reading",
     projects: [
       { name: "All-Crawl-System", type: "Web toolkit", repo: "ratneshdagli/All-Crawl-System", stars: 0, href: "https://github.com/ratneshdagli/All-Crawl-System/blob/5e3313251a71cad242572a005dd98700f1156171/benchmarks/lexbench_score.py", use: "Scores saved pages against Webstone’s main content requirements." },
-      { name: "oh-my-pi", type: "Coding agent", repo: "can1357/oh-my-pi", stars: 42090, href: "https://github.com/can1357/oh-my-pi/commit/4ff706c0e8be1d9c7349fca9f66944db3f98910b", use: "Made full-page reading the default after comparing both modes on LexBench-Web-Fetch." },
+      { name: "oh-my-pi", type: "Coding agent", repo: "can1357/oh-my-pi", stars: 42090, href: "https://github.com/can1357/oh-my-pi/commit/4ff706c0e8be1d9c7349fca9f66944db3f98910b", use: "Made full-page reading the default after it preserved required content on 18 of 30 LexBench-Web-Fetch pages, up from 8." },
       { name: "Lightpanda", type: "Browser engine", repo: "lightpanda-io/browser", stars: 43943, href: "https://github.com/lightpanda-io/browser/pull/5364", use: "Fixed missing iframe content in Markdown and semantic trees after Webstone tasks failed." },
       { name: "pageon", type: "Browser engine", repo: "hupe1980/pageon", stars: 1, href: "https://github.com/hupe1980/pageon/pull/21", use: "Retested Webstone pages after fixing incomplete reads on scrollable pages." },
     ],
   },
   {
-    title: "Evaluate search, fetch and extraction APIs",
+    title: "API evaluation",
     projects: [
       { name: "Diting", type: "Browser engine", repo: "yinnho/diting", stars: 29, href: "https://github.com/lexmount/webstone/pull/537", use: "Added its self-hosted search API to Web Search." },
       { name: "EveryInfra", type: "Web API", href: "https://github.com/lexmount/webstone/pull/527", use: "Integrated its search and page reader APIs with Web Search and Web Fetch." },
@@ -35,13 +36,13 @@ const communityExamples: { title: string; projects: CommunityProject[] }[] = [
     ],
   },
   {
-    title: "Compare browser compatibility",
+    title: "Browser compatibility",
     projects: [
-      { name: "Webfold", type: "Browser engine", repo: "webfold-ai/webfold", stars: 2, href: "https://webfold.ai/benchmarks/browser-compatibility/", use: "Ran the upstream LexBench-Headless-Browser suite against Webfold and Chrome on the same host." },
+      { name: "Webfold", type: "Browser engine", repo: "webfold-ai/webfold", stars: 2, href: "https://webfold.ai/benchmarks/browser-compatibility/", use: "Reran LexBench-Headless-Browser on the same machine. Webfold passed 1,925 of 1,928 tests and Chrome passed all 1,928." },
     ],
   },
   {
-    title: "Compile and cite published results",
+    title: "Citations",
     projects: [
       { name: "Benchmark Almanac", type: "Benchmark catalog", repo: "brianlzhou/benchmark-almanac", stars: 12, href: "https://github.com/brianlzhou/benchmark-almanac/pull/1005", use: "Compiled published LexBench results and separated changes in scoring from new runs." },
       { name: "ScrapingBee", type: "Technical blog", href: "https://www.scrapingbee.com/blog/moli-headless-browser/", use: "Cited LexBench results in a guide to switching browsers for web scraping." },
@@ -109,7 +110,6 @@ export default function Home({ catalog, snapshots, t, language = "en" }: Props) 
     const frame = requestAnimationFrame(() => document.getElementById("community")?.scrollIntoView({ behavior: "instant" }));
     return () => cancelAnimationFrame(frame);
   }, []);
-  const overviewImage = `/community/overview-${language}-20261228.webp`;
   const [projectType, setProjectType] = useState("");
   const tracks = trackOverview(catalog);
   const [exampleTrack, setExampleTrack] = useState<(typeof tracks)[number] | null>(null);
@@ -204,43 +204,37 @@ export default function Home({ catalog, snapshots, t, language = "en" }: Props) 
     {exampleTrack && <ExampleDialog key={exampleTrack.id} title={exampleTrack.name} description={exampleTrack.description} benchmarks={exampleTrack.benchmarks.filter(item => item.example)} onClose={() => setExampleTrack(null)} t={t} />}
     <EvaluationReports catalog={catalog} snapshots={snapshots} t={t} language={language} />
     <section className="community" id="community" aria-labelledby="community-heading">
-      <h2 id="community-heading">{t("Webstone in the community")}</h2>
-      <p className="community-lead">{t("Four tools joined the benchmarks. Four projects used the tests to improve page reading. Webfold reran the browser suite, and Benchmark Almanac and ScrapingBee cited the results.")}</p>
-      <div className="community-overview">
-        <a href={overviewImage} target="_blank" rel="noreferrer">
-          <img src={overviewImage} width="1536" height="1024" loading="lazy" alt={t("Webstone community overview. In the 30 days ending December 28, 2026, 14 Hugging Face datasets had 54,856 downloads and the PyPI package had 749.")} />
-          <span className="sr-only"> ({t("opens in a new tab")})</span>
-        </a>
-        <div>
-          <strong>{t("8 → 18 of 30 pages")}</strong>
-          <p>{t("On the same 30 pages, full-page reading preserved the required content more often than main-content extraction. oh-my-pi made it the default.")}</p>
-          <strong>{t("3 tests behind Chrome")}</strong>
-          <p>{t("Webfold passed 1,925 of 1,928 tests on the same machine as Chrome. Two waits timed out in Rod and one style query returned nothing.")}</p>
-          <a href={`/community/projects-${language}-20261228.webp`} target="_blank" rel="noreferrer">{t("View all 11 projects in one image")} <ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only"> ({t("opens in a new tab")})</span></a>
-        </div>
-      </div>
       <div className="community-options">
-        <time dateTime="2026-12-28">{t("GitHub stars as of December 28, 2026")}</time>
+        <h2 id="community-heading">Webstone Community</h2>
+        <span>{t("Projects and GitHub stars as of")} <time dateTime={communityAsOf}>{communityAsOf}</time></span>
         <label>{t("Project type")} <select value={projectType} onChange={event => setProjectType(event.target.value)}>
           <option value="">{t("All types")}</option>
           {projectTypes.map(type => <option key={type} value={type}>{t(type)}</option>)}
         </select></label>
       </div>
-      {communityExamples.map(({ title, projects: all }) => {
-        const projects = all.filter(project => !projectType || project.type === projectType);
-        if (!projects.length) return null;
-        return <div key={title}>
-          <h3>{t(title)} <span>({projects.length})</span></h3>
-          <dl>
-            {projects.map(({ name, href, use, type, repo, stars }) => <div key={name}>
-              <dt><a href={href} target="_blank" rel="noreferrer">{name} <ArrowUpRight size={14} aria-hidden="true" /><span className="sr-only"> ({t("opens in a new tab")})</span></a>
-                <small>{t(type)} {repo && <a href={`https://github.com/${repo}`} target="_blank" rel="noreferrer"><span className="sr-only">{name} GitHub </span>★{"\u00a0"}{stars.toLocaleString("en-US")}<span className="sr-only"> ({t("opens in a new tab")})</span></a>}</small>
-              </dt>
-              <dd>{t(use)}</dd>
-            </div>)}
-          </dl>
-        </div>;
-      })}
+      <table aria-labelledby="community-heading">
+        <thead><tr>
+          <th scope="col">{t("Use case")}</th>
+          <th scope="col">{t("Project and source")}</th>
+          <th scope="col">{t("Type")}</th>
+          <th scope="col">{t("How it uses Webstone or LexBench")}</th>
+        </tr></thead>
+        {communityExamples.map(({ title, projects: all }) => {
+          const projects = all.filter(project => !projectType || project.type === projectType);
+          if (!projects.length) return null;
+          return <tbody key={title}>
+            {projects.map(({ name, href, use, type, repo, stars }, index) => <tr key={name}>
+              {index === 0 && <th scope="rowgroup" rowSpan={projects.length}>{t(title)} ({projects.length})</th>}
+              <td>
+                <a href={href} target="_blank" rel="noreferrer">{name} <ArrowUpRight size={13} aria-hidden="true" /><span className="sr-only"> ({t("opens in a new tab")})</span></a>
+                {repo && <a className="community-stars" href={`https://github.com/${repo}`} target="_blank" rel="noreferrer"><span className="sr-only">{name} GitHub </span>★{"\u00a0"}{stars.toLocaleString("en-US")}<span className="sr-only"> ({t("opens in a new tab")})</span></a>}
+              </td>
+              <td>{t(type)}</td>
+              <td>{t(use)}</td>
+            </tr>)}
+          </tbody>;
+        })}
+      </table>
     </section>
   </div>;
 }
