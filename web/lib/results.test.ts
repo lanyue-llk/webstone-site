@@ -690,8 +690,8 @@ for (const file of resultFiles("blood-browser-benchmarks").filter(name => name =
 }
 
 test("timing columns keep the chosen scale on both sides of one second", () => {
-  const metric: import("./results.ts").Metric = { id:"duration",label:"Time",unit:"ms",displayUnit:"seconds",direction:"asc",decimals:1 };
-  assert.deepEqual([699,2103,4694].map(v=>formatMeasurement(v,metric)),["0.7 s","2.1 s","4.7 s"]);
-  assert.equal(formatMeasurement(53.6109,{...metric,displayUnit:"ms"}),"53.6 ms");
-  assert.equal(formatMeasurement(6.85986,{...metric,unit:"seconds"}),"6.9 s");
+  const metric: import("./results.ts").Metric = { id:"duration",label:"Time",unit:"ms",displayUnit:"seconds",direction:"asc",decimals:2 };
+  assert.deepEqual([699,2103,4694].map(v=>formatMeasurement(v,metric)),["0.70 s","2.10 s","4.69 s"]);
+  assert.equal(formatMeasurement(53.6109,{...metric,displayUnit:"ms"}),"53.61 ms");
+  assert.equal(formatMeasurement(6.85986,{...metric,unit:"seconds"}),"6.86 s");
 });

@@ -3045,7 +3045,7 @@
               "unit": "ms",
               "displayUnit": "seconds",
               "direction": "asc",
-              "decimals": 1,
+              "decimals": 2,
               "description": "Median time to visit 933 distinct URLs in sequence. The crawler waits for a link on each page."
             },
             {
@@ -3054,7 +3054,7 @@
               "unit": "seconds",
               "displayUnit": "seconds",
               "direction": "asc",
-              "decimals": 1,
+              "decimals": 2,
               "description": "Median CPU seconds across the browser process tree during a crawl."
             },
             {
@@ -3062,7 +3062,7 @@
               "label": "Peak RSS",
               "unit": "mib",
               "direction": "asc",
-              "decimals": 1,
+              "decimals": 2,
               "description": "Median peak resident memory across the browser tree. Shared pages may count more than once."
             },
             {
@@ -3071,7 +3071,7 @@
               "unit": "ms",
               "displayUnit": "seconds",
               "direction": "asc",
-              "decimals": 1,
+              "decimals": 2,
               "description": "Median script time for 100 fresh shopping sessions with price, image, related item and review checks."
             },
             {
@@ -3080,7 +3080,7 @@
               "unit": "ms",
               "displayUnit": "ms",
               "direction": "asc",
-              "decimals": 1,
+              "decimals": 2,
               "description": "Median time from process launch to a complete 800 × 600 PNG of the local news page."
             },
             {
@@ -3088,7 +3088,7 @@
               "label": "Installed size",
               "unit": "mib",
               "direction": "asc",
-              "decimals": 1,
+              "decimals": 2,
               "description": "Uncompressed browser executable or required distribution directory."
             }
           ],
@@ -3553,7 +3553,7 @@
       "Create a fresh browser context.": "新建浏览器上下文。",
       "Wait for the price and reviews, then read the product fields.": "等待价格和评论出现，再读取商品字段。",
       "Browser speed and memory on Apple M4 Pro": "三款浏览器在 Apple M4 Pro 上的速度与内存占用",
-      "Moli finished the 933-page crawl in 5.1 seconds. Blood Browser used the least CPU time and memory and captured the first screenshot fastest.": "Moli 用 5.1 秒抓完 933 页。Blood Browser 的 CPU 用时最短，内存占用最低，从启动到截出第一张图也最快。"
+      "Moli finished the 933-page crawl in 5.14 seconds. Blood Browser used the least CPU time and memory and captured the first screenshot fastest.": "Moli 用 5.14 秒抓完 933 页。Blood Browser 的 CPU 用时最短，内存占用最低，从启动到截出第一张图也最快。"
     },
     "en": {
       "全程关闭": "Layout off throughout",
