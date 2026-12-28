@@ -1,0 +1,594 @@
+{
+  "id": "lexbench-web-extract-v1.1.0",
+  "version": "v1.1.0",
+  "release": {
+    "date": "2026-12-28",
+    "kind": "results",
+    "previous": "v1.0.0",
+    "summary": "Compare Codex and Claude Code with and without Moli on 811 queries. Eleven other methods keep their earlier results."
+  },
+  "datasetDifference": "The live-reassessment-stable configuration supplies the 811 queries. The report uses frozen references and live page requests collected in December 2026.",
+  "source": {
+    "kind": "report-page",
+    "url": "https://github.com/lexmount/lexmount-examples/pull/15#measurement-report",
+    "title": "Web Extract with Codex and Claude Code",
+    "importedAt": "2026-12-28T10:57:00.000Z",
+    "method": "Group 3,244 measurements by method and page. Count correct answers with a recorded read, pages with every answer correct and JSON objects returned. Calculate the arithmetic mean and nearest-rank percentiles over all 811 durations per method.",
+    "scope": "Four agent runs on December 27, 2026. The other eleven methods keep their Web Extract v1.0.0 scores, timings and price estimates.",
+    "sha256": "c62befd3e98e76fc2d5777f7887c73d0d7f1e7a40081b14b26d217dd36e4d358"
+  },
+  "benchmarks": [
+    {
+      "id": "lexbench-web-extract",
+      "definitionId": "live-query",
+      "taskCount": 811,
+      "metricSamples": {
+        "queryAccuracy": {
+          "sampleCount": 811
+        },
+        "pageAllCorrect": {
+          "sampleCount": 434
+        },
+        "structuredAnswers": {
+          "sampleCount": 811
+        },
+        "meanTime": {
+          "sampleCount": 811
+        },
+        "p50Time": {
+          "sampleCount": 811
+        },
+        "p95Time": {
+          "sampleCount": 811
+        },
+        "noHttpResponse": {
+          "sampleCount": 811,
+          "note": "HTTP methods only. The four agents do not report HTTP status."
+        }
+      },
+      "notes": [
+        "Each query uses the same URL, question, schema and frozen scoring contract across methods. Requests that fail or time out count as misses.",
+        "Each agent used a fresh subagent for each supplied URL and question. An answer had to match the reference and show a read of that page. None of the four runs used keyword search or shell commands.",
+        "Codex times cover the child turn. Claude Code times include the main turn and the web-fetch subagent. Both include failed attempts. Compare the two readers within each agent.",
+        "The other 11 methods keep their December 2026 results from v1.0.0, including their original timings and price estimates. Live pages can change between runs."
+      ],
+      "reportUrl": "https://github.com/lexmount/lexmount-examples/pull/15#measurement-report",
+      "providers": [
+        {
+          "id": "codex-subagent-json",
+          "name": "Codex",
+          "mode": "Subagent",
+          "scores": {
+            "queryAccuracy": 44.51,
+            "pageAllCorrect": 37.1,
+            "structuredAnswers": 803,
+            "meanTime": 12.326,
+            "p50Time": 9.617,
+            "p95Time": 23.078,
+            "noHttpResponse": null
+          },
+          "counts": {
+            "queryAccuracy": {
+              "count": 361,
+              "total": 811
+            },
+            "pageAllCorrect": {
+              "count": 161,
+              "total": 434
+            }
+          },
+          "passed": 361,
+          "description": "Codex 0.172.0, GPT-6 Luna (low). Built-in web tool.",
+          "pricing": {
+            "min": null,
+            "max": null,
+            "approximate": true,
+            "description": "The run did not record total costs for the model and tools."
+          }
+        },
+        {
+          "id": "codex-moli-web-search",
+          "name": "Codex + Moli Web Search",
+          "mode": "Subagent",
+          "scores": {
+            "queryAccuracy": 73.74,
+            "pageAllCorrect": 63.82,
+            "structuredAnswers": 805,
+            "meanTime": 15.959,
+            "p50Time": 14.299,
+            "p95Time": 30.37,
+            "noHttpResponse": null
+          },
+          "counts": {
+            "queryAccuracy": {
+              "count": 598,
+              "total": 811
+            },
+            "pageAllCorrect": {
+              "count": 277,
+              "total": 434
+            }
+          },
+          "passed": 598,
+          "description": "Codex 0.172.0, GPT-6 Luna (low). Moli 1.1.36 handled open and find. Native web disabled.",
+          "pricing": {
+            "min": null,
+            "max": null,
+            "approximate": true,
+            "description": "The run did not record total costs for the model and tools."
+          }
+        },
+        {
+          "id": "claude-code",
+          "name": "Claude Code",
+          "mode": "Subagent",
+          "scores": {
+            "queryAccuracy": 48.58,
+            "pageAllCorrect": 43.32,
+            "structuredAnswers": 811,
+            "meanTime": 8.994,
+            "p50Time": 7.93,
+            "p95Time": 16.41,
+            "noHttpResponse": null
+          },
+          "counts": {
+            "queryAccuracy": {
+              "count": 394,
+              "total": 811
+            },
+            "pageAllCorrect": {
+              "count": 188,
+              "total": 434
+            }
+          },
+          "passed": 394,
+          "description": "Claude Code 2.1.357, GPT-6 Luna via an adapter. Built-in WebFetch.",
+          "pricing": {
+            "min": null,
+            "max": null,
+            "approximate": true,
+            "description": "The run did not record total costs for the model and tools."
+          }
+        },
+        {
+          "id": "claude-code-moli-web-fetch",
+          "name": "Claude Code + Moli Web Fetch",
+          "mode": "Subagent",
+          "scores": {
+            "queryAccuracy": 73.86,
+            "pageAllCorrect": 63.36,
+            "structuredAnswers": 811,
+            "meanTime": 12.048,
+            "p50Time": 10.47,
+            "p95Time": 23.66,
+            "noHttpResponse": null
+          },
+          "counts": {
+            "queryAccuracy": {
+              "count": 599,
+              "total": 811
+            },
+            "pageAllCorrect": {
+              "count": 275,
+              "total": 434
+            }
+          },
+          "passed": 599,
+          "description": "Claude Code 2.1.357, GPT-6 Luna via an adapter. WebFetch read pages through Moli 1.1.36.",
+          "pricing": {
+            "min": null,
+            "max": null,
+            "approximate": true,
+            "description": "The run did not record total costs for the model and tools."
+          }
+        },
+        {
+          "id": "oxylabs-json",
+          "name": "Oxylabs JSON",
+          "description": "JavaScript rendering and AI parsing. Concurrency 1.",
+          "mode": "Hosted API",
+          "scores": {
+            "queryAccuracy": 67.57,
+            "pageAllCorrect": 58.06,
+            "structuredAnswers": 742,
+            "meanTime": 20.355,
+            "p50Time": 14.666,
+            "p95Time": 58.286,
+            "noHttpResponse": 10
+          },
+          "counts": {
+            "queryAccuracy": {
+              "count": 548,
+              "total": 811
+            },
+            "pageAllCorrect": {
+              "count": 252,
+              "total": 434
+            }
+          },
+          "passed": 548,
+          "pricing": {
+            "min": 4.22,
+            "max": 4.5,
+            "approximate": true,
+            "description": "Scenario with one custom-domain JS result and one AI parse per call. $1.22–1.50 for 1,000 results plus $3 for 1,000 parsed pages. Target and failure rates vary."
+          }
+        },
+        {
+          "id": "firecrawl-json",
+          "name": "Firecrawl JSON",
+          "description": "Hosted JSON extraction. Concurrency 4.",
+          "mode": "Hosted API",
+          "scores": {
+            "queryAccuracy": 67.2,
+            "pageAllCorrect": 55.3,
+            "structuredAnswers": 787,
+            "meanTime": 7.134,
+            "p50Time": 4.337,
+            "p95Time": 14.399,
+            "noHttpResponse": 1
+          },
+          "counts": {
+            "queryAccuracy": {
+              "count": 545,
+              "total": 811
+            },
+            "pageAllCorrect": {
+              "count": 240,
+              "total": 434
+            }
+          },
+          "passed": 545,
+          "pricing": {
+            "min": 3.745,
+            "max": 19,
+            "approximate": true,
+            "description": "Single-page scrape plus JSON uses five credits. Fully used monthly plans yield $19, $4.95, $3.99 and $3.745 per thousand from Hobby through Scale. Extra proxy and document charges excluded."
+          }
+        },
+        {
+          "id": "scrapfly-json",
+          "name": "Scrapfly Native URL LLM Extraction",
+          "description": "JavaScript rendering and ASP enabled, cache disabled. Concurrency 1.",
+          "mode": "Hosted API",
+          "scores": {
+            "queryAccuracy": 65.84,
+            "pageAllCorrect": 54.15,
+            "structuredAnswers": 722,
+            "meanTime": 11.262,
+            "p50Time": 8.222,
+            "p95Time": 24.055,
+            "noHttpResponse": 0
+          },
+          "counts": {
+            "queryAccuracy": {
+              "count": 534,
+              "total": 811
+            },
+            "pageAllCorrect": {
+              "count": 235,
+              "total": 434
+            }
+          },
+          "passed": 534,
+          "pricing": {
+            "min": 1.632,
+            "max": 2.693,
+            "approximate": true,
+            "description": "Estimate based on the historical sample. All 811 usage headers match response totals of 14,562 credits. Rates assume full monthly utilization of Discovery ($30 for 200k) or Enterprise ($500 for 5.5M)."
+          }
+        },
+        {
+          "id": "firecrawl-deepseek",
+          "name": "Firecrawl OSS · DeepSeek Flash",
+          "description": "Self-hosted Firecrawl on Rainbond. Concurrency 1.",
+          "mode": "Self-hosted",
+          "scores": {
+            "queryAccuracy": 65.23,
+            "pageAllCorrect": 56.91,
+            "structuredAnswers": 702,
+            "meanTime": 49.519,
+            "p50Time": 44.427,
+            "p95Time": 120.005,
+            "noHttpResponse": 70
+          },
+          "counts": {
+            "queryAccuracy": {
+              "count": 529,
+              "total": 811
+            },
+            "pageAllCorrect": {
+              "count": 247,
+              "total": 434
+            }
+          },
+          "passed": 529,
+          "pricing": {
+            "min": null,
+            "max": null,
+            "approximate": true,
+            "description": "Existing Rainbond resources and DeepSeek account; model token usage alone is not a complete workload bill."
+          }
+        },
+        {
+          "id": "crawl4ai-deepseek",
+          "name": "Crawl4AI · DeepSeek Flash",
+          "description": "Crawl4AI 0.9.5 on Rainbond. Concurrency 1.",
+          "mode": "Self-hosted",
+          "scores": {
+            "queryAccuracy": 62.15,
+            "pageAllCorrect": 54.61,
+            "structuredAnswers": 719,
+            "meanTime": 30.786,
+            "p50Time": 28.121,
+            "p95Time": 49.511,
+            "noHttpResponse": 3
+          },
+          "counts": {
+            "queryAccuracy": {
+              "count": 504,
+              "total": 811
+            },
+            "pageAllCorrect": {
+              "count": 237,
+              "total": 434
+            }
+          },
+          "passed": 504,
+          "pricing": {
+            "min": null,
+            "max": null,
+            "approximate": true,
+            "description": "Model only, $2.71–5.421 per 1,000 calls. Estimate based on the historical sample. DeepSeek Flash off-peak and peak scenario from 740/811 usage records. Missing cache data assumes uncached input. Hosting, browser and network excluded."
+          }
+        },
+        {
+          "id": "lexmount-extract",
+          "name": "Lexmount Web Extract",
+          "description": "Hosted JSON extraction. Concurrency 4.",
+          "mode": "Hosted API",
+          "scores": {
+            "queryAccuracy": 56.47,
+            "pageAllCorrect": 47.93,
+            "structuredAnswers": 714,
+            "meanTime": 4.73,
+            "p50Time": 3.333,
+            "p95Time": 15.148,
+            "noHttpResponse": 61
+          },
+          "counts": {
+            "queryAccuracy": {
+              "count": 458,
+              "total": 811
+            },
+            "pageAllCorrect": {
+              "count": 208,
+              "total": 434
+            }
+          },
+          "passed": 458,
+          "pricing": {
+            "min": null,
+            "max": null,
+            "approximate": true,
+            "description": "No public extraction rate or billing receipt was available."
+          }
+        },
+        {
+          "id": "browserbase-json",
+          "name": "Browserbase JSON",
+          "description": "Fetch with Extract. Concurrency 4.",
+          "mode": "Hosted API",
+          "scores": {
+            "queryAccuracy": 51.54,
+            "pageAllCorrect": 45.62,
+            "structuredAnswers": 752,
+            "meanTime": 3.076,
+            "p50Time": 2.101,
+            "p95Time": 5.778,
+            "noHttpResponse": 0
+          },
+          "counts": {
+            "queryAccuracy": {
+              "count": 418,
+              "total": 811
+            },
+            "pageAllCorrect": {
+              "count": 198,
+              "total": 434
+            }
+          },
+          "passed": 418,
+          "pricing": {
+            "min": 4,
+            "max": 4,
+            "approximate": true,
+            "description": "Developer costs $20 monthly with 1,000 Fetch calls included. The overage rate covers Fetch with Extract and no proxies, excluding the monthly fee."
+          }
+        },
+        {
+          "id": "stagehand-deepseek",
+          "name": "Stagehand · DeepSeek Flash",
+          "description": "Stagehand 4.4.0 on Rainbond with the original JSON schema. Concurrency 1.",
+          "mode": "Self-hosted",
+          "scores": {
+            "queryAccuracy": 49.57,
+            "pageAllCorrect": 45.62,
+            "structuredAnswers": 714,
+            "meanTime": 20.739,
+            "p50Time": 19.914,
+            "p95Time": 28.116,
+            "noHttpResponse": 1
+          },
+          "counts": {
+            "queryAccuracy": {
+              "count": 402,
+              "total": 811
+            },
+            "pageAllCorrect": {
+              "count": 198,
+              "total": 434
+            }
+          },
+          "passed": 402,
+          "pricing": {
+            "min": null,
+            "max": null,
+            "approximate": true,
+            "description": "Model only, $2.914–5.828 per 1,000 calls. Estimate based on the historical sample. DeepSeek Flash off-peak and peak scenario from 711/811 usage records. Missing cache data assumes uncached input. Hosting, browser and network excluded."
+          }
+        },
+        {
+          "id": "scrapegraphai-deepseek",
+          "name": "ScrapeGraphAI OSS · DeepSeek Flash",
+          "description": "ScrapeGraphAI 2.3.1 on Rainbond. Concurrency 1.",
+          "mode": "Self-hosted",
+          "scores": {
+            "queryAccuracy": 47.47,
+            "pageAllCorrect": 43.32,
+            "structuredAnswers": 788,
+            "meanTime": 23.633,
+            "p50Time": 22.021,
+            "p95Time": 34.547,
+            "noHttpResponse": 0
+          },
+          "counts": {
+            "queryAccuracy": {
+              "count": 385,
+              "total": 811
+            },
+            "pageAllCorrect": {
+              "count": 188,
+              "total": 434
+            }
+          },
+          "passed": 385,
+          "pricing": {
+            "min": null,
+            "max": null,
+            "approximate": true,
+            "description": "Model only, $2.737–5.475 per 1,000 calls. Estimate based on the historical sample. DeepSeek Flash off-peak and peak scenario from 787/811 usage records. Missing cache data assumes uncached input. Hosting, browser and network excluded."
+          }
+        },
+        {
+          "id": "cloudflare-json",
+          "name": "Cloudflare JSON",
+          "description": "URL input with JavaScript enabled. Concurrency 2.",
+          "mode": "Hosted API",
+          "scores": {
+            "queryAccuracy": 26.39,
+            "pageAllCorrect": 15.21,
+            "structuredAnswers": 780,
+            "meanTime": 5.617,
+            "p50Time": 4.748,
+            "p95Time": 11.468,
+            "noHttpResponse": 5
+          },
+          "counts": {
+            "queryAccuracy": {
+              "count": 214,
+              "total": 811
+            },
+            "pageAllCorrect": {
+              "count": 66,
+              "total": 434
+            }
+          },
+          "passed": 214,
+          "pricing": {
+            "min": null,
+            "max": null,
+            "approximate": true,
+            "description": "Browser only, $0.053 per 1,000 calls. Estimate based on the historical sample. 811 browser-time headers total 1,708.48 seconds. Overage at $0.09/hour excludes ten included hours, subscription and AI inference."
+          }
+        },
+        {
+          "id": "scrapegraph-extract",
+          "name": "ScrapeGraph Hosted Extract",
+          "description": "JavaScript and Stealth for web pages, default settings for PDFs. Concurrency 1.",
+          "mode": "Hosted API",
+          "scores": {
+            "queryAccuracy": 21.58,
+            "pageAllCorrect": 11.06,
+            "structuredAnswers": 306,
+            "meanTime": 5.816,
+            "p50Time": 3.508,
+            "p95Time": 16.22,
+            "noHttpResponse": 0
+          },
+          "counts": {
+            "queryAccuracy": {
+              "count": 175,
+              "total": 811
+            },
+            "pageAllCorrect": {
+              "count": 48,
+              "total": 434
+            }
+          },
+          "passed": 175,
+          "pricing": {
+            "min": 6.667,
+            "max": 20,
+            "approximate": true,
+            "description": "Extract with Stealth uses ten credits for web pages. Starter, Growth and Pro yield $20, $10 and $6.67 per thousand at full use. Separate PDF defaults excluded."
+          }
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "input",
+      "section": "Dataset and evaluation",
+      "text": "Lexmount/LexBench-Web-Extract v1.2.0 at fef78a3900ad96eda8f25f8c482c41fed08dee79. Definition SHA-256 28dfb8ea5a8ab89b735fe55493223ea2bd74ca2e876497371801525811913ec4. Ground truth SHA-256 1a619d7e37511f4a7bcbf967e29fe4cc39c22bb033e1c095a66db9ec72bffbf5. Frozen evaluate.py SHA-256 48d52d217decba4467c0ab8cc168d8265e256da9541d5e9837b9762c3599e273."
+    },
+    {
+      "id": "board",
+      "section": "Measurement report",
+      "text": "SHA-256 identifies web-extract-811.csv in lexmount/lexmount-examples at f55837474458fbbe6786c1700b1e02e7bd9ae269. The file records per-query verdicts, read evidence flags, time, tokens and search and command counts."
+    },
+    {
+      "id": "previous",
+      "section": "Web Extract v1.0.0",
+      "text": "Eleven unchanged methods from https://yours.lexmount.cn/artifact-site/s/fkqXF3TIH4dt. SHA-256 of the original query-results.json file: df0c9a966251e1e768b1ed65b26e448877ccd83ce90af2f503a207e76c449987."
+    }
+  ],
+  "translations": {
+    "zh": {
+      "Hosted JSON extraction. Concurrency 4.": "托管 JSON 提取，并发 4。",
+      "Single-page scrape plus JSON uses five credits. Fully used monthly plans yield $19, $4.95, $3.99 and $3.745 per thousand from Hobby through Scale. Extra proxy and document charges excluded.": "普通单页抓取 1 分，JSON 加 4 分。月付套餐用满时，Hobby（19 美元／5 千分）每千次 19 美元，Standard（99 美元／10 万分）4.95 美元，Growth（399 美元／50 万分）3.99 美元，Scale（749 美元／100 万分）3.745 美元。额外代理、文件处理另计。",
+      "Fetch with Extract. Concurrency 4.": "使用 Fetch 的 Extract 功能，并发 4。",
+      "Developer costs $20 monthly with 1,000 Fetch calls included. The overage rate covers Fetch with Extract and no proxies, excluding the monthly fee.": "Developer 月费 20 美元，含 1,000 次 Fetch。表中为超出额度后 Fetch + Extract 的单价，未开代理，不含月费。",
+      "No public extraction rate or billing receipt was available.": "未获得该提取接口的公开单价或账单。",
+      "URL input with JavaScript enabled. Concurrency 2.": "输入网址，启用 JavaScript，并发 2。",
+      "Browser only, $0.053 per 1,000 calls. Estimate based on the historical sample. 811 browser-time headers total 1,708.48 seconds. Overage at $0.09/hour excludes ten included hours, subscription and AI inference.": "仅浏览器费用，每千次 $0.053。按历史批次估算。811 条 x-browser-ms-used 合计 1,708.48 秒，按超额每小时 0.09 美元折算。付费版每月含 10 小时，本批单独运行在额度内。未计基础月费和 AI 推理。",
+      "JavaScript rendering and AI parsing. Concurrency 1.": "JavaScript 渲染和 AI 解析，并发 1。",
+      "Scenario with one custom-domain JS result and one AI parse per call. $1.22–1.50 for 1,000 results plus $3 for 1,000 parsed pages. Target and failure rates vary.": "按自定义域名、启用 JS、每次返回一页且每页均做 AI 解析的情形估算。每千条抓取结果 1.22 至 1.50 美元，另加每千页解析 3 美元。特定站点费率和失败计费会改变实际金额。",
+      "Self-hosted": "自部署",
+      "Crawl4AI 0.9.5 on Rainbond. Concurrency 1.": "Rainbond 部署的 Crawl4AI 0.9.5，并发 1。",
+      "Model only, $2.71–5.421 per 1,000 calls. Estimate based on the historical sample. DeepSeek Flash off-peak and peak scenario from 740/811 usage records. Missing cache data assumes uncached input. Hosting, browser and network excluded.": "仅模型费用，每千次 $2.71–5.421。按历史批次估算。仅按有用量的 740/811 条折算。DeepSeek Flash 输入 9969714、输出 850479 个 token。未记录缓存，按输入全部未命中估算。按当前低峰和高峰费率计算，未含部署、浏览器和流量。",
+      "ScrapeGraphAI 2.3.1 on Rainbond. Concurrency 1.": "Rainbond 部署的 ScrapeGraphAI 2.3.1，并发 1。",
+      "Model only, $2.737–5.475 per 1,000 calls. Estimate based on the historical sample. DeepSeek Flash off-peak and peak scenario from 787/811 usage records. Missing cache data assumes uncached input. Hosting, browser and network excluded.": "仅模型费用，每千次 $2.737–5.475。按历史批次估算。仅按有用量的 787/811 条折算。DeepSeek Flash 输入 12509654、输出 463245 个 token。未记录缓存，按输入全部未命中估算。按当前低峰和高峰费率计算，未含部署、浏览器和流量。",
+      "Stagehand 4.4.0 on Rainbond with the original JSON schema. Concurrency 1.": "Rainbond 部署的 Stagehand 4.4.0，保留原始 JSON Schema，并发 1。",
+      "Model only, $2.914–5.828 per 1,000 calls. Estimate based on the historical sample. DeepSeek Flash off-peak and peak scenario from 711/811 usage records. Missing cache data assumes uncached input. Hosting, browser and network excluded.": "仅模型费用，每千次 $2.914–5.828。按历史批次估算。仅按有用量的 711/811 条折算。DeepSeek Flash 输入 12483403、输出 368659 个 token。缓存命中 149127 个。按当前低峰和高峰费率计算，未含部署、浏览器和流量。",
+      "Self-hosted Firecrawl on Rainbond. Concurrency 1.": "Rainbond 自部署 Firecrawl，并发 1。",
+      "Existing Rainbond resources and DeepSeek account; model token usage alone is not a complete workload bill.": "自部署费用包括 Rainbond 计算资源、流量和 DeepSeek 模型用量。缺少完整的资源分摊记录。",
+      "JavaScript and Stealth for web pages, default settings for PDFs. Concurrency 1.": "网页启用 JavaScript 和 Stealth，PDF 使用默认设置，并发 1。",
+      "Extract with Stealth uses ten credits for web pages. Starter, Growth and Pro yield $20, $10 and $6.67 per thousand at full use. Separate PDF defaults excluded.": "网页提取 5 分，Stealth 加 5 分。月付套餐用满时，Starter（20 美元／1 万分）每千次 20 美元，Growth（100 美元／10 万分）10 美元，Pro（500 美元／75 万分）6.67 美元。采用 801 道网页题的配置，10 道 PDF 走默认处理。",
+      "JavaScript rendering and ASP enabled, cache disabled. Concurrency 1.": "启用 JavaScript 渲染和 ASP，关闭缓存，并发 1。",
+      "Estimate based on the historical sample. All 811 usage headers match response totals of 14,562 credits. Rates assume full monthly utilization of Discovery ($30 for 200k) or Enterprise ($500 for 5.5M).": "按历史批次估算。811 条计费响应头与回包费用逐条一致，共 14,562 积分，含渲染和提取。按本批平均积分折算。Discovery 月付 30 美元含 20 万分，Enterprise 月付 500 美元含 550 万分，均按用满计算。",
+      "The live-reassessment-stable configuration supplies the 811 queries. The report uses frozen references and live page requests collected in December 2026.": "采用 live-reassessment-stable 的 811 道题，按冻结参考答案评判 2026 年 12 月的在线请求。",
+      "Compare Codex and Claude Code with and without Moli on 811 queries. Eleven other methods keep their earlier results.": "用 811 道题比较 Codex 和 Claude Code 替换前后的表现。其余 11 种方法沿用上一版结果。",
+      "Subagent": "子代理",
+      "Codex 0.172.0, GPT-6 Luna (low). Built-in web tool.": "Codex 0.172.0，GPT-6 Luna（低推理强度），使用内置网页工具。",
+      "The run did not record total costs for the model and tools.": "本次评测没有记录模型和工具的合计费用。",
+      "Codex 0.172.0, GPT-6 Luna (low). Moli 1.1.36 handled open and find. Native web disabled.": "Codex 0.172.0，GPT-6 Luna（低推理强度），关闭内置网页工具，改用 Moli 1.1.36 执行 open 和 find。",
+      "Claude Code 2.1.357, GPT-6 Luna via an adapter. Built-in WebFetch.": "Claude Code 2.1.357，通过适配器调用 GPT-6 Luna，使用内置 WebFetch。",
+      "Claude Code 2.1.357, GPT-6 Luna via an adapter. WebFetch read pages through Moli 1.1.36.": "Claude Code 2.1.357，通过适配器调用 GPT-6 Luna，WebFetch 由 Moli 1.1.36 读取网页。",
+      "Each agent used a fresh subagent for each supplied URL and question. An answer had to match the reference and show a read of that page. None of the four runs used keyword search or shell commands.": "四组 Agent 每题都使用新的子代理。答案须符合参考答案，且有读取指定网页的记录。四组均未调用关键词搜索或执行命令。",
+      "Codex times cover the child turn. Claude Code times include the main turn and the web-fetch subagent. Both include failed attempts. Compare the two readers within each agent.": "Codex 只统计子代理耗时，Claude Code 包含主会话和网页读取子代理的耗时。两者均计入失败题。请在同一款 Agent 内比较替换前后的时间。",
+      "The other 11 methods keep their December 2026 results from v1.0.0, including their original timings and price estimates. Live pages can change between runs.": "其余 11 种方法保留 v1.0.0 在 2026 年 12 月采集的结果、耗时和估价。不同批次读取时，网页内容可能变化。"
+    }
+  }
+}
