@@ -321,7 +321,7 @@
       }
     },
     "lexbench-web-extract-v1.1.0": {
-      "publishedAt": "2026-12-28T10:40:00.000Z",
+      "publishedAt": "2026-12-28T11:03:17.000Z",
       "title": "Web Extract with Codex and Claude Code",
       "summary": "Compare built-in readers and Moli Web Fetch on 811 queries. Each query supplies the URL. Neither pair used keyword search.",
       "benchmarkIds": [
