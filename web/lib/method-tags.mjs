@@ -2,7 +2,6 @@ export const methodTags = {
   api: { label: "API", group: "deployment" },
   local: { label: "Local", group: "deployment" },
   agent: { label: "Agent", group: "type" },
-  subagent: { label: "Subagent", group: "type" },
 };
 
 function deploymentMode(mode) {
@@ -24,7 +23,6 @@ export function tagsForMethod(mode = "", tags = []) {
   const resolved = new Set(tags);
   if (deployment) resolved.add(deployment);
   if (/^(native )?agent$/i.test(mode.trim())) resolved.add("agent");
-  if (/^subagent$/i.test(mode.trim())) resolved.add("subagent");
   const groups = new Set();
   for (const tag of resolved) {
     if (!Object.hasOwn(methodTags, tag)) throw new Error("Unknown method tag: " + tag);

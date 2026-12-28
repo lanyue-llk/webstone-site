@@ -31,12 +31,14 @@ export function MethodTags({tags, t}: {tags?: MethodTag[]; t:(text:string)=>stri
   return tags?.map(tag => <span key={tag} className="method-tag" data-tag={tag}>{t(methodTags[tag].label)}</span>);
 }
 
-function MethodLabel({name,t,children,tags}:{name:string;t:(text:string)=>string;children?:ReactNode;tags?:MethodTag[]}) {
+function MethodLabel({name,t,children,tags,note}:{name:string;note?:string;t:(text:string)=>string;children?:ReactNode;tags?:MethodTag[]}) {
   const {product,detail}=splitMethod(name);
   const subtitle=t(detail);
   return <span className="provider-label" title={name}>
     <span className="method-title"><strong>{product}</strong><MethodTags tags={tags} t={t}/></span>
-    {subtitle&&<small>{subtitle}</small>}
+    {(subtitle || note) && <small className={note ? 'execution-caption' : undefined}>
+      {subtitle}{note && <sub>{note}</sub>}
+    </small>}
     {children}
   </span>;
 }
@@ -45,18 +47,20 @@ type CellProps = {
   id: string;
   name: string;
   tags?: MethodTag[];
+  mode?: string;
   project?: string;
   onOpen: () => void;
   children?: ReactNode;
   t: (text: string) => string;
 };
 
-export default function MethodCell({id,name,tags,project,onOpen,children,t}: CellProps) {
+export default function MethodCell({id,name,tags,mode,project,onOpen,children,t}: CellProps) {
+  const note = mode==='Subagent' ? t('Subagent') : undefined;
   const identity = <>
     <span className={`provider-mark ${id}`} style={{'--provider-color':providerColors[id] ?? '#64748b'} as CSSProperties} aria-hidden="true">{name[0]}</span>
-    <MethodLabel name={name} tags={tags} t={t}>{children}</MethodLabel>
+    <MethodLabel name={name} note={note} tags={tags} t={t}>{children}</MethodLabel>
   </>;
-  const accessibleName = [name,...(tags ?? []).map(tag=>t(methodTags[tag].label))].join(" · ");
+  const accessibleName = [name,...(tags ?? []).map(tag=>t(methodTags[tag].label)),note].filter(Boolean).join(" · ");
   const action = project ? t('Method details') : t('Tested configurations');
   return <div className="provider-cell">
     {project && <a className="provider-name provider-link" href={project} target="_blank" rel="noopener noreferrer"

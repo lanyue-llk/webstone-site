@@ -98,7 +98,7 @@ export default function TrackResults({scopeControl,catalog,snapshots,trackId,lay
           <button aria-pressed={!completeOnly} onClick={()=>setCompleteOnly(false)}>{t('All products')}</button>
           <button aria-pressed={completeOnly} onClick={()=>setCompleteOnly(true)}>{t('All benchmarks')}</button>
       </>}
-      method={row=><MethodCell id={row.id} name={row.name} tags={byId.get(row.id)?.tags} t={t} onOpen={()=>setSelected(row.id)}>
+      method={row=><MethodCell id={row.id} name={row.name} mode={byId.get(row.id)?.mode} tags={byId.get(row.id)?.tags} t={t} onOpen={()=>setSelected(row.id)}>
         {columns.length>1&&<small className="method-coverage">{coverage(row,columns)}/{columns.length} {t('benchmarks')}</small>}
       </MethodCell>}
     />
