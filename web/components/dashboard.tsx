@@ -400,7 +400,7 @@ export default function Dashboard({home}: {home?: HomeData}) {
               </>}
               method={provider=><MethodCell id={provider.id} name={provider.name} project={catalog.providerUrls[provider.id]}
                 t={t} onOpen={()=>setSelectedProvider(provider)}
-                tags={provider.tags}>
+                mode={provider.mode} tags={provider.tags}>
                 <EvaluationOrigin resultId={snapshot?.id} providerId={provider.id} t={t}/>
               </MethodCell>}
             />

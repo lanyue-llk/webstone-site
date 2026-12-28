@@ -4547,6 +4547,7 @@
     {
       "id": "codex-subagent-json",
       "productId": "codex",
+      "tags": ["local"],
       "name": "Codex · GPT-6 Luna / low",
       "providerIds": [
         "codex-subagent-json"
@@ -4555,6 +4556,7 @@
     {
       "id": "codex-moli-web-search",
       "productId": "codex",
+      "tags": ["local"],
       "name": "Codex + Moli Web Search",
       "providerIds": [
         "codex-moli-web-search"
@@ -4564,6 +4566,7 @@
     {
       "id": "claude-code",
       "productId": "claude-code",
+      "tags": ["local"],
       "name": "Claude Code",
       "providerIds": [
         "claude-code"
@@ -4572,6 +4575,7 @@
     {
       "id": "claude-code-moli-web-fetch",
       "productId": "claude-code",
+      "tags": ["local"],
       "name": "Claude Code + Moli Web Fetch",
       "providerIds": [
         "claude-code-moli-web-fetch"

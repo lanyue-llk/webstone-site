@@ -83,8 +83,9 @@ Categories start expanded. Both views use the same formatting and winner rules.
 Method tags appear beside names in tables, configuration lists, result history
 and charts. API identifies a hosted service. Local includes self-hosted software,
 even when it calls a remote model. Agent identifies an agent and makes no claim
-about where it ran. Subagent marks a run that delegates each query to a fresh
-subagent. It describes the evaluation setup and stays out of the method name.
+about where it ran. A Subagent run gets a small caption below the method name.
+The Local tag for Codex and Claude Code describes the client running on the
+test machine. The client can still call a hosted model or search service.
 Each tag belongs to a group in `web/lib/method-tags.mjs`.
 A method's optional `tags` in the catalog apply to all its aliases. They must
 agree with recorded execution modes. Overview rows combine the distinct tags

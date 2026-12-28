@@ -1324,3 +1324,24 @@ test('homepage community examples link to the work in both languages', async ({p
   await open(page,'/?benchmark=lexbench-webfetch',language);
   await expect(examples).toHaveCount(0);
 });
+
+test('Web Extract shows the local client separately from the subagent run', async ({page},testInfo) => {
+  const zh=testInfo.project.metadata.language==='zh';
+  const language=zh?'zh':'en';
+  const local=zh?'本地':'Local';
+  const execution=zh?'子代理':'Subagent';
+  async function verify(row) {
+    await expect(row.locator('.method-tag')).toHaveText([local]);
+    await expect(row.locator('.provider-label sub')).toHaveText(execution);
+    await expect(row.locator('.provider-label')).not.toHaveAttribute('title',/subagent|子代理/i);
+  }
+  await open(page,'/?benchmark=lexbench-web-extract&version=v1.1.0',language);
+  for(const id of ['codex-subagent-json','codex-moli-web-search','claude-code','claude-code-moli-web-fetch']){
+    await verify(page.locator('tr[data-provider="'+id+'"]'));
+  }
+  await open(page,'/?track=webextract',language);
+  for(const id of ['codex','claude-code'])await verify(page.locator('tr[data-provider="'+id+'"]'));
+  await open(page,'/?benchmark=lexbench-web-extract&version=v1.0.0',language);
+  await expect(page.locator('tr[data-provider="codex-subagent-json"] .method-tag[data-tag="agent"]')).toBeVisible();
+  await expect(page.locator('.provider-label sub')).toHaveCount(0);
+});

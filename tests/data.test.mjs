@@ -745,7 +745,9 @@ test('method tags support independent dimensions and reject invalid or contradic
   assert.deepEqual(tagsForMethod('agent',['local']),['local','agent']);
   assert.deepEqual(tagsForMethod('agent'),['agent']);
   assert.deepEqual(tagsForMethod('Native agent'),['agent']);
-  assert.deepEqual(tagsForMethod('Subagent'),['subagent']);
+  assert.deepEqual(tagsForMethod('Subagent'),[]);
+  assert.deepEqual(tagsForMethod('Subagent',['local']),['local']);
+  assert.deepEqual(tagsForMethod('Subagent',['api']),['api']);
   assert.throws(()=>tagsForMethod('Hosted API',['local']),/deployment/);
   for(const tags of [['invented'],['local','api'],['api','api'],'local']){
     const invalid=structuredClone(catalog);

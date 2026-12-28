@@ -58,7 +58,8 @@ export function trackComparison(catalog: Catalog, snapshots: Snapshot[], trackId
   const rows = orderComparison([...grouped.values()],columns[0],columns[0].metric.direction);
   const metrics = columns.filter(({benchmark}) => rankableMetric(benchmark??{})).map(({info,metric,benchmark}) => ({...metric,comparisonMode:benchmark?.comparisonMode ?? metric.comparisonMode,id:`${info.id}:${metric.id}`,label:info.name}));
   const providers: Provider[] = rows.map(row => ({
-    id:row.id,name:row.name,description:'',mode:'',passed:null,
+    id:row.id,name:row.name,description:'',passed:null,
+    mode:Object.values(row.results).every(cell=>cell.provider.mode==='Subagent')?'Subagent':'',
     tags:[...new Set(Object.values(row.results).flatMap(cell=>cell.provider.tags ?? []))],
     scores:Object.fromEntries(columns.map(column => [`${column.info.id}:${column.metric.id}`,row.results[column.info.id]?.provider.scores[column.metric.id] ?? null])),
   }));

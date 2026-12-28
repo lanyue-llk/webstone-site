@@ -891,5 +891,7 @@ html:not([data-results]) [data-home-preview] > .loading-panel { display: none; }
   font-weight: 550; vertical-align: middle; white-space: nowrap;
 }
 .method-tag[data-tag="api"] { color: #116447; background: #e5f5ee; }
+.provider-label small.execution-caption { display: flex; flex-wrap: wrap; column-gap: .7em; }
+.execution-caption sub { font: inherit; color: #52635b; }
 .method-tag[data-tag="local"] { color: #365890; background: #eaf0fc; }
 :not(.method-title) > .method-tag { margin-inline-start: 5px; }
