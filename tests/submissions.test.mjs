@@ -140,6 +140,8 @@ test("the Git boundary rejects symlinks, mixed code changes and invalid paths", 
   mkdirSync(path.join(directory, "benchmarks"));
   mkdirSync(path.join(directory, "results/lexbench-webfetch"), { recursive: true });
   writeFileSync(path.join(directory, "benchmarks/catalog.json"), JSON.stringify(catalog));
+  mkdirSync(path.join(directory, "reports"));
+  writeFileSync(path.join(directory, "reports/metadata.json"), '{"reports":{}}');
   writeFileSync(path.join(directory, published[0]), JSON.stringify(original));
   git("add", "."); git("commit", "-m", "Base fixture");
   let base = git("rev-parse", "HEAD");
@@ -148,6 +150,16 @@ test("the Git boundary rejects symlinks, mixed code changes and invalid paths", 
   git("add", "."); git("commit", "-m", "Valid new report");
   assert.deepEqual(checkGitChangeFrom(directory, base, git("rev-parse", "HEAD")), { reports: 1 });
   const contributor = git("rev-parse", "HEAD");
+  const id = report(2).id;
+  const listing = {benchmarkIds:["lexbench-webfetch"], originalLanguage:"en", publishedAt:"2026-11-16",
+    title:"New cohort", summary:"A second evaluation.", urls:{en:"https://example.org/s/cohort"}};
+  writeFileSync(path.join(directory, "reports/metadata.json"), JSON.stringify({reports:{[id]:listing}}));
+  git("add", "."); git("commit", "-m", "List the new report");
+  const listed = git("rev-parse", "HEAD");
+  const review = "Report review: " + JSON.stringify({id,action:"add",reason:"First publication.",compared:{}});
+  assert.throws(() => checkGitChangeFrom(directory, base, listed, review), /register.*after/i);
+  assert.throws(() => checkGitChangeFrom(directory, contributor, listed), /Report review/);
+  assert.deepEqual(checkGitChangeFrom(directory, contributor, listed, review), { reports: 0 });
   git("checkout", "-b", "advanced-main", base);
   writeFileSync(path.join(directory, "README.md"), "Unrelated upstream code change");
   git("add", "."); git("commit", "-m", "Main advanced independently");
@@ -194,9 +206,9 @@ test("the Git boundary rejects symlinks, mixed code changes and invalid paths", 
   assert.throws(() => checkGitChangeFrom(directory, base, git("rev-parse", "HEAD")), /at most 20/);
 });
 
-function checkGitChangeFrom(directory, base, head) {
+function checkGitChangeFrom(directory, base, head, body) {
   const previous = process.cwd();
-  try { process.chdir(directory); return checkGitChange(base, head); }
+  try { process.chdir(directory); return checkGitChange(base, head, body); }
   finally { process.chdir(previous); }
 }
 

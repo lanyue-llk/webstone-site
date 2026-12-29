@@ -49,6 +49,8 @@ function submissionChanges(changes) {
   if (reports.some(change => !["A", "M"].includes(change.status)))
     throw new Error("Do not delete, rename or replace published report files.");
   if (reports.length > 20) throw new Error("Split submissions into at most 20 report files per pull request.");
+  if (reports.length && changes.some(change => change.path === "reports/metadata.json"))
+    throw new Error("Register reports in a separate PR after the results have merged.");
   if (reports.length && changes.some(change => change.path !== "benchmarks/catalog.json" && !reportPattern.test(change.path))) throw new Error("Submit results separately from code, definitions and website changes; invalid result report paths are not allowed.");
   return reports;
 }
@@ -274,7 +276,7 @@ export function checkGitChange(base, head, body = "") {
     const [status, file] = fields.slice(index, index + 2);
     changes.push({ status, path: file });
   }
-  submissionChanges(changes);
+  const submitted = submissionChanges(changes);
   const registry = "reports/metadata.json";
   const publicationChange = changes.some(c => c.path === registry);
   if (publicationChange && !git("ls-tree",head,"--",registry).startsWith("100644 blob "))
@@ -301,7 +303,8 @@ export function checkGitChange(base, head, body = "") {
     .map(file=>[file, JSON.parse(read(base, file))]));
   const baseCatalog = JSON.parse(read(base, "benchmarks/catalog.json"));
   const catalog = parsePublicJSON(read(head, "benchmarks/catalog.json"));
-  const corrections = changes.filter(c => c.status === "M" && c.path.startsWith("results/"));
+  // Listings bind to merged results. Only corrections can affect existing edition links.
+  const corrections = submitted.filter(c => c.status === "M");
   if (publicationChange || ((corrections.length || !isDeepStrictEqual(baseCatalog.benchmarks, catalog.benchmarks)) &&
       git("ls-tree", base, "--", registry))) {
     // A result correction can also break an existing version-specific report link.
