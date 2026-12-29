@@ -58,6 +58,41 @@ Read [Result versioning](result-versioning.md) and the current catalog before pr
 
 Every new submission needs a public HTTPS `source.url`. Each file contains exactly one benchmark, an existing `definitionId`, `taskCount` (null if the source does not disclose the population), method configurations, scores and applicable sample/category counts. Missing metrics are `null`; genuine zeros stay zero. Keep units and independent denominators intact. `datasetDifference` explains the difference from the linked dataset in English. A result-specific `reportUrl` must describe that particular result. Preserve original evidence and quotations separately from display translations.
 
+## Review a public report
+
+Before adding a publication to `reports/metadata.json`, open the proposed report
+and the existing reports that share any benchmark. Include joint reports, other
+output layers in the same search group, earlier editions and other additions in
+the PR. Check the actual task population, saved responses or run, scoring rules,
+method versions and conclusions. A title, URL, date or task count alone cannot
+establish whether two reports cover the same work.
+
+- **Reuse** the existing publication when it already answers the same question
+  with the same evidence. A mirror or translation needs no second listing.
+- **Update** the same ID for a correction, translation or missing benchmark
+  already covered by that publication. Preserve its publication date, original
+  language, existing URLs and benchmark links.
+- **Add** a separate publication for distinct results, a different scoring scope
+  or a new analysis that readers need alongside the original. Bind it to an
+  existing result edition and list the benchmarks it covers. Keep older and
+  partially overlapping publications accessible. If evidence is inconclusive,
+  leave the archive unchanged until the difference can be verified.
+
+The result submission check lists the IDs to compare. In the PR body, include
+one line per changed listing. For example, when one previous report overlaps:
+
+```text
+Report review: {"id":"example-v2.0.0","action":"add","reason":"Scores the full page, including embedded files.","compared":{"example-v1.0.0":"Uses the same responses but scores only the article text."}}
+```
+
+Use `update` for an existing ID. Explain what changed in `reason`. For additions
+and expanded coverage, give a concrete comparison for each overlapping ID.
+Use `"compared":{}` when none overlap or coverage is unchanged on an update.
+Keep the review in the PR. To check the proposed description locally, run
+`node scripts/check-result-change.mjs "$(git rev-parse origin/main)" "$(git rev-parse HEAD)" pr-body.md`
+with the body file outside the commit. The independent reviewer checks the
+claims against the reports before merge.
+
 ## Review and publication
 
 CI checks added and edited reports against the trusted base validator. Limit each result PR to 20 regular JSON reports of at most 1 MiB each. Explain [corrections](result-versioning.md#correcting-a-published-report) and their impact on scores and ranks. Keep paths and edition IDs stable. New results may add required participant URLs and matching identities. Review other catalog changes separately. Keep application code and definition changes out of result PRs.

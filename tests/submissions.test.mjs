@@ -140,6 +140,8 @@ test("the Git boundary rejects symlinks, mixed code changes and invalid paths", 
   mkdirSync(path.join(directory, "benchmarks"));
   mkdirSync(path.join(directory, "results/lexbench-webfetch"), { recursive: true });
   writeFileSync(path.join(directory, "benchmarks/catalog.json"), JSON.stringify(catalog));
+  mkdirSync(path.join(directory, "reports"));
+  writeFileSync(path.join(directory, "reports/metadata.json"), '{"reports":{}}');
   writeFileSync(path.join(directory, published[0]), JSON.stringify(original));
   git("add", "."); git("commit", "-m", "Base fixture");
   let base = git("rev-parse", "HEAD");
@@ -148,6 +150,16 @@ test("the Git boundary rejects symlinks, mixed code changes and invalid paths", 
   git("add", "."); git("commit", "-m", "Valid new report");
   assert.deepEqual(checkGitChangeFrom(directory, base, git("rev-parse", "HEAD")), { reports: 1 });
   const contributor = git("rev-parse", "HEAD");
+  const id = report(2).id;
+  const listing = {benchmarkIds:["lexbench-webfetch"], originalLanguage:"en", publishedAt:"2026-11-16",
+    title:"New cohort", summary:"A second evaluation.", urls:{en:"https://example.org/s/cohort"}};
+  writeFileSync(path.join(directory, "reports/metadata.json"), JSON.stringify({reports:{[id]:listing}}));
+  git("add", "."); git("commit", "-m", "List the new report");
+  const listed = git("rev-parse", "HEAD");
+  const review = "Report review: " + JSON.stringify({id,action:"add",reason:"First publication.",compared:{}});
+  assert.throws(() => checkGitChangeFrom(directory, base, listed, review), /register.*after/i);
+  assert.throws(() => checkGitChangeFrom(directory, contributor, listed), /Report review/);
+  assert.deepEqual(checkGitChangeFrom(directory, contributor, listed, review), { reports: 0 });
   git("checkout", "-b", "advanced-main", base);
   writeFileSync(path.join(directory, "README.md"), "Unrelated upstream code change");
   git("add", "."); git("commit", "-m", "Main advanced independently");
@@ -194,9 +206,9 @@ test("the Git boundary rejects symlinks, mixed code changes and invalid paths", 
   assert.throws(() => checkGitChangeFrom(directory, base, git("rev-parse", "HEAD")), /at most 20/);
 });
 
-function checkGitChangeFrom(directory, base, head) {
+function checkGitChangeFrom(directory, base, head, body) {
   const previous = process.cwd();
-  try { process.chdir(directory); return checkGitChange(base, head); }
+  try { process.chdir(directory); return checkGitChange(base, head, body); }
   finally { process.chdir(previous); }
 }
 
@@ -405,4 +417,76 @@ test("reviewed corrections report score changes and retain the published edition
   assert.throws(() => check((_, b) => { b.providers[0].scores.passRate = 1000; }));
   assert.throws(() => check((_, b) => b.notes.push("demo.svc.cluster.local")), /internal labels/);
   assert.throws(() => check(r => { r.source.url = "http://localhost"; }), /public HTTPS/);
+});
+
+test("the trusted PR check requires a comparison before listing a report and preserves the archive", t => {
+  const dir = mkdtempSync(path.join(tmpdir(), "webstone-archive-"));
+  t.after(() => rmSync(dir, {recursive:true, force:true}));
+  const git = (...args) => execFileSync("git", args, {cwd:dir, encoding:"utf8"}).trim();
+  git("init","-q");
+  const write = (file, data) => {
+    mkdirSync(path.dirname(path.join(dir,file)), {recursive:true});
+    writeFileSync(path.join(dir,file), JSON.stringify(data));
+  };
+  const commit = () => {
+    git("add",".");
+    git("-c","user.name=Test","-c","user.email=test@example.org","commit","-qm","fixture");
+    return git("rev-parse","HEAD");
+  };
+  write("benchmarks/catalog.json", catalog);
+  const ids = ["lexbench-webfetch-v5.0.0","lexbench-webfetch-v6.0.0","lexbench-webfetch-v7.0.0",
+    "lexbench-websearch-v1","lexbench-websearch-answers-v1","lexbench-swde-v1","lexbench-webfetch-v8.0.0"];
+  const [joint, full, main, search, answers, extract, another] = ids;
+  const archive = JSON.parse(readFileSync(new URL("../reports/metadata.json", import.meta.url))).reports;
+  for(const id of ids) {
+    const file = `results/${id.replace(/-v[.0-9]+$/, "")}/${id}-report.json`;
+    write(file, JSON.parse(readFileSync(new URL("../"+file,import.meta.url))));
+  }
+  const file = "reports/metadata.json";
+  const before = {[joint]:archive[joint], [search]:archive[search], [main]:archive[main]};
+  write(file,{reports:before});
+  const base = commit();
+  const check = (reports, ...reviews) => {
+    if (reports) write(file,{reports});
+    else rmSync(path.join(dir,file));
+    const head = commit();
+    const cwd = process.cwd();
+    try {
+      process.chdir(dir);
+      return checkGitChange(base,head,reviews.map(r=>"Report review: "+JSON.stringify(r)).join("\n"));
+    } finally {process.chdir(cwd);}
+  };
+  const add = (id, compared = {}) => ({id,action:"add",reason:"This edition measures a different cohort.",compared});
+  const next = {...before,[full]:archive[full]};
+  assert.throws(()=>check(next),/Report review.*lexbench-webfetch-v5/);
+  const comparison = {[joint]:"Diting alone, not the five-browser joint report.",[main]:"Diting only versus six methods."};
+  const decision = add(full,comparison);
+  assert.doesNotThrow(()=>check({...next,[extract]:archive[extract]}, decision,add(extract)));
+  assert.throws(()=>check({...next,[another]:archive[another]},decision,add(another,comparison)),/Report review.*lexbench-webfetch-v8/);
+  assert.doesNotThrow(()=>check({...next,[another]:archive[another],[extract]:archive[extract]},
+    add(full,{...comparison,[another]:"Earlier single-method measurement."}),
+    add(another,{...comparison,[full]:"Adds five browsers to Diting."}),add(extract)));
+  const expanded = {...archive[main], benchmarkIds:["lexbench-webfetch","webmainbench"]};
+  assert.throws(()=>check({...next,[main]:expanded},decision,{...add(main),action:"update"}),/lexbench-webfetch-v6/);
+  assert.throws(()=>check({...next,[extract]:archive[extract]}, {...decision,compared:{...comparison,[joint]:" "}},add(extract)),/Report review/);
+  const sibling = {...archive[extract],benchmarkIds:["lexbench-swde"],urls:{en:"https://example.org/s/solo"},originalLanguage:"en"};
+  assert.throws(()=>check({...before,[extract]:sibling},add(extract),add(extract)),/one Report review/);
+  const update = {...before,[joint]:{...archive[joint],summary:"Five browsers on two benchmarks."}};
+  assert.throws(()=>check(update,add(joint)),/update/);
+  assert.doesNotThrow(()=>check({...update,[extract]:archive[extract]}, {...add(joint),action:"update"},add(extract)));
+  assert.throws(()=>check({[search]:archive[search]}),/preserve/i);
+  assert.throws(()=>check(null),/preserve/i);
+  for (const change of [{benchmarkIds:["lexbench-webfetch"]},{urls:{en:"https://example.org/s/replacement"}},{publishedAt:"2030-01-01"}]) {
+    assert.throws(()=>check({...before,[joint]:{...archive[joint],...change}}),/preserve/i);
+  }
+  assert.throws(()=>check({...before,[full]:{...archive[full],benchmarkIds:["webmainbench"]}},decision),/binding/);
+  assert.throws(()=>check({...before,[full]:{...archive[full],urls:{zh:archive[search].urls.en},versionReport:false}},decision),/destination/);
+  const layer = {...archive[search],benchmarkIds:["lexbench-websearch-answers"],urls:{zh:"https://example.org/s/answers"}};
+  assert.throws(()=>check({...before,[answers]:layer},add(answers)),/lexbench-websearch-v1/);
+  write(file,{reports:before});
+  const resultPath = `results/lexbench-webfetch/${main}-report.json`;
+  const edited = JSON.parse(readFileSync(path.join(dir,resultPath)));
+  edited.benchmarks[0].reportUrl = null;
+  write(resultPath,edited);
+  assert.throws(()=>checkGitChangeFrom(dir,base,commit()),/binding/);
 });

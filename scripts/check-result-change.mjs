@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { isDeepStrictEqual } from "node:util";
@@ -48,6 +49,8 @@ function submissionChanges(changes) {
   if (reports.some(change => !["A", "M"].includes(change.status)))
     throw new Error("Do not delete, rename or replace published report files.");
   if (reports.length > 20) throw new Error("Split submissions into at most 20 report files per pull request.");
+  if (reports.length && changes.some(change => change.path === "reports/metadata.json"))
+    throw new Error("Register reports in a separate PR after the results have merged.");
   if (reports.length && changes.some(change => change.path !== "benchmarks/catalog.json" && !reportPattern.test(change.path))) throw new Error("Submit results separately from code, definitions and website changes; invalid result report paths are not allowed.");
   return reports;
 }
@@ -197,7 +200,73 @@ export function validateReleaseChange(previous, report) {
   if (report.release.kind === "metadata" && !isDeepStrictEqual(measurements(prior), measurements(next))) throw new Error("Metadata releases cannot change measurements or method configurations; use a results release.");
 }
 
-export function checkGitChange(base, head) {
+const record = value => value !== null && typeof value === "object" && !Array.isArray(value);
+const text = value => typeof value === "string" && value.trim().length > 0;
+
+// The PR holds editorial evidence. Never put review notes in the public bundle.
+function checkPublications(before, after, catalog, results, body) {
+  if (!record(before) || !record(after)) throw new Error("Preserve the published report registry.");
+
+  for (const [id, old] of Object.entries(before)) {
+    const next = after[id];
+    if (!Object.hasOwn(after,id) || !record(next) || next.publishedAt !== old.publishedAt ||
+        next.originalLanguage !== old.originalLanguage || !!next.versionReport !== !!old.versionReport ||
+        !Array.isArray(next.benchmarkIds) || old.benchmarkIds.some(key => !next.benchmarkIds?.includes(key)) ||
+        Object.entries(old.urls).some(([lang,url]) => next.urls?.[lang] !== url))
+      throw new Error(`Preserve the published date, benchmarks and language links for ${id}. Add a separate edition for new measurements.`);
+  }
+
+  const benchmarks = new Map(catalog.benchmarks.map(b => [b.id,b]));
+  const editions = new Map([...results.values()].map(r => [r.id,r.benchmarks[0]]));
+  const coverage = new Map();
+  const destinations = new Map();
+  for (const [id, report] of Object.entries(after)) {
+    const result = editions.get(id);
+    const ids = report?.benchmarkIds;
+    const track = benchmarks.get(result?.id)?.trackId;
+    if (!track || !Array.isArray(ids) || !ids.includes(result.id) || new Set(ids).size !== ids.length ||
+        ids.some(key => benchmarks.get(key)?.trackId !== track) ||
+        !text(report.title) || !text(report.summary) || !text(report.publishedAt) || !Number.isFinite(Date.parse(report.publishedAt)) ||
+        !["en","zh"].includes(report.originalLanguage) || !record(report.urls) ||
+        !report.urls[report.originalLanguage] || (report.versionReport && report.urls[report.originalLanguage] !== result.reportUrl))
+      throw new Error(`Invalid publication or benchmark binding for ${id}.`);
+    for (const [lang,url] of Object.entries(report.urls)) {
+      if (!["en","zh"].includes(lang) || !text(url) || !publicEvidenceUrl(url)) throw new Error(`Invalid report link for ${id}.`);
+      const key = new URL(url).href;
+      if (destinations.has(key)) throw new Error(`Duplicate destination for ${id} and ${destinations.get(key)}. Reuse the existing report.`);
+      destinations.set(key,id);
+    }
+    coverage.set(id, new Set(ids.map(key => {
+      const bench = benchmarks.get(key);
+      return bench.searchGroup ? JSON.stringify([track,bench.searchGroup]) : key;
+    })));
+  }
+
+  if (isDeepStrictEqual(before, after)) return;
+  const reviews = new Map();
+  for (const line of body.split(/\r?\n/)) {
+    if (!line.startsWith("Report review:")) continue;
+    const review = parsePublicJSON(line.slice("Report review:".length));
+    if (!text(review?.id) || reviews.has(review.id)) throw new Error("Use one Report review per publication ID.");
+    reviews.set(review.id,review);
+  }
+  const missing = [];
+  for (const [id, keys] of coverage) {
+    if (isDeepStrictEqual(before[id],after[id])) continue;
+    const action = Object.hasOwn(before,id) ? "update" : "add";
+    const expanded = action === "add" || after[id].benchmarkIds.length > before[id].benchmarkIds.length;
+    const related = expanded ? [...coverage].filter(([other, group]) =>
+      other !== id && [...keys].some(key => group.has(key))).map(([other]) => other) : [];
+    const review = reviews.get(id);
+    if (review?.action !== action || !text(review.reason) || !record(review.compared) ||
+        Object.keys(review.compared).length !== related.length ||
+        related.some(other => !text(review.compared[other])))
+      missing.push(`Report review: ${id} requires ${action}, a reason and comparisons with [${related.join(", ")}].`);
+  }
+  if (missing.length) throw new Error(missing.join("\n") + "\nSee docs/submitting-results.md#review-a-public-report.");
+}
+
+export function checkGitChange(base, head, body = "") {
   if (![base, head].every(sha => /^[a-f0-9]{40}(?:[a-f0-9]{24})?$/.test(sha))) throw new Error("Use full commit hashes for the submission check.");
   const git = (...args) => execFileSync("git", args, { encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
   const read = (ref, file) => git("show", `${ref}:${file}`);
@@ -207,7 +276,11 @@ export function checkGitChange(base, head) {
     const [status, file] = fields.slice(index, index + 2);
     changes.push({ status, path: file });
   }
-  submissionChanges(changes);
+  const submitted = submissionChanges(changes);
+  const registry = "reports/metadata.json";
+  const publicationChange = changes.some(c => c.path === registry);
+  if (publicationChange && !git("ls-tree",head,"--",registry).startsWith("100644 blob "))
+    throw new Error("Preserve reports/metadata.json as a regular JSON file.");
   for (const record of changes) {
     const { status, path: file } = record;
     if (file === "benchmarks/catalog.json") {
@@ -230,9 +303,17 @@ export function checkGitChange(base, head) {
     .map(file=>[file, JSON.parse(read(base, file))]));
   const baseCatalog = JSON.parse(read(base, "benchmarks/catalog.json"));
   const catalog = parsePublicJSON(read(head, "benchmarks/catalog.json"));
+  // Listings bind to merged results. Only corrections can affect existing edition links.
+  const corrections = submitted.filter(c => c.status === "M");
+  if (publicationChange || ((corrections.length || !isDeepStrictEqual(baseCatalog.benchmarks, catalog.benchmarks)) &&
+      git("ls-tree", base, "--", registry))) {
+    // A result correction can also break an existing version-specific report link.
+    const editions = new Map(prior);
+    for (const change of corrections) editions.set(change.path, JSON.parse(change.content));
+    checkPublications(JSON.parse(read(base,registry)).reports, JSON.parse(read(head,registry)).reports, catalog, editions, body);
+  }
   // Compare identity corrections with the public registry already approved on the base.
-  if (changes.some(c => c.status === "M" && c.path.startsWith("results/")) &&
-      !isDeepStrictEqual(baseCatalog, catalog)) {
+  if (corrections.length && !isDeepStrictEqual(baseCatalog, catalog)) {
     const display = JSON.parse(read(base, "reports/metadata.json")).publicDisplay;
     if (display) {
       const files = [...prior].map(([file, report]) => ({ file: file.slice("results/".length), report: structuredClone(report) }));
@@ -250,6 +331,11 @@ export function checkGitChange(base, head) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  try { console.log(JSON.stringify(checkGitChange(process.argv[2], process.argv[3]))); }
+  try {
+    const body = process.env.GITHUB_EVENT_NAME === "pull_request"
+      ? JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, "utf8")).pull_request.body ?? ""
+      : process.argv[4] ? readFileSync(process.argv[4], "utf8") : "";
+    console.log(JSON.stringify(checkGitChange(process.argv[2], process.argv[3], body)));
+  }
   catch (error) { console.error(error.message); process.exitCode = 1; }
 }
