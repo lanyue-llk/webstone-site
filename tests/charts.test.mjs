@@ -371,11 +371,13 @@ test("report pagination exposes the complete archive without duplicates or skipp
   const template = overview.evaluationReports(catalog, [snapshot])[0];
   const leads = Array.from({ length: 15 }, (_, index) => ({
     ...template, source: `report-${index}`, title: `Report ${index + 1}`, href: `https://example.org/${index}`,
-    benchmarks: [{ ...template.benchmarks[0], id: `benchmark-${index}` }],
+    benchmarks: [template.benchmarks[1], { ...template.benchmarks[0], id: `benchmark-${index}` }],
   }));
   // Related publications arrive after the first page of unrelated reports.
-  const archived = [0, 1, 0, 8].map((index, i) => ({
-    ...leads[index], source: `older-${i}`, title: `Earlier report ${i}`, href: `https://example.org/archive/${i}`,
+  const parentIndices = [0, 1, 0, 8];
+  const archived = parentIndices.map((index, i) => ({
+    ...leads[index], benchmarks: leads[index].benchmarks.map(bench => ({ ...bench })).reverse(),
+    source: `older-${i}`, title: `Earlier report ${i}`, href: `https://example.org/archive/${i}`,
   }));
   const reports = [...leads, ...archived];
   t.mock.method(overview, "evaluationReports", () => reports);
@@ -407,9 +409,9 @@ test("report pagination exposes the complete archive without duplicates or skipp
     assert.equal(seen.length,15);
     assert.equal(new Set(seen).size,15);
     leads.forEach((report,index)=>assert.ok(seen[index].startsWith(report.title)));
-    assert.deepEqual(groups, leads.map(lead => [
-      lead.source, ...archived.filter(item => item.benchmarks === lead.benchmarks).map(item => item.source),
-    ]));
+    const expected = leads.map(lead => [lead.source]);
+    parentIndices.forEach((parent, i) => expected[parent].push(archived[i].source));
+    assert.deepEqual(groups, expected);
     for(let step=0;step<reports.length&&!buttons()[0].disabled;step++){
       const before=titles();
       await React.act(async()=>buttons()[0].click());
