@@ -1,7 +1,7 @@
 import { Worker } from "node:worker_threads";
 import { createGunzip, createBrotliDecompress, createInflate } from "node:zlib";
 import { request as httpsRequest } from "node:https";
-import { lookup } from "node:dns/promises";
+import dns, { lookup } from "node:dns/promises";
 import { BlockList, isIP } from "node:net";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -102,7 +102,14 @@ export function reportDocument(html) {
   });
 }
 
-export async function checkReportAccess(address, { request = anonymousRequest, resolve = lookup, timeoutMs = 60000 } = {}) {
+async function resolveReportHost(host, options) {
+  // Query DNS directly for the fixed GitHub API endpoint. Runner host aliases
+  // may point to a private proxy. Validate and pin every A record below.
+  if (host === "api.github.com") return (await dns.resolve4(host)).map(address => ({ address }));
+  return lookup(host, options);
+}
+
+export async function checkReportAccess(address, { request = anonymousRequest, resolve = resolveReportHost, timeoutMs = 60000 } = {}) {
   const deadline = Date.now() + Math.min(timeoutMs, 60000);
   async function bounded(promise) {
     let timer;
@@ -120,7 +127,7 @@ export async function checkReportAccess(address, { request = anonymousRequest, r
       if (++requests > 40 || Date.now() >= deadline) throw new Error("Report exceeds the request or time budget");
       const records = await bounded(resolve(url.hostname, { all: true }));
       if (Date.now() >= deadline) throw new Error("Report exceeds the time budget");
-      if (!records.length || records.some(({ address }) => !isPublicNetworkAddress(address))) throw new Error("URL resolves to a private or reserved network");
+      if (!records.length || records.some(({ address }) => !isPublicNetworkAddress(address))) throw new Error("URL resolves to a private or reserved network: " + url.hostname);
       if (/\/(?:login|signin|sign-in|auth)(?:\/|$)/i.test(decodeURIComponent(url.pathname))) throw new Error("Report redirects to sign-in");
       const response = await request(url.href, { redirect: "manual", credentials: "omit", signal: AbortSignal.timeout(Math.max(1, Math.min(20000, deadline - Date.now()))), lookup: (_hostname, options, callback) => {
         const pinned = records.map(record => ({ address: record.address, family: isIP(record.address) }));

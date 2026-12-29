@@ -430,3 +430,27 @@ test("public measurement reports require an anonymous merged PR with a measureme
     await assert.rejects(verify({...report,...patch}), /measurement report/);
   }
 });
+
+test("GitHub measurements pin the public DNS answer and reject unsafe answers before connecting", async t => {
+  const dns = (await import("node:dns/promises")).default;
+  const url = "https://github.com/example/evaluations/pull/18";
+  let answers = ["93.184.216.34"];
+  t.mock.method(dns, "resolve4", async host => {
+    assert.equal(host, "api.github.com");
+    return answers;
+  });
+  let calls = 0;
+  const verify = () => checkReportAccess(url+"#measurement-report", {request: async (address, options) => {
+    calls++;
+    options.lookup("api.github.com", {}, (error, ip) => {
+      assert.ifError(error);
+      assert.equal(ip, "93.184.216.34");
+    });
+    return Response.json({html_url:url, merged:true, body:"## Measurement report\n\n| Time |\n| --- |\n| 16 |"});
+  }});
+  await verify();
+  for (answers of [[], ["127.0.0.1"], ["93.184.216.34", "10.0.0.1"]]) {
+    await assert.rejects(verify(), /private or reserved/);
+  }
+  assert.equal(calls, 1);
+});

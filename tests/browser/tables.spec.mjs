@@ -1316,6 +1316,12 @@ test('homepage community examples link to the work in both languages', async ({p
   await expect(examples.getByRole('link',{name:/Lightpanda GitHub/})).toHaveAttribute('href','https://github.com/lightpanda-io/browser');
   await expect(examples).toContainText('Diting');
   await expect(examples).toContainText('Webfold');
+  await expect(examples.getByRole('link',{name:/^Moli GitHub/})).toHaveAttribute('href','https://github.com/lexmount/moli');
+  await filter.selectOption({label:language==='zh'?'新闻媒体':'News outlet'});
+  const news=table.getByRole('rowgroup').filter({hasText:language==='zh'?'新闻报道':'News'});
+  await expect(news.getByRole('link',{name:/^The Primary/})).toHaveAttribute('href','https://theprimary.com/ai-tech/2026-12-28/web-requests-returning-success-codes-often-deliver-empty-pages-to-automated-agents#arthist');
+  await expect(news).toContainText('532');
+  await expect(examples).not.toContainText('Webfold');
   await expect(examples).not.toContainText('TinyFish');
   await filter.selectOption('');
   await expect(examples).toContainText('TinyFish');

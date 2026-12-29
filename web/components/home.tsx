@@ -15,14 +15,15 @@ type CommunityProject = { name: string; type: string; href: string; use: string 
   | { repo: string; stars: number }
   | { repo?: never; stars?: never }
 );
-const communityAsOf = "2026-12-28";
+const communityAsOf = "2026-12-29";
 const communityExamples: { title: string; projects: CommunityProject[] }[] = [
   {
     title: "Page reading",
     projects: [
       { name: "All-Crawl-System", type: "Web toolkit", repo: "ratneshdagli/All-Crawl-System", stars: 0, href: "https://github.com/ratneshdagli/All-Crawl-System/blob/5e3313251a71cad242572a005dd98700f1156171/benchmarks/lexbench_score.py", use: "Scores saved pages against Webstone’s main content requirements." },
-      { name: "oh-my-pi", type: "Coding agent", repo: "can1357/oh-my-pi", stars: 42090, href: "https://github.com/can1357/oh-my-pi/commit/4ff706c0e8be1d9c7349fca9f66944db3f98910b", use: "Made full-page reading the default after it preserved required content on 18 of 30 LexBench-Web-Fetch pages, up from 8." },
-      { name: "Lightpanda", type: "Browser engine", repo: "lightpanda-io/browser", stars: 43943, href: "https://github.com/lightpanda-io/browser/pull/5364", use: "Fixed missing iframe content in Markdown and semantic trees after Webstone tasks failed." },
+      { name: "oh-my-pi", type: "Coding agent", repo: "can1357/oh-my-pi", stars: 42131, href: "https://github.com/can1357/oh-my-pi/commit/4ff706c0e8be1d9c7349fca9f66944db3f98910b", use: "Made full-page reading the default after it preserved required content on 18 of 30 LexBench-Web-Fetch pages, up from 8." },
+      { name: "Lightpanda", type: "Browser engine", repo: "lightpanda-io/browser", stars: 43981, href: "https://github.com/lightpanda-io/browser/pull/5364", use: "Fixed missing iframe content in Markdown and semantic trees after Webstone tasks failed." },
+      { name: "Moli", type: "Browser engine", repo: "lexmount/moli", stars: 25644, href: "https://github.com/lexmount/webstone/pull/494", use: "Contributed eight task-specific Web Fetch profiles for Moli 1.1.31 on LexBench-Web-Fetch v5." },
       { name: "pageon", type: "Browser engine", repo: "hupe1980/pageon", stars: 1, href: "https://github.com/hupe1980/pageon/pull/21", use: "Retested Webstone pages after fixing incomplete reads on scrollable pages." },
     ],
   },
@@ -39,6 +40,12 @@ const communityExamples: { title: string; projects: CommunityProject[] }[] = [
     title: "Browser compatibility",
     projects: [
       { name: "Webfold", type: "Browser engine", repo: "webfold-ai/webfold", stars: 2, href: "https://webfold.ai/benchmarks/browser-compatibility/", use: "Reran LexBench-Headless-Browser on the same machine. Webfold passed 1,925 of 1,928 tests and Chrome passed all 1,928." },
+    ],
+  },
+  {
+    title: "News",
+    projects: [
+      { name: "The Primary", type: "News outlet", href: "https://theprimary.com/ai-tech/2026-12-28/web-requests-returning-success-codes-often-deliver-empty-pages-to-automated-agents#arthist", use: "Dec 28, 2026 · Reported on 532 LexBench-Web-Fetch tasks run with Webstone and why HTTP 200 can still leave agents without usable content." },
     ],
   },
   {
