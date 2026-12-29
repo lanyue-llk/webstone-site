@@ -59,6 +59,29 @@ const communityExamples: { title: string; projects: CommunityProject[] }[] = [
 
 const projectTypes = Array.from(new Set(communityExamples.flatMap(group => group.projects.map(project => project.type))));
 
+function ReportEntry({ links, t, archived = false }: {
+  links: ReturnType<typeof evaluationReports>; t: Props["t"]; archived?: boolean;
+}) {
+  const first = links[0];
+  const Heading = archived ? "h4" : "h3";
+  const titles = links.map(link => t(link.title).split(/\s*·\s*/));
+  const heading = titles[0].slice(0, -1).join(" · ");
+  const compact = links.length > 1 && heading && titles.every(parts => parts.slice(0, -1).join(" · ") === heading);
+  return <>
+    <Heading>
+      {compact && heading}
+      <span className={links.length > 1 ? "report-scopes" : undefined}>
+        {links.map((link, index) => <a key={link.source} data-report={link.source} href={link.href} hrefLang={link.language} target="_blank" rel="noreferrer">
+          {compact && <span className="sr-only">{heading} · </span>}
+          {compact ? titles[index].at(-1) : t(link.title)}{"\u00a0"}<ArrowUpRight size={15} aria-hidden="true" /><span className="sr-only"> ({t("opens in a new tab")})</span>
+        </a>)}
+      </span>
+    </Heading>
+    <p>{[...new Set(links.map(link => t(link.summary)))].join(" ")}</p>
+    <div className="article-date">{t("Published")} <time dateTime={first.publishedAt}>{first.date}</time></div>
+  </>;
+}
+
 export function EvaluationReports({ catalog, snapshots, t, current, language = "en", articles }: Props & { current?: BenchmarkInfo; articles?: ReturnType<typeof evaluationReports> }) {
   const reports = reportCards(articles ?? evaluationReports(catalog, snapshots, current, language));
   const [page, setPage] = useState(0);
@@ -90,19 +113,18 @@ export function EvaluationReports({ catalog, snapshots, t, current, language = "
       {rows.map(row=><div key={row[0].source} className="article-row">{row.map(article => {
       const Icon = TRACK_ICONS[article.track.id] ?? BookOpenText;
       return <article key={article.source} className="article-card" data-report={article.source} data-track={article.track.id}>
-        <div className="article-topic"><Icon size={18} aria-hidden="true" /><span>{t(article.track.name)}{article.groupLabel && " · "+t(article.groupLabel)}</span></div>
-        <h3>
-          {article.links.length > 1 && t(article.title)}
-          <span className={article.links.length > 1 ? "report-scopes" : undefined}>
-            {article.links.map(link => <a key={link.source} data-report={link.source} href={link.href} hrefLang={link.language} target="_blank" rel="noreferrer">
-              {article.links.length > 1 && <span className="sr-only">{t(article.title)} · </span>}
-              {t(link.label)}{"\u00a0"}<ArrowUpRight size={15} aria-hidden="true" /><span className="sr-only"> ({t("opens in a new tab")})</span>
-            </a>)}
-          </span>
-        </h3>
-        <p>{t(article.summary)}</p>
-        <div className="article-date">{t("Published")} <time dateTime={article.publishedAt}>{article.date}</time></div>
-        <div className="article-related"><span>{t("Track")}</span><a href={article.track.overview ? trackHref(article.track.id) : benchmarkHref(article.trackLanding.id)}>{t(article.track.name)} <ArrowRight size={12} aria-hidden="true" /></a></div>
+        <a className="article-topic" href={article.track.overview ? trackHref(article.track.id) : benchmarkHref(article.trackLanding.id)}>
+          <Icon size={18} aria-hidden="true" /><span>{t(article.track.name)}{article.groupLabel && " · "+t(article.groupLabel)}</span>
+        </a>
+        <ReportEntry links={article.entries[0]} t={t} />
+        <div className="article-archive">
+          {article.entries.length > 1 && <details>
+            <summary>{t("More reports")} ({article.entries.slice(1).flat().length})</summary>
+            {article.entries.slice(1).map(links => <div key={links[0].source}>
+              <ReportEntry links={links} t={t} archived />
+            </div>)}
+          </details>}
+        </div>
         <div className="article-tags">
           <span className="article-related-label">{t("Benchmarks")}</span>
           {article.benchmarks.map(benchmark => <a key={benchmark.id} href={benchmarkHref(benchmark.id)}>{t(benchmark.name)} <ArrowRight size={12} aria-hidden="true" /></a>)}

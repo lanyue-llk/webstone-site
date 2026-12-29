@@ -186,7 +186,8 @@ test('every published report is counted once by publication ID across archive pa
   await expect.poll(()=>grid.evaluate(el=>Number(el.dataset.pageSize)===2*getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(true);
   const seen=[];
   for(;;) {
-    for(const link of await page.locator('.article-card h3 a').all()) {
+    for(const more of await grid.locator('details summary').all())await more.click();
+    for(const link of await grid.locator('a[data-report]').all()) {
       const id=await link.getAttribute('data-report');seen.push(id);
       const popup=page.waitForEvent('popup');await link.click();await (await popup).close();
       await expect.poll(()=>events.filter(event=>event.name==='report_click').length).toBe(seen.length);

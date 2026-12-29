@@ -72,21 +72,38 @@ export type ReportReference = Pick<Snapshot, "id"> & {
   benchmarks: Pick<Snapshot["benchmarks"][number], "reportUrl">[];
 };
 
-// Group only explicitly paired publications. Different task sets can share a revision.
-export function reportCards(articles: ReturnType<typeof evaluationReports>) {
-  const byId = new Map(articles.map(article => [article.source, article]));
-  const seen = new Set<string>();
-  return articles.flatMap(article => {
-    if (seen.has(article.source)) return [];
-    const pair = reportMetadata.reportPairs.find(p => p.full === article.source || p.main === article.source);
-    const other = pair && byId.get(pair.full === article.source ? pair.main : pair.full);
-    if (!pair || !other) return [{ ...article, links: [{ ...article, label: article.title }] }];
+type Article = ReturnType<typeof evaluationReports>[number];
 
-    seen.add(other.source);
-    const links = [article, other].map(item => ({
-      ...item, label: item.source === pair.full ? "Full content" : "Main content",
-    }));
-    return [{ ...article, title: pair.title, summary: pair.summary, links }];
+export function reportCards(articles: Article[]) {
+  const series = new Map<string, Article[]>();
+  const destinations = new Set<string>();
+  for (const article of articles) {
+    if (destinations.has(article.href)) continue;
+    destinations.add(article.href);
+    const key = JSON.stringify([article.track.id, article.benchmarks.map(b => b.id).sort()]);
+    if (!series.has(key)) series.set(key, []);
+    series.get(key)!.push(article);
+  }
+
+  // Input order already puts the selected edition first. Only shorten matching
+  // headings within a day; never infer shared measurements from a date or title.
+  return Array.from(series.values(), items => {
+    const entries: Article[][] = [];
+    const headings = new Map<string, Article[]>();
+    for (const item of items) {
+      const parts = item.title.split(" · ");
+      const heading = parts.slice(0, -1).join(" · ");
+      const key = JSON.stringify([item.date, heading]);
+      const group = headings.get(key);
+      if (group && !group.some(link => link.title === item.title)) {
+        group.push(item);
+      } else {
+        const entry = [item];
+        entries.push(entry);
+        if (heading) headings.set(key, entry);
+      }
+    }
+    return { ...items[0], entries };
   });
 }
 

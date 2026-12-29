@@ -141,7 +141,12 @@ has designated and verified a public contact address. Keep the Star invitation
 brief and link it to the evaluation repository.
 Resource links use one icon size and a single-line title above a service or
 repository name. Keep all menu rows the same height in English and Chinese.
-Report pages contain two rows at the actual grid column count; resize and filtering
+Reports use one card per track and set of benchmarks, regardless of benchmark
+order. Show the selected scope first when available, otherwise the newest
+publication. Keep other reports on the card under More reports. Same-day titles
+that share the text before the final ` · ` can share a heading. Each destination
+retains its own link and publication ID. The homepage counts publications.
+Paginate cards in two rows at the actual grid column count. Resize and filtering
 clamp the selected page without omitting reports. Chart method selectors
 have bounded height, search and select/clear controls. On wide screens keep them
 beside a bounded chart grid, without an empty grid column or detached legend. Favicons use a transparent
