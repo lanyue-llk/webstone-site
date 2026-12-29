@@ -550,6 +550,7 @@ a.result-published { display: inline-flex; align-items: center; gap: 4px; }
 .article-card { padding: 22px; gap: 12px; border-color: #cbd9d0; box-shadow: 0 2px 6px #153c2710; }
 .article-topic { display: flex; align-items: center; gap: 8px; color: var(--track-ink); font-size: 13px; font-weight: 650; }
 .article-card h3 { font-size: 19px; line-height: 1.45; }
+.report-scopes { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; font-size: 14px; }
 .article-card h3 a { text-decoration: underline; text-decoration-color: #c4d5c9; text-underline-offset: 4px; }
 .article-card p { margin: 0; line-height: 1.65; }
 .article-date { font-size: 12px; color: #68776e; }

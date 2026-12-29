@@ -448,6 +448,11 @@ test('the replay report shows both perfect scores and opens the selected languag
     :'https://yours.lexmount.cn/artifact-site/s/zoetcudfYXXy');
 });
 
+// These runs each published two scores for the same responses.
+const pairedScopes = new Map([[12,11],[10,9],[8,7]].map(([full,main]) =>
+  [`lexbench-webfetch-v${full}.0.0`,`lexbench-webfetch-v${main}.0.0`]));
+const cardIds = ids => ids.filter(id => !ids.some(other => pairedScopes.get(other)===id));
+
 test('reports fill two grid rows before paging, retain every report and clamp after resizing',async({page},testInfo)=>{
   const language=testInfo.project.metadata.language;
   await page.addInitScript(language=>localStorage.setItem('webstone-language',language),language);
@@ -455,7 +460,7 @@ test('reports fill two grid rows before paging, retain every report and clamp af
   await expect(page.locator('html')).toHaveAttribute('lang',language);
   await expect(page.locator('.track-card[data-track="browser-use"]')).toBeVisible();
   const metadata=reportMetadata.reports;
-  const ids=Object.entries(metadata).filter(([id])=>reports.some(report=>report.id===id)).sort((a,b)=>b[1].publishedAt.localeCompare(a[1].publishedAt)).map(([id])=>id);
+  const ids=cardIds(Object.entries(metadata).filter(([id])=>reports.some(report=>report.id===id)).sort((a,b)=>b[1].publishedAt.localeCompare(a[1].publishedAt)).map(([id])=>id));
   const grid=page.locator('#reports .article-grid');
   let selectedPage=0;
   for(const width of [390,1000,1600,3840,390]) {
@@ -1019,20 +1024,27 @@ test('reports stay below results and belong to the active view through repeated 
     const size=await grid.evaluate(node=>2*getComputedStyle(node).gridTemplateColumns.split(' ').length);
     await expect(grid).toHaveAttribute('data-page-size',String(size));
     const seen=[];
-    for(let offset=0;offset<expected.length;offset+=size){
+    const cards=cardIds(expected);
+    for(let offset=0;offset<cards.length;offset+=size){
       if(offset)await page.locator('#reports .report-pagination button').last().click();
-      await expect(articles).toHaveCount(Math.min(size,expected.length-offset));
+      await expect(articles).toHaveCount(Math.min(size,cards.length-offset));
       for(const article of await articles.all()){
         await expect(article).toHaveAttribute('data-track',id);
         const source=await article.getAttribute('data-report');
-        seen.push(source);
-        const language=testInfo.project.metadata.language;
-        const report=reportMetadata.reports[source];
-        const edition=report.urls?.[language] ? language : report.originalLanguage;
-        const url=report.urls?.[edition];
-        if(url){
-          await expect(article.locator('h3 a')).toHaveAttribute('href',url);
-          await expect(article.locator('h3 a')).toHaveAttribute('hreflang',edition);
+        const links=article.locator('h3 a');
+        const pair=pairedScopes.get(source);
+        const ids=pair && expected.includes(pair) ? [source,pair] : [source];
+        await expect(links).toHaveCount(ids.length);
+        for(const [index,id] of ids.entries()){
+          seen.push(id);
+          const language=testInfo.project.metadata.language;
+          const report=reportMetadata.reports[id];
+          const edition=report.urls?.[language] ? language : report.originalLanguage;
+          const url=report.urls?.[edition];
+          if(url){
+            await expect(links.nth(index)).toHaveAttribute('href',url);
+            await expect(links.nth(index)).toHaveAttribute('hreflang',edition);
+          }
         }
       }
     }

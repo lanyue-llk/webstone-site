@@ -131,7 +131,7 @@
     {
       "id": "webfetch-api",
       "name": "Web Fetch",
-      "description": "Content retrieval tools and services",
+      "description": "Content retrieval services",
       "groupId": "web-tools",
       "overview": {}
     },
@@ -159,7 +159,7 @@
     {
       "id": "browserarena",
       "name": "BrowserArena",
-      "description": "Browser infrastructure benchmarks",
+      "description": "Browser infrastructure",
       "url": "https://browserarena.ai/",
       "groupId": "browsers"
     },
@@ -180,7 +180,7 @@
     {
       "id": "browser-engine",
       "name": "Performance & Standards",
-      "description": "Speed, resources and web standards",
+      "description": "Speed, CPU and memory",
       "groupId": "browsers",
       "overview": {}
     }
@@ -3138,7 +3138,7 @@
       "Search retrieval": "搜索结果",
       "Recorded browser actions": "回放浏览器操作",
       "Structured field extraction": "提取结构化字段",
-      "Browser infrastructure benchmarks": "浏览器基础设施评测",
+      "Browser infrastructure": "浏览器基础设施",
       "Compare browsers and retrieval engines on live webpages, documents and media.": "比较浏览器和抓取引擎从在线网页、文档和媒体中获取内容的表现。",
       "Task success": "任务成功率",
       "Passed some attempts": "仅通过一两次的任务数",
@@ -3323,7 +3323,7 @@
       "Browser Automation": "Browser Automation",
       "Browser agents and end-to-end testing.": "浏览器智能体与端到端测试。",
       "Execute fixed action sequences": "让浏览器执行固定操作序列",
-      "Content retrieval tools and services": "网页内容获取工具与服务",
+      "Content retrieval services": "网页内容获取服务",
       "Browser Use": "Browser Use",
       "Browser agents": "浏览器智能体",
       "End-to-end Testing": "端到端测试",
@@ -3534,7 +3534,7 @@
       "Headless Browser used AMD EPYC 9965 CPUs for Moli, Kitesurf and Obscura, Intel Xeon E5-2696 v4 for Chromium, and both for Lightpanda.": "Headless Browser 的测试 CPU 因浏览器而异，Moli、Kitesurf 和 Obscura 用 AMD EPYC 9965，Chromium 用 Intel Xeon E5-2696 v4，Lightpanda 两种都用。",
       "Elapsed time per attempt, including driver waits and timeouts. CPU models varied across hosts.": "每次尝试的耗时包括驱动等待和超时。各主机的 CPU 型号不同。",
       "Performance & Standards": "性能与标准兼容性",
-      "Speed, resources and web standards": "速度、资源占用与 Web 标准",
+      "Speed, CPU and memory": "速度、CPU 与内存占用",
       "Crawl time": "爬取用时",
       "Median time to visit 933 distinct URLs in sequence. The crawler waits for a link on each page.": "串行访问 933 个不同网址的用时中位数。每页都要等到链接出现。",
       "Crawl CPU time": "爬取 CPU 时间",

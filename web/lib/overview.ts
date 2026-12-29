@@ -72,6 +72,24 @@ export type ReportReference = Pick<Snapshot, "id"> & {
   benchmarks: Pick<Snapshot["benchmarks"][number], "reportUrl">[];
 };
 
+// Group only explicitly paired publications. Different task sets can share a revision.
+export function reportCards(articles: ReturnType<typeof evaluationReports>) {
+  const byId = new Map(articles.map(article => [article.source, article]));
+  const seen = new Set<string>();
+  return articles.flatMap(article => {
+    if (seen.has(article.source)) return [];
+    const pair = reportMetadata.reportPairs.find(p => p.full === article.source || p.main === article.source);
+    const other = pair && byId.get(pair.full === article.source ? pair.main : pair.full);
+    if (!pair || !other) return [{ ...article, links: [{ ...article, label: article.title }] }];
+
+    seen.add(other.source);
+    const links = [article, other].map(item => ({
+      ...item, label: item.source === pair.full ? "Full content" : "Main content",
+    }));
+    return [{ ...article, title: pair.title, summary: pair.summary, links }];
+  });
+}
+
 export function evaluationReports(catalog: Catalog, snapshots: ReportReference[], current?: BenchmarkInfo, language: Language = "en") {
   const benches = trackOverview(catalog).flatMap(track => track.benchmarks);
   const base = current?.searchGroup

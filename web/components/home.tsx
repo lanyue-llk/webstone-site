@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, BookOpenText, Bot, CircleDashed, Clipboard, FileJson2, Globe2, Layers3, MousePointerClick, Search, Star } from "lucide-react";
-import { trackHref, benchmarkHref, evaluationReports, DATASETS_URL, EVALUATION_URL, EVALUATION_SKILL, SUBMISSION_SKILL, SUBMISSION_URL, FEEDBACK_URL, WEBSTONE_REPOSITORY_URL, navigationGroups, trackOverview } from "../lib/overview";
+import { trackHref, benchmarkHref, evaluationReports, reportCards, DATASETS_URL, EVALUATION_URL, EVALUATION_SKILL, SUBMISSION_SKILL, SUBMISSION_URL, FEEDBACK_URL, WEBSTONE_REPOSITORY_URL, navigationGroups, trackOverview } from "../lib/overview";
 import ExampleDialog from "./example-dialog";
 import type { Language } from "../lib/i18n";
 import type { ReportReference } from "../lib/overview";
@@ -60,7 +60,7 @@ const communityExamples: { title: string; projects: CommunityProject[] }[] = [
 const projectTypes = Array.from(new Set(communityExamples.flatMap(group => group.projects.map(project => project.type))));
 
 export function EvaluationReports({ catalog, snapshots, t, current, language = "en", articles }: Props & { current?: BenchmarkInfo; articles?: ReturnType<typeof evaluationReports> }) {
-  const reports = articles ?? evaluationReports(catalog, snapshots, current, language);
+  const reports = reportCards(articles ?? evaluationReports(catalog, snapshots, current, language));
   const [page, setPage] = useState(0);
   const grid = useRef<HTMLDivElement>(null);
   const [pageSize, setPageSize] = useState(6);
@@ -91,7 +91,15 @@ export function EvaluationReports({ catalog, snapshots, t, current, language = "
       const Icon = TRACK_ICONS[article.track.id] ?? BookOpenText;
       return <article key={article.source} className="article-card" data-report={article.source} data-track={article.track.id}>
         <div className="article-topic"><Icon size={18} aria-hidden="true" /><span>{t(article.track.name)}{article.groupLabel && " · "+t(article.groupLabel)}</span></div>
-        <h3><a href={article.href} hrefLang={article.language} target="_blank" rel="noreferrer">{t(article.title)}{"\u00a0"}<ArrowUpRight size={15} aria-hidden="true" /><span className="sr-only"> ({t("opens in a new tab")})</span></a></h3>
+        <h3>
+          {article.links.length > 1 && t(article.title)}
+          <span className={article.links.length > 1 ? "report-scopes" : undefined}>
+            {article.links.map(link => <a key={link.source} data-report={link.source} href={link.href} hrefLang={link.language} target="_blank" rel="noreferrer">
+              {article.links.length > 1 && <span className="sr-only">{t(article.title)} · </span>}
+              {t(link.label)}{"\u00a0"}<ArrowUpRight size={15} aria-hidden="true" /><span className="sr-only"> ({t("opens in a new tab")})</span>
+            </a>)}
+          </span>
+        </h3>
         <p>{t(article.summary)}</p>
         <div className="article-date">{t("Published")} <time dateTime={article.publishedAt}>{article.date}</time></div>
         <div className="article-related"><span>{t("Track")}</span><a href={article.track.overview ? trackHref(article.track.id) : benchmarkHref(article.trackLanding.id)}>{t(article.track.name)} <ArrowRight size={12} aria-hidden="true" /></a></div>
