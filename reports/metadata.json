@@ -1,5 +1,25 @@
 {
   "publicationDateSource": "Publisher-supplied date when specified, otherwise Yours site.createdAt (first upload), UTC",
+  "reportPairs": [
+    {
+      "full": "lexbench-webfetch-v12.0.0",
+      "main": "lexbench-webfetch-v11.0.0",
+      "title": "Web Fetch on 524 common tasks",
+      "summary": "All six methods use the same 524 saved tasks. The scorecard lists eight English-page checks separately."
+    },
+    {
+      "full": "lexbench-webfetch-v10.0.0",
+      "main": "lexbench-webfetch-v9.0.0",
+      "title": "Web Fetch with Moli 1.1.37",
+      "summary": "Moli passed 356 of 532 tasks for full content and 427 for main content."
+    },
+    {
+      "full": "lexbench-webfetch-v8.0.0",
+      "main": "lexbench-webfetch-v7.0.0",
+      "title": "Six local Web Fetch methods",
+      "summary": "Diting and five browsers answered 532 tasks each. Both reports score the same responses."
+    }
+  ],
   "reports": {
     "blood-browser-benchmarks-v1.0.0": {
       "publishedAt": "2026-12-28",

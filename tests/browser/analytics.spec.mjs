@@ -77,7 +77,7 @@ test('visits and report clicks survive page navigation without counting table co
   for(let index=0;index<10&&!await article.count();index++)await page.getByRole('button',{name:'Next',exact:true}).click();
   await expect(article).toBeVisible();
   const id=await article.getAttribute('data-report');
-  const target=article.locator('h3 a');
+  const target=article.locator('h3 a').first();
   const popup=page.waitForEvent('popup');
   await target.press('Enter');await (await popup).close();
   await expect.poll(()=>events.filter(event=>event.name==='report_click').length).toBe(1);
@@ -100,7 +100,7 @@ test('visits and report clicks survive page navigation without counting table co
   await expectStable(()=>events.length,before);
 
   // The same report reached through benchmark cards is the same event identity.
-  const report=page.locator(`.article-card[data-report="${id}"] h3 a`);
+  const report=page.locator(`.article-card[data-report="${id}"] h3 a:first-child`);
   await expect(report).toBeVisible();
   await report.click({button:'middle'});
   await expect.poll(()=>events.filter(event=>event.name==='report_click').length).toBe(2);
@@ -117,7 +117,7 @@ test('visits and report clicks survive page navigation without counting table co
   await expectStable(()=>events.length,controlsCount);
   const close=page.getByRole('button',{name:'关闭导航',exact:true});
   if(await close.isVisible())await close.press('Enter');
-  const translated=page.locator(`.article-card[data-report="${id}"] h3 a`);
+  const translated=page.locator(`.article-card[data-report="${id}"] h3 a:first-child`);
   const translatedPopup=page.waitForEvent('popup');await translated.click();await (await translatedPopup).close();
   await expect.poll(()=>events.filter(event=>event.name==='report_click').length).toBe(3);
   expect(events.at(-1).data.report_id).toBe(id);
@@ -142,7 +142,7 @@ test('activity before the delayed tracker loads keeps its original page context'
   await requested;
   await expect(page.locator('.article-card')).not.toHaveCount(0);
   const first=page.locator('.article-card').first(),firstId=await first.getAttribute('data-report');
-  const homePopup=page.waitForEvent('popup');await first.locator('h3 a').press('Enter');await (await homePopup).close();
+  const homePopup=page.waitForEvent('popup');await first.locator('h3 a').first().press('Enter');await (await homePopup).close();
   const nav=page.getByRole('button',{name:'Open navigation',exact:true});
   if(await nav.isVisible())await nav.click();
   await page.getByRole('link',{name:'Web Fetch Content retrieval',exact:true}).click();
@@ -150,7 +150,7 @@ test('activity before the delayed tracker loads keeps its original page context'
   await page.getByRole('button',{name:'LexBench Web Fetch',exact:true}).click();
   await expect(page.locator('h1')).toHaveText('LexBench Web Fetch');
   const second=page.locator('.article-card').first(),secondId=await second.getAttribute('data-report');
-  const reportPopup=page.waitForEvent('popup');await second.locator('h3 a').click();await (await reportPopup).close();
+  const reportPopup=page.waitForEvent('popup');await second.locator('h3 a').first().click();await (await reportPopup).close();
   await expectStable(()=>events.length,0);
   loadTracker();
   await expect.poll(()=>events.length).toBe(5);
@@ -186,9 +186,9 @@ test('every published report is counted once by publication ID across archive pa
   await expect.poll(()=>grid.evaluate(el=>Number(el.dataset.pageSize)===2*getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(true);
   const seen=[];
   for(;;) {
-    for(const card of await page.locator('.article-card').all()) {
-      const id=await card.getAttribute('data-report');seen.push(id);
-      const popup=page.waitForEvent('popup');await card.locator('h3 a').click();await (await popup).close();
+    for(const link of await page.locator('.article-card h3 a').all()) {
+      const id=await link.getAttribute('data-report');seen.push(id);
+      const popup=page.waitForEvent('popup');await link.click();await (await popup).close();
       await expect.poll(()=>events.filter(event=>event.name==='report_click').length).toBe(seen.length);
       expect(events.at(-1).data).toEqual({report_id:id,report:publications[id].title});
     }
