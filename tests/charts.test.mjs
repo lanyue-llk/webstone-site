@@ -333,11 +333,46 @@ test("new minor result editions inherit curated scope copy while protocol editio
   assert.equal(evaluationScopeCopy(untranslatedProtocol, "zh", all), null);
 });
 
+test("new reports share a card by track and benchmark set without losing distinct runs or scopes", () => {
+  const { EvaluationReports } = require("../web/components/home.tsx");
+  const { snapshot } = load("lexbench-swde");
+  const original = evaluationReports(catalog, [snapshot])[0];
+  const make = (source, title, changes = {}) => ({
+    ...original, source, title, href: "https://example.org/" + source, ...changes,
+  });
+  const articles = [
+    make("a", "Extraction · Tables"),
+    make("b", "Extraction · Lists", {benchmarks: [...original.benchmarks].reverse()}),
+    make("c", "Extraction · Text"),
+    make("d", "Independent retest"),
+    make("e", "Extraction · Tables", {date: "2025-01-01", publishedAt: "2025-01-01"}),
+    make("f", "Extraction · Tables", {benchmarks: original.benchmarks.slice(0,1)}),
+    make("g", "Extraction · Tables", {track: {...original.track, id:"another-track"}}),
+    make("alias", "Same destination", {href:"https://example.org/a"}),
+  ];
+  const win = new Window();
+  try {
+    win.document.body.innerHTML = renderToStaticMarkup(React.createElement(EvaluationReports,
+      { catalog, snapshots:[], articles, t: text => text.replace(" · ", "· ") }));
+    const cards = win.document.querySelectorAll("article");
+    assert.equal(cards.length, 3);
+    const linked = (node, selector) => [...node.querySelectorAll(selector)].map(link => link.href.split("/").pop());
+    assert.equal(cards[0].querySelector(".report-scopes").previousSibling.textContent, "Extraction");
+    assert.deepEqual(linked(cards[0], "h3 a"), ["a","b","c"]);
+    assert.deepEqual(linked(cards[0], "details a"), ["d","e"]);
+    assert.deepEqual(linked(cards[1], "h3 a"), ["f"]);
+    assert.deepEqual(linked(cards[2], "h3 a"), ["g"]);
+  } finally { win.happyDOM.close(); }
+});
+
 test("report pagination exposes the complete archive without duplicates or skipped entries", {timeout:10000}, async (t) => {
   const overview = require("../web/lib/overview.ts");
   const { snapshot } = load("lexbench-swde");
   const template = overview.evaluationReports(catalog, [snapshot])[0];
-  const reports = Array.from({ length: 15 }, (_, index) => ({ ...template, source: `report-${index}`, title: `Report ${index + 1}` }));
+  const reports = Array.from({ length: 15 }, (_, index) => ({
+    ...template, source: `report-${index}`, title: `Report ${index + 1}`, href: `https://example.org/${index}`,
+    benchmarks: [{ ...template.benchmarks[0], id: `benchmark-${index}` }],
+  }));
   t.mock.method(overview, "evaluationReports", () => reports);
   const { EvaluationReports } = require("../web/components/home.tsx");
   const win = new Window();

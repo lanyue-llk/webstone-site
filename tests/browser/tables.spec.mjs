@@ -422,7 +422,7 @@ test('retrieval and extraction link to their current reports and keep separate d
   const language=testInfo.project.metadata.language;
   for(const [id,slug] of [['lexbench-webfetch-api','8Scbpa0GS9Wm'],['lexbench-web-extract','fkqXF3TIH4dt'],['lexbench-swde',language==='zh'?'-eNSiFI3n7XX':'4zbCPswr0h1N']]){
     await open(page,'/?benchmark='+id,language);
-    const links=page.locator('#reports article h3 a');
+    const links=page.locator('#reports article a[data-report]');
     const agentEdition=id==='lexbench-web-extract' && reports.some(r=>r.id==='lexbench-web-extract-v1.1.0');
     await expect(links).toHaveCount(agentEdition?2:1);
     if(agentEdition)await expect(links.first()).toHaveAttribute('href','https://github.com/lexmount/lexmount-examples/pull/15#measurement-report');
@@ -448,10 +448,10 @@ test('the replay report shows both perfect scores and opens the selected languag
     :'https://yours.lexmount.cn/artifact-site/s/zoetcudfYXXy');
 });
 
-// These runs each published two scores for the same responses.
-const pairedScopes = new Map([[12,11],[10,9],[8,7]].map(([full,main]) =>
-  [`lexbench-webfetch-v${full}.0.0`,`lexbench-webfetch-v${main}.0.0`]));
-const cardIds = ids => ids.filter(id => !ids.some(other => pairedScopes.get(other)===id));
+function coverage(id) {
+  return [...reportMetadata.reports[id].benchmarkIds].sort().join(",");
+}
+const cardIds = ids => ids.filter((id,index) => ids.findIndex(other=>coverage(other)===coverage(id))===index);
 
 test('reports fill two grid rows before paging, retain every report and clamp after resizing',async({page},testInfo)=>{
   const language=testInfo.project.metadata.language;
@@ -482,7 +482,7 @@ test('reports fill two grid rows before paging, retain every report and clamp af
       expect(shown).toEqual(ids.slice(pageNumber*size,(pageNumber+1)*size));
       expect(shown.length).toBe(Math.min(size,ids.length-pageNumber*size));
       const sizes=await grid.locator('article').evaluateAll(nodes=>nodes.map(node=>({
-        positions:['h3','p','.article-date','.article-related','.article-tags'].map(selector=>Math.round(node.querySelector(selector).getBoundingClientRect().top)),
+        positions:['h3','p','.article-date','.article-topic','.article-tags'].map(selector=>Math.round(node.querySelector(selector).getBoundingClientRect().top)),
         height:node.offsetHeight,overflow:node.scrollHeight>node.clientHeight+1||node.scrollWidth>node.clientWidth+1,
       })));
       expect(new Set(sizes.map(card=>card.height)).size).toBe(1);
@@ -1031,11 +1031,12 @@ test('reports stay below results and belong to the active view through repeated 
       for(const article of await articles.all()){
         await expect(article).toHaveAttribute('data-track',id);
         const source=await article.getAttribute('data-report');
-        const links=article.locator('h3 a');
-        const pair=pairedScopes.get(source);
-        const ids=pair && expected.includes(pair) ? [source,pair] : [source];
+        const links=article.locator('a[data-report]');
+        const ids=expected.filter(item=>coverage(item)===coverage(source));
         await expect(links).toHaveCount(ids.length);
-        for(const [index,id] of ids.entries()){
+        for(const [index,link] of (await links.all()).entries()){
+          const id=await link.getAttribute('data-report');
+          expect(ids).toContain(id);
           seen.push(id);
           const language=testInfo.project.metadata.language;
           const report=reportMetadata.reports[id];

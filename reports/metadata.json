@@ -1,25 +1,5 @@
 {
   "publicationDateSource": "Publisher-supplied date when specified, otherwise Yours site.createdAt (first upload), UTC",
-  "reportPairs": [
-    {
-      "full": "lexbench-webfetch-v12.0.0",
-      "main": "lexbench-webfetch-v11.0.0",
-      "title": "Web Fetch on 524 common tasks",
-      "summary": "All six methods use the same 524 saved tasks. The scorecard lists eight English-page checks separately."
-    },
-    {
-      "full": "lexbench-webfetch-v10.0.0",
-      "main": "lexbench-webfetch-v9.0.0",
-      "title": "Web Fetch with Moli 1.1.37",
-      "summary": "Moli passed 356 of 532 tasks for full content and 427 for main content."
-    },
-    {
-      "full": "lexbench-webfetch-v8.0.0",
-      "main": "lexbench-webfetch-v7.0.0",
-      "title": "Six local Web Fetch methods",
-      "summary": "Diting and five browsers answered 532 tasks each. Both reports score the same responses."
-    }
-  ],
   "reports": {
     "blood-browser-benchmarks-v1.0.0": {
       "publishedAt": "2026-12-28",
@@ -63,7 +43,7 @@
     "lexbench-webfetch-v10.0.0": {
       "publishedAt": "2026-12-27",
       "title": "Web Fetch scores with Moli 1.1.37 · Full content",
-      "summary": "Moli 1.1.37 passed 356 of 532 tasks. The same answers were checked for text, embedded resources and files.",
+      "summary": "Full content: 356 of 532 tasks passed.",
       "benchmarkIds": [
         "lexbench-webfetch"
       ],
@@ -76,7 +56,7 @@
     "lexbench-webfetch-v9.0.0": {
       "publishedAt": "2026-12-27",
       "title": "Web Fetch scores with Moli 1.1.37 · Main content",
-      "summary": "Moli 1.1.37 passed 427 of 532 tasks. The comparison covers the main text, lists, tables and requested files.",
+      "summary": "Main content: 427 of 532 tasks passed.",
       "benchmarkIds": [
         "lexbench-webfetch"
       ],
@@ -89,7 +69,7 @@
     "lexbench-webfetch-v8.0.0": {
       "publishedAt": "2026-12-24",
       "title": "Six local configurations on LexBench Web Fetch · Full content",
-      "summary": "Diting and five browsers each answered 532 tasks. The comparison uses the saved responses and includes text, embedded resources and files.",
+      "summary": "Diting and five browsers answered 532 tasks each. Both reports score the same responses.",
       "benchmarkIds": [
         "lexbench-webfetch"
       ],
@@ -102,7 +82,7 @@
     "lexbench-webfetch-v7.0.0": {
       "publishedAt": "2026-12-24",
       "title": "Six local configurations on LexBench Web Fetch · Main content",
-      "summary": "Diting and five browsers each answered 532 tasks. Main content measures the requested text, lists, tables and files without requiring navigation or comments.",
+      "summary": "Diting and five browsers answered 532 tasks each. Both reports score the same responses.",
       "benchmarkIds": [
         "lexbench-webfetch"
       ],
@@ -154,7 +134,7 @@
     },
     "lexbench-websearch-v1": {
       "publishedAt": "2026-10-22T14:06:05.138Z",
-      "title": "Lexmount Web Search: retrieval quality, speed and cost",
+      "title": "Lexmount Web Search and three other APIs",
       "summary": "Retrieval quality, response time and quoted prices for search APIs.",
       "benchmarkIds": [
         "lexbench-websearch",
@@ -236,8 +216,8 @@
     },
     "lexbench-websearch-v2": {
       "publishedAt": "2026-10-22T06:18:04.612Z",
-      "title": "Web Search APIs: retrieval quality, latency and cost",
-      "summary": "Compare ranked results, supplemental text and generated answers on two query sets.",
+      "title": "Search results, excerpts and generated answers",
+      "summary": "Nine methods on 149 scenario queries and 773 factual questions.",
       "benchmarkIds": [
         "lexbench-websearch",
         "simpleqa-verified"
