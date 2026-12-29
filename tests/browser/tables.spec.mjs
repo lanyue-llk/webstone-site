@@ -449,7 +449,9 @@ test('the replay report shows both perfect scores and opens the selected languag
 });
 
 function coverage(id) {
-  return [...reportMetadata.reports[id].benchmarkIds].sort().join(",");
+  const ids = [...reportMetadata.reports[id].benchmarkIds].sort();
+  const track = catalog.benchmarks.find(bench=>bench.id===ids[0]).trackId;
+  return [track, ...ids].join(",");
 }
 const cardIds = ids => ids.filter((id,index) => ids.findIndex(other=>coverage(other)===coverage(id))===index);
 

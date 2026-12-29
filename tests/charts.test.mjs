@@ -369,10 +369,15 @@ test("report pagination exposes the complete archive without duplicates or skipp
   const overview = require("../web/lib/overview.ts");
   const { snapshot } = load("lexbench-swde");
   const template = overview.evaluationReports(catalog, [snapshot])[0];
-  const reports = Array.from({ length: 15 }, (_, index) => ({
+  const leads = Array.from({ length: 15 }, (_, index) => ({
     ...template, source: `report-${index}`, title: `Report ${index + 1}`, href: `https://example.org/${index}`,
     benchmarks: [{ ...template.benchmarks[0], id: `benchmark-${index}` }],
   }));
+  // Related publications arrive after the first page of unrelated reports.
+  const archived = [0, 1, 0, 8].map((index, i) => ({
+    ...leads[index], source: `older-${i}`, title: `Earlier report ${i}`, href: `https://example.org/archive/${i}`,
+  }));
+  const reports = [...leads, ...archived];
   t.mock.method(overview, "evaluationReports", () => reports);
   const { EvaluationReports } = require("../web/components/home.tsx");
   const win = new Window();
@@ -387,17 +392,24 @@ test("report pagination exposes the complete archive without duplicates or skipp
     const titles = () => [...container.querySelectorAll("h3")].map(el => el.textContent);
     const first=titles();
     assert.ok(buttons()[0].disabled);
+    const publications = () => [...container.querySelectorAll("article")].map(card =>
+      [...card.querySelectorAll("a[data-report]")].map(link => link.dataset.report));
+    const groups = publications();
     const seen=[...first];
     for(let step=0;step<reports.length&&!buttons()[1].disabled;step++){
       const before=titles();
       await React.act(async()=>buttons()[1].click());
       assert.notDeepEqual(titles(),before,'Next advances the report page');
       seen.push(...titles());
+      groups.push(...publications());
     }
     assert.ok(buttons()[1].disabled,'Next terminates at the archive end');
     assert.equal(seen.length,15);
     assert.equal(new Set(seen).size,15);
-    reports.forEach((report,index)=>assert.ok(seen[index].startsWith(report.title)));
+    leads.forEach((report,index)=>assert.ok(seen[index].startsWith(report.title)));
+    assert.deepEqual(groups, leads.map(lead => [
+      lead.source, ...archived.filter(item => item.benchmarks === lead.benchmarks).map(item => item.source),
+    ]));
     for(let step=0;step<reports.length&&!buttons()[0].disabled;step++){
       const before=titles();
       await React.act(async()=>buttons()[0].click());
