@@ -338,13 +338,13 @@ test("new reports share a card by track and benchmark set without losing distinc
   const { snapshot } = load("lexbench-swde");
   const original = evaluationReports(catalog, [snapshot])[0];
   const make = (source, title, changes = {}) => ({
-    ...original, source, title, href: "https://example.org/" + source, ...changes,
+    ...original, source, title, summary: `Summary ${source}.`, href: "https://example.org/" + source, ...changes,
   });
   const articles = [
     make("a", "Extraction · Tables"),
     make("b", "Extraction · Lists", {benchmarks: [...original.benchmarks].reverse()}),
     make("c", "Extraction · Text"),
-    make("d", "Independent retest"),
+    make("d", "Independent retest", {date: "2025-02-01", publishedAt: "2025-02-01T09:00:00Z"}),
     make("e", "Extraction · Tables", {date: "2025-01-01", publishedAt: "2025-01-01"}),
     make("f", "Extraction · Tables", {benchmarks: original.benchmarks.slice(0,1)}),
     make("g", "Extraction · Tables", {track: {...original.track, id:"another-track"}}),
@@ -362,6 +362,20 @@ test("new reports share a card by track and benchmark set without losing distinc
     assert.deepEqual(linked(cards[0], "details a"), ["d","e"]);
     assert.deepEqual(linked(cards[1], "h3 a"), ["f"]);
     assert.deepEqual(linked(cards[2], "h3 a"), ["g"]);
+    assert.equal(cards[0].querySelector("p").textContent, "Summary a. Summary b. Summary c.");
+    for (const report of articles.slice(0,-1)) {
+      const link = win.document.querySelector(`a[data-report="${report.source}"]`);
+      assert.equal(link.href, report.href);
+      assert.equal(link.hreflang, report.language);
+      const entry = link.closest("h3, h4").parentElement;
+      const date = entry.querySelector("time");
+      assert.equal(date.textContent, report.date);
+      assert.equal(date.getAttribute("datetime"), report.publishedAt);
+      if (link.closest("details")) {
+        assert.equal(entry.querySelector("p").textContent, report.summary);
+        assert.ok(link.textContent.includes(report.title.replace(" · ", "· ")));
+      }
+    }
   } finally { win.happyDOM.close(); }
 });
 
