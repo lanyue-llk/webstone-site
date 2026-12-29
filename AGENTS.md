@@ -121,6 +121,8 @@ Serve a build with `python3 -m http.server 5173 --directory web/out`; never `nex
 
 ## Evaluation sources
 
+- Before changing the Reports archive, apply [Review a public report](docs/submitting-results.md#review-a-public-report). The submitting agent and independent reviewer must compare the actual publications. Preserve historical editions and links.
+
 - `reports/metadata.json` owns edition-specific display annotations under `evaluations`, keyed by immutable result ID and exact provider ID. Preserve edition IDs and source quotations. Record the publisher, source type (report author’s evaluation, official blog, research paper, public code/results, model card or trajectory archive) and original links.
 - A project repository alone does not establish reproducibility of a particular result. Label the actual source without claiming that a repository reproduces a score or that a closed-source result is unreproducible. Attribute an archive to its publisher rather than inferring who ran it from the model vendor.
 - Browser Use’s currently published four source compilations combine independent evaluations, task scopes, judges or attempt policies. Their `comparisonMode` is `reported`. Preserve every score, method, per-column numeric rank, extremum and quality chart. Do not invent a shared task population or combined score. Surface brief provenance beside methods and the publisher and original links in method dialogs, including from Overview.

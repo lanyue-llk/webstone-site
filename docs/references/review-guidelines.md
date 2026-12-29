@@ -113,6 +113,16 @@ rules in AGENTS; review readiness alone grants neither permission.
    Compare corrected scores, samples and ranks with the cited evidence.
    Verify the deployed files and old links after an authorized correction.
 
+## Check publication overlap
+
+For changes to the Reports archive, follow [Review a public report](../submitting-results.md#review-a-public-report).
+Open the proposed and overlapping publications independently. Compare their
+questions, methods, tasks, scoring and findings with the linked editions.
+Check the prior text for updates. Verify that earlier versions and language
+links remain accessible. State why reuse, update or a separate listing is
+appropriate in the review. Block duplicate listings, unsupported distinctions,
+missing evidence or loss of historical coverage even if the automated check passes.
+
 ## Check the extension boundary
 
 Use [Extending the catalog](../spec.md#extending-the-catalog). Identify the

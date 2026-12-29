@@ -16,6 +16,13 @@ Before requesting evidence or editing files, check the upstream catalog and publ
 
 For an unpublished method, direct the contributor to [Webstone](https://github.com/lexmount/webstone/blob/main/CONTRIBUTING.md#add-a-method) with the version, setup and smoke test. If already supported, link the setup in an evaluation request there. Stop before opening any site PR, even if the contributor supplies scores. Proceed with a first listing only on behalf of maintainers with the integration link and public evidence from their comparison. Include both links in each PR. If browser project registration is required, complete its separate review before the result PR.
 
+## Review report listings
+
+Before proposing a Reports entry, follow [Review a public report](../../../docs/submitting-results.md#review-a-public-report).
+Read the overlapping reports and their benchmark editions. Decide whether to reuse,
+update or add the publication, and record the evidence in the listing PR.
+Keep measured result files in their separate result PR.
+
 ## Submit results
 
 Before a public commit or upload, apply the [public disclosure review](../../../docs/references/review-guidelines.md#public-disclosure-review) in the site checkout to the proposed data, generated files and linked evidence. Stop on unresolved exposure. Never paste matched values into a PR.
