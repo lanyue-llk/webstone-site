@@ -1498,6 +1498,8 @@ test('each homepage introduction fits one line without clipping', async ({page},
   for(const width of [320,390,640,768,1024,1280,1536,1680,1920]){
     await page.setViewportSize({width,height:920});
     await expect(brand.locator('b')).toHaveText(language==='zh'?'关于 Lexmount':'About Lexmount');
+    const sizes=await items.locator('img').evaluateAll(images=>images.flatMap(img=>[img.offsetWidth,img.offsetHeight]));
+    expect(new Set(sizes).size,'matching square logos at '+width).toBe(1);
     const [company,...products]=await items.evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().top));
     expect(Math.min(...products)).toBeGreaterThan(company);
     const rows=new Set(products).size;
