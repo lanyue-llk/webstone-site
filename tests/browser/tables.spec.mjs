@@ -1470,3 +1470,25 @@ test('keyboard focus stays on the track and benchmark filters after selection',a
     await expect(button).toBeFocused();
   }
 });
+
+
+test('each homepage introduction fits one line without clipping', async ({page},info)=>{
+  const language=info.project.metadata.language;
+  await page.addInitScript(lang=>localStorage.setItem('webstone-language',lang),language);
+  await page.goto('/');
+  await expect(page.locator("html")).toHaveAttribute("lang",language);
+  const items=page.locator('.overview-about p, .overview-about a');
+  await expect(items).toHaveCount(5);
+  for(const width of [320,390,768,1024,1280,1680]){
+    await page.setViewportSize({width,height:920});
+    const broken=await items.evaluateAll(nodes=>nodes.filter(node=>{
+      const range=document.createRange();
+      range.selectNodeContents(node);
+      const rect=range.getBoundingClientRect();
+      const bounds=node.getBoundingClientRect();
+      return rect.height>parseFloat(getComputedStyle(node).lineHeight)+1 ||
+        rect.right>bounds.right+1 || rect.right>innerWidth || rect.width===0;
+    }).map(node=>node.textContent));
+    expect(broken,'viewport '+width).toEqual([]);
+  }
+});

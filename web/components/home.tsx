@@ -214,23 +214,16 @@ export default function Home({ catalog, snapshots, methodCount, t, language = "e
         <div><dt>{t("Blogs")}</dt><dd>{articles.filter(item => item.blog).length}</dd></div>
       </dl>
       <div className="overview-about">
-        <div>
-          <h2>{t("About the name")}</h2>
-          <p>{t("Webstone takes its name from “touchstone”. It gives browsers and web tools the same tasks so you can compare their results.")}</p>
-        </div>
-        <div>
-          <h2>{t("About Lexmount")}</h2>
-          <p>{t("We build agent apps and infrastructure, starting with browser and computer use.")}</p>
-        </div>
+        <p><b>Webstone</b> {t("comes from “touchstone”.")}</p>
+        <p><b>Lexmount</b> {t("builds tools for AI agents.")}</p>
         <nav aria-label={t("Lexmount projects")}>
           {[
-            ["Lexmount Browser", "https://browser.lexmount.com/", t("Run browser sessions in the cloud.")],
-            ["Moli", "https://github.com/lexmount/moli", t("An agent-native browser for fast, precise actions with less memory.")],
-            ["LiveStage", language === "zh" ? "https://livestage.lexmount.io/zh" : "https://livestage.lexmount.io/", t("Compare how Skydive and Freefall use apps, play games and respond to interruptions.")],
+            ["Lexmount Browser", "https://browser.lexmount.com/", t("runs in the cloud.")],
+            ["Moli", "https://github.com/lexmount/moli", t("is a browser for AI agents.")],
+            ["LiveStage", language === "zh" ? "https://livestage.lexmount.io/zh" : "https://livestage.lexmount.io/", t("tests desktop agents.")],
           ].map(([name, href, description]) => (
             <a key={name} href={href} target="_blank" rel="noopener" referrerPolicy="origin">
-              <strong>{name} <ArrowUpRight size={13} aria-hidden="true" /></strong>
-              {description}
+              <b>{name}</b> {description}<ArrowUpRight size={13} aria-hidden="true" />
             </a>
           ))}
         </nav>
