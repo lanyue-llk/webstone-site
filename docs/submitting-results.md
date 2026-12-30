@@ -87,7 +87,9 @@ establish whether two reports cover the same work.
   leave the archive unchanged until the difference can be verified.
 
 Set `official: true` on new publications. Official reports appear first.
-Keep existing reports and their status unless the user requests promotion.
+Keep existing reports and their status. To promote an earlier article, verify
+the user explicitly requested official status and use `promote` with a fresh
+comparison of all overlapping publications. An `update` cannot change its status.
 Summarize the user's request in `publicRequest` without quoting private text.
 The independent reviewer verifies its scope before accepting the change.
 If that cannot be verified, keep the report private.

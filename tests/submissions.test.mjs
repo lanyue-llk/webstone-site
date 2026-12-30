@@ -1,3 +1,4 @@
+import { reportLinks, reviewPublications } from "../scripts/report-review.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, mkdtempSync, mkdirSync, writeFileSync, symlinkSync, rmSync } from "node:fs";
@@ -503,4 +504,25 @@ test("the trusted PR check requires a comparison before listing a report and pre
   edited.benchmarks[0].reportUrl = null;
   write(resultPath,edited);
   assert.throws(()=>checkGitChangeFrom(dir,base,commit()),/binding/);
+});
+
+test("a catalog edit cannot silently withdraw a report or recording", () => {
+  const url = "https://example.org/report";
+  const original = {id:"test",reportUrl:url,example:{recording:{reportUrl:url}}};
+  const before = {benchmarks:[original]};
+  for (const benchmarks of [[], [{...original,reportUrl:null}], [{...original,example:{}}]])
+    assert.throws(() => reportLinks(before, {benchmarks}), /Preserve/);
+  assert.deepEqual(reportLinks(before,{benchmarks:[{...original,reportUrl:url+"2"}]}),["benchmark/test"]);
+  assert.throws(() => reportLinks(before,{benchmarks:[null]}), /Invalid catalog/);
+});
+
+test("an editorial correction cannot promote an old article to official status", () => {
+  const before = {study:{benchmarkIds:["test"],urls:{en:"https://example.org/study"}}};
+  const after = {study:{...before.study,official:true}};
+  const decision = action => "Report review: " + JSON.stringify({id:"study", action,
+    publicRequest:"Owner requested official publication of the study.",reason:"Reviewed edition.",compared:{}});
+  assert.throws(() => reviewPublications(before, after, decision("update")), /promote/);
+  reviewPublications(before, after, decision("promote"));
+  assert.throws(() => reviewPublications(after, before, decision("update")), /Preserve/);
+  assert.throws(() => reviewPublications(before, {study:null}, ""), /Invalid publication/);
 });
