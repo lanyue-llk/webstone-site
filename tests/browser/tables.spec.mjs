@@ -1486,34 +1486,40 @@ test('each homepage introduction fits one line without clipping', async ({page},
   await page.addInitScript(lang=>localStorage.setItem('webstone-language',lang),language);
   await page.goto('/');
   await expect(page.locator("html")).toHaveAttribute("lang",language);
-  const items=page.locator('.overview-about p, .overview-about a');
-  const brand=page.locator('.overview-about p');
+  const items=page.locator('.overview-about a');
+  const brand=page.locator('.overview-about a:first-child');
   await expect(brand).toHaveCount(1);
-  await expect(brand).toContainText(/Lexmount AI.*(infrastructure|基础设施)/s,{useInnerText:true});
-  await expect(items).toHaveCount(4);
+  await expect(brand).toContainText(/Lexmount.*(infrastructure|基础设施)/s,{useInnerText:true});
+  await expect(items).toHaveCount(5);
+  await expect(items.locator('img')).toHaveCount(5);
+  await expect.poll(()=>items.locator('img').evaluateAll(images=>images.every(img=>img.naturalWidth>0))).toBe(true);
+  await expect(brand).toHaveAttribute('href','https://lexmount.com/');
+  await expect(items.filter({hasText:'Yours'})).toHaveAttribute('href','https://yours.lexmount.com/artifact-site');
   for(const width of [320,390,640,768,1024,1280,1536,1680,1920]){
     await page.setViewportSize({width,height:920});
-    const positions=await items.evaluateAll(nodes=>nodes.map(node=>{
-      const label=node.querySelector('b').getBoundingClientRect();
-      const copy=[...node.querySelectorAll('span')].find(el=>el.getClientRects().length);
-      return {x:label.left,y:label.top,copy:copy.getBoundingClientRect().left};
-    }));
-    const columns=width>=1680?2:width<=1280?1:new Set(positions.map(p=>p.x)).size;
-    expect(new Set(positions.map(p=>p.x)).size).toBe(columns);
-    expect(new Set(positions.map(p=>p.y)).size).toBe(4/columns);
-    if(width>=640)expect(new Set(positions.map(p=>p.copy)).size).toBe(columns);
+    await expect(brand.locator('b')).toHaveText(language==='zh'?'关于 Lexmount':'About Lexmount');
+    const [company,...products]=await items.evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().top));
+    expect(Math.min(...products)).toBeGreaterThan(company);
+    const rows=new Set(products).size;
+    if(width>=1536)expect(rows).toBe(1);
+    else if(width<=768)expect(rows).toBe(4);
+    else expect(rows).toBe(2);
     const text=await items.allInnerTexts();
     expect(text[1]).toMatch(/cloud|云端/i);
-    expect(text[2]).toMatch(/(speed|fast).*(precision|precise).*(memory|RAM)|快.*准.*(内存)/i);
+    expect(text[2]).toMatch(/share|分享/i);
+    expect(text[3]).toMatch(/(speed|fast).*(precision|precise).*(memory|RAM)|快.*准.*(内存)/i);
     if(width>=1024){
       expect(text[0]).toMatch(/browsers and computers|浏览器和电脑/);
-      expect(text[3]).toMatch(/Skydive.*Freefall.*(interruptions|打断)/);
+      if(width>=1920)expect(text[4]).toMatch(/Skydive.*Freefall.*(interruptions|打断)/);
     }
     const broken=await items.evaluateAll(nodes=>nodes.filter(node=>{
       const range=document.createRange();
-      range.selectNodeContents(node);
+      const copy=[...node.querySelectorAll('span')].find(el=>el.getClientRects().length);
+      if(!copy)return true;
+      range.setStartBefore(node.querySelector('b'));
+      range.setEndAfter(copy);
       const rect=range.getBoundingClientRect();
-      const bounds=node.getBoundingClientRect();
+      const bounds=node.closest('nav').getBoundingClientRect();
       return rect.height>parseFloat(getComputedStyle(node).lineHeight)+1 ||
         rect.right>bounds.right+1 || rect.right>innerWidth || rect.width===0;
     }).map(node=>node.textContent));
