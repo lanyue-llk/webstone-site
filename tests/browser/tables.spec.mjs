@@ -449,18 +449,26 @@ test('the replay report shows both perfect scores and opens the selected languag
     :'https://yours.lexmount.cn/artifact-site/s/zoetcudfYXXy');
 });
 
-function cardIds(ids) {
-  const seen = new Set();
-  return ids.filter(id => {
-    const report=reportMetadata.reports[id];
-    if(report.blog)return false;
-    const parts = report.title.split(' · ');
-    if(parts.length===1)return true;
-    const key = [report.publishedAt, ...report.benchmarkIds.slice().sort(), ...parts.slice(0,-1)].join('|');
-    if(seen.has(key))return false;
-    seen.add(key);
-    return true;
-  });
+const publications=Object.entries(reportMetadata.reports)
+  .filter(([id,item])=>reports.some(report=>report.id===(item.resultId??id)))
+  .sort(([,a],[,b])=>b.publishedAt.localeCompare(a.publishedAt));
+
+function expectedCards(ids) {
+  const cards=[];
+  const metadata=reportMetadata.reports;
+  for(const id of ids){
+    const item=metadata[id];
+    const heading=item.title.split(" · ").slice(0,-1).join(" · ");
+    const track=catalog.benchmarks.find(b=>b.id===item.benchmarkIds[0]).trackId;
+    const group=heading && !item.blog && cards.find(card=>
+      card.heading===heading && card.track===track && card.day===item.publishedAt.slice(0,10) &&
+      card.official===!!item.official && card.benchmarks===item.benchmarkIds.slice().sort().join(",") &&
+      card.ids.every(key=>metadata[key].title!==item.title));
+    if(group)group.ids.push(id);
+    else cards.push({heading,track,day:item.publishedAt.slice(0,10),official:!!item.official,
+      benchmarks:item.benchmarkIds.slice().sort().join(","),ids:[id]});
+  }
+  return cards.map(card=>card.ids);
 }
 
 test('reports fill two grid rows before paging, retain every report and clamp after resizing',async({page},testInfo)=>{
@@ -469,8 +477,9 @@ test('reports fill two grid rows before paging, retain every report and clamp af
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('lang',language);
   await expect(page.locator('.publication-filters [data-track="browser-use"]')).toBeVisible();
-  const metadata=reportMetadata.reports;
-  const ids=cardIds(Object.entries(metadata).filter(([id])=>reports.some(report=>report.id===(metadata[id].resultId??id))).sort((a,b)=>b[1].publishedAt.localeCompare(a[1].publishedAt)).map(([id])=>id));
+  const inventory=publications.filter(([,item])=>!item.blog).map(([id])=>id);
+  const cards=expectedCards(inventory);
+  const ids=cards.map(group=>group[0]);
   const grid=page.locator('#reports .article-grid');
   let selectedPage=0;
   for(const width of [390,1000,1600,3840,390]) {
@@ -486,7 +495,7 @@ test('reports fill two grid rows before paging, retain every report and clamp af
     if(pages>1)await expect(page.locator('#reports .report-pagination [role="status"]')).toHaveText(`${selectedPage+1} / ${pages}`);
     for(let back=0;back<selectedPage;back++)await previous.click();
     selectedPage=0;
-    const seen=[];
+    const seen=[], linked=[];
     for(let pageNumber=0;pageNumber<Math.ceil(ids.length/size);pageNumber++) {
       const shown=await grid.locator('article').evaluateAll(nodes=>nodes.map(node=>node.dataset.report));
       expect(shown).toEqual(ids.slice(pageNumber*size,(pageNumber+1)*size));
@@ -498,10 +507,15 @@ test('reports fill two grid rows before paging, retain every report and clamp af
       expect(new Set(sizes.map(card=>card.height)).size).toBe(1);
       expect(sizes.some(card=>card.overflow)).toBe(false);
       for(let i=0;i<sizes.length;i++)expect(sizes[i].positions).toEqual(sizes[i-i%columns].positions);
+      const groups=await grid.locator('article').evaluateAll(nodes=>nodes.map(node=>
+        Array.from(node.querySelectorAll('a[data-report]'),link=>link.dataset.report)));
+      expect(groups).toEqual(cards.slice(pageNumber*size,(pageNumber+1)*size));
+      linked.push(...groups.flat());
       seen.push(...shown);selectedPage=pageNumber;
       if(pageNumber+1<Math.ceil(ids.length/size))await next.click();
     }
     expect(seen).toEqual(ids);
+    expect(linked.sort()).toEqual([...inventory].sort());
     if(ids.length>size)await expect(next).toBeDisabled();
     else await expect(page.locator('#reports .report-pagination')).toHaveCount(0);
   }
@@ -568,8 +582,21 @@ test('Resources opens upward beside language controls and track filters expose t
     expect(await filters.locator('[data-benchmark]').evaluateAll(nodes=>nodes.map(node=>node.dataset.benchmark))).toEqual(benchmarks.map(b=>b.id));
     await filters.locator('[data-benchmark]').last().click();
     const selected = benchmarks.at(-1).id;
-    for (const link of await page.locator('.article-card a[data-report]').all())
-      expect(reportMetadata.reports[await link.getAttribute('data-report')].benchmarkIds).toContain(selected);
+    for(const name of ["blog","reports"]){
+      const section=page.locator("#"+name);
+      const ids=publications.filter(([,item])=>!!item.blog===(name==="blog")&&item.benchmarkIds.includes(selected)).map(([id])=>id);
+      const found=[];
+      for(let index=0;index<=ids.length;index++){
+        const links=await section.locator("a[data-report]").evaluateAll(nodes=>nodes.map(node=>node.dataset.report));
+        if(ids.length)expect(links.length).toBeGreaterThan(0);
+        found.push(...links);
+        const next=section.locator("nav button").last();
+        if(!await next.count()||!await next.isEnabled())break;
+        expect(found.length).toBeLessThan(ids.length);
+        await next.click();
+      }
+      expect(found).toEqual(ids);
+    }
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   }
 });
@@ -1038,7 +1065,12 @@ test('reports stay below results and belong to the active view through repeated 
       const grid=section.locator(".article-grid");
       const size=await grid.evaluate(node=>getComputedStyle(node).gridTemplateColumns.split(" ").length);
       await expect(grid).toHaveAttribute("data-page-size",String(size));
-      do {
+      const cards=expectedCards(ids);
+      const pages=Math.ceil(cards.length/size);
+      for(let index=0;index<pages;index++){
+        if(pages>1)await expect(section.getByRole("status")).toHaveText(`${index+1} / ${pages}`);
+        const links=await grid.locator("a[data-report]").evaluateAll(nodes=>nodes.map(node=>node.dataset.report));
+        expect(links).toEqual(cards.slice(index*size,(index+1)*size).flat());
         await expect(grid.locator(".article-row")).toHaveCount(1);
         for(const link of await grid.locator("a[data-report]").all()){
           const key=await link.getAttribute("data-report");
@@ -1050,9 +1082,10 @@ test('reports stay below results and belong to the active view through repeated 
           await expect(link).toHaveAttribute("hreflang",report.bilingual||report.urls[language]?language:report.originalLanguage);
         }
         const next=section.locator("nav button").last();
-        if(!await next.count()||!await next.isEnabled())break;
-        await next.click();
-      } while(seen.length <= expected.length);
+        if(index+1<pages)await next.click();
+        else if(pages>1)await expect(next).toBeDisabled();
+        else await expect(next).toHaveCount(0);
+      }
     }
     expect(seen).toEqual(expected);
   }
