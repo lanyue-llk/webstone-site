@@ -467,13 +467,14 @@ a.result-published { display: inline-flex; align-items: center; gap: 4px; }
 }
 .overview-about b { color: #f6fbf7; font-weight: 600; }
 .overview-about img {
+  width: 24px; height: 24px; max-height: 24px;
   flex: none;
   border-radius: 6px;
   object-fit: contain;
   background: #f6fbf7;
   box-shadow: 0 0 0 1px #ffffff42;
 }
-.overview-about .company img { width: 32px; height: 24px; padding: 2px; }
+.overview-about .company img { object-fit: cover; object-position: center top; padding: 7px 1px; }
 .overview-about img[src="/brand/moli.png"] { background: transparent; border-radius: 50%; }
 .overview-about svg { color: #a5e8cb; flex: none; margin-left: -5px; }
 .overview-about a:hover b, .overview-about a:focus-visible b { text-decoration: underline; text-underline-offset: 3px; }
@@ -493,7 +494,8 @@ a.result-published { display: inline-flex; align-items: center; gap: 4px; }
   .overview-about a { gap: 6px; font-size: 12px; }
 }
 @container (max-width: 359px) {
-  .overview-about img, .overview-about .company img { width: 18px; height: 18px; border-radius: 4px; }
+  .overview-about img { width: 18px; height: 18px; border-radius: 4px; }
+  .overview-about .company img { padding: 5px 0; }
   .overview-about svg { display: none; }
 }
 @container (max-width: 309px) {
