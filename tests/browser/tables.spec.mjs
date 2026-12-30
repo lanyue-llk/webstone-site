@@ -1513,9 +1513,10 @@ test('company introduction sits above four responsive product links', async ({pa
   const brand=page.locator('.overview-about h2 a');
   await expect(brand).toHaveCount(1);
   const intro=page.locator('.overview-about p');
-  await expect(intro).toHaveText(language==='zh'?/我们开发.*浏览器和电脑.*基础设施/:/We build.*infrastructure.*browsers and computers/);
+  await expect(intro).toHaveText(language==='zh'?/浏览器和电脑.*智能体应用.*基础设施/:/apps that use AI agents.*browsers and computers.*infrastructure/);
   await expect(brand.locator('img')).toHaveCount(0);
   await expect(items).toHaveCount(5);
+  await expect(page.locator('.overview-about nav a b')).toHaveText(['Lexmount Browser','Moli','Yours','LiveStage']);
   await expect(page.locator('.overview-about nav a img')).toHaveCount(4);
   await expect.poll(()=>items.locator('img').evaluateAll(images=>images.every(img=>img.naturalWidth>0))).toBe(true);
   await expect(brand).toHaveAttribute('href','https://lexmount.com/');
@@ -1537,10 +1538,10 @@ test('company introduction sits above four responsive product links', async ({pa
     else expect(rows).toBe(2);
     const text=await items.allInnerTexts();
     expect(text[1]).toMatch(/cloud|云端/i);
-    expect(text[2]).toMatch(/share|分享/i);
+    expect(text[3]).toMatch(/share|分享/i);
     expect(text[4]).toContain('Skydive');
     expect(text[4]).toMatch(language==='zh' ? /打断|停吗/ : /interrupt/i);
-    expect(text[3]).toMatch(/(speed|fast).*(precision|precise).*(memory|RAM)|快.*准.*(内存)/i);
+    expect(text[2]).toMatch(/(speed|fast).*(precision|precise).*(memory|RAM)|快.*准.*(内存)/i);
     if(width>=1024){
       if(width>=1920)expect(text[4]).toMatch(/Skydive.*Freefall.*(interruptions|打断)/);
     }

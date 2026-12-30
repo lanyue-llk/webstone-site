@@ -1,5 +1,7 @@
 "use client";
 
+import { AboutLexmount } from "../shared/about";
+import { PublicationCard } from "../shared/publication";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, BookOpenText, Bot, Clipboard, Download, FileJson2, Gauge, Globe2, MousePointerClick, Search, Server, ShieldCheck, Star } from "lucide-react";
 import { trackHref, benchmarkHref, evaluationReports, reportCards, DATASETS_URL, EVALUATION_URL, EVALUATION_SKILL, SUBMISSION_SKILL, SUBMISSION_URL, FEEDBACK_URL, WEBSTONE_REPOSITORY_URL, trackOverview } from "../lib/overview";
@@ -86,28 +88,6 @@ const communityExamples: { title: string; projects: CommunityProject[] }[] = [
 
 const projectTypes = Array.from(new Set(communityExamples.flatMap(group => group.projects.map(project => project.type))));
 
-function ReportEntry({ links, t }: {
-  links: ReturnType<typeof evaluationReports>; t: Props["t"];
-}) {
-  const first = links[0];
-  const titles = links.map(link => t(link.title).split(/\s*·\s*/));
-  const heading = titles[0].slice(0, -1).join(" · ");
-  const compact = links.length > 1 && heading && titles.every(parts => parts.slice(0, -1).join(" · ") === heading);
-  return <>
-    <h3>
-      {compact && heading}
-      <span className={links.length > 1 ? "report-scopes" : undefined}>
-        {links.map((link, index) => <a key={link.source} data-report={link.source} href={link.href} hrefLang={link.language} target="_blank" rel="noreferrer">
-          {compact && <span className="sr-only">{heading} · </span>}
-          {compact ? titles[index].at(-1) : t(link.title)}{"\u00a0"}<ArrowUpRight size={15} aria-hidden="true" /><span className="sr-only"> ({t("opens in a new tab")})</span>
-        </a>)}
-      </span>
-    </h3>
-    <p>{[...new Set(links.map(link => t(link.summary)))].join(" ")}</p>
-    <div className="article-date">{first.official && !first.blog && <strong>{t("Official report")} · </strong>}{t("Published")} <time dateTime={first.publishedAt}>{first.date}</time>{first.language && !first.bilingual && (first.language === "zh" ? " · 中文" : " · English")}</div>
-  </>;
-}
-
 type Articles = ReturnType<typeof evaluationReports>;
 
 function Shelf({ articles, t, blog = false, rows = 1, children, filter }: {
@@ -153,16 +133,16 @@ function ArticlePages({ articles, t, blog, rows }: {
     <div className="article-grid" ref={grid} data-page-size={pageSize}>
       {lines.map(row=><div key={row[0].article.source} className="article-row">{row.map(({article,links}) => {
       const Icon = TRACK_ICONS[article.track.id] ?? BookOpenText;
-      return <article key={article.source} className="article-card" data-report={article.source} data-track={article.track.id}>
-        <a className="article-topic" href={article.track.overview ? trackHref(article.track.id) : benchmarkHref(article.trackLanding.id)}>
+      const first = links[0];
+      return <PublicationCard key={article.source} id={article.source} track={article.track.id} t={t}
+        topic={<a className="article-topic" href={article.track.overview ? trackHref(article.track.id) : benchmarkHref(article.trackLanding.id)}>
           <Icon size={18} aria-hidden="true" /><span>{t(article.track.name)}{article.groupLabel && " · "+t(article.groupLabel)}</span>
-        </a>
-        <ReportEntry links={links} t={t} />
-        <div className="article-tags">
-          <span className="article-related-label">{t("Benchmarks")}</span>
-          {article.benchmarks.map(benchmark => <a key={benchmark.id} href={benchmarkHref(benchmark.id)}>{t(benchmark.name)} <ArrowRight size={12} aria-hidden="true" /></a>)}
-        </div>
-      </article>;
+        </a>}
+        entries={links.map(link => ({ ...link, title: t(link.title), summary: t(link.summary) }))}
+        date={first.date} publishedAt={first.publishedAt} official={first.official && !first.blog}
+        originalLanguage={first.bilingual ? undefined : first.language}
+        benchmarks={article.benchmarks.map(bench => ({ name: t(bench.name), href: benchmarkHref(bench.id) }))}
+      />;
     })}</div>)}
     </div>
     {pageCount > 1 && <nav className="report-pagination" aria-label={t(blog ? "Blog pages" : "Report pages")}>
@@ -244,29 +224,8 @@ export default function Home({ catalog, snapshots, methodCount, t, language = "e
         <div><dt>{t("Methods")}</dt><dd>{methodCount}</dd></div>
         <div><dt>{t("Blogs")}</dt><dd>{articles.filter(item => item.blog).length}</dd></div>
       </dl>
-      <div className="overview-about">
-        <h2><a href="https://lexmount.com/" target="_blank" rel="noopener" referrerPolicy="origin">
-          <b>{t("About Lexmount")}</b><ArrowUpRight size={15} aria-hidden="true" />
-        </a></h2>
-        <p>{t("We build apps and infrastructure for AI agents that use browsers and computers.")}</p>
-        <nav aria-label={t("Lexmount projects")}>
-          {[
-            { name: "Lexmount Browser", logo: "/brand/browser.png", href: "https://browser.lexmount.com/",
-              description: t("Cloud browsers for agents"), compact: t("Cloud sessions") },
-            { name: "Yours", logo: "/brand/yours.png", href: "https://yours.lexmount.com/artifact-site",
-              description: t("Host and share agent work"), compact: t("Share agent work") },
-            { name: "Moli", logo: "/brand/moli.png", href: "https://github.com/lexmount/moli",
-              description: t("Fast, precise, memory-efficient agent-native browser"), compact: t("Fast, precise, low-RAM browser") },
-            { name: "LiveStage", logo: "/brand/livestage.svg", href: language === "zh" ? "https://livestage.lexmount.io/zh" : "https://livestage.lexmount.io/",
-              description: t("How do Skydive and Freefall handle interruptions?"), compact: t("Can you interrupt Skydive?") },
-          ].map(({ name, logo, href, description, compact }) => (
-            <a key={name} href={href} target="_blank" rel="noopener" referrerPolicy="origin">
-              <img src={logo} alt="" width={24} height={24} /><b>{name}</b><ArrowUpRight size={14} aria-hidden="true" />
-              <span>{description}</span><span className="compact-copy">{compact}</span>
-            </a>
-          ))}
-        </nav>
-      </div>
+      <AboutLexmount language={language} sibling={{ name: "LiveStage", logo: "/brand/livestage.svg", href: language === "zh" ? "https://livestage.lexmount.io/zh" : "https://livestage.lexmount.io/",
+              description: t("How do Skydive and Freefall handle interruptions?"), compact: t("Can you interrupt Skydive?") }} />
     </section>
     <section className="getting-started" aria-label={t("Get started")}>
       <article id="run-evaluation" className="getting-started-card">
