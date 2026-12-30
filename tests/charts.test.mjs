@@ -792,7 +792,11 @@ test("homepage counts current methods and blogs once and uses the shared brand a
   try {
     win.document.body.innerHTML=renderToStaticMarkup(React.createElement(Home,{catalog,snapshots,methodCount:require('../web/lib/methods.ts').currentMethodCount(catalog,snapshots),t:translator('zh',catalog)}));
     const stats=[...win.document.querySelectorAll('.overview-stats > div')].map(item=>[item.querySelector('dt').textContent,Number(item.querySelector('dd').textContent)]);
-    assert.deepEqual(stats,[['评测方向',8],['评测基准',expectedCatalogCounts.uniqueHomeNames],['方法数',80],['博客',5]]);
+    const aliases = new Set([...new Set(snapshots.map(s=>s.benchmarks[0].id))]
+      .flatMap(id=>latestResult(id).benchmarks[0].providers.map(p=>p.id)));
+    const methods = catalog.methods.filter(method=>method.providerIds.some(id=>aliases.has(id)));
+    const blogs = Object.values(require('../reports/metadata.json').reports).filter(item=>item.blog);
+    assert.deepEqual(stats,[['评测方向',8],['评测基准',expectedCatalogCounts.uniqueHomeNames],['方法数',methods.length],['博客',blogs.length]]);
     const logo=readFileSync(new URL('../web/public/brand/webstone.png',import.meta.url));
     assert.deepEqual([...logo.subarray(0, 8)], [137,80,78,71,13,10,26,10]);
     assert.match(readFileSync(new URL('../README.md',import.meta.url),'utf8'),/web\/public\/brand\/webstone\.png/);
@@ -1970,4 +1974,26 @@ test("a method can have multiple publications for its edition without borrowing 
   assert.deepEqual(links("v2","b"),["https://example.org/zh"]);
   assert.deepEqual(links("v2","c"),[]);
   assert.deepEqual(links("v3","a"),[]);
+});
+
+
+test("benchmark articles remain discoverable without a matching result edition", () => {
+  const registry = require("../reports/metadata.json").reports;
+  const benchmark = catalog.benchmarks.find(item=>item.id==="lexbench-swde");
+  const article = {...registry["lexbench-webfetch-v5.0.0"], benchmarkIds:[benchmark.id],
+    urls:{en:"https://example.org/article",zh:"https://example.org/zh/article"}};
+  registry.editorial = article;
+  registry.unmatched = {...article, blog:false};
+  try {
+    for(const language of ["en","zh"]) {
+      for(const current of [undefined,benchmark]) {
+        const entries = evaluationReports(catalog,[],current,language);
+        assert.equal(entries.find(entry=>entry.source==="editorial").href,article.urls[language]);
+        assert.ok(!entries.some(entry=>entry.source==="unmatched"));
+      }
+    }
+  } finally {
+    delete registry.editorial;
+    delete registry.unmatched;
+  }
 });

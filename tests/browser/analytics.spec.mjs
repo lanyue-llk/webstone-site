@@ -198,7 +198,7 @@ test('every published report is counted once by publication ID across archive pa
       await next.click();
     }
   }
-  expect(seen.sort()).toEqual(Object.keys(publications).filter(id=>publishedResultIds.has(publications[id].resultId??id)).sort());
+  expect(seen.sort()).toEqual(Object.keys(publications).filter(id=>publications[id].blog || publishedResultIds.has(publications[id].resultId??id)).sort());
   await expectStable(()=>events.filter(event=>event.name==='report_click').length,seen.length);
   await expectStable(()=>events.filter(event=>!event.name).length,1);
 });

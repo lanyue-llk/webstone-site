@@ -450,9 +450,10 @@ test('the replay report shows both perfect scores and opens the selected languag
 });
 
 const publications=Object.entries(reportMetadata.reports)
-  .filter(([id,item])=>reports.some(report=>report.id===(item.resultId??id)))
+  .filter(([id,item])=>item.blog || reports.some(report=>report.id===(item.resultId??id)))
   .sort(([,a],[,b])=>b.publishedAt.localeCompare(a.publishedAt));
 
+const blogIds=publications.filter(([,item])=>item.blog).map(([id])=>id);
 function expectedCards(ids) {
   const cards=[];
   const metadata=reportMetadata.reports;
@@ -1041,8 +1042,8 @@ test('reports stay below results and belong to the active view through repeated 
     const current=benches.find(b=>b.id===benchmarkId);
     if(benchmarkId)expect(current).toBeDefined();
     const eligible=benches.filter(b=>!current||b===current||(current.searchGroup&&current.searchGroup===b.searchGroup));
-    const expected=Object.entries(reportMetadata.reports)
-      .filter(([source,report])=>reports.some(item=>item.id===(report.resultId??source))&&eligible.some(b=>report.benchmarkIds.includes(b.id)))
+    const expected=publications
+      .filter(([,report])=>eligible.some(b=>report.benchmarkIds.includes(b.id)))
       .sort(([,a],[,b])=>Number(!!b.blog)-Number(!!a.blog)||b.publishedAt.localeCompare(a.publishedAt))
       .map(([source])=>source);
     if(!eligible.some(b=>reports.some(r=>r.benchmarks[0].id===b.id))){
@@ -1339,7 +1340,10 @@ test('homepage community examples link to the work in both languages', async ({p
   const language=info.project.metadata.language;
   await page.addInitScript(language=>localStorage.setItem('webstone-language',language),language);
   await page.goto('/#community');
-  await expect(page.locator('.overview-stats dd')).toHaveText(['8','20','80','5']);
+  const latest=new Map([...reports].sort(editionOrder).map(report=>[report.benchmarks[0].id,report.benchmarks[0]]));
+  const measured=new Set([...latest.values()].flatMap(bench=>bench.providers.map(p=>p.id)));
+  const methods=catalog.methods.filter(method=>method.providerIds.some(id=>measured.has(id)));
+  await expect(page.locator('.overview-stats dd')).toHaveText(['8','20',String(methods.length),String(blogIds.length)]);
   await expect(page.locator('.overview-stats dt').last()).toHaveText(language==='zh'?'博客':'Blogs');
   const examples=page.getByRole('region',{name:'Community',exact:true});
   await expect(examples.getByRole('heading',{level:2})).toBeInViewport();
@@ -1411,14 +1415,15 @@ test('Blog keeps source headlines, chronological order and language-specific lin
       const id=await link.getAttribute('data-report');
       const report=reportMetadata.reports[id];
       seen.push(id);
-      await expect(link).toContainText(language==='zh'?titles[id]:report.title);
+      await expect(link).toContainText(language==='zh'?titles[id]??catalog.translations.zh[report.title]??report.title:report.title);
       await expect(link).toHaveAttribute('href',report.urls[language]??report.urls[report.originalLanguage]);
     }
     const next=blog.locator('nav button').last();
     if(!await next.count()||!await next.isEnabled())break;
     await next.click();
-  } while(seen.length<6);
-  expect(seen).toEqual(Object.keys(titles));
+  } while(seen.length<blogIds.length);
+  expect(seen).toEqual(blogIds);
+  expect(seen).toEqual(expect.arrayContaining(Object.keys(titles)));
   await blog.locator('button[data-track="websearch"]').click();
   await blog.locator('button[data-benchmark="lexbench-websearch"]').click();
   const menu=page.locator('.mobile-menu');
@@ -1426,7 +1431,13 @@ test('Blog keeps source headlines, chronological order and language-specific lin
   const other=language==='en'?'zh':'en';
   await page.locator('.language-control button').nth(other==='zh'?1:0).click();
   for(const [section,id] of [['blog','lexbench-websearch-v1'],['reports','lexbench-websearch-v2']]){
-    const link=page.locator('#'+section+' h3 a');
+    const shelf=page.locator('#'+section);
+    const link=shelf.locator('h3 a[data-report="'+id+'"]');
+    for(let index=0;index<publications.length && !await link.count();index++){
+      const next=shelf.locator('nav button').last();
+      if(!await next.count()||!await next.isEnabled())break;
+      await next.click();
+    }
     await expect(link).toHaveAttribute('href',reportMetadata.reports[id].urls[other]);
     await expect(link).toContainText(other==='zh'?/[一-鿿]/:reportMetadata.reports[id].title);
   }
