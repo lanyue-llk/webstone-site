@@ -4,10 +4,12 @@ Results are pull requests in [lexmount/webstone-site](https://github.com/lexmoun
 
 ## Choose a contribution
 
+A category groups tracks. Each track contains benchmarks with a common goal. A method can compete on several benchmarks. Each result identifies the method, benchmark and version.
+
 | Change | What the PR needs |
 | --- | --- |
-| Topic | Propose a navigation group in `benchmarks/catalog.json` only if no group fits. Explain the reader question, English and Chinese names, and affected tracks. |
-| Track | Give it a stable ID and group, scope, comparable metrics and benchmark list. External tracks link to their owner. Check navigation in both languages. |
+| Category | Reuse an entry in `navigationGroups` in `benchmarks/catalog.json` when possible. For a new category, give its English and Chinese names, the question it answers and the tracks it covers. |
+| Track | Give the track a stable ID. Set `groupId` to its category ID and list its scope, comparable metrics and benchmarks. External tracks link to their owner. Check navigation in both languages. |
 | Benchmark | Link the [runner and scoring change](https://github.com/lexmount/webstone/blob/main/CONTRIBUTING.md). Pin the task set and license, population, scorer and metric direction. Register a catalog definition and a reproducible example. Test a pass, a failure and missing data. |
 | Method | Follow [first listing](#first-listing). Maintainers run new methods. Submit updates through the [direct PR workflow](#direct-pr-workflow). Reuse the method ID for the same setup. Register the official project URL and provider IDs. Document distinct configurations. |
 | Result or update | Add a new version under `results/<benchmark>/`. Follow [versioning](result-versioning.md) and preserve prior editions. Include the method build, settings, failures, denominators and public evidence. Explain corrections and review the recording below. |

@@ -237,13 +237,13 @@ the previous host.
 ## Extending the catalog
 
 Use the [Webstone extension workflow](https://github.com/lexmount/webstone/blob/main/docs/spec.md#extending-webstone-and-the-website)
-to locate the change before editing data. A navigation group organizes tracks.
+to locate the change before editing data. A category organizes tracks. The catalog stores categories in `navigationGroups` and links each track to one with `groupId`.
 A track collects related benchmarks. A benchmark definition describes what a
 metric means. A dataset supplies its inputs. A product can have several methods,
 and each result records the participant and build that ran.
 
 1. Check existing IDs in the catalog and across historical editions. Reuse the
-   group, method and product when their meaning is unchanged. Add a track only
+   category, method and product when their meaning is unchanged. Add a track only
    for a distinct evaluation contract. Keep Overview, charts, tables, examples,
    versions and downloads on the shared path.
 2. For a new benchmark, link the public input revision and report. Describe one
