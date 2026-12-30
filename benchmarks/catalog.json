@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "providerUrls": {
+    "tinysearch": "https://www.tinyfish.ai/search",
     "brightdata": "https://brightdata.com/products/serp-api",
     "browserbase": "https://www.browserbase.com/",
     "browserbase-json": "https://www.browserbase.com/",
@@ -4625,6 +4626,14 @@
       "name": "Blood Browser",
       "providerIds": [
         "blood-browser"
+      ]
+    },
+    {
+      "id": "tinysearch",
+      "productId": "tinysearch",
+      "name": "TinySearch",
+      "providerIds": [
+        "tinysearch"
       ]
     }
   ]
