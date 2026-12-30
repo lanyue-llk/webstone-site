@@ -2,6 +2,8 @@
   "schemaVersion": 1,
   "providerUrls": {
     "tinysearch": "https://www.tinyfish.ai/search",
+    "everyinfra": "https://everyinfra.com/",
+    "everyinfra-read": "https://everyinfra.com/",
     "brightdata": "https://brightdata.com/products/serp-api",
     "browserbase": "https://www.browserbase.com/",
     "browserbase-json": "https://www.browserbase.com/",
@@ -3818,6 +3820,23 @@
     "claude-code": "Claude Code"
   },
   "methods": [
+    {
+      "id": "everyinfra",
+      "productId": "everyinfra",
+      "name": "EveryInfra Web",
+      "providerIds": [
+        "everyinfra"
+      ]
+    },
+    {
+      "id": "everyinfra-read",
+      "productId": "everyinfra",
+      "name": "EveryInfra Read",
+      "providerIds": [
+        "everyinfra-read"
+      ],
+      "variantOf": "everyinfra"
+    },
     {
       "id": "moli",
       "tags": ["local"],
