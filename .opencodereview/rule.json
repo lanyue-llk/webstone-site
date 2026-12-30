@@ -2,7 +2,12 @@
   "include": [
     "**/*.test.{js,jsx,ts,tsx,mts,cts}",
     "**/*.spec.{js,jsx,ts,tsx,mts,cts}",
-    "**/__tests__/**/*.{js,jsx,ts,tsx,mts,cts,mjs,cjs}"
+    "**/__tests__/**/*.{js,jsx,ts,tsx,mts,cts,mjs,cjs}",
+    "**/*.md",
+    "**/*.markdown",
+    "**/test_*.py",
+    "**/*_test.py",
+    "**/*_test.go"
   ],
   "rules": [
     {
