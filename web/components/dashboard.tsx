@@ -194,7 +194,7 @@ export default function Dashboard({home}: {home?: HomeData}) {
   const scoped = paired && (overviewTrack==="webfetch" || selection.benchmark===fetchId);
   const activeScope = overviewTrack ? (mainContent ? main : full) : snapshot;
   const displayed = scoped && activeScope ? snapshots.filter(s=>!editions.includes(s) || s.id===activeScope.id) : snapshots;
-  const articles=catalog && track ? evaluationReports(catalog,snapshots,details,language).filter(article=>article.track.id===track.id) : [];
+  const articles=catalog && track ? evaluationReports(catalog,snapshots,details,language).filter(article=>article.track.id===track.id && (!overviewTrack || article.blog)) : [];
   if (scoped && activeScope) {
     articles.sort((a,b)=>Number(b.source===activeScope.id)-Number(a.source===activeScope.id));
   }

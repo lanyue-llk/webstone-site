@@ -55,9 +55,18 @@ test('an early track selection exposes its examples', async ({page}) => {
   await expect(page.getByRole('dialog')).toHaveCount(0);
 });
 
-test('early report pagination advances exactly one page', async ({page}) => {
-  await coldStart(page, '/', () => page.locator('#reports .report-pagination button').last().click());
-  await expect(page.locator('#reports .report-pagination [role=status]')).toHaveText(/^2 \/ /);
+test('mobile blog pagination advances exactly one page after startup', async ({page}) => {
+  await page.setViewportSize({width:390,height:900});
+  const next=page.locator('#blog .report-pagination button').last();
+  let advanced=false;
+  await coldStart(page, '/', async () => {
+    await expect(page.locator('#blog article').first()).toBeVisible();
+    await expect(page.locator('#reports')).toHaveCount(0);
+    advanced=await next.isVisible();
+    if(advanced)await next.click();
+  });
+  if(!advanced)await next.click();
+  await expect(page.locator('#blog .report-pagination [role=status]')).toHaveText(/^2 \/ /);
 });
 
 test('an early copy request offers manual copy when clipboard access is denied', async ({page}) => {

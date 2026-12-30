@@ -26,11 +26,15 @@ test('Web Fetch shares the selected scope between overview and benchmark', async
   const rate = report => report.benchmarks.find(b => b.id === benchmark).providers.find(p => p.id === 'diting').scores.passRate.toFixed(1)+'%';
   async function check(report) {
     await expect(buttons.nth(report===full?0:1)).toHaveAttribute('aria-pressed','true');
-    await expect(page.locator('#reports .article-card').first()).toHaveAttribute('data-report',report.id);
-    const links=page.locator('#reports .article-card').first().locator('h3 a');
-    await expect(links).toHaveCount(2);
-    await expect(links.first()).toHaveAttribute('href',report.benchmarks[0].reportUrl);
-    await expect(links.last()).toHaveAttribute('href',(report===full?main:full).benchmarks[0].reportUrl);
+    if(new URL(page.url()).searchParams.has('benchmark')){
+      await expect(page.locator('#reports .article-card').first()).toHaveAttribute('data-report',report.id);
+      const links=page.locator('#reports .article-card').first().locator('h3 a');
+      await expect(links).toHaveCount(2);
+      await expect(links.first()).toHaveAttribute('href',report.benchmarks[0].reportUrl);
+      await expect(links.last()).toHaveAttribute('href',(report===full?main:full).benchmarks[0].reportUrl);
+    } else {
+      await expect(page.locator('#reports')).toHaveCount(0);
+    }
     await expect(chartButtons.nth(report===full?0:1)).toHaveAttribute('aria-pressed','true');
     await expect(score).toContainText(rate(report));
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);

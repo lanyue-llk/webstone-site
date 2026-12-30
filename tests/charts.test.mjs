@@ -352,8 +352,12 @@ test("reports preserve chronological order and combine only matching scopes", ()
   ];
   const win = new Window();
   try {
-    win.document.body.innerHTML = renderToStaticMarkup(React.createElement(EvaluationReports,
-      { catalog, snapshots:[], articles, home:true, t: text => text.replace(" · ", "· ") }));
+    const groups = require("../web/lib/overview.ts").reportCards(articles);
+    assert.deepEqual(groups.map(group=>group.links.map(link=>link.source)), [["a","b","c"],["d"],["e"],["f"],["g"]]);
+    // Render both benchmark pages at the server's initial three-card width.
+    win.document.body.innerHTML = [groups.slice(0,3), groups.slice(3)].map(page =>
+      renderToStaticMarkup(React.createElement(EvaluationReports,
+        { catalog, snapshots:[], articles:page.flatMap(group=>group.links), t: text => text.replace(" · ", "· ") }))).join("");
     const cards = win.document.querySelectorAll("article");
     assert.equal(cards.length, 5);
     const linked = (node, selector) => [...node.querySelectorAll(selector)].map(link => link.href.split("/").pop());
@@ -807,7 +811,7 @@ test("homepage counts current methods and blogs once and uses the shared brand a
       for (const [url, label] of [
         ['https://browser.lexmount.com/', /Lexmount Browser/],
         ['https://github.com/lexmount/moli', /Moli/],
-        ['https://livestage.lexmount.io/' + (language === 'zh' ? 'zh' : ''), /LiveStage.*Skydive.*Freefall/s],
+        ['https://livestage.lexmount.io/' + (language === 'zh' ? 'zh' : ''), /LiveStage.*Skydive.*Freefall.*(interruptions|打断)/s],
       ]) {
         const link = win.document.querySelector(`.overview-hero a[href="${url}"]`);
         assert.ok(link, url);

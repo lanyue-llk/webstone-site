@@ -176,19 +176,26 @@ test('the versioning guide records a pageview and language controls do not add v
   await expectStable(()=>events.length,1);
 });
 
-test('every published report is counted once by publication ID across archive pages',async({page,baseURL},testInfo)=>{
+test('every published report is counted once by publication ID from home or its benchmark',async({page,baseURL},testInfo)=>{
   await page.addInitScript(language=>localStorage.setItem('webstone-language',language),testInfo.project.metadata.language);
   const {events}=await productionPreview(page,baseURL);
   await page.goto(origin);
   await expect(page.locator('.article-card')).not.toHaveCount(0);
   // Wait for the responsive grid to settle before enumerating the first page.
   const seen=[];
-  for(const shelf of ['#blog','#reports']) {
+  const expected=Object.keys(publications).filter(id=>publications[id].blog || publishedResultIds.has(publications[id].resultId??id));
+  const benchmarks=new Set(expected.filter(id=>!publications[id].blog).map(id=>publications[id].benchmarkIds[0]));
+  for(const benchmark of [null,...benchmarks]) {
+    if(benchmark)await page.goto(origin+'/?benchmark='+benchmark);
+    const shelf=benchmark?'#reports':'#blog';
     const grid=page.locator(shelf+' .article-grid');
-    await expect.poll(()=>grid.evaluate(el=>Number(el.dataset.pageSize)===2*getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(true);
+    await expect(grid).toBeVisible();
+    await expect.poll(()=>grid.evaluate(el=>Number(el.dataset.pageSize)/getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(benchmark?1:2);
     for(;;) {
       for(const link of await grid.locator('a[data-report]').all()) {
-        const id=await link.getAttribute('data-report');seen.push(id);
+        const id=await link.getAttribute('data-report');
+        if(seen.includes(id))continue;
+        seen.push(id);
         const popup=page.waitForEvent('popup');await link.click();await (await popup).close();
         await expect.poll(()=>events.filter(event=>event.name==='report_click').length).toBe(seen.length);
         expect(events.at(-1).data).toEqual({report_id:id,report:publications[id].title});
@@ -198,9 +205,9 @@ test('every published report is counted once by publication ID across archive pa
       await next.click();
     }
   }
-  expect(seen.sort()).toEqual(Object.keys(publications).filter(id=>publications[id].blog || publishedResultIds.has(publications[id].resultId??id)).sort());
+  expect(seen.sort()).toEqual(expected.sort());
   await expectStable(()=>events.filter(event=>event.name==='report_click').length,seen.length);
-  await expectStable(()=>events.filter(event=>!event.name).length,1);
+  await expectStable(()=>events.filter(event=>!event.name).length,1+benchmarks.size);
 });
 
 test('local and preview domains do not load production analytics',async({page,baseURL})=>{

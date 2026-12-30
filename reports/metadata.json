@@ -1,6 +1,22 @@
 {
   "publicationDateSource": "Publisher-supplied date when specified, otherwise Yours site.createdAt (first upload), UTC",
   "reports": {
+    "webextract-rdm": {
+      "blog": true,
+      "official": true,
+      "publishedAt": "2026-12-26",
+      "title": "WebExtract-RDM: Inspectable Dual-System Web Information Extraction",
+      "summary": "Trace how WebExtract-RDM selects evidence on a page and decides when to generate a field value, with examples from SWDE and Zyte Products.",
+      "benchmarkIds": [
+        "lexbench-swde",
+        "lexbench-zyte-product-extraction"
+      ],
+      "originalLanguage": "en",
+      "urls": {
+        "en": "https://yours.lexmount.com/artifact-site/s/bQPab_nYhgrW",
+        "zh": "https://yours.lexmount.cn/artifact-site/s/sqrJnT1KMqng"
+      }
+    },
     "blood-browser-benchmarks-v1.0.0": {
       "publishedAt": "2026-12-28",
       "title": "Browser speed and memory on Apple M4 Pro",

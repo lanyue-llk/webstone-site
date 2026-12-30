@@ -472,16 +472,19 @@ function expectedCards(ids) {
   return cards.map(card=>card.ids);
 }
 
-test('reports fill two grid rows before paging, retain every report and clamp after resizing',async({page},testInfo)=>{
+test('Blog uses the report grid, pages after two rows and clamps after resizing',async({page},testInfo)=>{
   const language=testInfo.project.metadata.language;
   await page.addInitScript(language=>localStorage.setItem('webstone-language',language),language);
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('lang',language);
   await expect(page.locator('.publication-filters [data-track="browser-use"]')).toBeVisible();
-  const inventory=publications.filter(([,item])=>!item.blog).map(([id])=>id);
+  await expect(page.locator('#reports, a[href="#reports"]')).toHaveCount(0);
+  const icons=await page.locator('.grouped-navigation .nav-item > svg:first-child').evaluateAll(nodes=>nodes.map(node=>node.innerHTML));
+  expect(new Set(icons).size).toBe(catalog.tracks.length);
+  const inventory=publications.filter(([,item])=>item.blog).map(([id])=>id);
   const cards=expectedCards(inventory);
   const ids=cards.map(group=>group[0]);
-  const grid=page.locator('#reports .article-grid');
+  const grid=page.locator('#blog .article-grid');
   let selectedPage=0;
   for(const width of [390,1000,1600,3840,390]) {
     await page.setViewportSize({width,height:1000});
@@ -492,8 +495,8 @@ test('reports fill two grid rows before paging, retain every report and clamp af
     selectedPage=Math.min(selectedPage,pages-1);
     const currentIds=()=>grid.locator('article').evaluateAll(nodes=>nodes.map(node=>node.dataset.report));
     expect(await currentIds()).toEqual(ids.slice(selectedPage*size,(selectedPage+1)*size));
-    const previous=page.locator('#reports .report-pagination button').first(),next=page.locator('#reports .report-pagination button').last();
-    if(pages>1)await expect(page.locator('#reports .report-pagination [role="status"]')).toHaveText(`${selectedPage+1} / ${pages}`);
+    const previous=page.locator('#blog .report-pagination button').first(),next=page.locator('#blog .report-pagination button').last();
+    if(pages>1)await expect(page.locator('#blog .report-pagination [role="status"]')).toHaveText(`${selectedPage+1} / ${pages}`);
     for(let back=0;back<selectedPage;back++)await previous.click();
     selectedPage=0;
     const seen=[], linked=[];
@@ -518,7 +521,7 @@ test('reports fill two grid rows before paging, retain every report and clamp af
     expect(seen).toEqual(ids);
     expect(linked.sort()).toEqual([...inventory].sort());
     if(ids.length>size)await expect(next).toBeDisabled();
-    else await expect(page.locator('#reports .report-pagination')).toHaveCount(0);
+    else await expect(page.locator('#blog .report-pagination')).toHaveCount(0);
   }
 });
 
@@ -583,21 +586,20 @@ test('Resources opens upward beside language controls and track filters expose t
     expect(await filters.locator('[data-benchmark]').evaluateAll(nodes=>nodes.map(node=>node.dataset.benchmark))).toEqual(benchmarks.map(b=>b.id));
     await filters.locator('[data-benchmark]').last().click();
     const selected = benchmarks.at(-1).id;
-    for(const name of ["blog","reports"]){
-      const section=page.locator("#"+name);
-      const ids=publications.filter(([,item])=>!!item.blog===(name==="blog")&&item.benchmarkIds.includes(selected)).map(([id])=>id);
-      const found=[];
-      for(let index=0;index<=ids.length;index++){
-        const links=await section.locator("a[data-report]").evaluateAll(nodes=>nodes.map(node=>node.dataset.report));
-        if(ids.length)expect(links.length).toBeGreaterThan(0);
-        found.push(...links);
-        const next=section.locator("nav button").last();
-        if(!await next.count()||!await next.isEnabled())break;
-        expect(found.length).toBeLessThan(ids.length);
-        await next.click();
-      }
-      expect(found).toEqual(ids);
+    await expect(page.locator('#reports')).toHaveCount(0);
+    const section=page.locator("#blog");
+    const ids=publications.filter(([,item])=>item.blog&&item.benchmarkIds.includes(selected)).map(([id])=>id);
+    const found=[];
+    for(let index=0;index<=ids.length;index++){
+      const links=await section.locator("a[data-report]").evaluateAll(nodes=>nodes.map(node=>node.dataset.report));
+      if(ids.length)expect(links.length).toBeGreaterThan(0);
+      found.push(...links);
+      const next=section.locator("nav button").last();
+      if(!await next.count()||!await next.isEnabled())break;
+      expect(found.length).toBeLessThan(ids.length);
+      await next.click();
     }
+    expect(found).toEqual(ids);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   }
 });
@@ -805,8 +807,7 @@ test('Every local overview compares the same product and benchmark matrix in bot
     const scores=columns.filter(c=>c.rankable&&rows.some(row=>numeric(c.value(row))));
     await expect(buttons).toHaveCount(2);
     await expect(charts.locator('select')).toHaveCount(0);
-    await expect(page.locator('a[href="#reports"]')).toBeVisible();
-    await expect(page.locator('#reports article').first()).toBeVisible();
+    await expect(page.locator('a[href="#reports"], #reports')).toHaveCount(0);
     const heights=await buttons.evaluateAll(nodes=>nodes.map(el=>el.offsetHeight));
     expect(heights[0]).toBe(heights[1]);
     const names=scores.length===1 ? [(await page.locator('thead .overview-benchmark-link').first().innerText()).trim()] : scores.map(c=>c.info.name);
@@ -1043,7 +1044,7 @@ test('reports stay below results and belong to the active view through repeated 
     if(benchmarkId)expect(current).toBeDefined();
     const eligible=benches.filter(b=>!current||b===current||(current.searchGroup&&current.searchGroup===b.searchGroup));
     const expected=publications
-      .filter(([,report])=>eligible.some(b=>report.benchmarkIds.includes(b.id)))
+      .filter(([,report])=>(benchmarkId || report.blog) && eligible.some(b=>report.benchmarkIds.includes(b.id)))
       .sort(([,a],[,b])=>Number(!!b.blog)-Number(!!a.blog)||b.publishedAt.localeCompare(a.publishedAt))
       .map(([source])=>source);
     if(!eligible.some(b=>reports.some(r=>r.benchmarks[0].id===b.id))){
@@ -1397,10 +1398,11 @@ test('Web Extract shows the local client separately from the subagent run', asyn
 
 test('Blog keeps source headlines, chronological order and language-specific links',async({page},info)=>{
   const language=info.project.metadata.language;
-  await page.addInitScript(lang=>localStorage.setItem('webstone-language',lang),language);
+  await page.addInitScript(lang=>{if(!localStorage.getItem('webstone-language'))localStorage.setItem('webstone-language',lang);},language);
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('lang',language);
   const titles={
+    'webextract-rdm':'WebExtract-RDM：可核查的双系统网页结构化抽取框架（技术博客）',
     'lexbench-webfetch-v5.0.0':'请求成功后，智能体得到了什么？',
     'bu-bench-v1-v2.1.0':'Onsight Web：六大基准 1,387 题评测报告',
     'bu-bench-v1-v1.0.0':'Lexmount Browser Agent · 产品能力评测与真实案例白皮书',
@@ -1411,6 +1413,7 @@ test('Blog keeps source headlines, chronological order and language-specific lin
   const blog=page.locator('#blog');
   await expect(blog.locator('article').first()).toBeVisible();
   do {
+    await expect(blog.locator('.article-date strong')).toHaveCount(0);
     for(const link of await blog.locator('h3 a').all()){
       const id=await link.getAttribute('data-report');
       const report=reportMetadata.reports[id];
@@ -1431,6 +1434,12 @@ test('Blog keeps source headlines, chronological order and language-specific lin
   const other=language==='en'?'zh':'en';
   await page.locator('.language-control button').nth(other==='zh'?1:0).click();
   for(const [section,id] of [['blog','lexbench-websearch-v1'],['reports','lexbench-websearch-v2']]){
+    if(section==='reports'){
+      await expect(page.locator('#reports')).toHaveCount(0);
+      if(await page.locator('.sidebar.is-open').count())await page.keyboard.press('Escape');
+      await blog.locator('.article-tags a[href="/?benchmark=lexbench-websearch"]').click();
+      await expect(page.locator('#reports article').first()).toBeVisible();
+    }
     const shelf=page.locator('#'+section);
     const link=shelf.locator('h3 a[data-report="'+id+'"]');
     for(let index=0;index<publications.length && !await link.count();index++){
@@ -1468,5 +1477,37 @@ test('keyboard focus stays on the track and benchmark filters after selection',a
     await button.press('Enter');
     await expect(button).toHaveAttribute('aria-pressed','true');
     await expect(button).toBeFocused();
+  }
+});
+
+
+test('each homepage introduction fits one line without clipping', async ({page},info)=>{
+  const language=info.project.metadata.language;
+  await page.addInitScript(lang=>localStorage.setItem('webstone-language',lang),language);
+  await page.goto('/');
+  await expect(page.locator("html")).toHaveAttribute("lang",language);
+  const items=page.locator('.overview-about p, .overview-about a');
+  const brand=page.locator('.overview-about p');
+  await expect(brand).toHaveCount(1);
+  await expect(brand).toContainText(/Lexmount AI.*(infrastructure|基础设施)/,{useInnerText:true});
+  await expect(items).toHaveCount(4);
+  for(const width of [320,390,640,768,1024,1280,1680]){
+    await page.setViewportSize({width,height:920});
+    const text=await items.allInnerTexts();
+    expect(text[1]).toMatch(/cloud|云端/);
+    expect(text[2]).toMatch(/(speed|fast).*(precision|precise).*(memory|RAM)|快.*准.*(内存)/i);
+    if(width>=1024){
+      expect(text[0]).toMatch(/browsers and computers|浏览器和电脑/);
+      expect(text[3]).toMatch(/Skydive.*Freefall.*(interruptions|打断)/);
+    }
+    const broken=await items.evaluateAll(nodes=>nodes.filter(node=>{
+      const range=document.createRange();
+      range.selectNodeContents(node);
+      const rect=range.getBoundingClientRect();
+      const bounds=node.getBoundingClientRect();
+      return rect.height>parseFloat(getComputedStyle(node).lineHeight)+1 ||
+        rect.right>bounds.right+1 || rect.right>innerWidth || rect.width===0;
+    }).map(node=>node.textContent));
+    expect(broken,'viewport '+width).toEqual([]);
   }
 });

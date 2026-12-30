@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, BookOpenText, Bot, Clipboard, FileJson2, Globe2, MousePointerClick, Search, Star } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpenText, Bot, Clipboard, Download, FileJson2, Gauge, Globe2, MousePointerClick, Search, Server, ShieldCheck, Star } from "lucide-react";
 import { trackHref, benchmarkHref, evaluationReports, reportCards, DATASETS_URL, EVALUATION_URL, EVALUATION_SKILL, SUBMISSION_SKILL, SUBMISSION_URL, FEEDBACK_URL, WEBSTONE_REPOSITORY_URL, trackOverview } from "../lib/overview";
 import ExampleDialog from "./example-dialog";
 import type { Language } from "../lib/i18n";
@@ -9,7 +9,11 @@ import type { ReportReference } from "../lib/overview";
 import type { BenchmarkInfo, Catalog } from "../lib/results";
 
 type Props = { catalog: Catalog; snapshots: ReportReference[]; language?: Language; t: (value: string) => string };
-export const TRACK_ICONS: Record<string, typeof Globe2> = { webfetch: Globe2, websearch: Search, "trajectory-replay": Bot, webextract: FileJson2, "browser-use": MousePointerClick };
+export const TRACK_ICONS: Record<string, typeof Globe2> = {
+  "webfetch-api": Download, webextract: FileJson2, websearch: Search,
+  webfetch: Globe2, "trajectory-replay": Bot, browserarena: Server,
+  captcha: ShieldCheck, "browser-engine": Gauge, "browser-use": MousePointerClick,
+};
 
 type CommunityProject = { name: string; type: string; href: string; use: string } & (
   | { repo: string; stars: number }
@@ -77,7 +81,7 @@ function ReportEntry({ links, t }: {
       </span>
     </h3>
     <p>{[...new Set(links.map(link => t(link.summary)))].join(" ")}</p>
-    <div className="article-date">{first.official && <strong>{t("Official report")} · </strong>}{t("Published")} <time dateTime={first.publishedAt}>{first.date}</time>{first.language && !first.bilingual && (first.language === "zh" ? " · 中文" : " · English")}</div>
+    <div className="article-date">{first.official && !first.blog && <strong>{t("Official report")} · </strong>}{t("Published")} <time dateTime={first.publishedAt}>{first.date}</time>{first.language && !first.bilingual && (first.language === "zh" ? " · 中文" : " · English")}</div>
   </>;
 }
 
@@ -177,7 +181,7 @@ export function EvaluationReports({ catalog, snapshots, t, current, language = "
         {example && track && <ExampleDialog title={track.name} description={track.description} benchmarks={examples} onClose={() => setExample(false)} t={t} />}
       </div>}
     </Shelf>
-    <Shelf filter={filter} articles={matches.filter(item => !item.blog)} rows={rows} t={t} />
+    {!home && <Shelf filter={filter} articles={matches.filter(item => !item.blog)} t={t} />}
   </>;
 }
 
@@ -214,23 +218,15 @@ export default function Home({ catalog, snapshots, methodCount, t, language = "e
         <div><dt>{t("Blogs")}</dt><dd>{articles.filter(item => item.blog).length}</dd></div>
       </dl>
       <div className="overview-about">
-        <div>
-          <h2>{t("About the name")}</h2>
-          <p>{t("Webstone takes its name from “touchstone”. It gives browsers and web tools the same tasks so you can compare their results.")}</p>
-        </div>
-        <div>
-          <h2>{t("About Lexmount")}</h2>
-          <p>{t("We build agent apps and infrastructure, starting with browser and computer use.")}</p>
-        </div>
+        <p><b>Lexmount AI</b> <span>{t("builds apps and infrastructure for agents that use browsers and computers.")}</span><span className="compact-copy">{t("· Agent apps & infrastructure")}</span></p>
         <nav aria-label={t("Lexmount projects")}>
           {[
-            ["Lexmount Browser", "https://browser.lexmount.com/", t("Run browser sessions in the cloud.")],
-            ["Moli", "https://github.com/lexmount/moli", t("An agent-native browser for fast, precise actions with less memory.")],
-            ["LiveStage", language === "zh" ? "https://livestage.lexmount.io/zh" : "https://livestage.lexmount.io/", t("Compare how Skydive and Freefall use apps, play games and respond to interruptions.")],
-          ].map(([name, href, description]) => (
+            ["Lexmount Browser", "https://browser.lexmount.com/", t("runs cloud browser sessions for agents."), t("runs cloud sessions.")],
+            ["Moli", "https://github.com/lexmount/moli", t("is a fast, precise, memory-efficient agent-native browser."), t("· Fast, precise, low-RAM browser")],
+            ["LiveStage", language === "zh" ? "https://livestage.lexmount.io/zh" : "https://livestage.lexmount.io/", t("compares Skydive and Freefall on apps, games and interruptions."), t("· Apps, games & interruptions")],
+          ].map(([name, href, description, compact]) => (
             <a key={name} href={href} target="_blank" rel="noopener" referrerPolicy="origin">
-              <strong>{name} <ArrowUpRight size={13} aria-hidden="true" /></strong>
-              {description}
+              <b>{name}</b> <span>{description}</span><span className="compact-copy">{compact}</span><ArrowUpRight size={13} aria-hidden="true" />
             </a>
           ))}
         </nav>
