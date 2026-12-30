@@ -1,3 +1,4 @@
+import { reportLinks, reviewPublications } from "../scripts/report-review.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, mkdtempSync, mkdirSync, writeFileSync, symlinkSync, rmSync } from "node:fs";
@@ -151,12 +152,23 @@ test("the Git boundary rejects symlinks, mixed code changes and invalid paths", 
   assert.deepEqual(checkGitChangeFrom(directory, base, git("rev-parse", "HEAD")), { reports: 1 });
   const contributor = git("rev-parse", "HEAD");
   const id = report(2).id;
-  const listing = {benchmarkIds:["lexbench-webfetch"], originalLanguage:"en", publishedAt:"2026-11-16",
+  const withReport = report(2);
+  withReport.benchmarks[0].reportUrl = "https://example.org/article";
+  writeFileSync(file, JSON.stringify(withReport));
+  git("add", "."); git("commit", "-m", "Link a report directly");
+  const linked = git("rev-parse", "HEAD");
+  assert.throws(() => checkGitChangeFrom(directory, base, linked), /result.*publicRequest/);
+  const link = {id:"result/"+id, action:"link", publicRequest:"Owner requested a public report on Webstone.", reason:"Link the approved edition.", compared:{}};
+  assert.deepEqual(checkGitChangeFrom(directory, base, linked, "Report review: "+JSON.stringify(link)), {reports:1});
+  git("checkout", contributor, "--", addition(2).path);
+  const listing = {official:true, benchmarkIds:["lexbench-webfetch"], originalLanguage:"en", publishedAt:"2026-11-16",
     title:"New cohort", summary:"A second evaluation.", urls:{en:"https://example.org/s/cohort"}};
   writeFileSync(path.join(directory, "reports/metadata.json"), JSON.stringify({reports:{[id]:listing}}));
   git("add", "."); git("commit", "-m", "List the new report");
   const listed = git("rev-parse", "HEAD");
-  const review = "Report review: " + JSON.stringify({id,action:"add",reason:"First publication.",compared:{}});
+  const decision = {id,action:"add",reason:"First publication.",compared:{}};
+  const review = "Report review: " + JSON.stringify({...decision, publicRequest:"Owner requested publication on Webstone."});
+  assert.throws(() => checkGitChangeFrom(directory, contributor, listed, "Report review: " + JSON.stringify(decision)), /publicRequest/);
   assert.throws(() => checkGitChangeFrom(directory, base, listed, review), /register.*after/i);
   assert.throws(() => checkGitChangeFrom(directory, contributor, listed), /Report review/);
   assert.deepEqual(checkGitChangeFrom(directory, contributor, listed, review), { reports: 0 });
@@ -446,6 +458,7 @@ test("the trusted PR check requires a comparison before listing a report and pre
   const before = {[joint]:archive[joint], [search]:archive[search], [main]:archive[main]};
   write(file,{reports:before});
   const base = commit();
+  for (const id of ids) if (archive[id] && !before[id]) archive[id].official = true;
   const check = (reports, ...reviews) => {
     if (reports) write(file,{reports});
     else rmSync(path.join(dir,file));
@@ -456,11 +469,13 @@ test("the trusted PR check requires a comparison before listing a report and pre
       return checkGitChange(base,head,reviews.map(r=>"Report review: "+JSON.stringify(r)).join("\n"));
     } finally {process.chdir(cwd);}
   };
-  const add = (id, compared = {}) => ({id,action:"add",reason:"This edition measures a different cohort.",compared});
+  const add = (id, compared = {}) => ({id,action:"add",publicRequest:"Owner requested a public Webstone report.",reason:"This edition measures a different cohort.",compared});
   const next = {...before,[full]:archive[full]};
   assert.throws(()=>check(next),/Report review.*lexbench-webfetch-v5/);
   const comparison = {[joint]:"Diting alone, not the five-browser joint report.",[main]:"Diting only versus six methods."};
   const decision = add(full,comparison);
+  assert.throws(()=>check({...next,[full]:{...archive[full],official:false}},decision),/official/i);
+  assert.throws(()=>check(next,{...decision,publicRequest:" "}),/publicRequest/);
   assert.doesNotThrow(()=>check({...next,[extract]:archive[extract]}, decision,add(extract)));
   assert.throws(()=>check({...next,[another]:archive[another]},decision,add(another,comparison)),/Report review.*lexbench-webfetch-v8/);
   assert.doesNotThrow(()=>check({...next,[another]:archive[another],[extract]:archive[extract]},
@@ -481,7 +496,7 @@ test("the trusted PR check requires a comparison before listing a report and pre
   }
   assert.throws(()=>check({...before,[full]:{...archive[full],benchmarkIds:["webmainbench"]}},decision),/binding/);
   assert.throws(()=>check({...before,[full]:{...archive[full],urls:{zh:archive[search].urls.en},versionReport:false}},decision),/destination/);
-  const layer = {...archive[search],benchmarkIds:["lexbench-websearch-answers"],urls:{zh:"https://example.org/s/answers"}};
+  const layer = {...archive[search],official:true,benchmarkIds:["lexbench-websearch-answers"],urls:{zh:"https://example.org/s/answers"}};
   assert.throws(()=>check({...before,[answers]:layer},add(answers)),/lexbench-websearch-v1/);
   write(file,{reports:before});
   const resultPath = `results/lexbench-webfetch/${main}-report.json`;
@@ -489,4 +504,25 @@ test("the trusted PR check requires a comparison before listing a report and pre
   edited.benchmarks[0].reportUrl = null;
   write(resultPath,edited);
   assert.throws(()=>checkGitChangeFrom(dir,base,commit()),/binding/);
+});
+
+test("a catalog edit cannot silently withdraw a report or recording", () => {
+  const url = "https://example.org/report";
+  const original = {id:"test",reportUrl:url,example:{recording:{reportUrl:url}}};
+  const before = {benchmarks:[original]};
+  for (const benchmarks of [[], [{...original,reportUrl:null}], [{...original,example:{}}]])
+    assert.throws(() => reportLinks(before, {benchmarks}), /Preserve/);
+  assert.deepEqual(reportLinks(before,{benchmarks:[{...original,reportUrl:url+"2"}]}),["benchmark/test"]);
+  assert.throws(() => reportLinks(before,{benchmarks:[null]}), /Invalid catalog/);
+});
+
+test("an editorial correction cannot promote an old article to official status", () => {
+  const before = {study:{benchmarkIds:["test"],urls:{en:"https://example.org/study"}}};
+  const after = {study:{...before.study,official:true}};
+  const decision = action => "Report review: " + JSON.stringify({id:"study", action,
+    publicRequest:"Owner requested official publication of the study.",reason:"Reviewed edition.",compared:{}});
+  assert.throws(() => reviewPublications(before, after, decision("update")), /promote/);
+  reviewPublications(before, after, decision("promote"));
+  assert.throws(() => reviewPublications(after, before, decision("update")), /Preserve/);
+  assert.throws(() => reviewPublications(before, {study:null}, ""), /Invalid publication/);
 });

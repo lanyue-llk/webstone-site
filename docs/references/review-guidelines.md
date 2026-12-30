@@ -116,7 +116,9 @@ rules in AGENTS; review readiness alone grants neither permission.
 ## Check publication overlap
 
 For changes to the Reports archive, follow [Review a public report](../submitting-results.md#review-a-public-report).
-Open the proposed and overlapping publications independently. Compare their
+Verify the user's request covers this report, its edition and its public
+audience. A PR declaration alone does not establish consent. Block publication
+if the scope is unclear. Open the proposed and overlapping publications independently. Compare their
 questions, methods, tasks, scoring and findings with the linked editions.
 Check the prior text for updates. Verify that earlier versions and language
 links remain accessible. State why reuse, update or a separate listing is

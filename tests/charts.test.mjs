@@ -1945,3 +1945,25 @@ test('attempt counts remain available without crowding out the Headless Browser 
     assert.ok(decisionMetrics(benchmark,true,benchmark.primaryMetric).some(m=>m.id===id));
   }
 });
+
+test("official reports lead the archive without relabeling earlier articles", () => {
+  const { EvaluationReports } = require("../web/components/home.tsx");
+  const [original] = evaluationReports(catalog, [load("lexbench-swde").snapshot]);
+  const articles = [
+    {...original, source:"other", benchmarks:original.benchmarks.slice(0,1), href:"https://example.org/other"},
+    {...original, title:"Results · Earlier"},
+    {...original, source:"official", official:true, title:"Results · Reviewed", href:"https://example.org/official"},
+  ];
+  const win = new Window();
+  try {
+    for (const [language, label] of [["en","Official report"],["zh","正式报告"]]) {
+      win.document.body.innerHTML = renderToStaticMarkup(React.createElement(EvaluationReports,
+        {catalog, snapshots:[], articles, t:translator(language,catalog)}));
+      const first = win.document.querySelector("article");
+      assert.equal(first.dataset.report, "official");
+      assert.ok(first.querySelector(".article-date").textContent.includes(label));
+      assert.equal(first.querySelector("details a").href, original.href);
+      assert.equal(win.document.querySelectorAll(".article-date strong").length, 1);
+    }
+  } finally { win.close(); }
+});

@@ -33,7 +33,7 @@ Choose the Web Fetch comparison that matches the task set and the way the produc
 - **Browser Capabilities → Web Fetch** compares browsers and retrieval engines running locally on the same tasks. Record the engine, version, render mode and output format. A local engine can expose an API or MCP interface.
 - **Web Tools → Web Fetch** covers retrieval tools and services, including local libraries, command-line tools, self-hosted services and hosted APIs.
 
-For LexBench Web Fetch, publish Full content and Main content against the same saved responses and dataset revision when both scopes are available. Full content opens by default. Include separate reports for the two scopes. If a product offers both modes, keep their evidence separate and publish each measurement once.
+For LexBench Web Fetch, publish Full content and Main content against the same saved responses and dataset revision when both scopes are available. Full content opens by default. Keep separate result files for the two scopes. A public article is optional. If a product offers both modes, keep their evidence separate and publish each measurement once.
 
 ## Direct PR workflow
 
@@ -60,6 +60,14 @@ Every new submission needs a public HTTPS `source.url`. Each file contains exact
 
 ## Review a public report
 
+Keep reports local by default. A request to run an evaluation, write a report,
+share it internally or update scores does not authorize a public report. Publish
+only when the user clearly asks for that report on the public site, in their own
+words. Confirm the intended audience and edition before uploading or pushing
+anything to a public repository. Keep private files, URLs and conversations out
+of Git and PRs. For scores alone, use a [public measurement record](#restricted-reports)
+with `source.kind` set to `measurement` and `reportUrl` set to null.
+
 Before adding a publication to `reports/metadata.json`, open the proposed report
 and the existing reports that share any benchmark. Include joint reports, other
 output layers in the same search group, earlier editions and other additions in
@@ -78,16 +86,28 @@ establish whether two reports cover the same work.
   partially overlapping publications accessible. If evidence is inconclusive,
   leave the archive unchanged until the difference can be verified.
 
+Set `official: true` on new publications. Official reports appear first.
+Keep existing reports and their status. To promote an earlier article, verify
+the user explicitly requested official status and use `promote` with a fresh
+comparison of all overlapping publications. An `update` cannot change its status.
+Summarize the user's request in `publicRequest` without quoting private text.
+The independent reviewer verifies its scope before accepting the change.
+If that cannot be verified, keep the report private.
+
 The result submission check lists the IDs to compare. In the PR body, include
 one line per changed listing. For example, when one previous report overlaps:
 
 ```text
-Report review: {"id":"example-v2.0.0","action":"add","reason":"Scores the full page, including embedded files.","compared":{"example-v1.0.0":"Uses the same responses but scores only the article text."}}
+Report review: {"id":"example-v2.0.0","action":"add","publicRequest":"The owner asked to publish this full-page study on Webstone.","reason":"Scores the full page, including embedded files.","compared":{"example-v1.0.0":"Uses the same responses but scores only the article text."}}
 ```
 
 Use `update` for an existing ID. Explain what changed in `reason`. For additions
 and expanded coverage, give a concrete comparison for each overlapping ID.
 Use `"compared":{}` when none overlap or coverage is unchanged on an update.
+Direct report links also need a decision. Use `action: "link"` with
+`id: "result/<result-id>"` for a result report or report-page source and
+`id: "benchmark/<benchmark-id>"` for a benchmark or recording report.
+Use an empty `compared` object for links to approved reports.
 Keep the review in the PR. To check the proposed description locally, run
 `node scripts/check-result-change.mjs "$(git rev-parse origin/main)" "$(git rev-parse HEAD)" pr-body.md`
 with the body file outside the commit. The independent reviewer checks the

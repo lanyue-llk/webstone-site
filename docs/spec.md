@@ -193,6 +193,10 @@ archives. These labels describe provenance; they do not certify reproducibility.
 The current Browser Use tables retain their author-compiled scores, numeric ranks
 and quality charts with source labels. They do not calculate an overall score.
 
+Publish a report only when the user requests public distribution on Webstone.
+A leaderboard submission can cite a public measurement record on its own.
+Show official reports first and retain access to earlier editions.
+
 An existing published report is an authored publication. Preserve its framework,
 illustrations and narrative when correcting facts or adding a necessary detail.
 Do not replace it with a rewrite or revision notebook. A requested restoration

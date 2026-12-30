@@ -1,3 +1,4 @@
+import { reportLinks, reviewPublications } from "./report-review.mjs";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
@@ -207,19 +208,9 @@ const text = value => typeof value === "string" && value.trim().length > 0;
 function checkPublications(before, after, catalog, results, body) {
   if (!record(before) || !record(after)) throw new Error("Preserve the published report registry.");
 
-  for (const [id, old] of Object.entries(before)) {
-    const next = after[id];
-    if (!Object.hasOwn(after,id) || !record(next) || next.publishedAt !== old.publishedAt ||
-        next.originalLanguage !== old.originalLanguage || !!next.versionReport !== !!old.versionReport ||
-        !Array.isArray(next.benchmarkIds) || old.benchmarkIds.some(key => !next.benchmarkIds?.includes(key)) ||
-        Object.entries(old.urls).some(([lang,url]) => next.urls?.[lang] !== url))
-      throw new Error(`Preserve the published date, benchmarks and language links for ${id}. Add a separate edition for new measurements.`);
-  }
-
   const benchmarks = new Map(catalog.benchmarks.map(b => [b.id,b]));
   const editions = new Map([...results.values()].map(r => [r.id,r.benchmarks[0]]));
-  const coverage = new Map();
-  const destinations = new Map();
+
   for (const [id, report] of Object.entries(after)) {
     const result = editions.get(id);
     const ids = report?.benchmarkIds;
@@ -232,38 +223,15 @@ function checkPublications(before, after, catalog, results, body) {
       throw new Error(`Invalid publication or benchmark binding for ${id}.`);
     for (const [lang,url] of Object.entries(report.urls)) {
       if (!["en","zh"].includes(lang) || !text(url) || !publicEvidenceUrl(url)) throw new Error(`Invalid report link for ${id}.`);
-      const key = new URL(url).href;
-      if (destinations.has(key)) throw new Error(`Duplicate destination for ${id} and ${destinations.get(key)}. Reuse the existing report.`);
-      destinations.set(key,id);
     }
-    coverage.set(id, new Set(ids.map(key => {
+  }
+  reviewPublications(before, after, body, {
+    parse: parsePublicJSON,
+    group(key) {
       const bench = benchmarks.get(key);
-      return bench.searchGroup ? JSON.stringify([track,bench.searchGroup]) : key;
-    })));
-  }
-
-  if (isDeepStrictEqual(before, after)) return;
-  const reviews = new Map();
-  for (const line of body.split(/\r?\n/)) {
-    if (!line.startsWith("Report review:")) continue;
-    const review = parsePublicJSON(line.slice("Report review:".length));
-    if (!text(review?.id) || reviews.has(review.id)) throw new Error("Use one Report review per publication ID.");
-    reviews.set(review.id,review);
-  }
-  const missing = [];
-  for (const [id, keys] of coverage) {
-    if (isDeepStrictEqual(before[id],after[id])) continue;
-    const action = Object.hasOwn(before,id) ? "update" : "add";
-    const expanded = action === "add" || after[id].benchmarkIds.length > before[id].benchmarkIds.length;
-    const related = expanded ? [...coverage].filter(([other, group]) =>
-      other !== id && [...keys].some(key => group.has(key))).map(([other]) => other) : [];
-    const review = reviews.get(id);
-    if (review?.action !== action || !text(review.reason) || !record(review.compared) ||
-        Object.keys(review.compared).length !== related.length ||
-        related.some(other => !text(review.compared[other])))
-      missing.push(`Report review: ${id} requires ${action}, a reason and comparisons with [${related.join(", ")}].`);
-  }
-  if (missing.length) throw new Error(missing.join("\n") + "\nSee docs/submitting-results.md#review-a-public-report.");
+      return bench.searchGroup ? JSON.stringify([bench.trackId,bench.searchGroup]) : key;
+    },
+  });
 }
 
 export function checkGitChange(base, head, body = "") {
@@ -312,6 +280,18 @@ export function checkGitChange(base, head, body = "") {
     for (const change of corrections) editions.set(change.path, JSON.parse(change.content));
     checkPublications(JSON.parse(read(base,registry)).reports, JSON.parse(read(head,registry)).reports, catalog, editions, body);
   }
+  // A result or benchmark link is public even without a Reports card.
+  const links = reportLinks(baseCatalog, catalog);
+  for (const change of submitted) {
+    const old = prior.get(change.path);
+    const result = JSON.parse(change.content);
+    const url = result.benchmarks?.[0]?.reportUrl;
+    if (old?.benchmarks[0].reportUrl && !url) throw new Error("Preserve the published report link for " + old.id);
+    if ((url && url !== old?.benchmarks[0].reportUrl) ||
+        (result.source?.kind === "report-page" && result.source.url !== old?.source?.url))
+      links.push("result/" + result.id);
+  }
+  if (links.length) reviewPublications({}, {}, body, {links, parse: parsePublicJSON});
   // Compare identity corrections with the public registry already approved on the base.
   if (corrections.length && !isDeepStrictEqual(baseCatalog, catalog)) {
     const display = JSON.parse(read(base, "reports/metadata.json")).publicDisplay;
