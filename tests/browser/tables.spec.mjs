@@ -1349,7 +1349,7 @@ test('homepage community examples link to the work in both languages', async ({p
   const language=info.project.metadata.language;
   await page.addInitScript(language=>localStorage.setItem('webstone-language',language),language);
   await page.goto('/#community');
-  const examples=page.getByRole('region',{name:'Webstone Community'});
+  const examples=page.getByRole('region',{name:'Community',exact:true});
   await expect(examples.getByRole('heading',{level:2})).toBeInViewport();
   await expect(examples.getByRole('img')).toHaveCount(0);
   await expect(examples).toContainText(/\d{4}-\d{2}-\d{2}/);

@@ -258,7 +258,7 @@ export default function Home({ catalog, snapshots, t, language = "en" }: Props) 
     <EvaluationReports home articles={articles} catalog={catalog} snapshots={snapshots} t={t} language={language} />
     <section className="community" id="community" aria-labelledby="community-heading">
       <div className="community-options">
-        <h2 id="community-heading">Webstone Community</h2>
+        <h2 id="community-heading">Community</h2>
         <span>{t("Projects and GitHub stars as of")} <time dateTime={communityAsOf}>{communityAsOf}</time></span>
         <label>{t("Project type")} <select value={projectType} onChange={event => setProjectType(event.target.value)}>
           <option value="">{t("All types")}</option>
