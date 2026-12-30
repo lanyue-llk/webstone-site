@@ -457,7 +457,7 @@ a.result-published { display: inline-flex; align-items: center; gap: 4px; }
 }
 .overview-about h2 { margin: 14px 0 3px; font-size: 16px; line-height: 1.5; }
 .overview-about h2 a { display: inline-flex; align-items: center; gap: 9px; }
-.overview-about p { margin: 0; max-width: none; color: #d4e7d9; font-size: 14px; line-height: 1.5; }
+.overview-hero .overview-about p { margin: 0; max-width: none; color: #d4e7d9; font-size: 14px; line-height: 1.5; }
 .overview-about nav a {
   display: flex;
   align-items: center;

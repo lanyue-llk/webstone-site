@@ -1507,6 +1507,7 @@ test('company introduction sits above four responsive product links', async ({pa
     const title=await brand.boundingBox();
     const copy=await intro.boundingBox();
     expect(copy.y).toBeGreaterThanOrEqual(title.y+title.height);
+    if(width>=1280)expect(copy.height).toBeLessThanOrEqual(await intro.evaluate(el=>parseFloat(getComputedStyle(el).lineHeight)+1));
     expect(Math.min(...products)).toBeGreaterThan(copy.y+copy.height);
     const rows=new Set(products).size;
     if(width>=1536)expect(rows).toBe(1);
