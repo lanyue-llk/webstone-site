@@ -1402,6 +1402,7 @@ test('Blog keeps source headlines, chronological order and language-specific lin
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('lang',language);
   const titles={
+    'webextract-rdm':'WebExtract-RDM：可核查的双系统网页结构化抽取框架（技术博客）',
     'lexbench-webfetch-v5.0.0':'请求成功后，智能体得到了什么？',
     'bu-bench-v1-v2.1.0':'Onsight Web：六大基准 1,387 题评测报告',
     'bu-bench-v1-v1.0.0':'Lexmount Browser Agent · 产品能力评测与真实案例白皮书',
@@ -1412,6 +1413,7 @@ test('Blog keeps source headlines, chronological order and language-specific lin
   const blog=page.locator('#blog');
   await expect(blog.locator('article').first()).toBeVisible();
   do {
+    await expect(blog.locator('.article-date strong')).toHaveCount(0);
     for(const link of await blog.locator('h3 a').all()){
       const id=await link.getAttribute('data-report');
       const report=reportMetadata.reports[id];

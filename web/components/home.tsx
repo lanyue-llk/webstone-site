@@ -81,7 +81,7 @@ function ReportEntry({ links, t }: {
       </span>
     </h3>
     <p>{[...new Set(links.map(link => t(link.summary)))].join(" ")}</p>
-    <div className="article-date">{first.official && <strong>{t("Official report")} · </strong>}{t("Published")} <time dateTime={first.publishedAt}>{first.date}</time>{first.language && !first.bilingual && (first.language === "zh" ? " · 中文" : " · English")}</div>
+    <div className="article-date">{first.official && !first.blog && <strong>{t("Official report")} · </strong>}{t("Published")} <time dateTime={first.publishedAt}>{first.date}</time>{first.language && !first.bilingual && (first.language === "zh" ? " · 中文" : " · English")}</div>
   </>;
 }
 

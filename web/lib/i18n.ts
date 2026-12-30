@@ -240,6 +240,8 @@ const chinese: Record<string, string> = {
   "Web Search: result lists, source excerpts and generated answers": "Web Search：搜索列表、补充原文与生成答案",
   "Moli leads Web Fetch with an 89.8% pass rate": "Moli 以 89.8% 通过率拿下 Web Fetch 第一",
   "Lexmount Web Search: retrieval quality, speed and cost": "Lexmount Web Search 发布：兼顾检索质量、速度与成本",
+  "WebExtract-RDM: Inspectable Dual-System Web Information Extraction": "WebExtract-RDM：可核查的双系统网页结构化抽取框架（技术博客）",
+  "Trace how WebExtract-RDM selects evidence on a page and decides when to generate a field value, with examples from SWDE and Zyte Products.": "结合 SWDE 和 Zyte 商品页，看看 WebExtract-RDM 如何从网页中找出依据，又在什么情况下生成字段值。",
   "Onsight Web · Live Demos, Engine Capabilities & 1,387-Task Benchmark Report": "Onsight Web：六大基准 1,387 题评测报告",
   "Six benchmark comparisons, per-task cost and external blocker records across 1,387 live web and desktop tasks.": "六大基准横向对比、单题成本统计，以及 1,387 道真实网页与桌面任务的外部阻断记录。",
   "LexBench headless browsers after targeted retests": "LexBench 五款无头浏览器复测结果",
