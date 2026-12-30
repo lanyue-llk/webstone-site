@@ -218,8 +218,7 @@ export default function Home({ catalog, snapshots, methodCount, t, language = "e
         <div><dt>{t("Blogs")}</dt><dd>{articles.filter(item => item.blog).length}</dd></div>
       </dl>
       <div className="overview-about">
-        <p><b>Webstone</b> {t("comes from “touchstone”.")}</p>
-        <p><b>Lexmount</b> {t("builds tools for AI agents.")}</p>
+        <p><b>Lexmount AI</b> {t("builds tools for agents.")}</p>
         <nav aria-label={t("Lexmount projects")}>
           {[
             ["Lexmount Browser", "https://browser.lexmount.com/", t("runs in the cloud.")],

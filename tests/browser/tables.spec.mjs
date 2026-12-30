@@ -1487,7 +1487,8 @@ test('each homepage introduction fits one line without clipping', async ({page},
   await page.goto('/');
   await expect(page.locator("html")).toHaveAttribute("lang",language);
   const items=page.locator('.overview-about p, .overview-about a');
-  await expect(items).toHaveCount(5);
+  await expect(page.locator('.overview-about p')).toHaveText([language==='zh'?'Lexmount AI 为智能体开发工具。':'Lexmount AI builds tools for agents.']);
+  await expect(items).toHaveCount(4);
   for(const width of [320,390,768,1024,1280,1680]){
     await page.setViewportSize({width,height:920});
     const broken=await items.evaluateAll(nodes=>nodes.filter(node=>{
