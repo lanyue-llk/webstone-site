@@ -83,10 +83,22 @@ function ReportEntry({ links, t }: {
 
 type Articles = ReturnType<typeof evaluationReports>;
 
-function Shelf({ articles, t, blog = false, rows = 1, children }: {
-  articles: Articles; t: Props["t"]; blog?: boolean; rows?: number; children?: React.ReactNode;
+function Shelf({ articles, t, blog = false, rows = 1, children, filter }: {
+  articles: Articles; t: Props["t"]; blog?: boolean; rows?: number; children?: React.ReactNode; filter: string;
 }) {
   const id = blog ? "blog" : "reports";
+  if (!articles.length && !children) return null;
+  return <section className="evaluation-articles" id={id} aria-labelledby={id+"-heading"}>
+    <h2 id={id+"-heading"}>{t(blog ? "Blog" : "Reports")}</h2>
+    {children}
+    {!articles.length && <p role="status">{t("No blog posts for this selection.")}</p>}
+    <ArticlePages key={filter} articles={articles} t={t} blog={blog} rows={rows} />
+  </section>;
+}
+
+function ArticlePages({ articles, t, blog, rows }: {
+  articles: Articles; t: Props["t"]; blog: boolean; rows: number;
+}) {
   const reports = reportCards(articles);
   const [page, setPage] = useState(0);
   const grid = useRef<HTMLDivElement>(null);
@@ -110,11 +122,7 @@ function Shelf({ articles, t, blog = false, rows = 1, children }: {
   const visible = reports.slice(selectedPage * pageSize, (selectedPage + 1) * pageSize);
   const columns = pageSize / rows;
   const lines = [visible.slice(0,columns),visible.slice(columns)].filter(row=>row.length);
-  if (!reports.length && !children) return null;
-  return <section className="evaluation-articles" id={id} aria-labelledby={id+"-heading"}>
-    <h2 id={id+"-heading"}>{t(blog ? "Blog" : "Reports")}</h2>
-    {children}
-    {!reports.length && <p role="status">{t("No blog posts for this selection.")}</p>}
+  return <>
     <div className="article-grid" ref={grid} data-page-size={pageSize}>
       {lines.map(row=><div key={row[0].article.source} className="article-row">{row.map(({article,links}) => {
       const Icon = TRACK_ICONS[article.track.id] ?? BookOpenText;
@@ -135,7 +143,7 @@ function Shelf({ articles, t, blog = false, rows = 1, children }: {
       <span role="status">{selectedPage + 1} / {pageCount}</span>
       <button disabled={selectedPage + 1 === pageCount} onClick={() => setPage(selectedPage + 1)}>{t("Next")}</button>
     </nav>}
-  </section>;
+  </>;
 }
 
 export function EvaluationReports({ catalog, snapshots, t, current, language = "en", articles, home = false }: Props & {
@@ -152,7 +160,7 @@ export function EvaluationReports({ catalog, snapshots, t, current, language = "
   const filter = trackId + "/" + benchId;
   const rows = home ? 2 : 1;
   return <>
-    <Shelf key={"blog"+filter} articles={matches.filter(item => item.blog)} blog rows={rows} t={t}>
+    <Shelf filter={filter} articles={matches.filter(item => item.blog)} blog rows={rows} t={t}>
       {home && <div className="publication-filters">
         <div role="group" aria-label={t("Track")}>
           <button aria-pressed={!trackId} onClick={() => {setTrack(""); setBench("");}}>{t("All tracks")}</button>
@@ -169,7 +177,7 @@ export function EvaluationReports({ catalog, snapshots, t, current, language = "
         {example && track && <ExampleDialog title={track.name} description={track.description} benchmarks={examples} onClose={() => setExample(false)} t={t} />}
       </div>}
     </Shelf>
-    <Shelf key={"reports"+filter} articles={matches.filter(item => !item.blog)} rows={rows} t={t} />
+    <Shelf filter={filter} articles={matches.filter(item => !item.blog)} rows={rows} t={t} />
   </>;
 }
 

@@ -1422,3 +1422,14 @@ test('method reports stay with the current provider and result version',async({p
   await open(page,'/?benchmark=lexbench-webfetch-api',info.project.metadata.language);
   await inspect('moli-fetch',null);
 });
+
+test('keyboard focus stays on the track and benchmark filters after selection',async({page})=>{
+  await page.goto('/');
+  const filters=page.locator('.publication-filters');
+  for(const selector of ['[data-track="webfetch"]','[data-benchmark="webmainbench"]','[data-track="websearch"]']){
+    const button=filters.locator(selector);
+    await button.press('Enter');
+    await expect(button).toHaveAttribute('aria-pressed','true');
+    await expect(button).toBeFocused();
+  }
+});
