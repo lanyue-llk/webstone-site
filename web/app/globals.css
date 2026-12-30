@@ -446,14 +446,15 @@ a.result-published { display: inline-flex; align-items: center; gap: 4px; }
   background: linear-gradient(115deg, #173d30, #22533f);
   color: #f6fbf7;
 }
-.overview-about, .overview-about nav {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 248px), 1fr));
-  gap: 10px 20px;
+.overview-about { grid-column: 1 / -1; min-width: 0; container-type: inline-size; padding-top: 16px; border-top: 1px solid #ffffff52; }
+.overview-about nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin-top: 10px; }
+.overview-hero .overview-about p, .overview-about a { max-width: none; margin: 0; font-size: 13px; line-height: 1.6; color: #d4e7d9; }
+.overview-about .compact-copy { display: none; }
+@container (max-width: 580px) {
+  .overview-about span:not(.compact-copy) { display: none; }
+  .overview-about .compact-copy { display: inline; }
+  .overview-hero .overview-about p, .overview-about a { font-size: 12px; }
 }
-.overview-about { grid-template-columns: 1fr; padding-top: 16px; border-top: 1px solid #ffffff52; }
-.overview-hero .overview-about p, .overview-about a { margin: 0; font-size: 13px; line-height: 1.6; color: #d4e7d9; }
 .overview-about b { color: #f6fbf7; }
 .overview-about a b, .overview-about svg { color: #c6f6d3; }
 .overview-about svg { display: inline-block; margin-left: 3px; vertical-align: -2px; }

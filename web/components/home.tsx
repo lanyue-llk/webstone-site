@@ -218,15 +218,15 @@ export default function Home({ catalog, snapshots, methodCount, t, language = "e
         <div><dt>{t("Blogs")}</dt><dd>{articles.filter(item => item.blog).length}</dd></div>
       </dl>
       <div className="overview-about">
-        <p><b>Lexmount AI</b> {t("builds tools for agents.")}</p>
+        <p><b>Lexmount AI</b> <span>{t("builds apps and infrastructure for agents that use browsers and computers.")}</span><span className="compact-copy">{t("· Agent apps & infrastructure")}</span></p>
         <nav aria-label={t("Lexmount projects")}>
           {[
-            ["Lexmount Browser", "https://browser.lexmount.com/", t("runs in the cloud.")],
-            ["Moli", "https://github.com/lexmount/moli", t("is a browser for AI agents.")],
-            ["LiveStage", language === "zh" ? "https://livestage.lexmount.io/zh" : "https://livestage.lexmount.io/", t("tests desktop agents.")],
-          ].map(([name, href, description]) => (
+            ["Lexmount Browser", "https://browser.lexmount.com/", t("runs cloud browser sessions for agents."), t("runs cloud sessions.")],
+            ["Moli", "https://github.com/lexmount/moli", t("is a fast, precise, memory-efficient agent-native browser."), t("· Fast, precise, low-RAM browser")],
+            ["LiveStage", language === "zh" ? "https://livestage.lexmount.io/zh" : "https://livestage.lexmount.io/", t("compares Skydive and Freefall on apps, games and interruptions."), t("· Apps, games & interruptions")],
+          ].map(([name, href, description, compact]) => (
             <a key={name} href={href} target="_blank" rel="noopener" referrerPolicy="origin">
-              <b>{name}</b> {description}<ArrowUpRight size={13} aria-hidden="true" />
+              <b>{name}</b> <span>{description}</span><span className="compact-copy">{compact}</span><ArrowUpRight size={13} aria-hidden="true" />
             </a>
           ))}
         </nav>

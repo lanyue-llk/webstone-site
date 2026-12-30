@@ -1487,10 +1487,19 @@ test('each homepage introduction fits one line without clipping', async ({page},
   await page.goto('/');
   await expect(page.locator("html")).toHaveAttribute("lang",language);
   const items=page.locator('.overview-about p, .overview-about a');
-  await expect(page.locator('.overview-about p')).toHaveText([language==='zh'?'Lexmount AI 为智能体开发工具。':'Lexmount AI builds tools for agents.']);
+  const brand=page.locator('.overview-about p');
+  await expect(brand).toHaveCount(1);
+  await expect(brand).toContainText(/Lexmount AI.*(infrastructure|基础设施)/,{useInnerText:true});
   await expect(items).toHaveCount(4);
-  for(const width of [320,390,768,1024,1280,1680]){
+  for(const width of [320,390,640,768,1024,1280,1680]){
     await page.setViewportSize({width,height:920});
+    const text=await items.allInnerTexts();
+    expect(text[1]).toMatch(/cloud|云端/);
+    expect(text[2]).toMatch(/(speed|fast).*(precision|precise).*(memory|RAM)|快.*准.*(内存)/i);
+    if(width>=1024){
+      expect(text[0]).toMatch(/browsers and computers|浏览器和电脑/);
+      expect(text[3]).toMatch(/Skydive.*Freefall.*(interruptions|打断)/);
+    }
     const broken=await items.evaluateAll(nodes=>nodes.filter(node=>{
       const range=document.createRange();
       range.selectNodeContents(node);
