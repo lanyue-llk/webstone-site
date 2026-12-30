@@ -13,7 +13,8 @@ export default function Page() {
     translations: source.translations, methods: [], productNames: {}, providerUrls: {},
     benchmarks: source.benchmarks.map(bench => ({...bench, definitions: []})),
   };
-  const reports = files.filter(({report})=>Object.hasOwn(metadata.reports,report.id)).map(({report}) => ({
+  const listed = new Set(Object.entries(metadata.reports).map(([id, item]) => "resultId" in item ? item.resultId : id));
+  const reports = files.filter(({report})=>listed.has(report.id)).map(({report}) => ({
     id: report.id, benchmarks: report.benchmarks.map(({reportUrl}) => ({reportUrl})),
   }));
   const routes = {

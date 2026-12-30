@@ -424,8 +424,9 @@ test('retrieval and extraction link to their current reports and keep separate d
     await open(page,'/?benchmark='+id,language);
     const links=page.locator('#reports article a[data-report]');
     const agentEdition=id==='lexbench-web-extract' && reports.some(r=>r.id==='lexbench-web-extract-v1.1.0');
-    await expect(links).toHaveCount(agentEdition?2:1);
+    await expect(links.first()).toBeVisible();
     if(agentEdition)await expect(links.first()).toHaveAttribute('href','https://github.com/lexmount/lexmount-examples/pull/15#measurement-report');
+    if(agentEdition && await links.count()===1) await page.locator('#reports nav button').last().click();
     const target=new URL(await links.last().getAttribute('href'));
     expect(target.pathname).toBe('/artifact-site/s/'+slug);
     if(id==='lexbench-webfetch-api')expect(target.searchParams.has('version')).toBe(false);
@@ -448,21 +449,28 @@ test('the replay report shows both perfect scores and opens the selected languag
     :'https://yours.lexmount.cn/artifact-site/s/zoetcudfYXXy');
 });
 
-function coverage(id) {
-  const ids = [...reportMetadata.reports[id].benchmarkIds].sort();
-  const track = catalog.benchmarks.find(bench=>bench.id===ids[0]).trackId;
-  return [track, ...ids].join(",");
+function cardIds(ids) {
+  const seen = new Set();
+  return ids.filter(id => {
+    const report=reportMetadata.reports[id];
+    if(report.blog)return false;
+    const parts = report.title.split(' · ');
+    if(parts.length===1)return true;
+    const key = [report.publishedAt, ...report.benchmarkIds.slice().sort(), ...parts.slice(0,-1)].join('|');
+    if(seen.has(key))return false;
+    seen.add(key);
+    return true;
+  });
 }
-const cardIds = ids => ids.filter((id,index) => ids.findIndex(other=>coverage(other)===coverage(id))===index);
 
 test('reports fill two grid rows before paging, retain every report and clamp after resizing',async({page},testInfo)=>{
   const language=testInfo.project.metadata.language;
   await page.addInitScript(language=>localStorage.setItem('webstone-language',language),language);
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('lang',language);
-  await expect(page.locator('.track-card[data-track="browser-use"]')).toBeVisible();
+  await expect(page.locator('.publication-filters [data-track="browser-use"]')).toBeVisible();
   const metadata=reportMetadata.reports;
-  const ids=cardIds(Object.entries(metadata).filter(([id])=>reports.some(report=>report.id===id)).sort((a,b)=>b[1].publishedAt.localeCompare(a[1].publishedAt)).map(([id])=>id));
+  const ids=cardIds(Object.entries(metadata).filter(([id])=>reports.some(report=>report.id===(metadata[id].resultId??id))).sort((a,b)=>b[1].publishedAt.localeCompare(a[1].publishedAt)).map(([id])=>id));
   const grid=page.locator('#reports .article-grid');
   let selectedPage=0;
   for(const width of [390,1000,1600,3840,390]) {
@@ -474,8 +482,8 @@ test('reports fill two grid rows before paging, retain every report and clamp af
     selectedPage=Math.min(selectedPage,pages-1);
     const currentIds=()=>grid.locator('article').evaluateAll(nodes=>nodes.map(node=>node.dataset.report));
     expect(await currentIds()).toEqual(ids.slice(selectedPage*size,(selectedPage+1)*size));
-    const previous=page.locator('.report-pagination button').first(),next=page.locator('.report-pagination button').last();
-    if(pages>1)await expect(page.locator('.report-pagination [role="status"]')).toHaveText(`${selectedPage+1} / ${pages}`);
+    const previous=page.locator('#reports .report-pagination button').first(),next=page.locator('#reports .report-pagination button').last();
+    if(pages>1)await expect(page.locator('#reports .report-pagination [role="status"]')).toHaveText(`${selectedPage+1} / ${pages}`);
     for(let back=0;back<selectedPage;back++)await previous.click();
     selectedPage=0;
     const seen=[];
@@ -495,16 +503,16 @@ test('reports fill two grid rows before paging, retain every report and clamp af
     }
     expect(seen).toEqual(ids);
     if(ids.length>size)await expect(next).toBeDisabled();
-    else await expect(page.locator('.report-pagination')).toHaveCount(0);
+    else await expect(page.locator('#reports .report-pagination')).toHaveCount(0);
   }
 });
 
-test('Resources opens upward beside language controls and track chips stay spaced and scrollable',async({page},testInfo)=>{
+test('Resources opens upward beside language controls and track filters expose the matching benchmarks',async({page},testInfo)=>{
   const language=testInfo.project.metadata.language;
   await page.addInitScript(language=>localStorage.setItem('webstone-language',language),language);
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('lang',language);
-  await expect(page.locator('.track-card[data-track="browser-use"]')).toBeVisible();
+  await expect(page.locator('.publication-filters [data-track="browser-use"]')).toBeVisible();
   const menu=page.getByRole('button',{name:language==='en'?'Open navigation':'打开导航',exact:true});
   if(await menu.isVisible()) {
     await page.keyboard.press('Tab');
@@ -555,19 +563,14 @@ test('Resources opens upward beside language controls and track chips stay space
   for(const track of catalog.tracks.filter(track=>!track.url)) {
     const benchmarks=catalog.benchmarks.filter(benchmark=>benchmark.trackId===track.id&&(!benchmark.outputLayer||benchmark.outputLayer==='L1'));
     if(!benchmarks.length)continue;
-    const list=page.locator(`.track-card[data-track="${track.id}"] .track-benchmark-list`);
-    const members=await list.locator('a').evaluateAll(nodes=>nodes.map(node=>new URL(node.href).searchParams.get('benchmark')));
-    expect(members).toEqual(benchmarks.map(benchmark=>benchmark.id));
-    expect(await list.evaluate(node=>getComputedStyle(node).overflowY)).toBe('auto');
-    const spacing=await list.evaluate(node=>node.firstElementChild.getBoundingClientRect().top-node.getBoundingClientRect().top);
-    expect(spacing).toBeGreaterThanOrEqual(8);
-    for(const link of await list.locator('a').all()) {await link.focus();await expect(link).toBeInViewport();}
-    const height=await list.evaluate(node=>node.clientHeight);
-    await list.evaluate(node=>{for(let i=0;i<32&&node.scrollHeight<=node.clientHeight;i++)node.append(node.firstElementChild.cloneNode(true));});
-    expect(await list.evaluate(node=>node.clientHeight)).toBe(height);
-    expect(await list.evaluate(node=>node.scrollHeight>node.clientHeight)).toBe(true);
-    await list.locator('a').last().focus();
-    expect(await list.evaluate(node=>node.scrollTop>0)).toBe(true);
+    const filters = page.locator('.publication-filters');
+    await filters.locator(`[data-track="${track.id}"]`).click();
+    expect(await filters.locator('[data-benchmark]').evaluateAll(nodes=>nodes.map(node=>node.dataset.benchmark))).toEqual(benchmarks.map(b=>b.id));
+    await filters.locator('[data-benchmark]').last().click();
+    const selected = benchmarks.at(-1).id;
+    for (const link of await page.locator('.article-card a[data-report]').all())
+      expect(reportMetadata.reports[await link.getAttribute('data-report')].benchmarkIds).toContain(selected);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   }
 });
 
@@ -846,19 +849,20 @@ test('home links are usable before scripts and only result views download scores
   const scripts='**/_next/static/**/*.js*';
   await page.route(scripts,route=>route.abort());
   await page.goto('/');
-  await expect(page.locator('.track-card h3 a').first()).toBeVisible();
+  await expect(page.locator('.article-topic').first()).toBeVisible();
   await expect(page.locator('.article-card h3 a').first()).toHaveAttribute('href',/^https:/);
   await expect(page.locator('.nav-track a').first()).toHaveAttribute('href',/^\/\?track=/);
   await page.unroute(scripts);
   await page.reload();
   await expect(page.locator('.brand-mark img').first()).toHaveAttribute('src',/stone-64\.png/);
-  await expect(page.locator('.track-card').first()).toBeVisible();
-  const examples=page.locator('.track-card .example-open').first();
+  await expect(page.locator('.publication-filters')).toBeVisible();
+  await page.locator('.publication-filters [data-track="webfetch"]').click();
+  const examples=page.locator('.publication-filters .example-open').first();
   await examples.click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.keyboard.press('Escape');
   expect(requests).toEqual([]);
-  const link=page.locator('.track-card h3 a').first();
+  const link=page.locator('.article-topic').first();
   const track=new URL(await link.getAttribute('href'),page.url()).searchParams.get('track');
   expect(track).toBeTruthy();
   await link.click();
@@ -939,7 +943,8 @@ test('the same sidebar link retries a failed result load',async({page})=>{
   await page.route('**/bundles/*/*.json*',route=>
     ++attempts<=2 ? route.abort('connectionreset') : route.continue());
   await page.goto('/');
-  await page.locator('.track-card .example-open').first().click();
+  await page.locator('.publication-filters [data-track="webfetch"]').click();
+  await page.locator('.publication-filters .example-open').first().click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.keyboard.press('Escape');
   const openTrack=async()=>{
@@ -1011,7 +1016,7 @@ test('reports stay below results and belong to the active view through repeated 
     if(benchmarkId)expect(current).toBeDefined();
     const eligible=benches.filter(b=>!current||b===current||(current.searchGroup&&current.searchGroup===b.searchGroup));
     const expected=Object.entries(reportMetadata.reports)
-      .filter(([source,report])=>reports.some(item=>item.id===source)&&eligible.some(b=>report.benchmarkIds.includes(b.id)))
+      .filter(([source,report])=>reports.some(item=>item.id===(report.resultId??source))&&eligible.some(b=>report.benchmarkIds.includes(b.id)))
       .map(([source])=>source).sort();
     if(!eligible.some(b=>reports.some(r=>r.benchmarks[0].id===b.id))){
       await expect(page.locator(".comparison-empty, .empty-state h2").first()).toBeVisible();
@@ -1019,43 +1024,36 @@ test('reports stay below results and belong to the active view through repeated 
       return;
     }
     await expect(page.locator('tbody tr').first()).toBeVisible();
-    await expect(page.locator('#reports')).toHaveCount(1);
-    const articles=page.locator('#reports article');
-    await expect(articles.first()).toBeVisible();
-    const grid=page.locator('#reports .article-grid');
-    const size=await grid.evaluate(node=>2*getComputedStyle(node).gridTemplateColumns.split(' ').length);
-    await expect(grid).toHaveAttribute('data-page-size',String(size));
     const seen=[];
-    const cards=cardIds(expected);
-    for(let offset=0;offset<cards.length;offset+=size){
-      if(offset)await page.locator('#reports .report-pagination button').last().click();
-      await expect(articles).toHaveCount(Math.min(size,cards.length-offset));
-      for(const article of await articles.all()){
-        await expect(article).toHaveAttribute('data-track',id);
-        const source=await article.getAttribute('data-report');
-        const links=article.locator('a[data-report]');
-        const ids=expected.filter(item=>coverage(item)===coverage(source));
-        await expect(links).toHaveCount(ids.length);
-        for(const [index,link] of (await links.all()).entries()){
-          const id=await link.getAttribute('data-report');
-          expect(ids).toContain(id);
-          seen.push(id);
+    for(const shelf of ["blog","reports"]){
+      const section=page.locator("#"+shelf);
+      const ids=expected.filter(key=>!!reportMetadata.reports[key].blog===(shelf==="blog"));
+      await expect(section).toHaveCount(ids.length?1:0);
+      if(!ids.length)continue;
+      expect(await section.evaluate(node=>{
+        const previous=document.querySelector("#charts")??document.querySelector("table");
+        return Boolean(previous.compareDocumentPosition(node)&Node.DOCUMENT_POSITION_FOLLOWING);
+      })).toBe(true);
+      const grid=section.locator(".article-grid");
+      const size=await grid.evaluate(node=>getComputedStyle(node).gridTemplateColumns.split(" ").length);
+      await expect(grid).toHaveAttribute("data-page-size",String(size));
+      do {
+        await expect(grid.locator(".article-row")).toHaveCount(1);
+        for(const link of await grid.locator("a[data-report]").all()){
+          const key=await link.getAttribute("data-report");
+          expect(ids).toContain(key);
+          seen.push(key);
+          const report=reportMetadata.reports[key];
           const language=testInfo.project.metadata.language;
-          const report=reportMetadata.reports[id];
-          const edition=report.urls?.[language] ? language : report.originalLanguage;
-          const url=report.urls?.[edition];
-          if(url){
-            await expect(links.nth(index)).toHaveAttribute('href',url);
-            await expect(links.nth(index)).toHaveAttribute('hreflang',edition);
-          }
+          await expect(link).toHaveAttribute("href",report.urls[language]??report.urls[report.originalLanguage]);
+          await expect(link).toHaveAttribute("hreflang",report.bilingual||report.urls[language]?language:report.originalLanguage);
         }
-      }
+        const next=section.locator("nav button").last();
+        if(!await next.count()||!await next.isEnabled())break;
+        await next.click();
+      } while(seen.length <= expected.length);
     }
     expect(seen.sort()).toEqual(expected);
-    expect(await page.locator('#reports').evaluate(section=>{
-      const previous=document.querySelector('#charts')??document.querySelector('table');
-      return Boolean(previous.compareDocumentPosition(section)&Node.DOCUMENT_POSITION_FOLLOWING);
-    })).toBe(true);
   }
   for(const track of catalog.tracks.filter(t=>!t.url).concat([{id:'webfetch-api'}])){
     const menu=page.locator('.mobile-menu');
@@ -1365,4 +1363,62 @@ test('Web Extract shows the local client separately from the subagent run', asyn
   await open(page,'/?benchmark=lexbench-web-extract&version=v1.0.0',language);
   await expect(page.locator('tr[data-provider="codex-subagent-json"] .method-tag[data-tag="agent"]')).toBeVisible();
   await expect(page.locator('.provider-label sub')).toHaveCount(0);
+});
+
+test('Blog keeps source headlines, chronological order and language-specific links',async({page},info)=>{
+  const language=info.project.metadata.language;
+  await page.addInitScript(lang=>localStorage.setItem('webstone-language',lang),language);
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('lang',language);
+  const titles={
+    'lexbench-webfetch-v5.0.0':'请求成功后，智能体得到了什么？',
+    'bu-bench-v1-v2.1.0':'Onsight Web：六大基准 1,387 题评测报告',
+    'bu-bench-v1-v1.0.0':'Lexmount Browser Agent · 产品能力评测与真实案例白皮书',
+    'lexbench-websearch-v1':'Lexmount Web Search 发布：兼顾检索质量、速度与成本',
+    'webmainbench-v1':'Moli 以 89.8% 通过率拿下 Web Fetch 第一',
+  };
+  const seen=[];
+  const blog=page.locator('#blog');
+  await expect(blog.locator('article').first()).toBeVisible();
+  do {
+    for(const link of await blog.locator('h3 a').all()){
+      const id=await link.getAttribute('data-report');
+      const report=reportMetadata.reports[id];
+      seen.push(id);
+      await expect(link).toContainText(language==='zh'?titles[id]:report.title);
+      await expect(link).toHaveAttribute('href',report.urls[language]??report.urls[report.originalLanguage]);
+    }
+    const next=blog.locator('nav button').last();
+    if(!await next.count()||!await next.isEnabled())break;
+    await next.click();
+  } while(seen.length<6);
+  expect(seen).toEqual(Object.keys(titles));
+  await blog.locator('button[data-track="websearch"]').click();
+  await blog.locator('button[data-benchmark="lexbench-websearch"]').click();
+  const menu=page.locator('.mobile-menu');
+  if(await menu.isVisible())await menu.click();
+  const other=language==='en'?'zh':'en';
+  await page.locator('.language-control button').nth(other==='zh'?1:0).click();
+  for(const [section,id] of [['blog','lexbench-websearch-v1'],['reports','lexbench-websearch-v2']]){
+    const link=page.locator('#'+section+' h3 a');
+    await expect(link).toHaveAttribute('href',reportMetadata.reports[id].urls[other]);
+    await expect(link).toContainText(other==='zh'?/[一-鿿]/:reportMetadata.reports[id].title);
+  }
+});
+
+test('method reports stay with the current provider and result version',async({page},info)=>{
+  await open(page,'/?benchmark=lexbench-web-extract',info.project.metadata.language);
+  const inspect=async(id,expected)=>{
+    await page.locator(`tr[data-provider="${id}"] .method-open`).click();
+    const links=page.getByRole('dialog').locator('.method-reports a');
+    await expect(links).toHaveCount(expected?1:0);
+    if(expected)await expect(links).toHaveAttribute('href',expected);
+    await page.keyboard.press('Escape');
+  };
+  await inspect('claude-code','https://github.com/lexmount/lexmount-examples/pull/15#measurement-report');
+  await inspect('oxylabs-json',null);
+  await page.locator('#result-version').selectOption('v1.0.0');
+  await inspect('codex-subagent-json',null);
+  await open(page,'/?benchmark=lexbench-webfetch-api',info.project.metadata.language);
+  await inspect('moli-fetch',null);
 });

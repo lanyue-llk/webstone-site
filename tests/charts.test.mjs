@@ -333,7 +333,7 @@ test("new minor result editions inherit curated scope copy while protocol editio
   assert.equal(evaluationScopeCopy(untranslatedProtocol, "zh", all), null);
 });
 
-test("new reports share a card by track and benchmark set without losing distinct runs or scopes", () => {
+test("reports preserve chronological order and combine only matching scopes", () => {
   const { EvaluationReports } = require("../web/components/home.tsx");
   const { snapshot } = load("lexbench-swde");
   const original = evaluationReports(catalog, [snapshot])[0];
@@ -353,15 +353,13 @@ test("new reports share a card by track and benchmark set without losing distinc
   const win = new Window();
   try {
     win.document.body.innerHTML = renderToStaticMarkup(React.createElement(EvaluationReports,
-      { catalog, snapshots:[], articles, t: text => text.replace(" · ", "· ") }));
+      { catalog, snapshots:[], articles, home:true, t: text => text.replace(" · ", "· ") }));
     const cards = win.document.querySelectorAll("article");
-    assert.equal(cards.length, 3);
+    assert.equal(cards.length, 5);
     const linked = (node, selector) => [...node.querySelectorAll(selector)].map(link => link.href.split("/").pop());
     assert.equal(cards[0].querySelector(".report-scopes").previousSibling.textContent, "Extraction");
     assert.deepEqual(linked(cards[0], "h3 a"), ["a","b","c"]);
-    assert.deepEqual(linked(cards[0], "details a"), ["d","e"]);
-    assert.deepEqual(linked(cards[1], "h3 a"), ["f"]);
-    assert.deepEqual(linked(cards[2], "h3 a"), ["g"]);
+    assert.deepEqual([...cards].slice(1).flatMap(card => linked(card, "h3 a")), ["d","e","f","g"]);
     assert.equal(cards[0].querySelector("p").textContent, "Summary a. Summary b. Summary c.");
     for (const report of articles.slice(0,-1)) {
       const link = win.document.querySelector(`a[data-report="${report.source}"]`);
@@ -371,7 +369,7 @@ test("new reports share a card by track and benchmark set without losing distinc
       const date = entry.querySelector("time");
       assert.equal(date.textContent, report.date);
       assert.equal(date.getAttribute("datetime"), report.publishedAt);
-      if (link.closest("details")) {
+      if (entry.querySelectorAll("h3 a").length === 1) {
         assert.equal(entry.querySelector("p").textContent, report.summary);
         assert.ok(link.textContent.includes(report.title.replace(" · ", "· ")));
       }
@@ -420,12 +418,10 @@ test("report pagination exposes the complete archive without duplicates or skipp
       groups.push(...publications());
     }
     assert.ok(buttons()[1].disabled,'Next terminates at the archive end');
-    assert.equal(seen.length,15);
-    assert.equal(new Set(seen).size,15);
+    assert.equal(seen.length,reports.length);
+    assert.equal(new Set(seen).size,reports.length);
     leads.forEach((report,index)=>assert.ok(seen[index].startsWith(report.title)));
-    const expected = leads.map(lead => [lead.source]);
-    parentIndices.forEach((parent, i) => expected[parent].push(archived[i].source));
-    assert.deepEqual(groups, expected);
+    assert.deepEqual(groups, reports.map(report => [report.source]));
     for(let step=0;step<reports.length&&!buttons()[0].disabled;step++){
       const before=titles();
       await React.act(async()=>buttons()[0].click());
@@ -454,7 +450,7 @@ test("the homepage directs evaluation and result submission to their own reposit
     assert.equal(submission.querySelector("#submission-prompt"), null);
     const cards = win.document.querySelector(".getting-started");
     assert.equal(cards.children.length, 3);
-    assert.ok(cards.compareDocumentPosition(win.document.querySelector(".track-overview")) & win.Node.DOCUMENT_POSITION_FOLLOWING);
+    assert.ok(cards.compareDocumentPosition(win.document.querySelector("#blog")) & win.Node.DOCUMENT_POSITION_FOLLOWING);
     assert.equal(cards.querySelector(".dataset-action").getAttribute("href"), "https://huggingface.co/datasets?author=Lexmount");
     assert.equal(evaluation.querySelectorAll("button").length, 1);
     assert.equal(submission.querySelectorAll("button").length, 1);
@@ -554,7 +550,7 @@ test("every published benchmark edition shares table and radar controls in both 
         const hasProfile = radarAxes(resolveBenchmark(catalog, report.benchmarks[0])).length > 0;
         assert.equal(container.querySelectorAll(".metric-selector").length, Number(hasProfile), report.id);
         assert.equal(table.querySelector("th.method-cell").textContent, "Method", report.id);
-        assert.ok(container.querySelector("#reports"), report.id);
+        assert.ok(container.querySelector("#blog, #reports"), report.id);
         for (const row of table.querySelectorAll("tbody tr")) assert.equal(row.children.length, table.querySelectorAll("th").length, report.id);
 
         const more = [...container.querySelectorAll(".table-controls button")].find(button => button.textContent === "More metrics");
@@ -770,9 +766,9 @@ test("the homepage offers the evaluation repository star and publishes Web Fetch
     assert.equal(star.href,'https://github.com/lexmount/webstone');
     assert.match(star.textContent,/Star/);
     assert.equal(win.document.querySelector('.overview-star-note'), null);
-    assert.ok(win.document.querySelector('.track-card[data-track="webfetch-api"] a[href="/?track=webfetch-api"]'));
-    assert.match(win.document.querySelector('.track-card[data-track="webfetch-api"]').textContent,/Web Fetch/);
-    assert.equal(win.document.querySelectorAll('.track-card[data-track]').length,8);
+    assert.ok(win.document.querySelector('.publication-filters button[data-track="webfetch-api"]'));
+    assert.match(win.document.querySelector('.publication-filters button[data-track="webfetch-api"]').textContent,/Web Fetch/);
+    assert.equal(win.document.querySelectorAll('.publication-filters button[data-track]').length,8);
     assert.equal(win.document.querySelectorAll('.track-overview-grid > .track-card.upcoming-track').length,0);
   } finally {await win.happyDOM.close();}
 });
@@ -796,7 +792,7 @@ test("homepage counts reports instead of historical result editions and uses the
   try {
     win.document.body.innerHTML=renderToStaticMarkup(React.createElement(Home,{catalog,snapshots,t:translator('zh',catalog)}));
     const stats=[...win.document.querySelectorAll('.overview-stats > div')].map(item=>[item.querySelector('dt').textContent,Number(item.querySelector('dd').textContent)]);
-    assert.deepEqual(stats,[['评测方向',8],['评测基准',expectedCatalogCounts.uniqueHomeNames],['评测报告',evaluationReports(catalog,snapshots).length]]);
+    assert.deepEqual(stats,[['评测方向',8],['评测基准',expectedCatalogCounts.uniqueHomeNames],['评测报告',evaluationReports(catalog,snapshots).filter(item=>!item.blog).length]]);
     const logo=readFileSync(new URL('../web/public/brand/webstone.png',import.meta.url));
     assert.deepEqual([...logo.subarray(0, 8)], [137,80,78,71,13,10,26,10]);
     assert.match(readFileSync(new URL('../README.md',import.meta.url),'utf8'),/web\/public\/brand\/webstone\.png/);
@@ -1354,10 +1350,10 @@ test('single-dimension results still draw an honest comparison with zero and mis
   } finally { await win.happyDOM.close(); }
 });
 
-test('track overview links open the combined view without increasing benchmark counts', async () => {
+test('track filters expose each direction without increasing benchmark counts', async () => {
   const Home=require('../web/components/home.tsx').default;
   const html=renderToStaticMarkup(React.createElement(Home,{catalog,snapshots:[],t:text=>text}));
-  for(const track of ['webfetch','websearch','browser-use','browser-engine']) assert.ok(html.includes('href="/?track='+track+'"'),track);
+  for(const track of ['webfetch','websearch','browser-use','browser-engine']) assert.ok(html.includes('data-track="'+track+'"'),track);
   assert.equal(trackOverview(catalog).flatMap(track=>track.benchmarks).length, expectedCatalogCounts.trackEntries);
 });
 
@@ -1946,7 +1942,7 @@ test('attempt counts remain available without crowding out the Headless Browser 
   }
 });
 
-test("official reports lead the archive without relabeling earlier articles", () => {
+test("official labels stay with their own reports in date order", () => {
   const { EvaluationReports } = require("../web/components/home.tsx");
   const [original] = evaluationReports(catalog, [load("lexbench-swde").snapshot]);
   const articles = [
@@ -1959,11 +1955,27 @@ test("official reports lead the archive without relabeling earlier articles", ()
     for (const [language, label] of [["en","Official report"],["zh","正式报告"]]) {
       win.document.body.innerHTML = renderToStaticMarkup(React.createElement(EvaluationReports,
         {catalog, snapshots:[], articles, t:translator(language,catalog)}));
-      const first = win.document.querySelector("article");
-      assert.equal(first.dataset.report, "official");
+      assert.equal(win.document.querySelector("article").dataset.report, "other");
+      const first = win.document.querySelector('article[data-report="official"]');
       assert.ok(first.querySelector(".article-date").textContent.includes(label));
-      assert.equal(first.querySelector("details a").href, original.href);
+      assert.equal(win.document.querySelectorAll("article")[1].querySelector("h3 a").href, original.href);
       assert.equal(win.document.querySelectorAll(".article-date strong").length, 1);
     }
   } finally { win.close(); }
+});
+
+test("a method can have multiple publications for its edition without borrowing a blog or another provider's report", () => {
+  const {methodReports} = require("../web/lib/overview.ts");
+  const entry = {publishedAt:"2026-01-01", title:"Study", originalLanguage:"zh", urls:{zh:"https://example.org/zh"}};
+  const registry = {
+    v1: entry,
+    v2: {...entry,blog:true},
+    joint: {...entry,resultId:"v2",providerIds:["a","b"]},
+    solo: {...entry,resultId:"v2",providerIds:["a"],publishedAt:"2026-02-01",urls:{...entry.urls,en:"https://example.org/en"}},
+  };
+  const links = (id, provider) => methodReports(id, provider, "en", registry).map(item => item.href);
+  assert.deepEqual(links("v2","a"),["https://example.org/en","https://example.org/zh"]);
+  assert.deepEqual(links("v2","b"),["https://example.org/zh"]);
+  assert.deepEqual(links("v2","c"),[]);
+  assert.deepEqual(links("v3","a"),[]);
 });

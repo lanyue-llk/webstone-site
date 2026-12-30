@@ -32,7 +32,7 @@ test('persistent startup failures stop after one reload',async({page})=>{
   await page.goto('/',{waitUntil:'commit'});
   await expect.poll(()=>documents).toBe(2);
   await page.waitForLoadState('load');
-  await expect(page.locator('.track-card h3 a').first()).toBeVisible();
+  await expect(page.locator('.article-topic').first()).toBeVisible();
   expect(documents).toBe(2);
 });
 

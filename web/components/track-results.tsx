@@ -13,9 +13,9 @@ import {evaluationOrigin,evaluationSource} from '../lib/evaluation-source';
 import {tableComparison} from '../lib/table-comparison';
 import ResultsTable, {type TableColumn} from './results-table';
 
-type Props = {scopeControl?: React.ReactNode; catalog:Catalog; snapshots:Snapshot[]; trackId:string; layer:string; t:(text:string)=>string;};
+type Props = {language?: "en" | "zh"; scopeControl?: React.ReactNode; catalog:Catalog; snapshots:Snapshot[]; trackId:string; layer:string; t:(text:string)=>string;};
 
-export default function TrackResults({scopeControl,catalog,snapshots,trackId,layer,t}:Props) {
+export default function TrackResults({language = "en",scopeControl,catalog,snapshots,trackId,layer,t}:Props) {
   const [choices,setChoices]=useState<Choices>({});
   const comparison = trackComparison(catalog,snapshots,trackId,layer,choices);
   const [sort,setSort] = useState<{id:string;direction:'asc'|'desc'}|null>(null);
@@ -109,7 +109,7 @@ export default function TrackResults({scopeControl,catalog,snapshots,trackId,lay
         if(sort?.id.startsWith('measure:') && !ids.some(id=>'measure:'+id===sort.id))setSort(null);
       }} t={t}/>
       : <p id="charts" role="status">{t('No products have results for every benchmark.')}</p>)}
-    {product&&<ProductDetails row={product} catalog={catalog} t={t} onClose={()=>setSelected(null)}
+    {product&&<ProductDetails language={language} row={product} catalog={catalog} t={t} onClose={()=>setSelected(null)}
       onChoose={(benchmark,provider)=>setChoices(previous=>({...previous,[benchmark]:{...previous[benchmark],[product.id]:provider}}))}/>}
   </>;
 }

@@ -74,7 +74,7 @@ test('visits and report clicks survive page navigation without counting table co
   expect(config.websiteId).toMatch(/^[0-9a-f-]{36}$/i);
 
   const article=page.locator('.article-card[data-track="webfetch"]').first();
-  for(let index=0;index<10&&!await article.count();index++)await page.getByRole('button',{name:'Next',exact:true}).click();
+  for(let index=0;index<10&&!await article.count();index++)await page.locator('#blog').getByRole('button',{name:'Next',exact:true}).click();
   await expect(article).toBeVisible();
   const id=await article.getAttribute('data-report');
   const target=article.locator('h3 a').first();
@@ -182,22 +182,23 @@ test('every published report is counted once by publication ID across archive pa
   await page.goto(origin);
   await expect(page.locator('.article-card')).not.toHaveCount(0);
   // Wait for the responsive grid to settle before enumerating the first page.
-  const grid=page.locator('#reports .article-grid');
-  await expect.poll(()=>grid.evaluate(el=>Number(el.dataset.pageSize)===2*getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(true);
   const seen=[];
-  for(;;) {
-    for(const more of await grid.locator('details summary').all())await more.click();
-    for(const link of await grid.locator('a[data-report]').all()) {
-      const id=await link.getAttribute('data-report');seen.push(id);
-      const popup=page.waitForEvent('popup');await link.click();await (await popup).close();
-      await expect.poll(()=>events.filter(event=>event.name==='report_click').length).toBe(seen.length);
-      expect(events.at(-1).data).toEqual({report_id:id,report:publications[id].title});
+  for(const shelf of ['#blog','#reports']) {
+    const grid=page.locator(shelf+' .article-grid');
+    await expect.poll(()=>grid.evaluate(el=>Number(el.dataset.pageSize)===2*getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(true);
+    for(;;) {
+      for(const link of await grid.locator('a[data-report]').all()) {
+        const id=await link.getAttribute('data-report');seen.push(id);
+        const popup=page.waitForEvent('popup');await link.click();await (await popup).close();
+        await expect.poll(()=>events.filter(event=>event.name==='report_click').length).toBe(seen.length);
+        expect(events.at(-1).data).toEqual({report_id:id,report:publications[id].title});
+      }
+      const next=page.locator(shelf+' .report-pagination button').last();
+      if(!await next.count()||!await next.isEnabled())break;
+      await next.click();
     }
-    const next=page.locator('.report-pagination button').last();
-    if(!await next.count()||!await next.isEnabled())break;
-    await next.click();
   }
-  expect(seen.sort()).toEqual(Object.keys(publications).filter(id=>publishedResultIds.has(id)).sort());
+  expect(seen.sort()).toEqual(Object.keys(publications).filter(id=>publishedResultIds.has(publications[id].resultId??id)).sort());
   await expectStable(()=>events.filter(event=>event.name==='report_click').length,seen.length);
   await expectStable(()=>events.filter(event=>!event.name).length,1);
 });
@@ -207,6 +208,6 @@ test('local and preview domains do not load production analytics',async({page,ba
   const requests=[];
   page.on('request',request=>{if(/umami\.is/.test(request.url()))requests.push(request.url());});
   await page.goto('/');
-  await expect(page.locator('.track-card')).not.toHaveCount(0);
+  await expect(page.locator('.publication-filters')).not.toHaveCount(0);
   await expectStable(()=>requests,[]);
 });

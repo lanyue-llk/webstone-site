@@ -212,7 +212,18 @@ function checkPublications(before, after, catalog, results, body) {
   const editions = new Map([...results.values()].map(r => [r.id,r.benchmarks[0]]));
 
   for (const [id, report] of Object.entries(after)) {
-    const result = editions.get(id);
+    const result = editions.get(report?.resultId ?? id);
+    if ((report?.blog !== undefined && typeof report.blog !== "boolean") ||
+        (report?.bilingual !== undefined && typeof report.bilingual !== "boolean"))
+      throw new Error(`Invalid publication flag for ${id}.`);
+    if (report?.resultId !== undefined && (!text(report.resultId) || report.versionReport || editions.has(id) || !report.providerIds))
+      throw new Error(`Additional reports require a distinct publication ID and named providers for ${id}.`);
+    if (report?.providerIds !== undefined && (report.blog || !Array.isArray(report.providerIds) ||
+        !report.providerIds.length || new Set(report.providerIds).size !== report.providerIds.length ||
+        report.providerIds.some(key => !result?.providers.some(provider => provider.id === key))))
+      throw new Error(`Invalid report providers for ${id}.`);
+    if (Object.hasOwn(before,id) && before[id].resultId !== report?.resultId)
+      throw new Error(`Preserve result binding for ${id}.`);
     const ids = report?.benchmarkIds;
     const track = benchmarks.get(result?.id)?.trackId;
     if (!track || !Array.isArray(ids) || !ids.includes(result.id) || new Set(ids).size !== ids.length ||
