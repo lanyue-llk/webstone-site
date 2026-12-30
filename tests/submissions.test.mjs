@@ -476,10 +476,10 @@ test("the trusted PR check requires a comparison before listing a report and pre
   const extra = {...archive[full],versionReport:false,resultId:main,providerIds:["moli"]};
   const extraDecision = add("analysis",comparison);
   assert.doesNotThrow(()=>check({...before,analysis:extra},extraDecision));
-  assert.throws(()=>check({...before,analysis:extra}),/Report review/);
   for (const providerIds of [[],["not-measured"],["moli","moli"],undefined])
     assert.throws(()=>check({...before,analysis:{...extra,providerIds}},extraDecision),/providers/);
   assert.throws(()=>check({...before,analysis:{...extra,blog:true}},extraDecision),/providers/);
+  assert.throws(()=>check({...before,analysis:extra}),/Report review/);
   const decision = add(full,comparison);
   assert.throws(()=>check({...next,[full]:{...archive[full],official:false}},decision),/official/i);
   assert.throws(()=>check(next,{...decision,publicRequest:" "}),/publicRequest/);
