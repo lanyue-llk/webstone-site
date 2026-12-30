@@ -18,6 +18,11 @@ For an unpublished method, direct the contributor to [Webstone](https://github.c
 
 ## Review report listings
 
+Keep reports local unless the user clearly asks to publish that report on
+Webstone. Check intent before any upload, public branch or PR. A score update,
+internal share or report draft grants no permission to publish the report.
+Use public measurement evidence alone for a score submission.
+
 Before proposing a Reports entry, follow [Review a public report](../../../docs/submitting-results.md#review-a-public-report).
 Read the overlapping reports and their benchmark editions. Decide whether to reuse,
 update or add the publication, and record the evidence in the listing PR.

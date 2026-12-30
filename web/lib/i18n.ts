@@ -216,6 +216,7 @@ const chinese: Record<string, string> = {
   "Evaluation scope": "评测范围",
   "What does a successful web request deliver to an agent?": "请求成功后，智能体得到了什么？",
   "Web Fetch content": "Web Fetch 内容范围",
+  "Official report": "正式报告",
   "More reports": "更多报告",
   "Full content": "Full content",
   "Main content": "Main content",

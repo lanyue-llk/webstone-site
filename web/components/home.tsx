@@ -78,7 +78,7 @@ function ReportEntry({ links, t, archived = false }: {
       </span>
     </Heading>
     <p>{[...new Set(links.map(link => t(link.summary)))].join(" ")}</p>
-    <div className="article-date">{t("Published")} <time dateTime={first.publishedAt}>{first.date}</time></div>
+    <div className="article-date">{first.official && <strong>{t("Official report")} · </strong>}{t("Published")} <time dateTime={first.publishedAt}>{first.date}</time></div>
   </>;
 }
 

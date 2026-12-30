@@ -2,7 +2,7 @@
 
 <!-- First listing, including catalog-only changes: link the Webstone integration and public evidence from the maintainer run. -->
 
-<!-- Reports listings: include the decision and evidence described in docs/submitting-results.md#review-a-public-report. -->
+<!-- Keep reports private by default. For an authorized public report or direct report link, include the decision and evidence described in docs/submitting-results.md#review-a-public-report. -->
 
 ## Verification
 

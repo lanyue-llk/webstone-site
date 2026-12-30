@@ -52,6 +52,7 @@ type ReportMetadata = {
   title: string;
   summary: string;
   benchmarkIds: string[];
+  official?: boolean;
   versionReport?: boolean;
   urls?: Partial<Record<Language, string>>;
   originalLanguage?: string;
@@ -77,7 +78,7 @@ type Article = ReturnType<typeof evaluationReports>[number];
 export function reportCards(articles: Article[]) {
   const series = new Map<string, Article[]>();
   const destinations = new Set<string>();
-  for (const article of articles) {
+  for (const article of [...articles].sort((a,b) => Number(b.official) - Number(a.official))) {
     if (destinations.has(article.href)) continue;
     destinations.add(article.href);
     const key = JSON.stringify([article.track.id, article.benchmarks.map(b => b.id).sort()]);
@@ -93,7 +94,7 @@ export function reportCards(articles: Article[]) {
     for (const item of items) {
       const parts = item.title.split(" · ");
       const heading = parts.slice(0, -1).join(" · ");
-      const key = JSON.stringify([item.date, heading]);
+      const key = JSON.stringify([item.official, item.date, heading]);
       const group = headings.get(key);
       if (group && !group.some(link => link.title === item.title)) {
         group.push(item);
@@ -113,7 +114,7 @@ export function evaluationReports(catalog: Catalog, snapshots: ReportReference[]
     ? benches.find(bench => bench.trackId === current.trackId && bench.searchGroup === current.searchGroup)
     : current;
 
-  return Object.entries(reports).flatMap(([source, { publishedAt, title, summary, benchmarkIds, versionReport, urls, originalLanguage }]) => {
+  return Object.entries(reports).flatMap(([source, { official = false, publishedAt, title, summary, benchmarkIds, versionReport, urls, originalLanguage }]) => {
     if (current && (!base || !benchmarkIds.includes(base.id))) return [];
     const snapshot = snapshots.find(item => item.id === source);
     const benchmarks = benches.filter(bench => benchmarkIds.includes(bench.id));
@@ -125,6 +126,6 @@ export function evaluationReports(catalog: Catalog, snapshots: ReportReference[]
     const groupLabel = track && catalog.tracks.some(other=>other.id!==track.id && other.name===track.name)
       ? catalog.navigationGroups?.find(group=>group.id===track.groupId)?.name : undefined;
     const trackLanding = track && benches.find(bench => bench.trackId === track.id);
-    return track && trackLanding ? [{ source, groupLabel, title, summary, date, publishedAt, href: destination.href, language: destination.language, benchmarks, track, trackLanding }] : [];
+    return track && trackLanding ? [{ source, official, groupLabel, title, summary, date, publishedAt, href: destination.href, language: destination.language, benchmarks, track, trackLanding }] : [];
   }).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }
