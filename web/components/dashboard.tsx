@@ -386,6 +386,7 @@ export default function Dashboard({home}: {home?: HomeData}) {
             <ResultsTable caption={`${t(benchmark.name)} ${t(benchmark.comparisonMode === "reported" || benchmark.rankable === false ? "Published results" : "Leaderboard")}`} rows={benchmark.providers} columns={tableColumns()} sortId={`metric:${metric.id}`} direction={direction}
               identity={`${selection.benchmark}:${selection.version}`} t={t} onSort={(id,next)=>{setDirection(next);setSelection(current=>({...current,metric:id.slice('metric:'.length)}));}}
               summary={<>{benchmark.providerCount} {t("methods")}{benchmark.comparisonMode === "reported" && <> · {t("Source-reported protocols")}</>}{benchmark.comparisonMode !== "reported" && benchmark.taskCount !== null && <> · {benchmark.taskCount.toLocaleString()} {t("cases")}</>}
+                {benchmark.rankable === false && <> · {t("Unranked")}</>}
                 {evaluationScope && <InfoTooltip label={t("Evaluation scope")} description={evaluationScope} detailsLabel={t("details")} />}
                 {!hasTime && <> · {t("Mean time unavailable")}</>}
                 {!hasCost && <> · {t("Cost unavailable")}</>}

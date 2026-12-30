@@ -212,7 +212,11 @@ for(const report of reports) {
     const key=publishedColumns(info,result,false);
     const primary=key.find(column=>column.id===`metric:${def.primaryMetric}`);
     await inspect(page,result.providers,key,primary,primary.direction,false,language);
-    await expect(page.locator('.insights-section')).toHaveCount(1);
+    await expect(page.locator('.insights-section')).toHaveCount(def.rankable === false ? 0 : 1);
+    if (def.rankable === false) {
+      await expect(page.locator('.table-summary')).toContainText(language === 'zh' ? '不参与排名' : 'Unranked');
+      await expect(page.locator('.rank-cell, .best-value, a[href="#charts"]')).toHaveCount(0);
+    }
     if(result.id==='lexbench-headless-372' && result.categoryTotals){
       await expect(page.locator('#charts .radar-series').first()).toBeVisible();
       await expect(page.locator('#charts .radar-axis')).toHaveCount(2+Object.keys(result.categoryTotals).length);

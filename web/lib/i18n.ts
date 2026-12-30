@@ -153,6 +153,7 @@ const chinese: Record<string, string> = {
   "Method ID": "方法 ID",
   "Test instance ID": "测试实例 ID",
   "Product ID": "产品 ID",
+  "Unranked": "不参与排名",
   "Published results": "已发布结果",
   "Source-reported protocols": "各来源评测口径",
   "Show all benchmarks": "展开全部基准",

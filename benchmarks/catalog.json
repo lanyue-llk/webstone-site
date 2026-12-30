@@ -1575,6 +1575,7 @@
         {
           "id": "standard",
           "primaryMetric": "successRate",
+          "rankable": false,
           "metrics": [
             {
               "id": "successRate",
@@ -1636,6 +1637,7 @@
         {
           "id": "cpu-resources",
           "primaryMetric": "successRate",
+          "rankable": false,
           "metrics": [
             {
               "id": "successRate",

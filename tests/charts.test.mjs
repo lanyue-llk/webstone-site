@@ -151,9 +151,23 @@ test("Headless Browser defaults to mean attempt time with faster results farther
   assert.ok(!radarAxes({...benchmark, comparisonMode:"reported"}).some(axis => axis.id === "meanTime"));
 });
 
+test("inherited failures remain visible without ranking a partial baseline against full runs", () => {
+  const id = "lexbench-headless-372";
+  for (const v of ["v1", "v2.0.0"]) {
+    const {benchmark, snapshot} = load(id, v);
+    assert.equal(benchmark.providers.length, 7);
+    assert.equal(benchmark.rankable, false);
+    assert.deepEqual(radarAxes(benchmark), []);
+    for (const lang of ["en", "zh"]) assert.match(evaluationScopeCopy(snapshot,lang), /371/);
+  }
+  for (const v of ["v3.0.0","v3.1.0","v4.0.0"]) {
+    assert.ok(radarAxes(load(id,v).benchmark).some(axis => axis.id === "successRate"));
+  }
+});
+
 test("radars include latency and memory while keeping quoted prices out of capability comparisons", () => {
   const { benchmark: headless } = load("lexbench-headless-372");
-  assert.deepEqual(radarAxes(headless).map(axis => axis.id), ["successRate", "latency", "pss"]);
+  assert.deepEqual(radarAxes({...headless, rankable:true}).map(axis => axis.id), ["successRate", "latency", "pss"]);
   for (const benchmark of [load("lexbench-websearch", "v2").benchmark,
     load("lexbench-swde").benchmark, load("lexbench-zyte-product-extraction").benchmark]) {
     const axes = radarAxes(benchmark);

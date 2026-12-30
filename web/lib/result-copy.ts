@@ -86,6 +86,7 @@ const zyte: Copy = ["140 product pages, with six empty reference fields across s
 
 // Attempt counts and missing denominators apply only to the reported edition.
 const editionScopes: Record<string, Copy> = {
+  "webarena-verified-v1.2.0": ["812 fixed trajectories per browser. Moli retried two server timeouts. Timings use its final attempts. Retry policies may differ across browsers.", "每款浏览器回放 812 条固定轨迹。Moli 遇到两次服务端超时，重试后按最后一次统计耗时。其他浏览器的重试规则可能不同。"],
   "blood-browser-benchmarks-v1.0.0": ["27 trials per browser on Apple M4 Pro. Three crawls of 933 URLs, three batches of 100 product checks, 20 screenshots and one size measurement.", "每款浏览器在 Apple M4 Pro 上测 27 次。爬取 933 个网址和连续检查 100 次商品页各测 3 轮，另测 20 次截图和 1 次解压体积。"],
   "lexbench-webfetch-api-v1.4.0": ["530 tasks across eight categories. EveryInfra used Full content. The other 16 methods retain their recorded scoring rules and timings.", "共 530 题，分为八类。EveryInfra 按完整内容评分，其他 16 种方法沿用各自的评分规则和耗时记录。"],
   "lexbench-headless-372-v4.0.0": ["372 tasks in four driver groups. All three attempts must pass. Times cover all 1,116 attempts per browser, including failures and timeouts. CPU models varied across hosts.", "372 道题按驱动类型分成四组，每题三次都成功才算通过。每款浏览器的耗时统计包含全部 1,116 次尝试，包括失败和超时。各主机的 CPU 型号不同。"],
@@ -128,11 +129,10 @@ const scopes: Record<string, Copy> = {
   "simpleqa-verified-v3.0.0": factual831,
   "simpleqa-verified-excerpts-v2.0.0": factual831,
   "simpleqa-verified-answers-v2.0.0": factual831,
-  "lexbench-headless-372-v1": ["372-task functional suite comparing Moli build and layout configurations.", "功能评测使用 372 道题，比较不同 Moli 构建和布局配置。"],
-  "lexbench-headless-372-v2.0.0": ["372 functional tasks. Resource statistics cover 1,045 calls across 209 common-pass tasks.", "功能评测包含 372 道任务，资源统计覆盖 209 道共同通过任务的 1,045 次调用。"],
+  "lexbench-headless-372-v1": ["No ranking. Moli 1.1.4 ran 1 of 372 tasks and inherited 371 failures. The other six configurations ran all 372.", "Moli 1.1.4 只实测了 1 题，另 371 题沿用关联失败判定。其他六种配置实测了全部 372 题，本版不排名。"],
+  "lexbench-headless-372-v2.0.0": ["No ranking. Moli 1.1.4 ran 1 of 372 functional tasks and inherited 371 failures. Resource statistics cover 1,045 calls across 209 common-pass tasks.", "Moli 1.1.4 只实测了 372 道功能题中的 1 题，另 371 题沿用关联失败判定，本版不排名。资源统计覆盖 209 道共同通过任务的 1,045 次调用。"],
   "webarena-verified-v1": replay,
   "webarena-verified-v1.1.0": replay,
-  "webarena-verified-v1.2.0": replay,
   "lexbench-web-extract-v1.1.0": ["811 queries on 434 pages. The four agent runs used supplied URLs on December 27. The other 11 methods retain their earlier results.", "434 个网页，共 811 道题。四组 Agent 在 12 月 27 日读取指定网址，其余 11 种方法沿用此前的结果。"],
   "lexbench-web-extract-v1.0.0": ["811 queries on 434 live pages. A page passes when all its queries pass.", "434 个在线网页，共 811 道题。每页所有题均通过才算该页全对。"],
   "lexbench-swde-v1": swde,
