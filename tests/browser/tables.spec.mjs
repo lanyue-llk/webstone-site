@@ -1368,8 +1368,8 @@ test('homepage community examples link to the work in both languages', async ({p
   await expect(examples.getByRole('heading',{level:2})).toBeInViewport();
   await expect(examples.getByRole('img')).toHaveCount(0);
   await expect(examples).toContainText(/\d{4}-\d{2}-\d{2}/);
-  const table=examples.getByRole('table');
-  const comparison=table.getByRole('rowgroup').filter({hasText:language==='zh'?'浏览器兼容性':'Browser compatibility'});
+  const items=examples.getByRole('listitem');
+  const comparison=items.filter({hasText:language==='zh'?'浏览器兼容性':'Browser compatibility'});
   await expect(comparison.getByRole('link',{name:/^Webfold (?!GitHub)/})).toBeVisible();
   await expect(examples).toContainText(language==='zh'?'默认读取整页':'full-page reading');
   await expect(examples.getByRole('link',{name:/^Lightpanda (?!GitHub)/})).toHaveAttribute('href','https://github.com/lightpanda-io/browser/pull/5364');
@@ -1379,10 +1379,14 @@ test('homepage community examples link to the work in both languages', async ({p
   await expect(examples).toContainText('Diting');
   await expect(examples).toContainText('Webfold');
   await expect(examples.getByRole('link',{name:/^Moli GitHub/})).toHaveAttribute('href','https://github.com/lexmount/moli');
+  await examples.getByRole('button',{name:language==='zh'?/浏览器兼容性/:/Browser compatibility/}).click();
+  await expect(examples.getByRole('link',{name:/Clearcote.*570/})).toHaveAttribute('href','https://github.com/lexmount/webstone/issues/570');
+  await expect(examples).not.toContainText('Moli');
   await filter.selectOption({label:language==='zh'?'新闻媒体':'News outlet'});
-  const news=table.getByRole('rowgroup').filter({hasText:language==='zh'?'新闻报道':'News'});
+  const news=items.filter({hasText:language==='zh'?'新闻报道':'News'});
   await expect(news.getByRole('link',{name:/^The Primary/})).toHaveAttribute('href','https://theprimary.com/ai-tech/2026-12-28/web-requests-returning-success-codes-often-deliver-empty-pages-to-automated-agents#arthist');
-  await expect(news).toContainText('532');
+  await expect(news.filter({hasText:'The Primary'})).toContainText('532');
+  await expect(examples).toContainText('Data Phoenix');
   await expect(examples).not.toContainText('Webfold');
   await expect(examples).not.toContainText('TinyFish');
   await filter.selectOption('');
