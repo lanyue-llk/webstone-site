@@ -218,12 +218,11 @@ export default function Home({ catalog, snapshots, methodCount, t, language = "e
         <div><dt>{t("Blogs")}</dt><dd>{articles.filter(item => item.blog).length}</dd></div>
       </dl>
       <div className="overview-about">
+        <h2><a href="https://lexmount.com/" target="_blank" rel="noopener" referrerPolicy="origin">
+          <b>{t("About Lexmount")}</b><ArrowUpRight size={15} aria-hidden="true" />
+        </a></h2>
+        <p>{t("We build apps and infrastructure for AI agents that use browsers and computers.")}</p>
         <nav aria-label={t("Lexmount projects")}>
-          <a className="company" href="https://lexmount.com/" target="_blank" rel="noopener" referrerPolicy="origin">
-            <img src="/brand/lexmount.png" alt="" width={24} height={24} /><b>{t("About Lexmount")}</b><ArrowUpRight size={14} aria-hidden="true" />
-            <span>{t("Agent apps and infrastructure for browsers and computers")}</span>
-            <span className="compact-copy">{t("Apps & infrastructure")}</span>
-          </a>
           {[
             { name: "Lexmount Browser", logo: "/brand/browser.png", href: "https://browser.lexmount.com/",
               description: t("Cloud browsers for agents"), compact: t("Cloud sessions") },
