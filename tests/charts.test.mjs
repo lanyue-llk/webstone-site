@@ -188,7 +188,7 @@ test("the home overview counts search layers as views and shares articles with t
   assert.ok(articles.some(article => article.date === "2026-11-10"));
   assert.equal(articles.at(-1).date, "2026-09-20");
   assert.ok(articles.every(report => Number.isFinite(Date.parse(report.publishedAt))));
-  assert.deepEqual(tracks.map(track => track.id), ["webfetch-api", "webextract", "websearch", "webfetch", "trajectory-replay", "captcha", "browser-engine", "browser-use"]);
+  assert.deepEqual(tracks.map(track => track.id), ["websearch", "webfetch-api", "webextract", "webfetch", "trajectory-replay", "captcha", "browser-engine", "browser-use"]);
   assert.deepEqual(tracks.find(track => track.id === "webextract").benchmarks.map(bench => bench.id),
     ["lexbench-web-extract", "lexbench-swde", "lexbench-zyte-product-extraction"]);
   assert.deepEqual(tracks.find(track => track.id === "trajectory-replay").benchmarks.map(bench => bench.id),
@@ -492,7 +492,7 @@ test("the dashboard exposes two repository guides and preserves each pricing val
     assert.equal(container.querySelectorAll(".sidebar-footer > a").length, 0);
     assert.equal(container.querySelector(".brand img").getAttribute("src"), "/brand/stone-64.png");
     const groups = [...container.querySelectorAll(".grouped-navigation > .nav-group")];
-    assert.deepEqual(groups.map(group => group.querySelector("h2").textContent), ["Web Tools", "Browser Capabilities", "Browser Automation"]);
+    assert.deepEqual(groups.map(group => group.querySelector("h2").textContent), ["Web Tools", "Browsers", "Browser Agents"]);
     assert.deepEqual(groups.map(group => group.querySelectorAll(".nav-track").length), [3, 4, 1]);
     assert.deepEqual(groups.map(group => group.querySelectorAll(".nav-upcoming").length), [0, 0, 0]);
     assert.equal(container.querySelectorAll(".grouped-navigation details").length, 0);
@@ -751,8 +751,8 @@ test("navigation groups separate browser retrieval from web tools without counti
   const {navigationGroups}=require('../web/lib/overview.ts');
   const groups=navigationGroups(catalog);
   assert.deepEqual(groups.map(group=>group.id),["web-tools","browsers","browser-automation"]);
-  assert.deepEqual(groups[0].tracks.map(track=>track.id),["webfetch-api","webextract","websearch"]);
-  assert.deepEqual(groups[1].tracks.map(track=>track.id),["webfetch","trajectory-replay","browserarena","captcha","browser-engine"]);
+  assert.deepEqual(groups[0].tracks.map(track=>track.id),["websearch","webfetch-api","webextract"]);
+  assert.deepEqual(groups[1].tracks.map(track=>track.id),["webfetch","trajectory-replay","captcha","browser-engine","browserarena"]);
   assert.deepEqual(groups[2].tracks.map(track=>track.id),["browser-use"]);
   assert.deepEqual(groups[0].upcoming.map(track=>track.id),[]);
   assert.deepEqual(groups[2].upcoming.map(track=>track.id),[]);
@@ -781,7 +781,8 @@ test("the homepage offers the evaluation repository star and publishes Web Fetch
 test("Chinese navigation preserves technical names and translates supporting copy", () => {
   const {translator}=require('../web/lib/i18n.ts');
   const t=translator('zh',catalog);
-  for (const name of ['Web Tools','Browser Capabilities','Browser Automation','Web Search','Web Extract','Web Fetch','Trajectory Replay','Browser Use']) assert.equal(t(name),name);
+  for (const name of ['Web Tools','Browsers','Browser Agents','Web Search','Web Extract','Web Fetch','Trajectory Replay','Browser Use']) assert.equal(t(name),name);
+  assert.equal(t('Complete tasks on websites'),'自主完成网页任务');
   assert.equal(t('Coming soon'),'开发中');
   assert.equal(t('Execute fixed action sequences'),'让浏览器执行固定操作序列');
 });
@@ -800,7 +801,7 @@ test("homepage counts current methods and blogs once and uses the shared brand a
       .flatMap(id=>latestResult(id).benchmarks[0].providers.map(p=>p.id)));
     const methods = catalog.methods.filter(method=>method.providerIds.some(id=>aliases.has(id)));
     const blogs = Object.values(require('../reports/metadata.json').reports).filter(item=>item.blog);
-    assert.deepEqual(stats,[['评测方向',8],['评测基准',expectedCatalogCounts.uniqueHomeNames],['方法数',methods.length],['博客',blogs.length]]);
+    assert.deepEqual(stats,[['评测赛道',8],['评测基准',expectedCatalogCounts.uniqueHomeNames],['方法数',methods.length],['博客',blogs.length]]);
     const logo=readFileSync(new URL('../web/public/brand/webstone.png',import.meta.url));
     assert.deepEqual([...logo.subarray(0, 8)], [137,80,78,71,13,10,26,10]);
     assert.match(readFileSync(new URL('../README.md',import.meta.url),'utf8'),/web\/public\/brand\/webstone\.png/);

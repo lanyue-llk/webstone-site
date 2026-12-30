@@ -1017,6 +1017,20 @@ test('short tables stay compact on wide screens and long tables keep names in vi
   }
 });
 
+test('Product links stay on the homepage and Browser Use stays in Webstone',async({page},info)=>{
+  await page.addInitScript(lang=>localStorage.setItem('webstone-language',lang),info.project.metadata.language);
+  await page.goto('/');
+  await expect(page.locator('.overview-about a[href^="https://livestage.lexmount.io/"]')).toHaveAttribute('href',
+    info.project.metadata.language==='zh'?'https://livestage.lexmount.io/zh':'https://livestage.lexmount.io/');
+  if (await page.locator('.mobile-menu').isVisible()) await page.locator('.mobile-menu').click();
+  const nav=page.locator('.grouped-navigation');
+  await expect(nav.locator('h2')).toHaveText(['Web Tools','Browsers','Browser Agents']);
+  await expect(nav.locator('a[href*="livestage.lexmount.io"]')).toHaveCount(0);
+  await nav.locator('.nav-group').last().getByRole('link',{name:/Browser Use/}).click();
+  await expect(page.locator('.benchmark-heading h1')).toContainText('Browser Use');
+  await expect(page.locator('.benchmark-navigation button')).toHaveCount(7);
+});
+
 test('switching tracks only downloads each visited track once',async({page})=>{
   const requests=[];
   page.on('request',request=>{
@@ -1516,6 +1530,8 @@ test('company introduction sits above four responsive product links', async ({pa
     const text=await items.allInnerTexts();
     expect(text[1]).toMatch(/cloud|云端/i);
     expect(text[2]).toMatch(/share|分享/i);
+    expect(text[4]).toContain('Skydive');
+    expect(text[4]).toMatch(language==='zh' ? /打断|停吗/ : /interrupt/i);
     expect(text[3]).toMatch(/(speed|fast).*(precision|precise).*(memory|RAM)|快.*准.*(内存)/i);
     if(width>=1024){
       if(width>=1920)expect(text[4]).toMatch(/Skydive.*Freefall.*(interruptions|打断)/);

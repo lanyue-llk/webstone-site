@@ -231,7 +231,7 @@ export default function Home({ catalog, snapshots, methodCount, t, language = "e
             { name: "Moli", logo: "/brand/moli.png", href: "https://github.com/lexmount/moli",
               description: t("Fast, precise, memory-efficient agent-native browser"), compact: t("Fast, precise, low-RAM browser") },
             { name: "LiveStage", logo: "/brand/livestage.svg", href: language === "zh" ? "https://livestage.lexmount.io/zh" : "https://livestage.lexmount.io/",
-              description: t("Skydive vs. Freefall on apps, games & interruptions"), compact: t("Apps, games & interruptions") },
+              description: t("How do Skydive and Freefall handle interruptions?"), compact: t("Can you interrupt Skydive?") },
           ].map(({ name, logo, href, description, compact }) => (
             <a key={name} href={href} target="_blank" rel="noopener" referrerPolicy="origin">
               <img src={logo} alt="" width={24} height={24} /><b>{name}</b><ArrowUpRight size={14} aria-hidden="true" />

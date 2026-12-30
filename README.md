@@ -6,6 +6,8 @@
 
 The companion website for [Webstone](https://github.com/lexmount/webstone), the touchstone for your agent’s web browsing. Use the [leaderboard](https://webstone.lexmount.io) to compare web tools, browsers and browser agents and read published evaluation reports. Each track has an overview with product comparisons and links to individual benchmarks. BrowserArena runs on a separate site.
 
+See how Skydive and Freefall use desktop apps and respond to interruptions on [LiveStage](https://livestage.lexmount.io/).
+
 Run evaluations with [Webstone](https://github.com/lexmount/webstone); submit measured results and public evidence to this repository.
 
 ## Run evaluations or submit results
@@ -96,7 +98,7 @@ The third Web Extract column measures query accuracy on live pages. Each request
 
 ### Browser Use
 
-The Browser Use Track under Browser Automation compares browser agents on six benchmarks:
+The Browser Use Track under Browser Agents compares browser agents on six benchmarks:
 
 - **BU Bench v1** ([browser-use/benchmark](https://github.com/browser-use/benchmark)): multi-site research, cross-checking and interactive web controls.
 - **Online-Mind2Web** ([osunlp/Online-Mind2Web](https://huggingface.co/datasets/osunlp/Online-Mind2Web)): end-to-end tasks across live websites.
