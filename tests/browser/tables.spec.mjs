@@ -675,17 +675,17 @@ function publishedVariant(column,methodId) {
 test('Hosted and local Firecrawl have independent scores, details and chart selections',async({page},testInfo)=>{
   await open(page,'/?track=webfetch-api',testInfo.project.metadata.language);
   const {columns:[column]}=overview({id:'webfetch-api'},'L1');
-  const entries=[['firecrawl','firecrawl-fetch','Firecrawl'],['firecrawl-local','firecrawl-local','Firecrawl Local']];
+  const entries=['firecrawl-fetch','firecrawl-local'].map(id=>catalog.methods.find(method=>method.id===id));
   // The default top three change with each edition. Select the two deployments under test.
   await page.locator('.method-selection-actions button').last().click();
   const choices=page.locator('.radar-legend label').filter({hasText:'Firecrawl'}).locator('input');
   await expect(choices).toHaveCount(2);
   for(const choice of await choices.all())await choice.check();
-  for(const [id,method,name] of entries){
+  for(const {id:method,productId:id,name} of entries){
     const measured=publishedVariant(column,method);
-    const row=page.locator('tr[data-provider="'+id+'"]');
+    const row=page.locator('tr[data-provider="'+method+'"]');
     await expect(row.locator('.numeric a')).toHaveText(measured.score);
-    await expect(row.locator('.config-choice')).toHaveCount(0);
+    await expect(page.locator('[data-method="'+method+'"] input')).toBeChecked();
     await expect(page.locator('.radar-series[aria-label^="'+name+' ·"]')).toHaveAttribute('aria-label',new RegExp(': '+measured.score));
     await row.locator('.method-open').click();
     const dialog=page.getByRole('dialog');
@@ -701,7 +701,7 @@ test('Hosted and local Firecrawl have independent scores, details and chart sele
   await expect(firecrawl).toHaveCount(1);
   await expect(firecrawl.locator('strong')).toHaveText(publishedVariant(column,'firecrawl-fetch').score);
   await page.locator('.chart-switch button').first().click();
-  await expect(page.locator('.radar-series[aria-label^="Firecrawl Local ·"]')).toHaveCount(0);
+  await expect(page.locator('.radar-series[aria-label^="Firecrawl Local"]')).toHaveCount(0);
   await expect(page.locator('.radar-series[aria-label^="Firecrawl ·"]')).toHaveCount(1);
 });
 
