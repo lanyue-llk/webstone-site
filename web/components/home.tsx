@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, BookOpenText, Bot, Clipboard, Download, FileJson2, Gauge, Globe2, MousePointerClick, Search, Server, ShieldCheck, Star } from "lucide-react";
+import { Mountain, Cloud, Orbit, Activity, ArrowRight, ArrowUpRight, BookOpenText, Bot, Clipboard, Download, FileJson2, Gauge, Globe2, MousePointerClick, Search, Server, ShieldCheck, Star } from "lucide-react";
 import { trackHref, benchmarkHref, evaluationReports, reportCards, DATASETS_URL, EVALUATION_URL, EVALUATION_SKILL, SUBMISSION_SKILL, SUBMISSION_URL, FEEDBACK_URL, WEBSTONE_REPOSITORY_URL, trackOverview } from "../lib/overview";
 import ExampleDialog from "./example-dialog";
 import type { Language } from "../lib/i18n";
@@ -218,15 +218,24 @@ export default function Home({ catalog, snapshots, methodCount, t, language = "e
         <div><dt>{t("Blogs")}</dt><dd>{articles.filter(item => item.blog).length}</dd></div>
       </dl>
       <div className="overview-about">
-        <p><b>Lexmount AI</b> <span>{t("builds apps and infrastructure for agents that use browsers and computers.")}</span><span className="compact-copy">{t("· Agent apps & infrastructure")}</span></p>
         <nav aria-label={t("Lexmount projects")}>
+          <p>
+            <Mountain size={17} aria-hidden="true" /><b>Lexmount AI</b>
+            <span>{t("Agent apps and infrastructure for browsers and computers")}</span>
+            <span className="compact-copy">{t("Agent apps & infrastructure")}</span>
+          </p>
           {[
-            ["Lexmount Browser", "https://browser.lexmount.com/", t("runs cloud browser sessions for agents."), t("runs cloud sessions.")],
-            ["Moli", "https://github.com/lexmount/moli", t("is a fast, precise, memory-efficient agent-native browser."), t("· Fast, precise, low-RAM browser")],
-            ["LiveStage", language === "zh" ? "https://livestage.lexmount.io/zh" : "https://livestage.lexmount.io/", t("compares Skydive and Freefall on apps, games and interruptions."), t("· Apps, games & interruptions")],
-          ].map(([name, href, description, compact]) => (
+            { name: "Lexmount Browser", icon: Cloud, href: "https://browser.lexmount.com/",
+              description: t("Cloud browser sessions for AI agents"), compact: t("Cloud sessions") },
+            { name: "Moli", icon: Orbit, href: "https://github.com/lexmount/moli",
+              description: t("Fast, precise, memory-efficient agent-native browser"), compact: t("Fast, precise, low-RAM browser") },
+            { name: "LiveStage", icon: Activity, href: language === "zh" ? "https://livestage.lexmount.io/zh" : "https://livestage.lexmount.io/",
+              description: t("Skydive vs. Freefall on apps, games and interruptions"), compact: t("Apps, games & interruptions") },
+          ].map(({ name, icon: Icon, href, description, compact }) => (
             <a key={name} href={href} target="_blank" rel="noopener" referrerPolicy="origin">
-              <b>{name}</b> <span>{description}</span><span className="compact-copy">{compact}</span><ArrowUpRight size={13} aria-hidden="true" />
+              <Icon size={17} aria-hidden="true" /><b>{name}</b>
+              <span>{description}</span><span className="compact-copy">{compact}</span>
+              <ArrowUpRight size={14} aria-hidden="true" />
             </a>
           ))}
         </nav>
