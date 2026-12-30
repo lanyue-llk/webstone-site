@@ -33,7 +33,7 @@ Choose the Web Fetch comparison that matches the task set and the way the produc
 - **Browser Capabilities → Web Fetch** compares browsers and retrieval engines running locally on the same tasks. Record the engine, version, render mode and output format. A local engine can expose an API or MCP interface.
 - **Web Tools → Web Fetch** covers retrieval tools and services, including local libraries, command-line tools, self-hosted services and hosted APIs.
 
-For LexBench Web Fetch, publish Full content and Main content against the same saved responses and dataset revision when both scopes are available. Full content opens by default. Include separate reports for the two scopes. If a product offers both modes, keep their evidence separate and publish each measurement once.
+For LexBench Web Fetch, publish Full content and Main content against the same saved responses and dataset revision when both scopes are available. Full content opens by default. Keep separate result files for the two scopes. A public article is optional. If a product offers both modes, keep their evidence separate and publish each measurement once.
 
 ## Direct PR workflow
 
@@ -65,8 +65,8 @@ share it internally or update scores does not authorize a public report. Publish
 only when the user clearly asks for that report on the public site, in their own
 words. Confirm the intended audience and edition before uploading or pushing
 anything to a public repository. Keep private files, URLs and conversations out
-of Git and PRs. For scores alone, use a public measurement record and leave
-`reportUrl` null.
+of Git and PRs. For scores alone, use a [public measurement record](#restricted-reports)
+with `source.kind` set to `measurement` and `reportUrl` set to null.
 
 Before adding a publication to `reports/metadata.json`, open the proposed report
 and the existing reports that share any benchmark. Include joint reports, other
