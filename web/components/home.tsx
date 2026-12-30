@@ -225,7 +225,7 @@ export default function Home({ catalog, snapshots, methodCount, t, language = "e
         <div><dt>{t("Blogs")}</dt><dd>{articles.filter(item => item.blog).length}</dd></div>
       </dl>
       <AboutLexmount language={language} sibling={{ name: "LiveStage", logo: "/brand/livestage.svg", href: language === "zh" ? "https://livestage.lexmount.io/zh" : "https://livestage.lexmount.io/",
-              description: t("How do Skydive and Freefall handle interruptions?"), compact: t("Can you interrupt Skydive?") }} />
+              description: t("A stage to compare computer-use agents on real-time interactive tasks.") }} />
     </section>
     <section className="getting-started" aria-label={t("Get started")}>
       <article id="run-evaluation" className="getting-started-card">

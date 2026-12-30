@@ -6,7 +6,7 @@
 
 The companion website for [Webstone](https://github.com/lexmount/webstone), the touchstone for your agent’s web browsing. Use the [leaderboard](https://webstone.lexmount.io) to compare web tools, browsers and browser agents and read published evaluation reports. Each track has an overview with product comparisons and links to individual benchmarks. BrowserArena runs on a separate site.
 
-See how Skydive and Freefall use desktop apps and respond to interruptions on [LiveStage](https://livestage.lexmount.io/).
+[LiveStage](https://livestage.lexmount.io/) · A stage to compare computer-use agents on real-time interactive tasks.
 
 Run evaluations with [Webstone](https://github.com/lexmount/webstone); submit measured results and public evidence to this repository.
 

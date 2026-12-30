@@ -826,7 +826,7 @@ test("homepage counts current methods and blogs once and uses the shared brand a
       for (const [url, label] of [
         ['https://browser.lexmount.com/', /Lexmount Browser/],
         ['https://github.com/lexmount/moli', /Moli/],
-        ['https://livestage.lexmount.io/' + (language === 'zh' ? 'zh' : ''), /LiveStage.*Skydive.*Freefall.*(interruptions|打断)/s],
+        ['https://livestage.lexmount.io/' + (language === 'zh' ? 'zh' : ''), /LiveStage.*(computer-use agents|电脑操作智能体)/s],
       ]) {
         const link = win.document.querySelector(`.overview-hero a[href="${url}"]`);
         assert.ok(link, url);

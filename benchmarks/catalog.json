@@ -3373,7 +3373,7 @@
       "Read the archived automobile page, requesting the model and price fields.": "读取归档汽车页，提取 model 和 price 字段。",
       "Compare the structured values against the original SWDE field annotations.": "将结构化结果与 SWDE 原始字段标注比较。",
       "The shown fields come from the original SWDE annotations. Field F1 and full-page exact match measure different kinds of extraction errors.": "这里的字段来自 SWDE 原始标注。字段 F1 和整页完全匹配衡量不同的提取错误。",
-      "Find the right tools for your agent to browse the web.": "为你的 Agent 选对上网工具。",
+      "Find the right tools for your agent to browse the web.": "为你的智能体找到合适的上网工具。",
       "Compare web tools, browsers and browser agents on real tasks.": "用真实任务比较 Web Tools、浏览器和 Browser Agents。",
       "See an example": "看一个例子",
       "Close example": "关闭示例",

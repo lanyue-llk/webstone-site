@@ -1,7 +1,7 @@
 .overview-about { grid-column: 1 / -1; min-width: 0; container-type: inline-size; border-top: 1px solid #ffffff38; }
 .overview-about nav {
   display: grid;
-  grid-template-columns: repeat(4, max-content);
+  grid-template-columns: repeat(3, max-content) minmax(0, max-content);
   justify-content: space-between;
   gap: 6px 12px;
   padding-top: 9px;
@@ -34,7 +34,7 @@
 .overview-about .compact-copy { display: none; }
 @container (max-width: 1420px) {
   .overview-about nav a { font-size: 12px; }
-  .overview-about nav a span:not(.compact-copy) { display: none; }
+  .overview-about nav a .full-copy { display: none; }
   .overview-about nav a .compact-copy { display: inline; }
 }
 @container (max-width: 1100px) {

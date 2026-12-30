@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 
-type Product = { name: string; logo: string; href: string; description: string; compact: string };
+type Product = { name: string; logo: string; href: string; description: string; compact?: string };
 
 export function AboutLexmount({ language, sibling }: { language?: string; sibling: Product }) {
   const zh = language === "zh";
@@ -21,7 +21,8 @@ export function AboutLexmount({ language, sibling }: { language?: string; siblin
       ].map(({ name, logo, href, description, compact }) => (
         <a key={name} href={href} target="_blank" rel="noopener" referrerPolicy="origin">
           <img src={logo} alt="" width={24} height={24} /><b>{name}</b><ArrowUpRight size={14} aria-hidden="true" />
-          <span>{description}</span><span className="compact-copy">{compact}</span>
+          <span className={compact ? "full-copy" : undefined}>{description}</span>
+          {compact && <span className="compact-copy">{compact}</span>}
         </a>
       ))}
     </nav>

@@ -1539,12 +1539,9 @@ test('company introduction sits above four responsive product links', async ({pa
     const text=await items.allInnerTexts();
     expect(text[1]).toMatch(/cloud|云端/i);
     expect(text[3]).toMatch(/share|分享/i);
-    expect(text[4]).toContain('Skydive');
-    expect(text[4]).toMatch(language==='zh' ? /打断|停吗/ : /interrupt/i);
     expect(text[2]).toMatch(/(speed|fast).*(precision|precise).*(memory|RAM)|快.*准.*(内存)/i);
-    if(width>=1024){
-      if(width>=1920)expect(text[4]).toMatch(/Skydive.*Freefall.*(interruptions|打断)/);
-    }
+    const slogan=language==='zh' ? '让电脑操作智能体在实时交互任务中同台竞技。' : 'A stage to compare computer-use agents on real-time interactive tasks.';
+    await expect(items.filter({hasText:'LiveStage'}).locator('span:visible')).toHaveText(slogan);
     const broken=await page.locator(".overview-about nav a").evaluateAll(nodes=>nodes.filter(node=>{
       const range=document.createRange();
       const copy=[...node.querySelectorAll('span')].find(el=>el.getClientRects().length);
@@ -1553,7 +1550,8 @@ test('company introduction sits above four responsive product links', async ({pa
       range.setEndAfter(copy);
       const rect=range.getBoundingClientRect();
       const bounds=node.closest('nav').getBoundingClientRect();
-      return rect.height>parseFloat(getComputedStyle(node).lineHeight)+1 ||
+      return (node.querySelector('.compact-copy') && rect.height>parseFloat(getComputedStyle(node).lineHeight)+1) ||
+        node.scrollWidth>node.clientWidth+1 || node.scrollHeight>node.clientHeight+1 ||
         rect.right>bounds.right+1 || rect.right>innerWidth || rect.width===0;
     }).map(node=>node.textContent));
     expect(broken,'viewport '+width).toEqual([]);
