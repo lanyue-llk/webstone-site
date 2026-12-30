@@ -104,13 +104,11 @@ Use a horizontal comparison when only one or two dimensions are available.
 All local Tracks offer a Track Overview before their
 benchmark tabs. It compares current published results across the constituent
 benchmarks without becoming a new benchmark or inventing an overall score.
-Group rows by the catalog product ID. Keep separate services, local builds of
-hosted tools and independent APIs from one vendor in separate rows. Versions
-and model settings of the same product share a row. Each cell starts with the first method
-in catalog order that has a primary score. Readers can switch configurations
-independently for each benchmark. Show the tested configuration and link the
-score to its exact edition. Keep missing cells empty and show product coverage
-across all constituent benchmarks. Rank by the first benchmark’s primary score by default, with missing values last.
+Use the catalog method ID for the homepage count, comparison rows and chart
+selections. Count a method once across the latest editions. Join only registered
+aliases. Separate models and configurations keep their own scores and coverage
+even if they belong to the same product. Each score links to its exact edition.
+Leave missing cells empty. Rank by the first benchmark’s primary score by default, with missing values last.
 Group selected chart measurements under their benchmark. Each has its own
 sortable column. Hiding the active column restores the default sort. Bar charts follow the
 same selections. Radar comes first when three or more metrics are selected.
@@ -141,13 +139,16 @@ has designated and verified a public contact address. Keep the Star invitation
 brief and link it to the evaluation repository.
 Resource links use one icon size and a single-line title above a service or
 repository name. Keep all menu rows the same height in English and Chinese.
-Reports use one card per track and set of benchmarks, regardless of benchmark
-order. Show the selected scope first when available, otherwise the newest
-publication. Keep other reports on the card under More reports. Same-day titles
-that share the text before the final ` · ` can share a heading. Each destination
-retains its own link and publication ID. The homepage counts publications.
-Paginate cards in two rows at the actual grid column count. Resize and filtering
-clamp the selected page without omitting reports. Chart method selectors
+The homepage lists Blog and Reports separately, newest first. Track and
+benchmark filters apply to both lists. Each list has its own pagination, with
+up to two rows on the homepage and one row below a benchmark or track.
+Keep the publisher's headline for each language. Link to the matching edition
+when available and label single-language destinations. Matching scopes from
+one publication can share a heading, with a separate link for each scope.
+The report count excludes blog posts. Method dialogs show only public reports
+for the current result and provider. Historical reports remain in Reports.
+
+Chart method selectors
 have bounded height, search and select/clear controls. On wide screens keep them
 beside a bounded chart grid, without an empty grid column or detached legend. Favicons use a transparent
 stone cutout without the logo's white page background.

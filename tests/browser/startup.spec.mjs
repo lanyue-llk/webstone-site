@@ -47,16 +47,17 @@ for (const path of ['/', '/versioning']) {
   });
 }
 
-test('an early example request opens one dialog', async ({page}) => {
-  await coldStart(page, '/', () => page.locator('.example-open').first().click());
+test('an early track selection exposes its examples', async ({page}) => {
+  await coldStart(page, '/', () => page.locator('.publication-filters [data-track="webfetch"]').click());
+  await page.locator('.example-open').click();
   await expect(page.getByRole('dialog')).toHaveCount(1);
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);
 });
 
 test('early report pagination advances exactly one page', async ({page}) => {
-  await coldStart(page, '/', () => page.locator('.report-pagination button').last().click());
-  await expect(page.locator('.report-pagination [role=status]')).toHaveText(/^2 \/ /);
+  await coldStart(page, '/', () => page.locator('#reports .report-pagination button').last().click());
+  await expect(page.locator('#reports .report-pagination [role=status]')).toHaveText(/^2 \/ /);
 });
 
 test('an early copy request offers manual copy when clipboard access is denied', async ({page}) => {

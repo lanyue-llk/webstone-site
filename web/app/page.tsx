@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { RELEASE } from "../lib/release.generated";
 import type { Catalog, ReportFile } from "../lib/results";
 import metadata from "../../reports/metadata.json";
+import { currentMethodCount } from "../lib/methods";
 import Dashboard from "../components/dashboard";
 
 // Export a navigable home page without shipping scores or past editions in HTML.
@@ -13,7 +14,8 @@ export default function Page() {
     translations: source.translations, methods: [], productNames: {}, providerUrls: {},
     benchmarks: source.benchmarks.map(bench => ({...bench, definitions: []})),
   };
-  const reports = files.filter(({report})=>Object.hasOwn(metadata.reports,report.id)).map(({report}) => ({
+  const listed = new Set(Object.entries(metadata.reports).map(([id, item]) => "resultId" in item ? item.resultId : id));
+  const reports = files.filter(({report})=>listed.has(report.id)).map(({report}) => ({
     id: report.id, benchmarks: report.benchmarks.map(({reportUrl}) => ({reportUrl})),
   }));
   const routes = {
@@ -38,6 +40,6 @@ export default function Page() {
         }
       }
     }`}} />
-    <Dashboard home={{catalog,reports}} />
+    <Dashboard home={{catalog,reports,methodCount:currentMethodCount(source,files.map(file=>file.report))}} />
   </>;
 }

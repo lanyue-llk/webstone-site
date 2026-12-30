@@ -86,7 +86,25 @@ establish whether two reports cover the same work.
   partially overlapping publications accessible. If evidence is inconclusive,
   leave the archive unchanged until the difference can be verified.
 
-Set `official: true` on new publications. Official reports appear first.
+Set `official: true` on new publications. Listings appear newest first.
+For a blog post, set `blog: true`, keep the publisher’s original headline and
+supply the Chinese headline and summary in the translation catalog. Provide
+both language URLs when available. Set `bilingual: true` for a single page
+that offers both languages.
+
+A Blog entry can use its own article ID and `benchmarkIds` without a result.
+Set `blog: true` and supply the publisher's URLs and headline. The same public
+request and overlap review apply. For optional source links, use
+`evaluations[resultId][providerId].links` and a `link` decision for
+`reference/<resultId>/<providerId>`. Keep private links out of public forks.
+
+Reports are optional. Use the result ID as the publication key and list the
+measured `providerIds` the report covers. Omit the list only for a report
+covering every method in that edition. For another report on the same edition,
+use a distinct publication key, set `resultId` to the merged edition, and
+include `providerIds` and the report’s own URLs. Leave `versionReport` unset.
+A method’s current results never inherit an earlier edition’s report.
+
 Keep existing reports and their status. To promote an earlier article, verify
 the user explicitly requested official status and use `promote` with a fresh
 comparison of all overlapping publications. An `update` cannot change its status.

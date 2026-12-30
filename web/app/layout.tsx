@@ -74,7 +74,7 @@ const startup = `
         return;
       }
       // Keep the latest choice per control. Links and native disclosures work as-is.
-      const control = button.closest(".language-control, .report-pagination, .prompt-panel");
+      const control = button.closest(".language-control, .report-pagination, .publication-filters, .prompt-panel");
       if (!control && !button.matches(".example-open")) return;
       event.stopPropagation();
       pending.set(control ?? "example", button);

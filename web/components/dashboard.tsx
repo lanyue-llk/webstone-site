@@ -1,4 +1,5 @@
 "use client";
+import { currentMethodCount } from "../lib/methods";
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowDownToLine, ArrowRight, ArrowUpRight, BookOpenText, ChevronUp, CircleDashed, Layers3, Menu } from "lucide-react";
@@ -28,7 +29,7 @@ import Home, { EvaluationReports, TRACK_ICONS } from "./home";
 import { type ReportReference, benchmarkTabs, outputLayers, evaluationReports, benchmarkHref, trackHref, DATASETS_URL, WEBSTONE_REPOSITORY_URL, EVALUATION_URL, SUBMISSION_URL, FEEDBACK_URL, navigationGroups } from "../lib/overview";
 type Selection = { benchmark: string; version: string; metric: string };
 
-type HomeData = {catalog: Catalog; reports: ReportReference[]};
+type HomeData = {methodCount:number; catalog: Catalog; reports: ReportReference[]};
 
 export default function Dashboard({home}: {home?: HomeData}) {
   const cache = useRef(new Map<string, {catalog: Catalog; files: ReportFile[]}>());
@@ -202,6 +203,8 @@ export default function Dashboard({home}: {home?: HomeData}) {
     : benchmark && benchmark.providers.length>0 && radarAxes(benchmark).length>0;
   const metric = benchmark?.metrics.find(item => item.id === selection.metric) ?? benchmark?.metrics.find(item => item.id === benchmark.primaryMetric) ?? benchmark?.metrics[0];
   const versionEntries = entries ? benchmarkEntries(entries, selection.benchmark) : [];
+  const currentEdition = !!snapshot && (snapshot.id === versionEntries.at(-1)?.id ||
+    (!!scoped && (snapshot === full || snapshot === main)));
   const versions = versionEntries.map(item => canonicalVersion(item.version));
   const categories = showCategories ? benchmark?.categories ?? [] : [];
   const primaryMetric = benchmark?.metrics.find(item => item.id === benchmark.primaryMetric);
@@ -336,9 +339,9 @@ export default function Dashboard({home}: {home?: HomeData}) {
   </div>;
 
   function renderResults() {
-    if (showHome && home) return <Home catalog={home.catalog} snapshots={home.reports} t={t} language={language}/>;
+    if (showHome && home) return <Home methodCount={home.methodCount} catalog={home.catalog} snapshots={home.reports} t={t} language={language}/>;
     if (!entries || !catalog) return null;
-    if (!overviewTrack && !selection.benchmark) return <Home catalog={catalog} snapshots={snapshots} t={t} language={language}/>;
+    if (!overviewTrack && !selection.benchmark) return <Home methodCount={currentMethodCount(catalog,snapshots)} catalog={catalog} snapshots={snapshots} t={t} language={language}/>;
     return <>
           <div className="results-controls">
             {(overviewTrack || details?.outputLayer) && <LayerControl benchmarks={overviewTrack ? track?.benchmarks ?? [] : siblings} layer={details?.outputLayer ?? overviewLayer} t={t}
@@ -371,7 +374,7 @@ export default function Dashboard({home}: {home?: HomeData}) {
 
   function renderTable() {
     if (!catalog) return null;
-    if (overviewTrack) return <TrackResults scopeControl={scopeControl} key={overviewTrack+overviewLayer} catalog={catalog} snapshots={displayed}
+    if (overviewTrack) return <TrackResults language={language} scopeControl={scopeControl} key={overviewTrack+overviewLayer} catalog={catalog} snapshots={displayed}
             trackId={overviewTrack} layer={overviewLayer} t={t}/>;
     if (!benchmark || !metric) return <div className="empty-state">
             <h2>{t(versions.length > 0 ? "No results for this version" : "No results for this benchmark")}</h2>
@@ -408,7 +411,8 @@ export default function Dashboard({home}: {home?: HomeData}) {
               if (ids.some(id=>id.startsWith("category:"))) setShowCategories(true);
               if (ids.some(id=>!id.startsWith("category:") && !benchmark.keyMetricIds?.includes(id))) setMoreMetrics(true);
             }} />
-            <MethodDetails resultId={snapshot?.id} provider={selectedProvider} benchmark={benchmark} catalog={catalog} snapshots={snapshots} t={t} onClose={() => setSelectedProvider(null)} />
+            <MethodDetails language={language} resultId={snapshot?.id}
+              current={currentEdition} provider={selectedProvider} benchmark={benchmark} catalog={catalog} snapshots={snapshots} t={t} onClose={() => setSelectedProvider(null)} />
     </>;
   }
 
@@ -530,7 +534,8 @@ export default function Dashboard({home}: {home?: HomeData}) {
               {details.example && <button type="button" className="example-open" aria-haspopup="dialog" onClick={() => setShowExample(true)}>{t("See an example")}</button>}
               </>}
               {hasChart && <a href="#charts">{t("Charts")}<ArrowDown size={13} aria-hidden="true" /></a>}
-              {articles.length>0 && (benchmark || overviewTrack) && <a href="#reports">{t("Reports")}<ArrowDown size={13} aria-hidden="true" /></a>}
+              {articles.some(article => article.blog) && <a href="#blog">{t("Blog")}<ArrowDown size={13} aria-hidden="true" /></a>}
+              {articles.some(article => !article.blog) && <a href="#reports">{t("Reports")}<ArrowDown size={13} aria-hidden="true" /></a>}
             </div>}
 
           </div>

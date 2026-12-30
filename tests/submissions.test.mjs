@@ -470,9 +470,30 @@ test("the trusted PR check requires a comparison before listing a report and pre
     } finally {process.chdir(cwd);}
   };
   const add = (id, compared = {}) => ({id,action:"add",publicRequest:"Owner requested a public Webstone report.",reason:"This edition measures a different cohort.",compared});
+  const blog = {...archive[joint],official:true,blog:true,versionReport:false,urls:{zh:"https://example.org/blog"},originalLanguage:"zh"};
+  const entry = {...before,editorial:blog};
+  assert.throws(()=>check(entry),/Report review/);
+  assert.doesNotThrow(()=>check({...before,editorial:{...blog,title:"New article"}},add("editorial",{[joint]:"Earlier comparison.",[main]:"Different version."})));
+  const reference = {publisher:"Lab",origin:"repository",links:[{label:"Evidence",url:"https://example.org/record"}]};
+  write(file,{reports:before,evaluations:{[main]:{moli:reference}}});
+  const candidate = commit();
+  const cwd = process.cwd();
+  try {
+    process.chdir(dir);
+    assert.throws(()=>checkGitChange(base,candidate),/reference.*moli/);
+    const review = {...add("reference/"+main+"/moli"),action:"link"};
+    assert.doesNotThrow(()=>checkGitChange(base,candidate,"Report review: "+JSON.stringify(review)));
+  } finally {process.chdir(cwd);}
   const next = {...before,[full]:archive[full]};
   assert.throws(()=>check(next),/Report review.*lexbench-webfetch-v5/);
   const comparison = {[joint]:"Diting alone, not the five-browser joint report.",[main]:"Diting only versus six methods."};
+  const extra = {...archive[full],versionReport:false,resultId:main,providerIds:["moli"]};
+  const extraDecision = add("analysis",comparison);
+  assert.doesNotThrow(()=>check({...before,analysis:extra},extraDecision));
+  for (const providerIds of [[],["not-measured"],["moli","moli"],undefined])
+    assert.throws(()=>check({...before,analysis:{...extra,providerIds}},extraDecision),/providers/);
+  assert.throws(()=>check({...before,analysis:{...extra,blog:true}},extraDecision),/providers/);
+  assert.throws(()=>check({...before,analysis:extra}),/Report review/);
   const decision = add(full,comparison);
   assert.throws(()=>check({...next,[full]:{...archive[full],official:false}},decision),/official/i);
   assert.throws(()=>check(next,{...decision,publicRequest:" "}),/publicRequest/);

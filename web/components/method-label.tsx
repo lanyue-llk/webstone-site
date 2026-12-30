@@ -14,6 +14,7 @@ function splitMethod(name: string) {
 
 export function methodCaption(provider: Provider, product: string, track: string, t: (text:string)=>string) {
   const {name} = provider;
+  if (name === product) return "";
   const {detail} = splitMethod(name);
   // Some catalog labels include a deployment qualifier absent from the measured name.
   const prefix = name.startsWith(product+' ') ? product : product.replace(/ \([^)]+\)$/, '');
