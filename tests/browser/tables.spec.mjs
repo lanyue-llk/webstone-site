@@ -1437,6 +1437,7 @@ test('Blog keeps source headlines, chronological order and language-specific lin
     if(section==='reports'){
       await expect(page.locator('#reports')).toHaveCount(0);
       if(await page.locator('.sidebar.is-open').count())await page.keyboard.press('Escape');
+      await expect(blog.locator('.article-tags a').first()).toBeVisible();
       await blog.locator('.article-tags a[href="/?benchmark=lexbench-websearch"]').click();
       await expect(page.locator('#reports article').first()).toBeVisible();
     }
@@ -1481,17 +1482,19 @@ test('keyboard focus stays on the track and benchmark filters after selection',a
 });
 
 
-test('each homepage introduction fits one line without clipping', async ({page},info)=>{
+test('company introduction sits above four responsive product links', async ({page},info)=>{
   const language=info.project.metadata.language;
   await page.addInitScript(lang=>localStorage.setItem('webstone-language',lang),language);
   await page.goto('/');
   await expect(page.locator("html")).toHaveAttribute("lang",language);
   const items=page.locator('.overview-about a');
-  const brand=page.locator('.overview-about a:first-child');
+  const brand=page.locator('.overview-about h2 a');
   await expect(brand).toHaveCount(1);
-  await expect(brand).toContainText(/Lexmount.*(infrastructure|基础设施)/s,{useInnerText:true});
+  const intro=page.locator('.overview-about p');
+  await expect(intro).toHaveText(language==='zh'?/我们开发.*浏览器和电脑.*基础设施/:/We build.*infrastructure.*browsers and computers/);
+  await expect(brand.locator('img')).toHaveCount(0);
   await expect(items).toHaveCount(5);
-  await expect(items.locator('img')).toHaveCount(5);
+  await expect(page.locator('.overview-about nav a img')).toHaveCount(4);
   await expect.poll(()=>items.locator('img').evaluateAll(images=>images.every(img=>img.naturalWidth>0))).toBe(true);
   await expect(brand).toHaveAttribute('href','https://lexmount.com/');
   await expect(items.filter({hasText:'Yours'})).toHaveAttribute('href','https://yours.lexmount.com/artifact-site');
@@ -1500,8 +1503,12 @@ test('each homepage introduction fits one line without clipping', async ({page},
     await expect(brand.locator('b')).toHaveText(language==='zh'?'关于 Lexmount':'About Lexmount');
     const sizes=await items.locator('img').evaluateAll(images=>images.flatMap(img=>[img.offsetWidth,img.offsetHeight]));
     expect(new Set(sizes).size,'matching square logos at '+width).toBe(1);
-    const [company,...products]=await items.evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().top));
-    expect(Math.min(...products)).toBeGreaterThan(company);
+    const products=await page.locator('.overview-about nav a').evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().top));
+    const title=await brand.boundingBox();
+    const copy=await intro.boundingBox();
+    expect(copy.y).toBeGreaterThanOrEqual(title.y+title.height);
+    if(width>=1280)expect(copy.height).toBeLessThanOrEqual(await intro.evaluate(el=>parseFloat(getComputedStyle(el).lineHeight)+1));
+    expect(Math.min(...products)).toBeGreaterThan(copy.y+copy.height);
     const rows=new Set(products).size;
     if(width>=1536)expect(rows).toBe(1);
     else if(width<=768)expect(rows).toBe(4);
@@ -1511,10 +1518,9 @@ test('each homepage introduction fits one line without clipping', async ({page},
     expect(text[2]).toMatch(/share|分享/i);
     expect(text[3]).toMatch(/(speed|fast).*(precision|precise).*(memory|RAM)|快.*准.*(内存)/i);
     if(width>=1024){
-      expect(text[0]).toMatch(/browsers and computers|浏览器和电脑/);
       if(width>=1920)expect(text[4]).toMatch(/Skydive.*Freefall.*(interruptions|打断)/);
     }
-    const broken=await items.evaluateAll(nodes=>nodes.filter(node=>{
+    const broken=await page.locator(".overview-about nav a").evaluateAll(nodes=>nodes.filter(node=>{
       const range=document.createRange();
       const copy=[...node.querySelectorAll('span')].find(el=>el.getClientRects().length);
       if(!copy)return true;
