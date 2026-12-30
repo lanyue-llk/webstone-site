@@ -1,0 +1,372 @@
+{
+  "id": "lexbench-websearch-v2.2.0",
+  "version": "v2.2.0",
+  "datasetDifference": "The same 149 scenario queries and source requirements as the previous release.",
+  "source": {
+    "kind": "measurement",
+    "url": "https://github.com/lexmount/webstone/pull/579#measurement-report",
+    "title": "EveryInfra measurements on LexBench",
+    "importedAt": "2026-12-30T13:23:47.191688Z",
+    "revision": "404ba7204c4a39f7fb588550a9dacdd6f607b3d7",
+    "dataset": "https://huggingface.co/datasets/Lexmount/LexBench-Web-Search/tree/404ba7204c4a39f7fb588550a9dacdd6f607b3d7",
+    "method": "Each query pools the top five results from every method. Identical previews keep their first recorded grade. Webstone recomputed nDCG@5 and paired bootstrap intervals for all methods.",
+    "scope": "149 scenario queries per method. EveryInfra returned 724 results in 149 calls."
+  },
+  "benchmarks": [
+    {
+      "id": "lexbench-websearch",
+      "definitionId": "title-snippet-v2",
+      "taskCount": 149,
+      "metricSamples": {
+        "ndcg5": {
+          "sampleCount": 149,
+          "scope": "valid-quality-questions"
+        },
+        "precision5": {
+          "sampleCount": 149,
+          "scope": "valid-quality-questions"
+        },
+        "success5": {
+          "sampleCount": 149,
+          "scope": "valid-quality-questions"
+        },
+        "meanTime": {
+          "sampleCount": 149,
+          "scope": "recorded-api-calls",
+          "note": "Timing includes every call. Collection dates and concurrency vary by method."
+        },
+        "p50Time": {
+          "sampleCount": 149,
+          "scope": "recorded-api-calls",
+          "note": "Timing includes every call. Collection dates and concurrency vary by method."
+        },
+        "p95Time": {
+          "sampleCount": 149,
+          "scope": "recorded-api-calls",
+          "note": "Timing includes every call. Collection dates and concurrency vary by method."
+        }
+      },
+      "notes": [
+        "Adding candidates can change nDCG@5 for earlier methods even when their results stay the same.",
+        "Timing includes every call. Collection dates and concurrency vary by method."
+      ],
+      "reportUrl": null,
+      "providers": [
+        {
+          "id": "tinysearch",
+          "name": "TinySearch",
+          "description": "Hobby plan, unversioned GET API, native top five, one attempt per query",
+          "mode": "L1 · Search API",
+          "scores": {
+            "ndcg5": 61.3,
+            "precision5": 81.9,
+            "success5": 83.2,
+            "meanChars": 1014.9,
+            "meanTime": 1700.51,
+            "p50Time": 1554.11,
+            "p95Time": 2615.08,
+            "pricePerThousand": 0
+          },
+          "confidenceIntervals": {
+            "ndcg5": {
+              "lower": 58.0,
+              "upper": 64.8,
+              "level": 0.95
+            }
+          },
+          "passed": null,
+          "billingDescription": "USD 0 within the Hobby allowance of 30 requests per minute and 500 per hour. Builder lists USD 5 per 1,000 requests."
+        },
+        {
+          "id": "everyinfra",
+          "name": "EveryInfra Web",
+          "mode": "L1 · Search API",
+          "description": "Search API v1, web tool. One request per query, up to five results in service order.",
+          "scores": {
+            "precision5": 72.5,
+            "success5": 75.2,
+            "meanChars": 816.2,
+            "meanTime": 4656.02,
+            "p50Time": 3758.26,
+            "p95Time": 9612.13,
+            "pricePerThousand": 0.694444,
+            "ndcg5": 57.4
+          },
+          "passed": null,
+          "billingDescription": "50 credits per nonempty response. The 148 billable calls cost USD 0.103 in total.",
+          "confidenceIntervals": {
+            "ndcg5": {
+              "lower": 53.5,
+              "upper": 61.3,
+              "level": 0.95
+            }
+          }
+        },
+        {
+          "id": "yuanbao-standard",
+          "name": "Yuanbao Search · Standard",
+          "description": "Yuanbao Search standard configuration",
+          "mode": "L1 · Search API",
+          "scores": {
+            "ndcg5": 53.2,
+            "precision5": 64.4,
+            "success5": 63.8,
+            "meanChars": 3742.75,
+            "meanTime": 702.91,
+            "p50Time": 698.86,
+            "p95Time": 1049.71,
+            "pricePerThousand": 3.0
+          },
+          "passed": null,
+          "confidenceIntervals": {
+            "ndcg5": {
+              "lower": 47.8,
+              "upper": 58.6,
+              "level": 0.95
+            }
+          },
+          "billingDescription": "USD 3.00 per 1,000 successful searches, quoted in the linked evaluation report. Not a verified current tariff."
+        },
+        {
+          "id": "yuanbao-lite",
+          "name": "Yuanbao Search · Lite",
+          "description": "Yuanbao Search lite configuration",
+          "mode": "L1 · Search API",
+          "scores": {
+            "ndcg5": 52.8,
+            "precision5": 63.1,
+            "success5": 63.1,
+            "meanChars": 3507.59,
+            "meanTime": 471.88,
+            "p50Time": 455.72,
+            "p95Time": 662.34,
+            "pricePerThousand": 2.1
+          },
+          "passed": null,
+          "confidenceIntervals": {
+            "ndcg5": {
+              "lower": 47.2,
+              "upper": 58.5,
+              "level": 0.95
+            }
+          },
+          "billingDescription": "USD 2.10 per 1,000 successful searches, quoted in the linked evaluation report. Not a verified current tariff."
+        },
+        {
+          "id": "serper",
+          "name": "Serper / Google",
+          "description": "Google results via Serper",
+          "mode": "L1 · Search API",
+          "scores": {
+            "ndcg5": 48.7,
+            "precision5": 69.9,
+            "success5": 50.3,
+            "meanChars": 821.3,
+            "meanTime": 2164.52,
+            "p50Time": 1765.06,
+            "p95Time": 4315.44,
+            "pricePerThousand": 1.0
+          },
+          "passed": null,
+          "confidenceIntervals": {
+            "ndcg5": {
+              "lower": 45.1,
+              "upper": 52.4,
+              "level": 0.95
+            }
+          },
+          "billingDescription": "USD 1.00 per 1,000 successful searches, quoted in the linked evaluation report. Not a verified current tariff."
+        },
+        {
+          "id": "lexmount",
+          "name": "Lexmount Search",
+          "description": "Lexmount search API",
+          "mode": "L1 · Search API",
+          "scores": {
+            "ndcg5": 47.1,
+            "precision5": 58.4,
+            "success5": 59.7,
+            "meanChars": 992.19,
+            "meanTime": 1526.26,
+            "p50Time": 1315.0,
+            "p95Time": 2060.63,
+            "pricePerThousand": 0.75
+          },
+          "passed": null,
+          "confidenceIntervals": {
+            "ndcg5": {
+              "lower": 43.2,
+              "upper": 51.3,
+              "level": 0.95
+            }
+          },
+          "billingDescription": "USD 0.75 per 1,000 requests, quoted in the linked evaluation report. Not a verified current tariff."
+        },
+        {
+          "id": "deepseek-content",
+          "name": "DeepSeek Search + content",
+          "description": "DeepSeek search with supplemental content enabled",
+          "mode": "L1 · Search API",
+          "scores": {
+            "ndcg5": 45.3,
+            "precision5": 62.6,
+            "success5": 51.7,
+            "meanChars": 1566.64,
+            "meanTime": 450.27,
+            "p50Time": 429.77,
+            "p95Time": 702.78,
+            "pricePerThousand": 0.75
+          },
+          "passed": null,
+          "confidenceIntervals": {
+            "ndcg5": {
+              "lower": 40.7,
+              "upper": 49.7,
+              "level": 0.95
+            }
+          },
+          "billingDescription": "USD 0.75 per 1,000 successful searches, quoted in the linked evaluation report. Not a verified current tariff."
+        },
+        {
+          "id": "browserbase",
+          "name": "Browserbase / Parallel Advanced",
+          "description": "Parallel Advanced through Browserbase",
+          "mode": "L1 · Search API",
+          "scores": {
+            "ndcg5": 37.1,
+            "precision5": 57.0,
+            "success5": 14.1,
+            "meanChars": 281.87,
+            "meanTime": 3858.13,
+            "p50Time": 3697.54,
+            "p95Time": 5896.64,
+            "pricePerThousand": 5.0
+          },
+          "passed": null,
+          "confidenceIntervals": {
+            "ndcg5": {
+              "lower": 33.3,
+              "upper": 40.7,
+              "level": 0.95
+            }
+          },
+          "billingDescription": "USD 5.00 per 1,000 successful searches, quoted in the linked evaluation report. Not a verified current tariff."
+        },
+        {
+          "id": "bocha-ai",
+          "name": "Bocha AI Search",
+          "description": "Bocha AI Search: search results, supplemental text and generated answers",
+          "mode": "L1 · Search API",
+          "scores": {
+            "ndcg5": 27.4,
+            "precision5": 44.7,
+            "success5": 17.4,
+            "meanChars": 756.09,
+            "meanTime": 18653.51,
+            "p50Time": 17192.49,
+            "p95Time": 33266.51,
+            "pricePerThousand": 8.99
+          },
+          "passed": null,
+          "confidenceIntervals": {
+            "ndcg5": {
+              "lower": 24.3,
+              "upper": 30.6,
+              "level": 0.95
+            }
+          },
+          "billingDescription": "USD 8.99 per 1,000 requests, quoted in the linked evaluation report. Not a verified current tariff."
+        },
+        {
+          "id": "brightdata",
+          "name": "Bright Data / Google Light JSON",
+          "description": "Google Light JSON through Bright Data",
+          "mode": "L1 · Search API",
+          "scores": {
+            "ndcg5": 20.0,
+            "precision5": 26.4,
+            "success5": 20.8,
+            "meanChars": 476.87,
+            "meanTime": 30117.93,
+            "p50Time": 32494.69,
+            "p95Time": 60037.72,
+            "pricePerThousand": 1.5
+          },
+          "passed": null,
+          "confidenceIntervals": {
+            "ndcg5": {
+              "lower": 15.9,
+              "upper": 24.1,
+              "level": 0.95
+            }
+          },
+          "billingDescription": "USD 1.50 per 1,000 successful searches, quoted in the linked evaluation report. Not a verified current tariff."
+        },
+        {
+          "id": "bocha-summary",
+          "name": "Bocha Web Search + summary",
+          "description": "Bocha Web Search with summary enabled",
+          "mode": "L1 · Search API",
+          "scores": {
+            "ndcg5": 16.3,
+            "precision5": 20.9,
+            "success5": 12.8,
+            "meanChars": 650.37,
+            "meanTime": 254.52,
+            "p50Time": 222.98,
+            "p95Time": 426.17,
+            "pricePerThousand": 5.4
+          },
+          "passed": null,
+          "confidenceIntervals": {
+            "ndcg5": {
+              "lower": 13.6,
+              "upper": 19.1,
+              "level": 0.95
+            }
+          },
+          "billingDescription": "USD 5.40 per 1,000 requests, quoted in the linked evaluation report. Not a verified current tariff."
+        }
+      ]
+    }
+  ],
+  "translations": {
+    "zh": {
+      "USD 3.00 per 1,000 successful searches, quoted in the linked evaluation report. Not a verified current tariff.": "每千次成功搜索 3.00 美元，按链接报告报价记录，未核验当前价格。",
+      "USD 2.10 per 1,000 successful searches, quoted in the linked evaluation report. Not a verified current tariff.": "每千次成功搜索 2.10 美元，按链接报告报价记录，未核验当前价格。",
+      "USD 1.00 per 1,000 successful searches, quoted in the linked evaluation report. Not a verified current tariff.": "每千次成功搜索 1.00 美元，按链接报告报价记录，未核验当前价格。",
+      "USD 0.75 per 1,000 requests, quoted in the linked evaluation report. Not a verified current tariff.": "每千次请求 0.75 美元，按链接报告报价记录，未核验当前价格。",
+      "USD 0.75 per 1,000 successful searches, quoted in the linked evaluation report. Not a verified current tariff.": "每千次成功搜索 0.75 美元，按链接报告报价记录，未核验当前价格。",
+      "USD 5.00 per 1,000 successful searches, quoted in the linked evaluation report. Not a verified current tariff.": "每千次成功搜索 5.00 美元，按链接报告报价记录，未核验当前价格。",
+      "USD 8.99 per 1,000 requests, quoted in the linked evaluation report. Not a verified current tariff.": "每千次请求 8.99 美元，按链接报告报价记录，未核验当前价格。",
+      "USD 1.50 per 1,000 successful searches, quoted in the linked evaluation report. Not a verified current tariff.": "每千次成功搜索 1.50 美元，按链接报告报价记录，未核验当前价格。",
+      "USD 5.40 per 1,000 requests, quoted in the linked evaluation report. Not a verified current tariff.": "每千次请求 5.40 美元，按链接报告报价记录，未核验当前价格。",
+      "Yuanbao Search standard configuration": "元宝搜索标准配置",
+      "Yuanbao Search lite configuration": "元宝搜索轻量配置",
+      "Google results via Serper": "通过 Serper 获取 Google 结果",
+      "Lexmount search API": "Lexmount 搜索 API",
+      "DeepSeek search with supplemental content enabled": "DeepSeek 搜索，开启补充原文",
+      "Parallel Advanced through Browserbase": "通过 Browserbase 使用 Parallel Advanced",
+      "Bocha AI Search: search results, supplemental text and generated answers": "博查 AI 搜索：搜索列表、补充原文与生成答案",
+      "Google Light JSON through Bright Data": "通过 Bright Data 获取 Google Light JSON",
+      "Bocha Web Search with summary enabled": "博查网页搜索，开启 summary",
+      "Hobby plan, unversioned GET API, native top five, one attempt per query": "Hobby 套餐，GET 接口未标版本，每题请求一次，保留原序前五条",
+      "USD 0 within the Hobby allowance of 30 requests per minute and 500 per hour. Builder lists USD 5 per 1,000 requests.": "Hobby 套餐每分钟限 30 次、每小时限 500 次，额度内免费。Builder 标价为每千次 5 美元。",
+      "EveryInfra measurements on LexBench": "EveryInfra 在 LexBench 上的实测结果",
+      "EveryInfra returned a direct match for 112 of 149 queries. All 11 methods share the same ideal ranking for each query.": "EveryInfra 在 149 题中有 112 题返回了直接匹配的结果。每题按 11 种方法的全部候选结果计算理想排序。",
+      "The same 149 scenario queries and source requirements as the previous release.": "沿用上一版的 149 道场景题和来源要求。",
+      "Each query pools the top five results from every method. Identical previews keep their first recorded grade. Webstone recomputed nDCG@5 and paired bootstrap intervals for all methods.": "每题汇总所有方法的前五条结果。网址、标题和摘要均相同的候选沿用首次评分。Webstone 重算了所有方法的 nDCG@5 和配对自助抽样置信区间。",
+      "149 scenario queries per method. EveryInfra returned 724 results in 149 calls.": "每种方法评测 149 道场景题。EveryInfra 发起 149 次请求，返回 724 条结果。",
+      "Adding candidates can change nDCG@5 for earlier methods even when their results stay the same.": "新增候选会改变理想排序，即使原有方法的返回内容没变，nDCG@5 也可能变化。",
+      "Timing includes every call. Collection dates and concurrency vary by method.": "耗时统计包含全部请求。各方法的采集日期和并发数不同。",
+      "Search API v1, web tool. One request per query, up to five results in service order.": "Search API v1 的 web 工具。每题请求一次，按原序保留前五条。",
+      "50 credits per nonempty response. The 148 billable calls cost USD 0.103 in total.": "每次非空响应扣 50 积分，148 次计费请求合计约 0.103 美元。"
+    }
+  },
+  "release": {
+    "date": "2026-12-30",
+    "kind": "results",
+    "previous": "v2.1.0",
+    "summary": "EveryInfra returned a direct match for 112 of 149 queries. All 11 methods share the same ideal ranking for each query."
+  }
+}
