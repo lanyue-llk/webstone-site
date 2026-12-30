@@ -104,13 +104,11 @@ Use a horizontal comparison when only one or two dimensions are available.
 All local Tracks offer a Track Overview before their
 benchmark tabs. It compares current published results across the constituent
 benchmarks without becoming a new benchmark or inventing an overall score.
-Group rows by the catalog product ID. Keep separate services, local builds of
-hosted tools and independent APIs from one vendor in separate rows. Versions
-and model settings of the same product share a row. Each cell starts with the first method
-in catalog order that has a primary score. Readers can switch configurations
-independently for each benchmark. Show the tested configuration and link the
-score to its exact edition. Keep missing cells empty and show product coverage
-across all constituent benchmarks. Rank by the first benchmark’s primary score by default, with missing values last.
+Use the catalog method ID for the homepage count, comparison rows and chart
+selections. Count a method once across the latest editions. Join only registered
+aliases. Separate models and configurations keep their own scores and coverage
+even if they belong to the same product. Each score links to its exact edition.
+Leave missing cells empty. Rank by the first benchmark’s primary score by default, with missing values last.
 Group selected chart measurements under their benchmark. Each has its own
 sortable column. Hiding the active column restores the default sort. Bar charts follow the
 same selections. Radar comes first when three or more metrics are selected.

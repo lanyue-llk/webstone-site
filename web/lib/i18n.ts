@@ -10,6 +10,7 @@ const chinese: Record<string, string> = {
   "Queries": "查询数",
   "Pages": "页面数",
   "Methods": "方法数",
+  "Blogs": "博客",
   "Tasks in the report": "报告中的任务数",
   "Task sets and scoring rules vary by source.": "不同来源的任务集和评分规则可能不同。",
   "View source data": "查看原始数据",

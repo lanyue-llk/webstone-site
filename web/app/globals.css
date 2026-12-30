@@ -462,7 +462,8 @@ a.result-published { display: inline-flex; align-items: center; gap: 4px; }
 .overview-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 15px; }
 .overview-actions a:not(.overview-primary) { color: #e4f2df; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
 .overview-primary:hover { background: #fff; }
-.overview-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; }
+.overview-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; }
+@media (max-width: 540px) { .overview-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .overview-stats > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; border-top: 1px solid #ffffff45; padding-top: 9px; }
 .overview-stats dt { order: 1; color: #d4e7d9; font-size: 13px; }
 .overview-stats dd { margin: 0; font-size: clamp(27px, 4vw, 48px); font-variant-numeric: tabular-nums; line-height: 1.1; }

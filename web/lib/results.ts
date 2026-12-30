@@ -7,6 +7,7 @@ export type CategoryDefinition = { id: string; name: string; criterion: string }
 export type Category = CategoryDefinition & { total: number };
 export type MethodTag = keyof typeof methodTags;
 export type Provider = {
+  methodId?: string;
   tags?: MethodTag[];
   id: string; name: string; description: string; mode: string;
   scores: Record<string, number | null>; passed: number | null;
@@ -92,7 +93,7 @@ export function resolveBenchmark(catalog: Catalog, result: BenchmarkResult): Ben
     categories: (definition.categories ?? []).map(category => ({ ...category, total: result.categoryTotals![category.id] })),
     providers: result.providers.map(provider => {
       const method = catalog.methods.find(item => item.providerIds.includes(provider.id));
-      return {...provider, tags: tagsForMethod(provider.mode, method?.tags)};
+      return {...provider, methodId:method?.id, tags: tagsForMethod(provider.mode, method?.tags)};
     }),
     providerCount: result.providers.length,
   };

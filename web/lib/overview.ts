@@ -120,8 +120,8 @@ export function evaluationReports(catalog: Catalog, snapshots: ReportReference[]
     const benchmarks = benches.filter(bench => benchmarkIds.includes(bench.id));
     const date = publishedAt.slice(0, 10);
     const href = versionReport ? snapshot?.benchmarks[0]?.reportUrl : benchmarks[0]?.reportUrl;
-    if (!snapshot || !date || !href || !benchmarks.length) return [];
-    const destination = reportDestination({ urls, originalLanguage, bilingual }, href, language);
+    if ((!blog && !snapshot) || !date || !benchmarks.length) return [];
+    const destination = reportDestination({ urls, originalLanguage, bilingual }, href ?? "", language);
     const track = catalog.tracks.find(item => item.id === benchmarks[0].trackId);
     const groupLabel = track && catalog.tracks.some(other=>other.id!==track.id && other.name===track.name)
       ? catalog.navigationGroups?.find(group=>group.id===track.groupId)?.name : undefined;

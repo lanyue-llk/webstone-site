@@ -225,8 +225,11 @@ function checkPublications(before, after, catalog, results, body) {
     if (Object.hasOwn(before,id) && before[id].resultId !== report?.resultId)
       throw new Error(`Preserve result binding for ${id}.`);
     const ids = report?.benchmarkIds;
-    const track = benchmarks.get(result?.id)?.trackId;
-    if (!track || !Array.isArray(ids) || !ids.includes(result.id) || new Set(ids).size !== ids.length ||
+    const standaloneBlog = report?.blog && !result;
+    if (standaloneBlog && (report.resultId || report.versionReport))
+      throw new Error("A standalone blog links to benchmarks only.");
+    const track = benchmarks.get(standaloneBlog ? ids?.[0] : result?.id)?.trackId;
+    if (!track || !Array.isArray(ids) || (!standaloneBlog && !ids.includes(result.id)) || new Set(ids).size !== ids.length ||
         ids.some(key => benchmarks.get(key)?.trackId !== track) ||
         !text(report.title) || !text(report.summary) || !text(report.publishedAt) || !Number.isFinite(Date.parse(report.publishedAt)) ||
         !["en","zh"].includes(report.originalLanguage) || !record(report.urls) ||
@@ -289,7 +292,17 @@ export function checkGitChange(base, head, body = "") {
     // A result correction can also break an existing version-specific report link.
     const editions = new Map(prior);
     for (const change of corrections) editions.set(change.path, JSON.parse(change.content));
-    checkPublications(JSON.parse(read(base,registry)).reports, JSON.parse(read(head,registry)).reports, catalog, editions, body);
+    const previous = JSON.parse(read(base,registry));
+    const next = JSON.parse(read(head,registry));
+    checkPublications(previous.reports, next.reports, catalog, editions, body);
+    const references = [];
+    for (const [edition, sources] of Object.entries(next.evaluations ?? {})) {
+      for (const [provider, source] of Object.entries(sources)) {
+        if (!isDeepStrictEqual(previous.evaluations?.[edition]?.[provider], source))
+          references.push(`reference/${edition}/${provider}`);
+      }
+    }
+    if (references.length) reviewPublications({}, {}, body, {links:references, parse:parsePublicJSON});
   }
   // A result or benchmark link is public even without a Reports card.
   const links = reportLinks(baseCatalog, catalog);

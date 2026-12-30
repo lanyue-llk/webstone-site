@@ -281,7 +281,7 @@ function overview(track,layer) {
   for(const column of columns)for(const provider of [...(column.result?.providers??[])].sort((a,b)=>catalog.methods.findIndex(m=>m.providerIds.includes(a.id))-catalog.methods.findIndex(m=>m.providerIds.includes(b.id)))){
     const method=catalog.methods.find(method=>method.providerIds.includes(provider.id));
     expect(method,provider.id).toBeTruthy();
-    const row=rows.get(method.productId)??{id:method.productId,name:catalog.productNames[method.productId]??method.name,values:{}};
+    const row=rows.get(method.id)??{id:method.id,name:method.name,values:{}};
     row.values[column.info.id]??=provider.scores[column.metric.id];rows.set(row.id,row);
   }
   return {columns,rows:[...rows.values()]};
@@ -301,12 +301,12 @@ for(const {track,layer} of overviewViews) {
       await expect(page.locator(".chart-switch, #reports article")).toHaveCount(0);
     }
     const names=await page.locator('tbody tr').evaluateAll(rows=>Object.fromEntries(rows.map(row=>[row.dataset.provider,row.querySelector('.provider-label strong').textContent])));
-    for(const row of rows)expect(names[row.id]).toBe(row.name);
+    for(const row of rows)expect(names[row.id]).toBe(row.name.split(row.name.includes(' · ')?' · ':' + ')[0]);
     if(['webfetch','trajectory-replay'].includes(track.id)){
       for(const column of columns)for(const provider of column.result.providers){
         const version=provider.name.match(/\b\d+(?:\.\d+)+(?: preview)?\b/)?.[0];
         if(!version)continue;
-        const product=catalog.methods.find(m=>m.providerIds.includes(provider.id)).productId;
+        const product=catalog.methods.find(m=>m.providerIds.includes(provider.id)).id;
         const cell=page.locator('tr[data-provider="'+product+'"] '+columnSelector(column.id));
         await expect(cell.locator('.measured-configuration')).toContainText(version);
       }
@@ -719,16 +719,15 @@ test('Overview radar admits products when they cover the chosen benchmarks',asyn
   await page.locator('.metric-selector summary').click();
   for(const axis of axes.filter(col=>!selected.includes(col)))await page.locator('.metric-selector').getByRole('checkbox',{name:axis.info.name,exact:true}).uncheck();
   await expect(page.locator('.radar-shape')).toHaveCount(Math.min(3,complete(selected)));
-  await expect(page.locator('.radar-legend')).toContainText('BrowserCode');
+  await expect(page.locator('.radar-legend')).not.toContainText('BrowserCode');
   await expect(page.locator('.metric-selector input:checked:disabled')).toHaveCount(0);
   await page.keyboard.press('Escape');
-  const row=page.locator('tr[data-provider="browsercode"]');
-  const cell=row.locator(columnSelector(target.id));
-  await cell.locator('.config-choice').click();
-  await page.getByRole('radio',{name:variant.name}).check();
-  await page.keyboard.press('Escape');
-  const series=page.locator('.radar-series[aria-label^="BrowserCode ·"]');
-  expect(await series.getAttribute('aria-label')).toContain(target.info.name+': '+variant.score);
+  await page.locator('.chart-switch button').last().click();
+  const id='browsercode-claude-opus-5-5-high';
+  const cell=page.locator('tr[data-provider="'+id+'"]').locator(columnSelector(target.id));
+  await page.locator('.method-selection-actions button').last().click();
+  await page.locator('[data-method="'+id+'"] input').check();
+  await expect(page.locator('.quality-comparison')).toContainText(variant.score);
   await expect(cell.locator('a')).toHaveText(variant.score);
   await expect(cell.locator('a')).toHaveAttribute('title',variant.name);
 });
@@ -782,8 +781,8 @@ test('Overview radar fits its frame and keeps every axis label visible',async({p
 test('dragging product details onto the backdrop keeps the dialog open',async({page},testInfo)=>{
   const language=testInfo.project.metadata.language;
   await open(page,'/?track=browser-use',language);
-  const button=page.locator('tr[data-provider="browsercode"] .config-choice').first();
-  await expect(button).toHaveAccessibleName(language==='zh'?/方案配置/:/Configuration/);
+  const button=page.locator('tr[data-provider="browsercode-claude-opus-5-5-high"] .method-open').first();
+  await expect(button).toHaveAccessibleName(/BrowserCode/);
   await button.click();
   const dialog=page.getByRole('dialog');
   await expect(dialog.locator('.method-identity')).toContainText(language==='zh'?'产品 ID':'Product ID');
@@ -897,17 +896,17 @@ test('home links are usable before scripts and only result views download scores
   expect(requests).toEqual(['/bundles/'+release+'/'+track+'.json']);
 });
 
-test('single and selectable configurations share geometry and retain their roles',async({page},testInfo)=>{
+test('different models from one product can be compared together',async({page},testInfo)=>{
   await open(page,'/?track=browser-use',testInfo.project.metadata.language);
-  const row=page.locator('tbody tr:has(.config-choice):has(.measured-configuration)').first();
-  const chips=row.locator('.measured-configuration, .config-choice');
-  await expect(chips.first()).toBeAttached();
-  const boxes=await chips.evaluateAll(nodes=>nodes.map(el=>{
-    const style=getComputedStyle(el);
-    return [style.minHeight,style.padding,style.lineHeight,style.borderRadius,style.borderWidth];
-  }));
-  expect(new Set(boxes.map(box=>JSON.stringify(box))).size).toBe(1);
-  await expect(row.locator('button.config-choice').first()).toHaveAttribute('aria-haspopup','dialog');
+  await page.locator('.chart-switch button').last().click();
+  await page.locator('.method-selection-actions button').last().click();
+  for(const id of ['browsercode-claude-opus-5-5-high','browsercode-gpt-6-1-sol-high']){
+    await expect(page.locator('tr[data-provider="'+id+'"] .method-open')).toBeVisible();
+    await page.locator('[data-method="'+id+'"] input').check();
+  }
+  await expect(page.locator('[data-method] input:checked')).toHaveCount(2);
+  await expect(page.locator('.quality-comparison')).toContainText('Claude Opus 5.5');
+  await expect(page.locator('.quality-comparison')).toContainText('GPT-6.1');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
 });
 
@@ -1123,24 +1122,13 @@ test('Web Tools retrieval identifies execution mode on every row in both views',
     await expect(page.locator('.method-coverage')).toHaveCount(0);
     if(!detail)expect(await page.locator('.table-scroll').evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
     for(const provider of result.providers){
-      const product=catalog.methods.find(m=>m.providerIds.includes(provider.id)).productId;
+      const product=catalog.methods.find(m=>m.providerIds.includes(provider.id)).id;
       const row=page.locator('tbody tr[data-provider="'+(detail?provider.id:product)+'"]');
       const local=language==='zh'?'本地':'Local';
       const mode=provider.mode==='Local'?local:'API';
       const model=provider.name.split(' · ').slice(1).join(' · ');
-      const variants=result.providers.filter(p=>catalog.methods.find(m=>m.providerIds.includes(p.id)).productId===product);
-      if(!detail&&variants.length>1){
-        const button=row.locator('.config-choice');
-        await button.click();
-        await page.getByRole('radio',{name:provider.name}).check();
-        await page.keyboard.press('Escape');
-        await expect(button).toHaveText((model||provider.name)+' ('+variants.length+')');
-        await expect(row.locator('.numeric a')).toHaveAttribute('title',provider.name);
-      }else{
-        const caption=row.locator(detail?'.provider-label small':'.measured-configuration');
-        if(model) await expect(caption).toHaveText(model);
-        else await expect(caption).toHaveCount(0);
-      }
+      if(!detail) await expect(row.locator('.numeric a')).toHaveAttribute('title',provider.name);
+      if(model) await expect(row).toContainText(model);
       await expect(row.locator('.provider-label .method-tag')).toHaveText(mode);
     }
   }
@@ -1148,9 +1136,11 @@ test('Web Tools retrieval identifies execution mode on every row in both views',
 
 test('extraction overview distinguishes product extraction from native URL extraction',async({page},testInfo)=>{
   await open(page,'/?track=webextract',testInfo.project.metadata.language);
-  const row=page.locator('tbody tr[data-provider="scrapfly"]');
-  await expect(row.locator('[data-column="benchmark:lexbench-web-extract"] .measured-configuration')).toHaveText('Native URL LLM Extraction');
-  await expect(row.locator('[data-column="benchmark:lexbench-zyte-product-extraction"] .measured-configuration')).toHaveText(testInfo.project.metadata.language==='zh'?'产品':'Product');
+  for(const [id,benchmark] of [['scrapfly-json','lexbench-web-extract'],['scrapfly-product','lexbench-zyte-product-extraction']]){
+    const row=page.locator('tbody tr[data-provider="'+id+'"]');
+    await expect(row.locator('td.numeric a')).toHaveCount(1);
+    await expect(row.locator('[data-column="benchmark:'+benchmark+'"] a')).toBeVisible();
+  }
 });
 
 test('overview and benchmark share an aligned details arrow, separate from the project link',async({page},testInfo)=>{
@@ -1301,7 +1291,7 @@ test('Web Fetch overview pairs task success with mean time and keeps request suc
   const timed=current.benchmarks[0].providers.filter(provider=>numeric(provider.scores.totalMean));
   expect(timed.length).toBeGreaterThan(0);
   for(const provider of timed){
-    const product=catalog.methods.find(method=>method.providerIds.includes(provider.id)).productId;
+    const product=catalog.methods.find(method=>method.providerIds.includes(provider.id)).id;
     const row=page.locator('tbody tr[data-provider="'+product+'"]');
     await expect(row).toContainText((provider.scores.totalMean/1000).toFixed(3)+' s');
   }
@@ -1349,6 +1339,8 @@ test('homepage community examples link to the work in both languages', async ({p
   const language=info.project.metadata.language;
   await page.addInitScript(language=>localStorage.setItem('webstone-language',language),language);
   await page.goto('/#community');
+  await expect(page.locator('.overview-stats dd')).toHaveText(['8','20','80','5']);
+  await expect(page.locator('.overview-stats dt').last()).toHaveText(language==='zh'?'博客':'Blogs');
   const examples=page.getByRole('region',{name:'Community',exact:true});
   await expect(examples.getByRole('heading',{level:2})).toBeInViewport();
   await expect(examples.getByRole('img')).toHaveCount(0);
@@ -1393,7 +1385,7 @@ test('Web Extract shows the local client separately from the subagent run', asyn
     await verify(page.locator('tr[data-provider="'+id+'"]'));
   }
   await open(page,'/?track=webextract',language);
-  for(const id of ['codex','claude-code'])await verify(page.locator('tr[data-provider="'+id+'"]'));
+  for(const id of ['codex-subagent-json','codex-moli-web-search','claude-code','claude-code-moli-web-fetch'])await verify(page.locator('tr[data-provider="'+id+'"]'));
   await open(page,'/?benchmark=lexbench-web-extract&version=v1.0.0',language);
   await expect(page.locator('tr[data-provider="codex-subagent-json"] .method-tag[data-tag="agent"]')).toBeVisible();
   await expect(page.locator('.provider-label sub')).toHaveCount(0);

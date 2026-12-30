@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from 'react';
-import { ArrowUpRight, FileText, SlidersHorizontal } from 'lucide-react';
+import { ArrowUpRight, FileText } from 'lucide-react';
 import { rankableMetric, bestValueLabel, canonicalVersion, formatMeasurement, type Catalog, type Snapshot } from '../lib/results';
-import { comparisonAxes, chartable, coverage, trackComparison, type Choices, type ComparisonRow } from '../lib/track-comparison';
+import { comparisonAxes, chartable, coverage, trackComparison, type ComparisonRow } from '../lib/track-comparison';
 import { benchmarkHref } from '../lib/overview';
 import Insights from './insights';
 import InfoTooltip from './info-tooltip';
@@ -16,8 +16,8 @@ import ResultsTable, {type TableColumn} from './results-table';
 type Props = {language?: "en" | "zh"; scopeControl?: React.ReactNode; catalog:Catalog; snapshots:Snapshot[]; trackId:string; layer:string; t:(text:string)=>string;};
 
 export default function TrackResults({language = "en",scopeControl,catalog,snapshots,trackId,layer,t}:Props) {
-  const [choices,setChoices]=useState<Choices>({});
-  const comparison = trackComparison(catalog,snapshots,trackId,layer,choices);
+
+  const comparison = trackComparison(catalog,snapshots,trackId,layer);
   const [sort,setSort] = useState<{id:string;direction:'asc'|'desc'}|null>(null);
   const [metricIds,setMetricIds] = useState<string[]|null>(null);
   const [compact,setCompact]=useState(comparison?.columns.length===1);
@@ -34,7 +34,7 @@ export default function TrackResults({language = "en",scopeControl,catalog,snaps
     axis.detail);
   const byId = new Map(profile.providers.map(provider=>[provider.id,provider]));
   const canCompact=details.length>0 || columns.length>1 && rows.some(row=>Object.values(row.results).some(
-    cell=>cell.variants.length>1 || methodCaption(cell.provider,row.name,trackId,t)));
+    cell=>methodCaption(cell.provider,row.name,trackId,t)));
   const grouped=!compact && details.length>0;
   const groups=columns.map(col=>{
     const name=col.info.name;
@@ -55,8 +55,7 @@ export default function TrackResults({language = "en",scopeControl,catalog,snaps
             description={source.publisher+' · '+t(evaluationOrigin(source))} sourcesLabel={t('Evaluation source')}
             sources={source.links.map(link=>({label:t(link.label),url:link.url}))}/>}
           <a href={`${benchmarkHref(col.info.id)}&version=${canonicalVersion(col.snapshot!.version)}&metric=${col.metric.id}`} title={name} aria-label={`${name} · ${formatMeasurement(value,col.metric)}`}>{formatMeasurement(value,col.metric)}</a>
-          {(!compact || columns.length===1) && (cell.variants.length>1?<button className="config-choice" aria-haspopup="dialog" onClick={()=>setSelected(row.id)} aria-label={`${row.name} · ${col.info.name} · ${t('Configuration')} · ${name}`}><SlidersHorizontal size={12}/>{config || (name===row.name?t('Default'):name)} ({cell.variants.length})</button>
-            :config&&<small className="measured-configuration">{config}</small>)}
+          {(!compact || columns.length===1) && config&&<small className="measured-configuration">{config}</small>}
         </>;
       },
     };
@@ -110,6 +109,6 @@ export default function TrackResults({language = "en",scopeControl,catalog,snaps
       }} t={t}/>
       : <p id="charts" role="status">{t('No products have results for every benchmark.')}</p>)}
     {product&&<ProductDetails language={language} row={product} catalog={catalog} t={t} onClose={()=>setSelected(null)}
-      onChoose={(benchmark,provider)=>setChoices(previous=>({...previous,[benchmark]:{...previous[benchmark],[product.id]:provider}}))}/>}
+    />}
   </>;
 }

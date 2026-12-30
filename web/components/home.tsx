@@ -181,7 +181,7 @@ export function EvaluationReports({ catalog, snapshots, t, current, language = "
   </>;
 }
 
-export default function Home({ catalog, snapshots, t, language = "en" }: Props) {
+export default function Home({ catalog, snapshots, methodCount, t, language = "en" }: Props & {methodCount:number}) {
   // The report grid changes height when it measures its columns on mount.
   useEffect(() => {
     if (window.location.hash !== "#community") return;
@@ -210,7 +210,8 @@ export default function Home({ catalog, snapshots, t, language = "en" }: Props) 
       <dl className="overview-stats">
         <div><dt>{t("Tracks")}</dt><dd>{tracks.length}</dd></div>
         <div><dt>{t("Benchmarks")}</dt><dd>{count}</dd></div>
-        <div><dt>{t("Reports")}</dt><dd>{articles.filter(item => !item.blog).length}</dd></div>
+        <div><dt>{t("Methods")}</dt><dd>{methodCount}</dd></div>
+        <div><dt>{t("Blogs")}</dt><dd>{articles.filter(item => item.blog).length}</dd></div>
       </dl>
       <div className="overview-about">
         <div>

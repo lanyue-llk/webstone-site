@@ -3,7 +3,7 @@ import { radarAxes, type Axis } from './radar.ts';
 import { methodIdentity } from './methods.ts';
 
 export type ComparisonColumn = { info: BenchmarkInfo; benchmark: Benchmark | null; metric: Metric; snapshot: Snapshot | null };
-export type ComparisonRow = { id: string; name: string; results: Record<string, { provider: Provider; variants: Provider[]; column: ComparisonColumn }> };
+export type ComparisonRow = { id: string; productId: string; name: string; results: Record<string, { provider: Provider; column: ComparisonColumn }> };
 export function coverage(row: ComparisonRow, columns: ComparisonColumn[]) {
   return columns.filter(column => typeof row.results[column.info.id]?.provider.scores[column.metric.id] === 'number').length;
 }
@@ -30,8 +30,7 @@ export function chartable(column: ComparisonColumn) {
     column.benchmark.providers.some(provider=>typeof provider.scores[column.metric.id]==='number');
 }
 
-export type Choices = Record<string, Record<string,string>>;
-export function trackComparison(catalog: Catalog, snapshots: Snapshot[], trackId: string, layer = 'L1', choices: Choices = {}) {
+export function trackComparison(catalog: Catalog, snapshots: Snapshot[], trackId: string, layer = 'L1') {
   const track = catalog.tracks.find(track => track.id === trackId && track.overview);
   if (!track) return null;
   const columns = comparisonColumns(catalog,snapshots,trackId,layer);
@@ -39,20 +38,14 @@ export function trackComparison(catalog: Catalog, snapshots: Snapshot[], trackId
   const grouped = new Map<string,ComparisonRow>();
   for (const column of columns) {
     const id = column.info.id;
-    const seen = new Set<string>();
-    const measurements = (column.benchmark?.providers ?? []).map(provider => ({provider, method:methodIdentity(catalog,provider.id)}));
-    // Catalog order is independent of the scores and the order in each result file.
-    measurements.sort((a,b) => catalog.methods.indexOf(a.method) - catalog.methods.indexOf(b.method));
-    for (const {provider,method} of measurements) {
-      if (seen.has(method.id)) throw new Error(`Ambiguous overview method: ${trackId}/${method.id}/${id}`);
-      seen.add(method.id);
-      const product = method.productId;
-      const row: ComparisonRow = grouped.get(product) ?? {id:product,name:Object.hasOwn(catalog.productNames,product) ? catalog.productNames[product] : method.name,results:{}};
-      const cell = row.results[id] ??= {provider,column,variants:[]};
-      cell.variants.push(provider);
-      if (typeof provider.scores[column.metric.id] === 'number' &&
-        (choices[id]?.[product] === provider.id || typeof cell.provider.scores[column.metric.id] !== 'number')) cell.provider = provider;
-      grouped.set(product,row);
+    for (const provider of column.benchmark?.providers ?? []) {
+      const method = methodIdentity(catalog,provider.id);
+      const row: ComparisonRow = grouped.get(method.id) ?? {
+        id:method.id, productId:method.productId, name:method.name, results:{},
+      };
+      if (row.results[id]) throw new Error(`Ambiguous overview method: ${trackId}/${method.id}/${id}`);
+      row.results[id] = {provider,column};
+      grouped.set(method.id,row);
     }
   }
   const rows = orderComparison([...grouped.values()],columns[0],columns[0].metric.direction);

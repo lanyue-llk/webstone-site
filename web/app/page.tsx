@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { RELEASE } from "../lib/release.generated";
 import type { Catalog, ReportFile } from "../lib/results";
 import metadata from "../../reports/metadata.json";
+import { currentMethodCount } from "../lib/methods";
 import Dashboard from "../components/dashboard";
 
 // Export a navigable home page without shipping scores or past editions in HTML.
@@ -39,6 +40,6 @@ export default function Page() {
         }
       }
     }`}} />
-    <Dashboard home={{catalog,reports}} />
+    <Dashboard home={{catalog,reports,methodCount:currentMethodCount(source,files.map(file=>file.report))}} />
   </>;
 }

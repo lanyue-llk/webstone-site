@@ -12,6 +12,17 @@ export function methodIdentity(catalog: Catalog, providerId: string) {
   return method;
 }
 
+export function currentMethodCount(catalog: Catalog, snapshots: Snapshot[]) {
+  const ids = new Set<string>();
+  const newest = [...snapshots].sort((a,b)=>compareVersions(b.version,a.version));
+  for (const benchmark of catalog.benchmarks) {
+    const latest = newest.find(s=>s.benchmarks.some(b=>b.id===benchmark.id));
+    const result = latest?.benchmarks.find(b=>b.id===benchmark.id);
+    for (const provider of result?.providers ?? []) ids.add(methodIdentity(catalog,provider.id).id);
+  }
+  return ids.size;
+}
+
 // Only the latest edition of each benchmark contributes to current coverage.
 export function methodResults(catalog: Catalog, snapshots: Snapshot[], providerId: string) {
   const method = methodIdentity(catalog, providerId);

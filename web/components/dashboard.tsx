@@ -1,4 +1,5 @@
 "use client";
+import { currentMethodCount } from "../lib/methods";
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowDownToLine, ArrowRight, ArrowUpRight, BookOpenText, ChevronUp, CircleDashed, Layers3, Menu } from "lucide-react";
@@ -28,7 +29,7 @@ import Home, { EvaluationReports, TRACK_ICONS } from "./home";
 import { type ReportReference, benchmarkTabs, outputLayers, evaluationReports, benchmarkHref, trackHref, DATASETS_URL, WEBSTONE_REPOSITORY_URL, EVALUATION_URL, SUBMISSION_URL, FEEDBACK_URL, navigationGroups } from "../lib/overview";
 type Selection = { benchmark: string; version: string; metric: string };
 
-type HomeData = {catalog: Catalog; reports: ReportReference[]};
+type HomeData = {methodCount:number; catalog: Catalog; reports: ReportReference[]};
 
 export default function Dashboard({home}: {home?: HomeData}) {
   const cache = useRef(new Map<string, {catalog: Catalog; files: ReportFile[]}>());
@@ -338,9 +339,9 @@ export default function Dashboard({home}: {home?: HomeData}) {
   </div>;
 
   function renderResults() {
-    if (showHome && home) return <Home catalog={home.catalog} snapshots={home.reports} t={t} language={language}/>;
+    if (showHome && home) return <Home methodCount={home.methodCount} catalog={home.catalog} snapshots={home.reports} t={t} language={language}/>;
     if (!entries || !catalog) return null;
-    if (!overviewTrack && !selection.benchmark) return <Home catalog={catalog} snapshots={snapshots} t={t} language={language}/>;
+    if (!overviewTrack && !selection.benchmark) return <Home methodCount={currentMethodCount(catalog,snapshots)} catalog={catalog} snapshots={snapshots} t={t} language={language}/>;
     return <>
           <div className="results-controls">
             {(overviewTrack || details?.outputLayer) && <LayerControl benchmarks={overviewTrack ? track?.benchmarks ?? [] : siblings} layer={details?.outputLayer ?? overviewLayer} t={t}
