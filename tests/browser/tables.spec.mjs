@@ -1017,7 +1017,8 @@ test('reports stay below results and belong to the active view through repeated 
     const eligible=benches.filter(b=>!current||b===current||(current.searchGroup&&current.searchGroup===b.searchGroup));
     const expected=Object.entries(reportMetadata.reports)
       .filter(([source,report])=>reports.some(item=>item.id===(report.resultId??source))&&eligible.some(b=>report.benchmarkIds.includes(b.id)))
-      .map(([source])=>source).sort();
+      .sort(([,a],[,b])=>Number(!!b.blog)-Number(!!a.blog)||b.publishedAt.localeCompare(a.publishedAt))
+      .map(([source])=>source);
     if(!eligible.some(b=>reports.some(r=>r.benchmarks[0].id===b.id))){
       await expect(page.locator(".comparison-empty, .empty-state h2").first()).toBeVisible();
       await expect(page.locator("#reports article, tbody tr")).toHaveCount(0);
@@ -1053,7 +1054,7 @@ test('reports stay below results and belong to the active view through repeated 
         await next.click();
       } while(seen.length <= expected.length);
     }
-    expect(seen.sort()).toEqual(expected);
+    expect(seen).toEqual(expected);
   }
   for(const track of catalog.tracks.filter(t=>!t.url).concat([{id:'webfetch-api'}])){
     const menu=page.locator('.mobile-menu');
