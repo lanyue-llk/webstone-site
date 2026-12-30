@@ -2,6 +2,30 @@
 
 Results are pull requests in [lexmount/webstone-site](https://github.com/lexmount/webstone-site). Internal and external contributors use the same reviewed JSON contract. A GitHub account, Git and Node.js 22.13+ are sufficient; installing Webstone or Python is optional. There is no website account or upload database.
 
+## Choose a contribution
+
+| Change | What the PR needs |
+| --- | --- |
+| Topic | Propose a navigation group in `benchmarks/catalog.json` only if no group fits. Explain the reader question, English and Chinese names, and affected tracks. |
+| Track | Give it a stable ID and group, scope, comparable metrics and benchmark list. External tracks link to their owner. Check navigation in both languages. |
+| Benchmark | Link the [runner and scoring change](https://github.com/lexmount/webstone/blob/main/CONTRIBUTING.md). Pin the task set and license, population, scorer and metric direction. Register a catalog definition and a reproducible example. Test a pass, a failure and missing data. |
+| Method | Follow [first listing](#first-listing). Maintainers run new methods. Submit updates through the [direct PR workflow](#direct-pr-workflow). Reuse the method ID for the same setup. Register the official project URL and provider IDs. Document distinct configurations. |
+| Result or update | Add a new version under `results/<benchmark>/`. Follow [versioning](result-versioning.md) and preserve prior editions. Include the method build, settings, failures, denominators and public evidence. Explain corrections and review the recording below. |
+
+## Same-task recordings
+
+We strongly recommend a fresh screen recording per method for the designated task on every new or updated result. It is optional. A missing clip never changes eligibility, rank or evidence requirements.
+
+1. Before running, use `npm run demos` in this checkout. It reads `example.taskId` or, where the catalog has no example, `demoTaskId`. Use the same task, mode, inputs, seed and reset state across methods. If no task is designated, propose one separately instead of picking a success. For example, use `ds-price-en` on the LexBench Web Search view. Keep the selected output layer. For a tool with no UI, capture the sanitized terminal. Some source compilations have no common task. Leave these blank until one is agreed.
+2. Record from the input through the outcome, including failures. Disclose edits and timing. Never include recording overhead in the measured interval. Label a separate replay and keep it out of scores. Keep raw captures private. Review frames and audio for personal data, keys and licensed content. Obtain explicit approval to publish the redacted clip. Otherwise omit it.
+3. After the result merges, open a separate metadata PR for the approved clip. Prepare the handoff with the score update. Use the existing `reports/metadata.json` entry at `evaluations[resultId][providerId]`. Preserve its publisher, origin and other links. Append at most one item like this to `links`, replacing the placeholders with the exact published values.
+
+```json
+{"label":"Task recording","url":"https://media.example.org/path/to/clip","demo":{"taskId":"TASK_ID","version":"v1.0.0","kind":"measured"}}
+```
+
+Use `replay` for a separate demonstration. Use a stable HTTPS link without credentials or query parameters. Check anonymous playback and compare the input, method build and edition against the evidence before approval. Never relabel an older recording. If a correction changes the run, revisit the clip even if the edition stays the same. Follow the public link review below with a `link` decision for `reference/<resultId>/<providerId>`. Run `npm run prepare:data` to check the binding and see missing recordings for current results.
+
 ## First listing
 
 Check published results across benchmarks, including earlier editions and participant aliases. A catalog entry alone does not count as a published result. A new release with the same setup can use the direct PR workflow below. A new configuration with its own method ID needs a first evaluation.

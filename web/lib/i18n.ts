@@ -4,6 +4,8 @@ export type Language = "en" | "zh";
 export const LANGUAGE_KEY = "webstone-language";
 
 const chinese: Record<string, string> = {
+  "Run npm run demos in the site checkout. Strongly recommend an optional screen recording of the designated task per method. Refresh it with each result update or omit it. Label replays. Only link clips approved for public release.": "在网站仓库执行 npm run demos 查看指定例题。强烈建议每个方法附上同题录屏，更新成绩时同步换新。没有录屏也能提交。补录须标明，只链接获准公开的视频。",
+  "Before running, check the site catalog for example.taskId or demoTaskId. A fresh screen recording of that task for each method is strongly recommended but optional. Keep it private unless I approve publication.": "开跑前先查网站目录里的 example.taskId 或 demoTaskId。强烈建议每个方法都录制这道题，复测时重录。录屏可选，未经我同意不要公开。",
   "Dataset statistics": "数据集统计",
   "Close statistics": "关闭统计",
   "Samples": "样本数",
@@ -165,7 +167,7 @@ const chinese: Record<string, string> = {
   "Get started": "开始使用",
   "Get datasets": "获取数据集",
   "Choose benchmarks, run tools and score results with Webstone.": "用 Webstone 选择评测基准、运行工具并评分。",
-  "Send measured results and public evidence to the leaderboard.": "将实测结果和公开证据提交到排行榜。",
+  "Submit results and evidence. A recording of the shared task is optional but encouraged.": "提交实测结果与公开证据。建议附上指定例题的录屏，未录制也可提交。",
   "Browse the dataset cards, tasks and reference data.": "查看数据集说明、评测任务和参考数据。",
   "Task success, memory and CPU time across seven Moli configurations.": "比较 Moli 七种配置的任务成功率、内存占用和 CPU 时间。",
   "Table metrics": "表格指标",

@@ -508,6 +508,43 @@ export function publicResults(catalog, files, { identities, editions }) {
   for (const {report, file} of files) validateSnapshot(report, parseReportFile(...file.split("/")), catalog);
 }
 
+function demoTask(bench) {
+  if (bench.demoTaskId !== undefined && (typeof bench.demoTaskId !== "string" ||
+      !bench.demoTaskId.trim() || bench.example)) throw new Error("Invalid or competing demo task for " + bench.id);
+  return bench.example?.taskId ?? bench.demoTaskId;
+}
+
+// Ordinary source links and earlier paired teaching clips never count as a participant's demo.
+export function checkDemos(catalog, files, evaluations) {
+  const missing = [];
+  const latest = new Map();
+  for (const {report} of files) {
+    const [result] = report.benchmarks;
+    const previous = latest.get(result.id);
+    if (!previous || compareVersions(report.version,previous.version)>0) latest.set(result.id,report);
+  }
+  for (const {report} of files) {
+    const [result] = report.benchmarks;
+    const task = demoTask(catalog.benchmarks.find(bench=>bench.id===result.id));
+    const absent = [];
+    for (const {id} of result.providers) {
+      const demos = evaluations?.[report.id]?.[id]?.links.filter(link=>link.demo !== undefined) ?? [];
+      if (!demos.length) {
+        absent.push(id);
+        continue;
+      }
+      const [{url,demo}] = demos;
+      if (demos.length !== 1 || !task || !record(demo) || demo.taskId !== task ||
+          demo.version !== report.version || !["measured","replay"].includes(demo.kind) ||
+          !publicEvidenceUrl(url) || new URL(url).search)
+        throw new Error(`Invalid demo for ${report.id}/${id}. Use task ${task ?? "(none designated)"} and version ${report.version}, or omit the demo.`);
+    }
+    if (task && absent.length && latest.get(result.id) === report)
+      missing.push(`${result.id}/${task}: ${absent.join(", ")}`);
+  }
+  return missing;
+}
+
 export async function prepareData({ write = true } = {}) {
   const catalogBytes = await readFile(catalogPath);
   const catalog = JSON.parse(catalogBytes);
@@ -516,6 +553,8 @@ export async function prepareData({ write = true } = {}) {
   validateDatasetProfiles(JSON.parse(await readFile(path.join(root, "benchmarks/dataset-profiles.json"), "utf8")), files);
   const metadata = JSON.parse(await readFile(path.join(root, "reports/metadata.json"), "utf8"));
   validateEvaluationSources(metadata.evaluations, files);
+  const missing = checkDemos(catalog, files, metadata.evaluations);
+  if (write && missing.length) console.warn("Optional same-task demos missing (refresh on updates):\n" + missing.join("\n"));
   publicResults(catalog, files, metadata.publicDisplay);
   const release = await releaseFingerprint(files);
   if (write) {
@@ -554,6 +593,11 @@ export async function prepareData({ write = true } = {}) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const summary = await prepareData();
-  console.log(`Prepared ${summary.files} result versions with ${summary.benchmarks} benchmark views.`);
+  if (process.argv[2] === "--demos") {
+    const {benchmarks} = JSON.parse(await readFile(catalogPath, "utf8"));
+    for (const bench of benchmarks) console.log(bench.id, demoTask(bench) ?? "(no designated task)");
+  } else {
+    const summary = await prepareData();
+    console.log(`Prepared ${summary.files} result versions with ${summary.benchmarks} benchmark views.`);
+  }
 }

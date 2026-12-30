@@ -101,6 +101,8 @@ Serve a build with `python3 -m http.server 5173 --directory web/out`; never `nex
 
 ## Result submissions
 
+- Follow [same-task recordings](docs/submitting-results.md#same-task-recordings) on first listings and updates. Optional recording links use the existing edition and provider source. Verify the task, version, replay label and public authorization. Never block a result for an absent clip.
+
 - Apply the [first listing review](docs/submitting-results.md#first-listing) to new methods, including catalog-only PRs. Check the integration and maintainer measurements before approval.
 
 - Internal and external result contributors use the same personal-fork PR flow. A Webstone installation is optional. The homepage offers a copyable submission prompt. Submission links open the agent instructions in the webstone-site README, and legacy `/submit` links redirect there.

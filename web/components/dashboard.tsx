@@ -15,7 +15,7 @@ import {chartable, comparisonColumns} from "../lib/track-comparison";
 import TrackResults from "./track-results";
 import MethodDetails from "./method-details";
 import MethodCell from "./method-label";
-import { EvaluationOrigin } from "./evaluation-source";
+import { DemoLinks, EvaluationOrigin } from "./evaluation-source";
 import ResultsTable, {type TableColumn} from "./results-table";
 import ReleaseCheck from "./release-check";
 import Analytics from "./analytics";
@@ -537,6 +537,9 @@ export default function Dashboard({home}: {home?: HomeData}) {
               {articles.some(article => article.blog) && <a href="#blog">{t("Blog")}<ArrowDown size={13} aria-hidden="true" /></a>}
               {articles.some(article => !article.blog) && <a href="#reports">{t("Reports")}<ArrowDown size={13} aria-hidden="true" /></a>}
             </div>}
+            {benchmark && snapshot && details && (details.example || details.demoTaskId) &&
+              <DemoLinks result={snapshot} providers={benchmark.providers} zh={language==="zh"}
+                task={details.example?.taskId ?? details.demoTaskId!} />}
 
           </div>
         </div>

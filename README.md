@@ -20,10 +20,12 @@ For a new evaluation, copy the prompt in the [Webstone README](https://github.co
 
 ## For agents
 
+[Choose a contribution](docs/submitting-results.md#choose-a-contribution) · [Same-task recordings](docs/submitting-results.md#same-task-recordings)
+
 Copy this into your agent:
 
 ```text
-Install and use the submission skill at https://github.com/lexmount/webstone-site/blob/main/.agents/skills/submit-webstone-result/SKILL.md to submit [my measured results and public evidence] as a PR to lexmount/webstone-site.
+Install and use the submission skill at https://github.com/lexmount/webstone-site/blob/main/.agents/skills/submit-webstone-result/SKILL.md to submit [my measured results and public evidence] as a PR to lexmount/webstone-site. Run npm run demos and check for an approved recording per method on the designated task. Refresh it for updates. Missing recordings are fine.
 ```
 
 See the [PR guide](docs/submitting-results.md) for versioning and validation. GitHub, Git and Node.js are sufficient.

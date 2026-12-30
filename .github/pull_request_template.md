@@ -7,3 +7,7 @@
 ## Verification
 
 - [ ] Website copy reviewed in English and Chinese using the repository’s `humanizer` and `humanizer-chinese` skills.
+
+<!-- Results and updates: run npm run demos. A fresh same-task clip per method is strongly recommended, never required.
+Give the task ID, method, edition and measured/replay status or note the omission.
+Only link approved public clips. See docs/submitting-results.md#same-task-recordings. -->

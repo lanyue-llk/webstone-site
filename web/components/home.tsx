@@ -197,8 +197,8 @@ export default function Home({ catalog, snapshots, methodCount, t, language = "e
   const articles = evaluationReports(catalog, snapshots, undefined, language);
   const count = new Set(tracks.flatMap(track => track.benchmarks.map(benchmark => benchmark.name))).size;
   const firstBenchmark = tracks.flatMap(track => track.benchmarks)[0];
-  const evaluationPrompt = t("Install and use the Webstone evaluation skill at {skill} to evaluate [the tools or models I want to compare].").replace("{skill}", EVALUATION_SKILL);
-  const submissionPrompt = t("Install the Webstone submission skill at {skill} and use it to submit these benchmark results and public evidence as a pull request to lexmount/webstone-site.").replace("{skill}", SUBMISSION_SKILL);
+  const evaluationPrompt = t("Install and use the Webstone evaluation skill at {skill} to evaluate [the tools or models I want to compare].").replace("{skill}", EVALUATION_SKILL) + " " + t("Before running, check the site catalog for example.taskId or demoTaskId. A fresh screen recording of that task for each method is strongly recommended but optional. Keep it private unless I approve publication.");
+  const submissionPrompt = t("Install the Webstone submission skill at {skill} and use it to submit these benchmark results and public evidence as a pull request to lexmount/webstone-site.").replace("{skill}", SUBMISSION_SKILL) + " " + t("Run npm run demos in the site checkout. Strongly recommend an optional screen recording of the designated task per method. Refresh it with each result update or omit it. Label replays. Only link clips approved for public release.");
 
   return <div className="overview">
     <section className="overview-hero">
@@ -252,7 +252,7 @@ export default function Home({ catalog, snapshots, methodCount, t, language = "e
       <article id="submit-results" className="getting-started-card">
         <FileJson2 size={23} aria-hidden="true" />
         <h2>{t("Submit results")}</h2>
-        <p>{t("Send measured results and public evidence to the leaderboard.")}</p>
+        <p>{t("Submit results and evidence. A recording of the shared task is optional but encouraged.")}</p>
         <div className="getting-started-actions"><AgentPrompt id="submission-prompt" prompt={submissionPrompt} t={t} /><a href={SUBMISSION_URL} target="_blank" rel="noreferrer">webstone-site <ArrowUpRight size={14} aria-hidden="true" /></a></div>
       </article>
       <article className="getting-started-card">
