@@ -186,3 +186,16 @@ counts and reproduction link under a `## Measurement report` heading in the
 merged integration PR. Link to its `#measurement-report` section. The anonymous
 check reads that public table through GitHub. A separately approved public
 Yours report follows the existing preview and download checks.
+
+## Comparing results
+
+Before submitting a new result or updating one, reconcile each method's run
+with the benchmark manifest. In the PR's `## Comparability` section, link
+public evidence and explain expected versus accounted cases, including
+failures, retries and exclusions. Identify the dataset split and revision,
+scoring rules and baseline. Explain any changes and how much they could
+affect the comparison. Group methods that share the same evidence.
+
+The site checks that the section is present for changes to result files. Use `datasetDifference` for this explanation in Webstone submissions. A complete run can span machines, operators or days. Show how the batches
+fit together. Keep incomplete runs out of the ranking. The [reviewer and
+maintainer](../docs/references/review-guidelines.md#result-comparability) check the evidence before approval.

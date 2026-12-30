@@ -151,6 +151,17 @@ test("the Git boundary rejects symlinks, mixed code changes and invalid paths", 
   git("add", "."); git("commit", "-m", "Valid new report");
   assert.deepEqual(checkGitChangeFrom(directory, base, git("rev-parse", "HEAD")), { reports: 1 });
   const contributor = git("rev-parse", "HEAD");
+  const event = path.join(directory, ".git", "event.json");
+  const verify = (head, body) => {
+    writeFileSync(event, JSON.stringify({pull_request:{body}}));
+    return execFileSync(process.execPath, [path.resolve("scripts/check-result-change.mjs"), base, head], {
+      cwd:directory, stdio:"pipe",
+      env:{...process.env, GITHUB_EVENT_NAME:"pull_request", GITHUB_EVENT_PATH:event}
+    });
+  };
+  verify(base, "");
+  assert.throws(() => verify(contributor, "## Comparability\n<!-- prompt -->\n## Verification\nTests passed"), /Comparability/);
+  verify(contributor, "## Comparability\nSame case IDs and grader as v1. Both batches include failures.");
   const id = report(2).id;
   const withReport = report(2);
   withReport.benchmarks[0].reportUrl = "https://example.org/article";

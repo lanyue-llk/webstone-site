@@ -248,6 +248,15 @@ function checkPublications(before, after, catalog, results, body) {
   });
 }
 
+// Check the handoff only. Reviewers decide whether the evidence supports a comparison.
+export function requireComparability(body) {
+  const section = (body ?? "").replace(/<!--[\s\S]*?(?:-->|$)/g, "")
+    .split(/^##[ \t]+Comparability[ \t]*\r?$/im)[1]?.split(/^#{1,2}[ \t]+/m)[0]
+    .replace(/^[ \t]*(?:[-*] \[[ xX]\]|Report review:).*$/gm, "").trim();
+  if (!section || /^(?:n\/?a|none|tbd|todo|yes|no|[-.]+)$/i.test(section))
+    throw new Error("Add ## Comparability with expected and covered cases, dataset and scoring revisions, evidence and any differences.");
+}
+
 export function checkGitChange(base, head, body = "") {
   if (![base, head].every(sha => /^[a-f0-9]{40}(?:[a-f0-9]{24})?$/.test(sha))) throw new Error("Use full commit hashes for the submission check.");
   const git = (...args) => execFileSync("git", args, { encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
@@ -339,7 +348,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const body = process.env.GITHUB_EVENT_NAME === "pull_request"
       ? JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, "utf8")).pull_request.body ?? ""
       : process.argv[4] ? readFileSync(process.argv[4], "utf8") : "";
-    console.log(JSON.stringify(checkGitChange(process.argv[2], process.argv[3], body)));
+    const summary = checkGitChange(process.argv[2], process.argv[3], body);
+    if (summary.reports && (process.env.GITHUB_EVENT_NAME === "pull_request" || process.argv[4]))
+      requireComparability(body);
+    console.log(JSON.stringify(summary));
   }
   catch (error) { console.error(error.message); process.exitCode = 1; }
 }
