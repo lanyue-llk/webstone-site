@@ -8,7 +8,9 @@
     "title": "TinySearch measurements on LexBench",
     "importedAt": "2026-12-30T12:05:45.855037Z",
     "method": "Webstone scored the first five results in native order. Comparison rows reuse earlier calls.",
-    "scope": "SimpleQA Verified, 831 questions, L1"
+    "scope": "SimpleQA Verified, 831 questions, L1",
+    "revision": "4d8b35c94de4aba6d918b80130269c5bd00eb19e",
+    "dataset": "https://huggingface.co/datasets/Lexmount/LexBench-SimpleQA-Verified/tree/4d8b35c94de4aba6d918b80130269c5bd00eb19e"
   },
   "benchmarks": [
     {

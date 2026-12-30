@@ -8,7 +8,9 @@
     "title": "TinySearch measurements on LexBench",
     "importedAt": "2026-12-30T11:32:57.859263Z",
     "method": "Webstone scored the first five results in native order. Comparison rows reuse earlier calls.",
-    "scope": "Web Search, 149 queries, L1"
+    "scope": "Web Search, 149 queries, L1",
+    "revision": "404ba7204c4a39f7fb588550a9dacdd6f607b3d7",
+    "dataset": "https://huggingface.co/datasets/Lexmount/LexBench-Web-Search/tree/404ba7204c4a39f7fb588550a9dacdd6f607b3d7"
   },
   "benchmarks": [
     {
