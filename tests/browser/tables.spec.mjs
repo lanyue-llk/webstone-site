@@ -1489,12 +1489,21 @@ test('each homepage introduction fits one line without clipping', async ({page},
   const items=page.locator('.overview-about p, .overview-about a');
   const brand=page.locator('.overview-about p');
   await expect(brand).toHaveCount(1);
-  await expect(brand).toContainText(/Lexmount AI.*(infrastructure|基础设施)/,{useInnerText:true});
+  await expect(brand).toContainText(/Lexmount AI.*(infrastructure|基础设施)/s,{useInnerText:true});
   await expect(items).toHaveCount(4);
-  for(const width of [320,390,640,768,1024,1280,1680]){
+  for(const width of [320,390,640,768,1024,1280,1536,1680,1920]){
     await page.setViewportSize({width,height:920});
+    const positions=await items.evaluateAll(nodes=>nodes.map(node=>{
+      const label=node.querySelector('b').getBoundingClientRect();
+      const copy=[...node.querySelectorAll('span')].find(el=>el.getClientRects().length);
+      return {x:label.left,y:label.top,copy:copy.getBoundingClientRect().left};
+    }));
+    const columns=width>=1680?2:width<=1280?1:new Set(positions.map(p=>p.x)).size;
+    expect(new Set(positions.map(p=>p.x)).size).toBe(columns);
+    expect(new Set(positions.map(p=>p.y)).size).toBe(4/columns);
+    if(width>=640)expect(new Set(positions.map(p=>p.copy)).size).toBe(columns);
     const text=await items.allInnerTexts();
-    expect(text[1]).toMatch(/cloud|云端/);
+    expect(text[1]).toMatch(/cloud|云端/i);
     expect(text[2]).toMatch(/(speed|fast).*(precision|precise).*(memory|RAM)|快.*准.*(内存)/i);
     if(width>=1024){
       expect(text[0]).toMatch(/browsers and computers|浏览器和电脑/);
