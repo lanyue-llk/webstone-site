@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, BookOpenText, Bot, Clipboard, FileJson2, Globe2, MousePointerClick, Search, Star } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpenText, Bot, Clipboard, Download, FileJson2, Gauge, Globe2, MousePointerClick, Search, Server, ShieldCheck, Star } from "lucide-react";
 import { trackHref, benchmarkHref, evaluationReports, reportCards, DATASETS_URL, EVALUATION_URL, EVALUATION_SKILL, SUBMISSION_SKILL, SUBMISSION_URL, FEEDBACK_URL, WEBSTONE_REPOSITORY_URL, trackOverview } from "../lib/overview";
 import ExampleDialog from "./example-dialog";
 import type { Language } from "../lib/i18n";
@@ -9,7 +9,11 @@ import type { ReportReference } from "../lib/overview";
 import type { BenchmarkInfo, Catalog } from "../lib/results";
 
 type Props = { catalog: Catalog; snapshots: ReportReference[]; language?: Language; t: (value: string) => string };
-export const TRACK_ICONS: Record<string, typeof Globe2> = { webfetch: Globe2, websearch: Search, "trajectory-replay": Bot, webextract: FileJson2, "browser-use": MousePointerClick };
+export const TRACK_ICONS: Record<string, typeof Globe2> = {
+  "webfetch-api": Download, webextract: FileJson2, websearch: Search,
+  webfetch: Globe2, "trajectory-replay": Bot, browserarena: Server,
+  captcha: ShieldCheck, "browser-engine": Gauge, "browser-use": MousePointerClick,
+};
 
 type CommunityProject = { name: string; type: string; href: string; use: string } & (
   | { repo: string; stars: number }
@@ -177,7 +181,7 @@ export function EvaluationReports({ catalog, snapshots, t, current, language = "
         {example && track && <ExampleDialog title={track.name} description={track.description} benchmarks={examples} onClose={() => setExample(false)} t={t} />}
       </div>}
     </Shelf>
-    <Shelf filter={filter} articles={matches.filter(item => !item.blog)} rows={rows} t={t} />
+    {!home && <Shelf filter={filter} articles={matches.filter(item => !item.blog)} t={t} />}
   </>;
 }
 

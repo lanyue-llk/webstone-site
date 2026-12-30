@@ -139,9 +139,10 @@ has designated and verified a public contact address. Keep the Star invitation
 brief and link it to the evaluation repository.
 Resource links use one icon size and a single-line title above a service or
 repository name. Keep all menu rows the same height in English and Chinese.
-The homepage lists Blog and Reports separately, newest first. Track and
-benchmark filters apply to both lists. Each list has its own pagination, with
-up to two rows on the homepage and one row below a benchmark or track.
+The homepage shows blog posts newest first, with track and benchmark filters
+and up to two rows per page. Track overviews show related posts. Benchmark
+pages show separate Blog and Reports sections, each with one row per page.
+Both sections use the same cards and grid.
 Keep the publisher's headline for each language. Link to the matching edition
 when available and label single-language destinations. Matching scopes from
 one publication can share a heading, with a separate link for each scope.
