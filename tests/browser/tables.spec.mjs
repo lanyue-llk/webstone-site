@@ -1528,7 +1528,7 @@ test('company introduction sits above four responsive product links', async ({pa
   const brand=page.locator('.overview-about h2 a');
   await expect(brand).toHaveCount(1);
   const intro=page.locator('.overview-about p');
-  await expect(intro).toHaveText(language==='zh'?/基础设施.*智能体.*电脑.*更快.*更准.*Token.*更少/:/infrastructure.*agents.*computers.*faster.*accurately.*fewer tokens/);
+  await expect(intro).toHaveText(language==='zh'?/基础设施.*智能体.*浏览器.*更快.*更准.*Token.*更少/:/Agent infrastructure.*agents.*browsers.*faster.*accurately.*fewer tokens/);
   await expect(brand.locator('img')).toHaveCount(0);
   await expect(items).toHaveCount(5);
   await expect(page.locator('.overview-about nav a b')).toHaveText(['Lexmount Browser','Moli','Yours','LiveStage']);

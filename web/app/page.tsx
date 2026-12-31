@@ -34,6 +34,7 @@ export default function Page() {
           const link = document.createElement("link");
           link.rel = "preload";
           link.as = "fetch";
+          link.fetchPriority = "high";
           link.crossOrigin = "anonymous";
           link.href = "/bundles/${RELEASE}/" + id + ".json";
           document.head.append(link);

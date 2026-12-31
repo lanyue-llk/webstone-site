@@ -8,7 +8,7 @@ export function AboutLexmount({ language, sibling }: { language?: string; siblin
     <h2><a href="https://lexmount.com/" target="_blank" rel="noopener" referrerPolicy="origin">
       <b>{zh ? "关于 Lexmount" : "About Lexmount"}</b><ArrowUpRight size={15} aria-hidden="true" />
     </a></h2>
-    <p>{zh ? "我们的基础设施让智能体操作电脑更快、更准，消耗的 Token 更少。" : "Our infrastructure helps agents use computers faster and more accurately with fewer tokens."}</p>
+    <p>{zh ? "我们的基础设施让智能体操作浏览器更快、更准，消耗的 Token 更少。" : "Our Agent infrastructure helps agents use browsers faster and more accurately with fewer tokens."}</p>
     <nav aria-label={zh ? "Lexmount 项目" : "Lexmount projects"}>
       {[
         { name: "Lexmount Browser", logo: "/brand/browser.png", href: "https://browser.lexmount.com/",
@@ -20,7 +20,7 @@ export function AboutLexmount({ language, sibling }: { language?: string; siblin
         sibling,
       ].map(({ name, logo, href, description }) => (
         <a key={name} href={href} target="_blank" rel="noopener" referrerPolicy="origin">
-          <img src={logo} alt="" width={24} height={24} /><b>{name}</b><ArrowUpRight size={14} aria-hidden="true" />
+          <img loading="lazy" src={logo} alt="" width={24} height={24} /><b>{name}</b><ArrowUpRight size={14} aria-hidden="true" />
           <span>{description}</span>
         </a>
       ))}

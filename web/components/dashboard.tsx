@@ -73,8 +73,34 @@ export default function Dashboard({home}: {home?: HomeData}) {
   const [showExample, setShowExample] = useState(false);
   const [moreMetrics, setMoreMetrics] = useState(false);
 
+  const activeQuery = useRef<string | null>(null);
+  function restoreLocation() {
+    if (activeQuery.current === window.location.search) return;
+    activeQuery.current = window.location.search;
+    const params = new URLSearchParams(window.location.search);
+    setEntries(null);
+    setSnapshots([]);
+    setCatalog(null);
+    setOverviewTrack("");
+    setSelection({benchmark:"",version:"",metric:""});
+    setShowExample(false);
+    setSelectedProvider(null);
+    setMoreMetrics(false);
+    setShowCategories(true);
+    setMenuOpen(false);
+    setError("");
+    setLoading(Boolean(params.get("track") || params.get("benchmark")));
+    setDestination(params);
+  }
+
+  useEffect(() => {
+    window.addEventListener("popstate", restoreLocation);
+    return () => window.removeEventListener("popstate", restoreLocation);
+  }, []);
+
   useEffect(() => {
     let active = true;
+    activeQuery.current = window.location.search;
     const params = new URLSearchParams(destination ?? window.location.search);
     if (home && !params.get("track") && !params.get("benchmark")) return;
     const controller = new AbortController();
@@ -164,6 +190,7 @@ export default function Dashboard({home}: {home?: HomeData}) {
       if (fetchBenchmark(overviewTrack) && mainContent) params.set("scope","main");
       if(overviewLayer!=='L1')params.set('layer',overviewLayer);
       window.history.replaceState(null,'',`${window.location.pathname}?${params}`);
+      activeQuery.current = window.location.search;
       return;
     }
     if (!selection.benchmark) return;
@@ -171,6 +198,7 @@ export default function Dashboard({home}: {home?: HomeData}) {
     if (selection.version) params.set("version", selection.version);
     params.set("metric", selection.metric);
     window.history.replaceState(null, "", `${window.location.pathname}?${params}`);
+    activeQuery.current = window.location.search;
   }, [selection, entries, overviewTrack, overviewLayer, mainContent]);
 
   const entry = entries ? selectEntry(entries, selection.version, selection.benchmark) : null;
@@ -464,19 +492,8 @@ export default function Dashboard({home}: {home?: HomeData}) {
             if (error || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
             if (!entries || track?.id !== item.id) {
-              setEntries(null);
-              setSnapshots([]);
-              setOverviewTrack("");
-              setSelection({benchmark:"",version:"",metric:""});
-              setShowExample(false);
-              setSelectedProvider(null);
-              setMoreMetrics(false);
-              setShowCategories(true);
-              setLoading(true);
-              const {href, search} = event.currentTarget;
-              window.history.replaceState(null, "", href);
-              setDestination(new URLSearchParams(search));
-              setMenuOpen(false);
+              window.history.replaceState(null, "", event.currentTarget.href);
+              restoreLocation();
               window.scrollTo({top:0, left:0, behavior:"instant"});
               return;
             }
@@ -499,7 +516,7 @@ export default function Dashboard({home}: {home?: HomeData}) {
           <Github /><span>{t("Submit results")}<small>webstone-site</small></span><ArrowUpRight size={13} aria-hidden="true" />
         </a>
         <a href={DATASETS_URL} target="_blank" rel="noreferrer" aria-label={t("Datasets")}>
-          <img src="/huggingface.svg" width="16" height="16" alt="" aria-hidden="true" /><span>{t("Datasets")}<small>Hugging Face</small></span><ArrowUpRight size={13} aria-hidden="true" />
+          <img loading="lazy" src="/huggingface.svg" width="16" height="16" alt="" aria-hidden="true" /><span>{t("Datasets")}<small>Hugging Face</small></span><ArrowUpRight size={13} aria-hidden="true" />
         </a>
         <a href={WEBSTONE_REPOSITORY_URL + "#cite-webstone"} target="_blank" rel="noreferrer">
           <BookOpenText aria-hidden="true" /><span>{t("Cite Webstone")}<small>BibTeX · CITATION.cff</small></span><ArrowUpRight size={13} aria-hidden="true" />
@@ -532,7 +549,7 @@ export default function Dashboard({home}: {home?: HomeData}) {
               {details && <>
               <a href={taskSet?.href ?? details.datasetUrl} target="_blank" rel="noreferrer"
                 aria-label={`${resourceLabel} · ${repository ? details.name : details.datasetName}`}>
-                {repository ? <Github /> : <img src="/huggingface.svg" width={16} height={16} alt="" aria-hidden="true" />}
+                {repository ? <Github /> : <img loading="lazy" src="/huggingface.svg" width={16} height={16} alt="" aria-hidden="true" />}
                 {resourceLabel}<ArrowUpRight size={13} aria-hidden="true" />
               </a>
               {details.paperUrl && <a href={details.paperUrl} target="_blank" rel="noreferrer">{t("Paper")}<ArrowUpRight size={13} aria-hidden="true" /></a>}
@@ -555,7 +572,20 @@ export default function Dashboard({home}: {home?: HomeData}) {
         </div>
       </header>}
 
-      <main id="main" className="main-content" data-home-preview={showHome || undefined}>
+      <main id="main" className="main-content" data-home-preview={showHome || undefined}
+        onClick={event => {
+          if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          const link = (event.target as Element).closest<HTMLAnchorElement>("a[href]");
+          if (!link || link.target || link.hasAttribute("download") || link.hash ||
+              link.origin !== window.location.origin || link.pathname !== window.location.pathname ||
+              !/^\?(track|benchmark)=/.test(link.search)) return;
+          event.preventDefault();
+          if (link.href !== window.location.href) {
+            window.history.pushState(null, "", link.href);
+            restoreLocation();
+          }
+          window.scrollTo({top:0, left:0, behavior:"instant"});
+        }}>
         {!entries && !error && <div className="loading-panel" role="status">{t("Loading…")}</div>}
         {error && <div className="empty-state" role="alert"><p>{t(error)}</p><button className="text-button" onClick={() => window.location.reload()}>{t("Retry")}</button></div>}
         {renderResults()}

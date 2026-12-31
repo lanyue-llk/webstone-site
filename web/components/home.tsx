@@ -307,7 +307,7 @@ export default function Home({ catalog, snapshots, methodCount, t, language = "e
         <div className="getting-started-actions"><AgentPrompt id="submission-prompt" prompt={submissionPrompt} t={t} /><a href={SUBMISSION_URL} target="_blank" rel="noreferrer">webstone-site <ArrowUpRight size={14} aria-hidden="true" /></a></div>
       </article>
       <article className="getting-started-card">
-        <img src="/huggingface.svg" width={25} height={25} alt="" aria-hidden="true" />
+        <img loading="lazy" src="/huggingface.svg" width={25} height={25} alt="" aria-hidden="true" />
         <h2>{t("Get datasets")}</h2>
         <p>{t("Browse the dataset cards, tasks and reference data.")}</p>
         <div className="getting-started-actions"><a className="dataset-action" href={DATASETS_URL} target="_blank" rel="noreferrer">{t("Datasets")} <ArrowUpRight size={16} aria-hidden="true" /></a></div>
