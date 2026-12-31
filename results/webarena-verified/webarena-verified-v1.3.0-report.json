@@ -1,0 +1,175 @@
+{
+  "id": "webarena-verified-v1.3.0",
+  "version": "v1.3.0",
+  "release": {
+    "date": "2026-12-31",
+    "kind": "results",
+    "previous": "v1.2.0",
+    "summary": "Clearcote v0.1.0-pre.27 joins Chromium 153 and Moli 1.1.33 preview with 812 passes in 812 tasks."
+  },
+  "datasetDifference": "The full 812-task set uses the portable action trajectories. WebArena-Verified supplies the pass criteria.",
+  "source": {
+    "kind": "measurement",
+    "url": "https://github.com/lexmount/webstone/pull/594#measurement-report",
+    "title": "WebArena-Verified Browser Trajectory Replay",
+    "importedAt": "2026-12-31T15:18:42Z",
+    "method": "Read passed counts, task durations and action latencies from data/metrics.json. Convert milliseconds to seconds and round to one decimal place.",
+    "scope": "Six browsers with 812 final tasks each. SHA-256 covers the five-browser metrics.json for Clearcote, Moli, Lightpanda, Kitesurf and Obscura. The Chromium figures come from v1.2.0.",
+    "sha256": "adac48410ffeef3f91614f5d7e7bf5f4ef2ba0471c2437c3b4274ba91a76b6c5"
+  },
+  "benchmarks": [
+    {
+      "id": "webarena-verified",
+      "definitionId": "standard",
+      "taskCount": 812,
+      "notes": [
+        "Playwright replayed fixed actions across six self-hosted websites. Each browser has 812 task timings. Action counts vary by browser.",
+        "Moli uses the final attempt for each task, including two tasks repeated after server timeouts. The browser runs took place at different times and may differ in retry accounting.",
+        "Clearcote ran once per task on Linux amd64 with 2 CPUs and 4 GiB. Its 2,732 timed actions include all six sites. The four writable sites were restored before tasks 0, 442, 445, 496 and 790."
+      ],
+      "reportUrl": null,
+      "providers": [
+        {
+          "id": "chromium",
+          "name": "Chromium 153.0.8010.47",
+          "description": "Both executables ran Chromium 153.0.8010.47. The executable hash verifies the version for 31 tasks. The benchmark maintainer confirmed the same version for the other 781 tasks.",
+          "mode": "Headless",
+          "passed": 812,
+          "scores": {
+            "successRate": 100,
+            "taskMean": 10.8,
+            "taskP50": 8.1,
+            "taskP95": 23.4,
+            "actionMean": 1.7,
+            "actionP50": 0.7,
+            "actionP95": 4.2
+          },
+          "samples": {
+            "task": 812,
+            "taskMissing": 0,
+            "action": 3190
+          },
+          "passedDerivation": "812 / 812 tasks passed"
+        },
+        {
+          "id": "moli",
+          "name": "Moli 1.1.33 preview",
+          "description": "macOS arm64, build 6813737b",
+          "mode": "Realtime",
+          "passed": 812,
+          "scores": {
+            "successRate": 100,
+            "taskMean": 14,
+            "taskP50": 11.7,
+            "taskP95": 29.5,
+            "actionMean": 2.7,
+            "actionP50": 1.1,
+            "actionP95": 6.1
+          },
+          "samples": {
+            "task": 812,
+            "taskMissing": 0,
+            "action": 2790
+          },
+          "passedDerivation": "812 / 812 tasks passed"
+        },
+        {
+          "id": "clearcote",
+          "name": "Clearcote v0.1.0-pre.27",
+          "description": "Chromium 158.0.8127.107 on Linux amd64 with fingerprint 7423.",
+          "mode": "Headless",
+          "passed": 812,
+          "scores": {
+            "successRate": 100,
+            "taskMean": 15.9,
+            "taskP50": 14.0,
+            "taskP95": 29.2,
+            "actionMean": 2.1,
+            "actionP50": 1.3,
+            "actionP95": 6.2
+          },
+          "samples": {
+            "task": 812,
+            "taskMissing": 0,
+            "action": 2732
+          },
+          "passedDerivation": "812 / 812 tasks passed"
+        },
+        {
+          "id": "lightpanda",
+          "name": "Lightpanda 1.0.5",
+          "description": "Lightpanda 1.0.5",
+          "mode": "Headless",
+          "passed": 766,
+          "scores": {
+            "successRate": 94.3,
+            "taskMean": 11.9,
+            "taskP50": 9.3,
+            "taskP95": 27.4,
+            "actionMean": 1.7,
+            "actionP50": 0.7,
+            "actionP95": 5.3
+          },
+          "samples": {
+            "task": 812,
+            "taskMissing": 0,
+            "action": 2664
+          },
+          "passedDerivation": "766 / 812 tasks passed"
+        },
+        {
+          "id": "kitesurf-self-hosted",
+          "name": "Kitesurf 2026.11.12",
+          "description": "Native V8",
+          "mode": "Self-hosted",
+          "passed": 489,
+          "scores": {
+            "successRate": 60.2,
+            "taskMean": 46.3,
+            "taskP50": 30.6,
+            "taskP95": 88.8,
+            "actionMean": 11,
+            "actionP50": 2.9,
+            "actionP95": 30
+          },
+          "samples": {
+            "task": 812,
+            "taskMissing": 0,
+            "action": 2164
+          },
+          "passedDerivation": "489 / 812 tasks passed"
+        },
+        {
+          "id": "obscura",
+          "name": "Obscura 0.2.7",
+          "description": "Obscura 0.2.7",
+          "mode": "Headless",
+          "passed": 365,
+          "scores": {
+            "successRate": 45,
+            "taskMean": 29.3,
+            "taskP50": 14.3,
+            "taskP95": 93.3,
+            "actionMean": 4.3,
+            "actionP50": 2,
+            "actionP95": 30
+          },
+          "samples": {
+            "task": 812,
+            "taskMissing": 0,
+            "action": 1798
+          },
+          "passedDerivation": "365 / 812 tasks passed"
+        }
+      ]
+    }
+  ],
+  "translations": {
+    "zh": {
+      "Both executables ran Chromium 153.0.8010.47. The executable hash verifies the version for 31 tasks. The benchmark maintainer confirmed the same version for the other 781 tasks.": "两组任务都使用 Chromium 153.0.8010.47。31 题的版本由可执行文件哈希核实，另 781 题的版本由评测维护者确认。",
+      "Clearcote v0.1.0-pre.27 joins Chromium 153 and Moli 1.1.33 preview with 812 passes in 812 tasks.": "新增 Clearcote v0.1.0-pre.27。它与 Chromium 153、Moli 1.1.33 预览版均通过全部 812 题。",
+      "Clearcote ran once per task on Linux amd64 with 2 CPUs and 4 GiB. Its 2,732 timed actions include all six sites. The four writable sites were restored before tasks 0, 442, 445, 496 and 790.": "Clearcote 使用 Linux x86-64 容器，限 2 核 CPU、4 GiB 内存。每题执行一次，六站共计 2,732 次操作。第 0、442、445、496、790 题开始前均重建四个可写站点。",
+      "Chromium 158.0.8127.107 on Linux amd64 with fingerprint 7423.": "基于 Chromium 158.0.8127.107，运行于 Linux x86-64，固定指纹为 7423。"
+    }
+  }
+}
