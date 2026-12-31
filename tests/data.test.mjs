@@ -837,3 +837,14 @@ test("display rules are edition-specific, preserve method tags and reject stale 
       /Unknown public display edition|source mismatch/);
   }
 });
+
+test("a stale edge resets the entire release window and persistent failures are bounded", async () => {
+  const { waitForRelease } = await import("../web/shared/release/verify.mjs");
+  const pause = async () => {};
+  let checks = 0;
+  await waitForRelease(3, async () => {
+    if (++checks === 3) throw new Error("stale HTML");
+  }, pause);
+  assert.equal(checks, 6);
+  await assert.rejects(waitForRelease(3, async () => { throw new Error("offline"); }, pause), /did not stabilize/);
+});

@@ -1,50 +1,27 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { assertScriptPolicy } from "./secure-export.mjs";
-import { setTimeout } from "node:timers/promises";
+import { siteRequest, verifyEntries, waitForRelease } from "../web/shared/release/verify.mjs";
 
 const origin = process.env.SITE_ORIGIN;
 assert.ok(origin && /^https?:\/\//.test(origin), "SITE_ORIGIN must identify the deployed site");
 const expected = JSON.parse(await readFile(new URL("../web/public/release.json", import.meta.url), "utf8"));
-async function request(path, options = {}) {
-  return fetch(new URL(path, origin), { cache: "no-store", signal: AbortSignal.timeout(20000), ...options });
-}
+const request = siteRequest(origin);
 const localCatalog = JSON.parse(await readFile(new URL("../web/public/benchmarks/catalog.json", import.meta.url), "utf8"));
 const trackIds = localCatalog.tracks.filter(track=>track.overview).map(track=>track.id);
 // Recheck the scoped deep link throughout the rollout. It can serve a
 // different build from the unscoped URL, even within the same edge location.
 const scopePath = "/?track=webfetch&scope=main";
-async function checkEntry(path) {
-  const response = await request(path);
-  assert.equal(response.status, 200, path);
-  const html = await response.text();
-  assert.ok(html.includes(`data-build="${expected.builtAt}"`), `Stale page at ${path}`);
-}
-let matches = 0;
-let lastFailure = "release identifier differs";
-for (let attempt = 0; attempt < 36; attempt++) {
-  try {
-    const response = await request(`/release.json?check=${Date.now()}`);
-    assert.equal(response.status, 200);
-    assert.equal((await response.json()).release, expected.release);
-    // A single matching manifest can arrive before the HTML or track data.
-    const track = trackIds[attempt % trackIds.length];
-    const [bundle] = await Promise.all([
-      request("/bundles/" + expected.release + "/" + track + ".json"),
-      checkEntry("/?track=" + track),
-      checkEntry(scopePath),
-    ]);
-    assert.match(bundle.headers.get("cache-control") ?? "", /immutable/);
-    assert.equal((await bundle.json()).release, expected.release);
-    matches++;
-    if (matches === trackIds.length) break;
-  } catch (error) {
-    matches = 0;
-    lastFailure = error.message;
-  }
-  await setTimeout(5000);
-}
-assert.ok(matches === trackIds.length, `Public release does not match the built source: ${lastFailure}`);
+await waitForRelease(trackIds.length, async attempt => {
+  const track = trackIds[attempt % trackIds.length];
+  const [bundle] = await Promise.all([
+    request("/bundles/" + expected.release + "/" + track + ".json"),
+    verifyEntries(request, expected, ["/", "/?track=" + track, scopePath]),
+  ]);
+  assert.equal(bundle.status, 200, track);
+  assert.match(bundle.headers.get("cache-control") ?? "", /immutable/);
+  assert.equal((await bundle.json()).release, expected.release);
+});
 const entry = await request("/");
 assert.equal(entry.status, 200);
 assert.match(entry.headers.get("cache-control") ?? "", /no-store/);
