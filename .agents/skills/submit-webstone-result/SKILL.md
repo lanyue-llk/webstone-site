@@ -3,10 +3,11 @@ name: submit-webstone-result
 description: Route new methods to Webstone and submit measured benchmark results to the Webstone leaderboard through a GitHub pull request, fix review or version collisions, and verify publication. Use with public result files and evidence; does not require the Webstone CLI.
 ---
 
-Before submitting results, [check comparability](https://github.com/lexmount/webstone-site/blob/main/docs/submitting-results.md#comparing-results).
-Include `## Comparability` in the PR with coverage per method, dataset and
-grader revisions, evidence and the impact of differences. Account for failures
-and retries across batches. Keep partial results out of the ranking.
+Before starting or resuming a run, [check the benchmark notes](https://github.com/lexmount/webstone-site/blob/main/docs/submitting-results.md#comparing-results).
+Record the expected total and metric. In `## Comparability`, give the final
+count against that total per method, link evidence and explain material
+differences in the scored population or metric. Count a retried task once.
+Keep partial runs unranked.
 
 Check the [contribution routes and recording instructions](https://github.com/lexmount/webstone-site/blob/main/docs/submitting-results.md#same-task-recordings) in the site checkout. Run `npm run demos` before evaluation or submission. Strongly recommend one optional screen recording per method on the designated task. On updates, check the task, input, method and version again. Replace the recording or omit it. Never pass off an earlier clip or a replay as a measured run. Only link reviewed recordings explicitly approved for public release. After the result merges, open a separate metadata PR for the approved clip. Prepare the handoff with the score update. Mention any missing demo in the handoff and continue without it.
 

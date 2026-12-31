@@ -14,6 +14,6 @@ Only link approved public clips. See docs/submitting-results.md#same-task-record
 
 ## Comparability
 
-<!-- For affected results only. Link evidence. Compare expected and accounted
-cases per method, dataset and scorer revisions against the baseline.
-Explain exclusions, retries, changes in conditions and likely impact. -->
+<!-- Results only. Give final/expected cases per method (e.g. 50/50),
+link evidence and explain material differences in the scored set or metric.
+See docs/submitting-results.md#comparing-results. -->

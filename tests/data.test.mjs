@@ -458,7 +458,7 @@ test("navigation groups reject orphaned or duplicate placements and premature pu
 test("static brand changes update the release while generated delivery files do not", async () => {
   const folder = await mkdtemp(path.join(tmpdir(), "webstone-assets-"));
   try {
-    for (const file of ["web/app/page.tsx", "web/components/card.tsx", "web/shared/site.css", "web/lib/labels.ts", "web/public/brand/webstone.png", "benchmarks/catalog.json", "benchmarks/dataset-profiles.json", "reports/metadata.json", "web/next.config.ts", "web/package.json", "package-lock.json"]) {
+    for (const file of ["scripts/prepare-data.mjs", "web/app/page.tsx", "web/components/card.tsx", "web/shared/site.css", "web/lib/labels.ts", "web/public/brand/webstone.png", "benchmarks/catalog.json", "benchmarks/dataset-profiles.json", "reports/metadata.json", "web/next.config.ts", "web/package.json", "package-lock.json"]) {
       await mkdir(path.dirname(path.join(folder, file)), { recursive: true });
       await writeFile(path.join(folder, file), "initial content");
     }
@@ -469,12 +469,15 @@ test("static brand changes update the release while generated delivery files do 
     await writeFile(path.join(folder, "web/shared/site.css"), "updated card styles");
     const third = await releaseFingerprint([], folder);
     assert.notEqual(third, second);
+    await writeFile(path.join(folder, "scripts/prepare-data.mjs"), "new public projection");
+    const fourth = await releaseFingerprint([], folder);
+    assert.notEqual(fourth, third);
     await mkdir(path.join(folder, "web/public/results"), { recursive: true });
     await writeFile(path.join(folder, "web/public/results/reports.json"), "generated data");
     await mkdir(path.join(folder, "web/public/bundles"));
     await writeFile(path.join(folder, "web/public/bundles/example.json"), "generated bundle");
     await writeFile(path.join(folder, "web/public/release.json"), "generated release");
-    assert.equal(await releaseFingerprint([], folder), third);
+    assert.equal(await releaseFingerprint([], folder), fourth);
   } finally { await rm(folder, { recursive: true, force: true }); }
 });
 

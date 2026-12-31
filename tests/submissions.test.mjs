@@ -161,7 +161,13 @@ test("the Git boundary rejects symlinks, mixed code changes and invalid paths", 
   };
   verify(base, "");
   assert.throws(() => verify(contributor, "## Comparability\n<!-- prompt -->\n## Verification\nTests passed"), /Comparability/);
-  verify(contributor, "## Comparability\nSame case IDs and grader as v1. Both batches include failures.");
+  assert.throws(() => verify(contributor, "## Comparability\nSame grader as v1."), /Comparability/);
+  for (const note of ["1. Same grader.", "Accuracy was 94%.", "Cases: 94%", "https://example.org/50/50"])
+    assert.throws(() => verify(contributor, "## Comparability\n"+note), /Comparability/);
+  for (const note of ["50 个任务", "50 tasks", "50 questions out of 50 expected", "Questions: 50", "Cases: 1,387", "450/450", "50 of 50"])
+    verify(contributor, "## Comparability\n"+note);
+  verify(contributor, "## Comparability\n430/430 across two batches including timeouts.");
+  verify(contributor, "## Comparability\n- Cases: 430\nAll cases included, same grader as v1.");
   const id = report(2).id;
   const withReport = report(2);
   withReport.benchmarks[0].reportUrl = "https://example.org/article";

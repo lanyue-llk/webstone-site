@@ -253,8 +253,13 @@ export function requireComparability(body) {
   const section = (body ?? "").replace(/<!--[\s\S]*?(?:-->|$)/g, "")
     .split(/^##[ \t]+Comparability[ \t]*\r?$/im)[1]?.split(/^#{1,2}[ \t]+/m)[0]
     .replace(/^[ \t]*(?:[-*] \[[ xX]\]|Report review:).*$/gm, "").trim();
-  if (!section || /^(?:n\/?a|none|tbd|todo|yes|no|[-.]+)$/i.test(section))
-    throw new Error("Add ## Comparability with expected and covered cases, dataset and scoring revisions, evidence and any differences.");
+  // Check for a count in the handoff. Reviewers assess exclusions and fairness.
+  const prose = (section ?? "").replace(/https?:\/\/\S+|\bv?\d+(?:\.\d+)+\b|[\d,]+\s*[%％]/gi, "");
+  const ratio = /\b\d[\d,]*\s*(?:\/|of)\s*[1-9][\d,]*\b/i;
+  const labeled = /(?:\b(?:cases|tasks|coverage|samples|queries|questions|pages|games|trials|clips)|样本数|题数|任务数)\s*[:：=]\s*\d/i;
+  const counted = /\b\d[\d,]*\s*(?:cases?|tasks?|samples?|quer(?:y|ies)|questions?|pages?|games?|trials?|clips?|runs?|episodes?|trajectories|prompts?|URLs?|items?)\b|\d\s*个?\s*(?:任务|样本|用例|游戏|题|页|次)/i;
+  if (![ratio, labeled, counted].some(pattern => pattern.test(prose)))
+    throw new Error("Add ## Comparability with final/expected cases per method (e.g. 50/50), evidence and material differences.");
 }
 
 export function checkGitChange(base, head, body = "") {

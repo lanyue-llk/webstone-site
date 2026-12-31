@@ -377,7 +377,7 @@ export async function discoverResults(inputRoot, catalog) {
 }
 
 export function releaseFingerprint(files, sourceRoot = root) {
-  return sourceFingerprint(sourceRoot, files, files.map(file => `results/${file.file}`));
+  return sourceFingerprint(sourceRoot, files, ["scripts/prepare-data.mjs", ...files.map(file => `results/${file.file}`)]);
 }
 
 export function validateEvaluationSources(evaluations, files) {
@@ -529,6 +529,49 @@ export function checkDemos(catalog, files, evaluations) {
   return missing;
 }
 
+// The two archived tables share a one-task baseline. Keep the original
+// evidence in Git and publish only measurements independent of that row.
+export function publishHeadlessHistory(catalog, files) {
+  const retired = "headless-1-1-4-off";
+  const info = catalog.benchmarks.find(b => b.id === "lexbench-headless-372");
+  catalog.methods = catalog.methods.filter(method => method.id !== retired);
+  delete catalog.providerUrls[retired];
+  for (const def of info.definitions) {
+    if (!["standard", "cpu-resources"].includes(def.id)) continue;
+    delete def.rankable;
+    for (const metric of def.metrics.filter(m => m.id.endsWith("Delta"))) {
+      delete catalog.translations.zh[metric.description];
+    }
+    def.metrics = def.metrics.filter(m => !m.id.endsWith("Delta"));
+  }
+  validateCatalog(catalog);
+  for (const {report, file} of files) {
+    const bench = report.benchmarks[0];
+    if (bench.id !== info.id) continue;
+    if (["v1", "v2.0.0"].includes(report.version)) {
+      const baseline = bench.providers.find(row => row.id === retired);
+      bench.providers = bench.providers.filter(row => row.id !== retired);
+      if (bench.providers.length !== 6 || bench.providers.some(row => row.samples.tasks !== 372))
+        throw new Error("Expected six complete Headless runs in " + report.id);
+      for (const row of bench.providers) {
+        for (const key of Object.keys(row.scores)) if (key.endsWith("Delta")) delete row.scores[key];
+      }
+      for (const translations of Object.values(report.translations)) {
+        for (const text of [...bench.notes, baseline.description, baseline.passedDerivation]) delete translations[text];
+      }
+      bench.notes = [];
+      if (report.version === "v1") {
+        delete report.translations.zh[report.datasetDifference];
+        report.datasetDifference = "Six configurations each ran the historical 372-task subset, with three samples per task.";
+        report.translations.zh[report.datasetDifference] = "六种配置各实测 372 题，每题采样三次。";
+        report.source.scope = "Historical 372-task subset. Only aggregate measurements are available.";
+      }
+      report.evidence[0].text = "六种配置的通过数、成功率、内存和时间均取自原始汇总表。";
+    }
+    validateSnapshot(report, parseReportFile(...file.split("/")), catalog);
+  }
+}
+
 export async function prepareData({ write = true } = {}) {
   const catalogBytes = await readFile(catalogPath);
   const catalog = JSON.parse(catalogBytes);
@@ -540,6 +583,7 @@ export async function prepareData({ write = true } = {}) {
   const missing = checkDemos(catalog, files, metadata.evaluations);
   if (write && missing.length) console.warn("Optional same-task demos missing (refresh on updates):\n" + missing.join("\n"));
   publicResults(catalog, files, metadata.publicDisplay);
+  publishHeadlessHistory(catalog, files);
   const release = await releaseFingerprint(files);
   if (write) {
     const builtAt = new Date().toISOString();

@@ -17,7 +17,6 @@ export const providerColors: Record<string, string> = {
   "lightpanda-nightly-9813": "#d29b32",
   "obscura-0-2-3": "#9b83b0",
   "kitesurf-cloudflare": "#dc825e",
-  "headless-1-1-4-off": "#16876b",
   "headless-1-1-8-off": "#16876b",
   "headless-1-1-8-on": "#16876b",
   "headless-1-1-9-off": "#16876b",
