@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BUILT_AT } from "../lib/release.generated";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
 const startup = `
   {
     const key = "webstone-startup-retry";
+    const build = document.currentScript.dataset.build;
     let failed = false;
     function recover(event) {
       const node = event.target;
@@ -19,8 +21,11 @@ const startup = `
       if (failed || !src.startsWith(location.origin + "/_next/static/")) return;
       failed = true;
       try {
-        if (sessionStorage.getItem(key)) return;
-        sessionStorage.setItem(key, "1");
+        // During a rollout the reload can get a different HTML build whose
+        // chunks are already gone. Allow one handoff, even if builds alternate.
+        const previous = sessionStorage.getItem(key);
+        if (previous === build || previous === "1") return;
+        sessionStorage.setItem(key, previous ? "1" : build);
         location.reload();
       } catch {}
     }
@@ -97,7 +102,7 @@ const startup = `
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="en" suppressHydrationWarning>
-    <head><script id="startup-recovery" dangerouslySetInnerHTML={{__html: startup}} /></head>
+    <head><script id="startup-recovery" data-build={BUILT_AT} dangerouslySetInnerHTML={{__html: startup}} /></head>
     <body>{children}</body>
   </html>;
 }

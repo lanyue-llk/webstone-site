@@ -389,7 +389,7 @@ export async function releaseFingerprint(files, sourceRoot = root) {
       else await add(child);
     }
   }
-  for (const folder of ["web/app", "web/components", "web/lib", "web/public"]) await visit(folder);
+  for (const folder of ["web/app", "web/components", "web/lib", "web/shared", "web/public"]) await visit(folder);
   for (const file of ["benchmarks/catalog.json", "benchmarks/dataset-profiles.json", "reports/metadata.json", "web/next.config.ts", "web/package.json", "package-lock.json"]) await add(file);
   for (const file of files) await add(`results/${file.file}`);
   hash.update(JSON.stringify(files));
