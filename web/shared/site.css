@@ -1,19 +1,19 @@
 .overview-about { grid-column: 1 / -1; min-width: 0; container-type: inline-size; border-top: 1px solid #ffffff38; }
 .overview-about nav {
   display: grid;
-  grid-template-columns: repeat(3, max-content) minmax(0, max-content);
-  justify-content: space-between;
-  gap: 6px 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px 24px;
   padding-top: 9px;
 }
 .overview-about h2 { margin: 14px 0 3px; font-size: 16px; line-height: 1.5; }
 .overview-about h2 a { display: inline-flex; align-items: center; gap: 9px; }
 .overview-hero .overview-about p { margin: 0; max-width: none; color: #d4e7d9; font-size: 14px; line-height: 1.5; }
 .overview-about nav a {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-content: start;
   align-items: center;
-  gap: 7px;
-  justify-self: start;
+  gap: 4px 8px;
   padding-block: 5px;
   font-size: 13px;
   line-height: 1.6;
@@ -31,25 +31,12 @@
 .overview-about img[src="/brand/moli.png"] { background: transparent; border-radius: 50%; }
 .overview-about svg { color: #a5e8cb; flex: none; margin-left: -5px; }
 .overview-about a:hover b, .overview-about a:focus-visible b { text-decoration: underline; text-underline-offset: 3px; }
-.overview-about .compact-copy { display: none; }
-@container (max-width: 1420px) {
-  .overview-about nav a { font-size: 12px; }
-  .overview-about nav a .full-copy { display: none; }
-  .overview-about nav a .compact-copy { display: inline; }
-}
+.overview-about nav span { grid-column: 1 / -1; text-wrap: pretty; }
 @container (max-width: 1100px) {
   .overview-about nav { grid-template-columns: repeat(2, 1fr); }
 }
 @container (max-width: 630px) {
   .overview-about nav { grid-template-columns: 1fr; }
-  .overview-about nav a { gap: 6px; font-size: 12px; }
-}
-@container (max-width: 359px) {
-  .overview-about img { width: 18px; height: 18px; border-radius: 4px; }
-  .overview-about svg { display: none; }
-}
-@container (max-width: 309px) {
-  .overview-about nav a { font-size: 11px; gap: 4px; }
 }
 
 .article-card { display:grid;  grid-template-rows:subgrid; align-items:start; min-width:0; padding:18px; border:1px solid #cbd9d0; border-radius:12px; background:#fff; box-shadow:0 2px 6px #153c2710; transition:border-color .15s; }

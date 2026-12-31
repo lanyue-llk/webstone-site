@@ -24,58 +24,48 @@ type CommunityProject = { name: string; type: string; href: string; use: string;
 const communityAsOf = "2026-12-30";
 const communityExamples: { title: string; projects: CommunityProject[] }[] = [
   {
-    title: "Page reading",
+    title: "Evaluations",
     projects: [
-      { name: "All-Crawl-System", type: "Web toolkit", repo: "ratneshdagli/All-Crawl-System", stars: 0, href: "https://github.com/ratneshdagli/All-Crawl-System/blob/5e3313251a71cad242572a005dd98700f1156171/benchmarks/lexbench_score.py", use: "Scores saved pages against Webstone’s main content requirements." },
-      { name: "oh-my-pi", type: "Coding agent", repo: "can1357/oh-my-pi", stars: 42242, href: "https://github.com/can1357/oh-my-pi/commit/4ff706c0e8be1d9c7349fca9f66944db3f98910b", use: "Switched to full-page reading after 18 of 30 pages passed, up from 8." },
-      { name: "Lightpanda", type: "Browser engine", repo: "lightpanda-io/browser", stars: 44102, href: "https://github.com/lightpanda-io/browser/pull/5364", use: "Fixed missing iframe text in Markdown and semantic trees after failed Webstone tests." },
-      { name: "Moli", type: "Browser engine", repo: "lexmount/moli", stars: 25725, href: "https://github.com/lexmount/webstone/pull/494", use: "Contributed eight Web Fetch profiles for Moli 1.1.31, one per task category." },
       { name: "pageon", type: "Browser engine", repo: "hupe1980/pageon", stars: 1, href: "https://github.com/hupe1980/pageon/commit/90c0c159d7f735238fef82ea24cea6e8d72eec3b", use: "Runs pageon and Chromium side by side with the same Webstone scorer." },
-    ],
-  },
-  {
-    title: "API evaluation",
-    projects: [
-      { name: "Diting", type: "Browser engine", repo: "yinnho/diting", stars: 30, href: "https://github.com/lexmount/webstone/pull/537", use: "Added self-hosted search and proposed separate Main and Full Web Fetch runs.", issue: 571 },
       { name: "EveryInfra", type: "Web API", href: "https://github.com/lexmount/webstone/pull/579#measurement-report", use: "EveryInfra Web returned 540 useful results in 745 slots. Read passed 102 of 530 tasks.", issue: 568 },
       { name: "TinyFish", type: "Web API", href: "https://github.com/lexmount/webstone/pull/576#measurement-report", use: "TinySearch returned 610 useful results in 745 slots and found labeled sources for 558 of 831 questions.", issue: 569 },
-      { name: "MrScraper", type: "Web API", href: "https://github.com/lexmount/webstone/pull/473", use: "Added a JSON adapter and requested product extraction tests on Zyte and SWDE.", issue: 567 },
-    ],
-  },
-  {
-    title: "Browser compatibility",
-    projects: [
       { name: "Webfold", type: "Browser engine", repo: "webfold-ai/webfold", stars: 2, href: "https://webfold.ai/benchmarks/browser-compatibility/", use: "Passed 1,925 of 1,928 LexBench compatibility tests. Chrome passed all on the same host." },
       { name: "Clearcote", type: "Browser engine", repo: "clearcotelabs/clearcote-browser", href: "https://github.com/lexmount/webstone/pull/560", use: "Local replay check with Chromium. Both passed 25/30 locally and 27/30 in Docker.", issue: 570, stars: 338 },
     ],
   },
   {
-    title: "Engineering",
+    title: "Product improvements",
     projects: [
-      { name: "agents.nix", type: "Package manager", repo: "sudosubin/agents.nix", href: "https://github.com/sudosubin/agents.nix/pull/309333", use: "Updated the Webstone agent skill from 0.12.0 to 0.13.0 for Nix users.", stars: 26 },
-      { name: "TristanIsK", type: "Contributor", href: "https://github.com/lexmount/webstone/pull/559", use: "Enabled benchmark runs to build and reuse images from experiment branches." },
-      { name: "DX39062", type: "Contributor", href: "https://github.com/lexmount/webstone/pull/538", use: "Fixed early timeouts when replay waits for text to appear." },
+      { name: "Lightpanda", type: "Browser engine", repo: "lightpanda-io/browser", stars: 44102, href: "https://github.com/lightpanda-io/browser/pull/5364", use: "Fixed missing iframe text in Markdown and semantic trees after failed Webstone tests." },
+      { name: "oh-my-pi", type: "Coding agent", repo: "can1357/oh-my-pi", stars: 42242, href: "https://github.com/can1357/oh-my-pi/commit/4ff706c0e8be1d9c7349fca9f66944db3f98910b", use: "Switched to full-page reading after 18 of 30 pages passed, up from 8." },
     ],
   },
   {
-    title: "Method reuse",
+    title: "Integrations",
     projects: [
+      { name: "All-Crawl-System", type: "Web toolkit", repo: "ratneshdagli/All-Crawl-System", stars: 0, href: "https://github.com/ratneshdagli/All-Crawl-System/blob/5e3313251a71cad242572a005dd98700f1156171/benchmarks/lexbench_score.py", use: "Scores saved pages against Webstone’s main content requirements." },
+      { name: "agents.nix", type: "Package manager", repo: "sudosubin/agents.nix", href: "https://github.com/sudosubin/agents.nix/pull/309333", use: "Updated the Webstone agent skill from 0.12.0 to 0.13.0 for Nix users.", stars: 26 },
       { name: "LiveStage", type: "Benchmark framework", repo: "lexmount/livestage", stars: 10, href: "https://github.com/lexmount/livestage/blob/main/README.md", use: "Uses Webstone’s scheduler and report template for Lexmount’s desktop agent evaluations." },
       { name: "AI-Skills", type: "Agent skill", repo: "luotiandong799-coder/AI-Skills", stars: 1, href: "https://github.com/luotiandong799-coder/AI-Skills/blob/64b3015ab0bfd4730362c5847989683ae72f8c47/research/web-scrape/SKILL.md", use: "Checks request success, page validity and content completeness separately." },
     ],
   },
   {
-    title: "News",
+    title: "Contributions",
+    projects: [
+      { name: "Moli", type: "Browser engine", repo: "lexmount/moli", stars: 25725, href: "https://github.com/lexmount/webstone/pull/494", use: "Contributed eight Web Fetch profiles for Moli 1.1.31, one per task category." },
+      { name: "Diting", type: "Browser engine", repo: "yinnho/diting", stars: 30, href: "https://github.com/lexmount/webstone/pull/537", use: "Added self-hosted search and proposed separate Main and Full Web Fetch runs.", issue: 571 },
+      { name: "MrScraper", type: "Web API", href: "https://github.com/lexmount/webstone/pull/473", use: "Added a JSON adapter and requested product extraction tests on Zyte and SWDE.", issue: 567 },
+      { name: "TristanIsK", type: "Contributor", href: "https://github.com/lexmount/webstone/pull/559", use: "Enabled benchmark runs to build and reuse images from experiment branches." },
+      { name: "DX39062", type: "Contributor", href: "https://github.com/lexmount/webstone/pull/538", use: "Fixed early timeouts when replay waits for text to appear." },
+    ],
+  },
+  {
+    title: "Articles & references",
     projects: [
       { name: "The Primary", type: "News outlet", href: "https://theprimary.com/ai-tech/2026-12-28/web-requests-returning-success-codes-often-deliver-empty-pages-to-automated-agents#arthist", use: "Dec 28 · Explained why HTTP 200 can hide missing content in 532 Web Fetch tasks." },
       { name: "Data Phoenix", type: "News outlet", href: "https://dataphoenix.info/news/lexbench-web-fetch-moli-chromium-browser-tests", use: "Covered the 90-task gap between Moli and Chromium despite equal request success rates." },
       { name: "Agents Report", type: "Technical blog", href: "https://www.agents-report.net/lexbench-web-fetch-agent-browser-benchmark/", use: "Explained the eight Web Fetch task categories for browser agents." },
       { name: "aixai.ru", type: "Technical blog", href: "https://aixai.ru/blog/lexbench-web-fetch/", use: "Used Web Fetch to explain how to check the content an agent receives." },
-    ],
-  },
-  {
-    title: "Citations",
-    projects: [
       { name: "Benchmark Almanac", type: "Benchmark catalog", repo: "brianlzhou/benchmark-almanac", stars: 13, href: "https://github.com/brianlzhou/benchmark-almanac/pull/1005", use: "Compiled published LexBench results and separated changes in scoring from new runs." },
       { name: "ScrapingBee", type: "Technical blog", href: "https://www.scrapingbee.com/blog/moli-headless-browser/", use: "Cited LexBench results in a guide to switching browsers for web scraping." },
       { name: "OSU NLP", type: "Research index", repo: "OSU-NLP-Group/GUI-Agents-Paper-List", href: "https://github.com/OSU-NLP-Group/GUI-Agents-Paper-List/blob/ce485551a215a1590076b8b3b83b3173f04e9eaf/adjacent.yaml", use: "Indexed the Web Fetch paper and dataset for GUI agent researchers.", stars: 947 },
@@ -250,19 +240,19 @@ export default function Home({ catalog, snapshots, methodCount, t, language = "e
     <EvaluationReports home articles={articles} catalog={catalog} snapshots={snapshots} t={t} language={language} />
     <section className="community" id="community" aria-labelledby="community-heading">
       <div className="community-options">
-        <h2 id="community-heading">Community</h2>
-        <span>{t("Projects and GitHub stars as of")} <time dateTime={communityAsOf}>{communityAsOf}</time></span>
-        <label>{t("Project type")} <select value={projectType} onChange={event => { setProjectType(event.target.value); setUseCase(""); }}>
+        <h2 id="community-heading">{t("Community")}</h2>
+        <span>{t("GitHub stars as of")} <time dateTime={communityAsOf}>{communityAsOf}</time></span>
+        <label>{t("Source type")} <select value={projectType} onChange={event => { setProjectType(event.target.value); setUseCase(""); }}>
           <option value="">{t("All types")}</option>
           {projectTypes.map(type => <option key={type} value={type}>{t(type)}</option>)}
         </select></label>
       </div>
-      <div className="community-filters" role="group" aria-label={t("Use case")}>
+      <div className="community-filters" role="group" aria-label={t("Category")}>
         {["", ...communityExamples.map(group => group.title)].map(title => {
           const count = matching.filter(item => !title || item.title === title).length;
           return <button key={title} aria-pressed={useCase === title} disabled={!count}
             onClick={() => setUseCase(title)}>
-            {t(title || "All uses")} <span>{count}</span>
+            {t(title || "All")} <span>{count}</span>
           </button>;
         })}
       </div>

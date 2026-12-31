@@ -1364,26 +1364,30 @@ test('homepage community examples link to the work in both languages', async ({p
   const methods=catalog.methods.filter(method=>method.providerIds.some(id=>measured.has(id)));
   await expect(page.locator('.overview-stats dd')).toHaveText(['8','20',String(methods.length),String(blogIds.length)]);
   await expect(page.locator('.overview-stats dt').last()).toHaveText(language==='zh'?'博客':'Blogs');
-  const examples=page.getByRole('region',{name:'Community',exact:true});
+  const examples=page.getByRole('region',{name:language==='zh'?'社区':'Community',exact:true});
   await expect(examples.getByRole('heading',{level:2})).toBeInViewport();
   await expect(examples.getByRole('img')).toHaveCount(0);
   await expect(examples).toContainText(/\d{4}-\d{2}-\d{2}/);
   const items=examples.getByRole('listitem');
-  const comparison=items.filter({hasText:language==='zh'?'浏览器兼容性':'Browser compatibility'});
+  await expect(items).toHaveCount(26);
+  const comparison=items.filter({hasText:language==='zh'?'评测结果':'Evaluations'});
   await expect(comparison.getByRole('link',{name:/^Webfold (?!GitHub)/})).toBeVisible();
   await expect(examples).toContainText(language==='zh'?'默认读取整页':'full-page reading');
   await expect(examples.getByRole('link',{name:/^Lightpanda (?!GitHub)/})).toHaveAttribute('href','https://github.com/lightpanda-io/browser/pull/5364');
-  const filter=examples.getByRole('combobox',{name:language==='zh'?'项目类型':'Project type'});
+  const filter=examples.getByRole('combobox',{name:language==='zh'?'来源类型':'Source type'});
   await filter.selectOption({label:language==='zh'?'浏览器引擎':'Browser engine'});
   await expect(examples.getByRole('link',{name:/Lightpanda GitHub/})).toHaveAttribute('href','https://github.com/lightpanda-io/browser');
   await expect(examples).toContainText('Diting');
   await expect(examples).toContainText('Webfold');
   await expect(examples.getByRole('link',{name:/^Moli GitHub/})).toHaveAttribute('href','https://github.com/lexmount/moli');
-  await examples.getByRole('button',{name:language==='zh'?/浏览器兼容性/:/Browser compatibility/}).click();
+  await examples.getByRole('button',{name:language==='zh'?/评测结果/:/Evaluations/}).click();
   await expect(examples.getByRole('link',{name:/Clearcote.*570/})).toHaveAttribute('href','https://github.com/lexmount/webstone/issues/570');
-  await expect(examples).not.toContainText('Moli');
+  await expect(items).toHaveCount(3);
+  await examples.getByRole('button',{name:language==='zh'?/产品改进/:/Product improvements/}).click();
+  await expect(items).toHaveCount(1);
+  await expect(items).toContainText('Lightpanda');
   await filter.selectOption({label:language==='zh'?'新闻媒体':'News outlet'});
-  const news=items.filter({hasText:language==='zh'?'新闻报道':'News'});
+  const news=items.filter({hasText:language==='zh'?'文章与引用':'Articles & references'});
   await expect(news.getByRole('link',{name:/^The Primary/})).toHaveAttribute('href','https://theprimary.com/ai-tech/2026-12-28/web-requests-returning-success-codes-often-deliver-empty-pages-to-automated-agents#arthist');
   await expect(news.filter({hasText:'The Primary'})).toContainText('532');
   await expect(examples).toContainText('Data Phoenix');
@@ -1513,7 +1517,7 @@ test('company introduction sits above four responsive product links', async ({pa
   const brand=page.locator('.overview-about h2 a');
   await expect(brand).toHaveCount(1);
   const intro=page.locator('.overview-about p');
-  await expect(intro).toHaveText(language==='zh'?/浏览器和电脑.*智能体应用.*基础设施/:/apps that use AI agents.*browsers and computers.*infrastructure/);
+  await expect(intro).toHaveText(language==='zh'?/基础设施.*智能体.*电脑.*更快.*更准.*Token.*更少/:/infrastructure.*agents.*computers.*faster.*accurately.*fewer tokens/);
   await expect(brand.locator('img')).toHaveCount(0);
   await expect(items).toHaveCount(5);
   await expect(page.locator('.overview-about nav a b')).toHaveText(['Lexmount Browser','Moli','Yours','LiveStage']);
@@ -1550,7 +1554,7 @@ test('company introduction sits above four responsive product links', async ({pa
       range.setEndAfter(copy);
       const rect=range.getBoundingClientRect();
       const bounds=node.closest('nav').getBoundingClientRect();
-      return (node.querySelector('.compact-copy') && rect.height>parseFloat(getComputedStyle(node).lineHeight)+1) ||
+      return copy.getBoundingClientRect().top < node.querySelector('b').getBoundingClientRect().bottom ||
         node.scrollWidth>node.clientWidth+1 || node.scrollHeight>node.clientHeight+1 ||
         rect.right>bounds.right+1 || rect.right>innerWidth || rect.width===0;
     }).map(node=>node.textContent));
