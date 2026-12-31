@@ -3974,6 +3974,9 @@
     "chromium": [
       "https://github.com/chromium/chromium"
     ],
+    "clearcote": [
+      "https://github.com/clearcotelabs/clearcote-browser"
+    ],
     "lightpanda": [
       "https://github.com/lightpanda-io/browser"
     ],
