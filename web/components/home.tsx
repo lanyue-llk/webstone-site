@@ -3,7 +3,7 @@
 import { AboutLexmount } from "../shared/about";
 import { PublicationCard } from "../shared/publication";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, BookOpenText, Bot, Clipboard, Download, FileJson2, Gauge, Globe2, MousePointerClick, Search, Server, ShieldCheck, Star } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpenText, Bot, Clipboard, Download, FileJson2, Gauge, Globe2, MousePointerClick, Search, Server, ShieldCheck, Star } from "lucide-react";
 import { trackHref, benchmarkHref, evaluationReports, reportCards, DATASETS_URL, EVALUATION_URL, EVALUATION_SKILL, SUBMISSION_SKILL, SUBMISSION_URL, FEEDBACK_URL, WEBSTONE_REPOSITORY_URL, trackOverview } from "../lib/overview";
 import ExampleDialog from "./example-dialog";
 import type { Language } from "../lib/i18n";
@@ -21,7 +21,7 @@ type CommunityProject = { name: string; type: string; href: string; use: string;
   | { repo: string; stars: number }
   | { repo?: never; stars?: never }
 );
-const communityAsOf = "2026-12-30";
+const communityAsOf = "2026-12-31";
 const communityExamples: { title: string; projects: CommunityProject[] }[] = [
   {
     title: "Evaluations",
@@ -30,14 +30,14 @@ const communityExamples: { title: string; projects: CommunityProject[] }[] = [
       { name: "EveryInfra", type: "Web API", href: "https://github.com/lexmount/webstone/pull/579#measurement-report", use: "EveryInfra Web returned 540 useful results in 745 slots. Read passed 102 of 530 tasks.", issue: 568 },
       { name: "TinyFish", type: "Web API", href: "https://github.com/lexmount/webstone/pull/576#measurement-report", use: "TinySearch returned 610 useful results in 745 slots and found labeled sources for 558 of 831 questions.", issue: 569 },
       { name: "Webfold", type: "Browser engine", repo: "webfold-ai/webfold", stars: 2, href: "https://webfold.ai/benchmarks/browser-compatibility/", use: "Passed 1,925 of 1,928 LexBench compatibility tests. Chrome passed all on the same host." },
-      { name: "Clearcote", type: "Browser engine", repo: "clearcotelabs/clearcote-browser", href: "https://github.com/lexmount/webstone/pull/560", use: "Local replay check with Chromium. Both passed 25/30 locally and 27/30 in Docker.", issue: 570, stars: 338 },
+      { name: "Clearcote", type: "Browser engine", repo: "clearcotelabs/clearcote-browser", href: "https://github.com/lexmount/webstone/pull/560", use: "Local replay check with Chromium. Both passed 25/30 locally and 27/30 in Docker.", issue: 570, stars: 339 },
     ],
   },
   {
     title: "Product improvements",
     projects: [
-      { name: "Lightpanda", type: "Browser engine", repo: "lightpanda-io/browser", stars: 44102, href: "https://github.com/lightpanda-io/browser/pull/5364", use: "Fixed missing iframe text in Markdown and semantic trees after failed Webstone tests." },
-      { name: "oh-my-pi", type: "Coding agent", repo: "can1357/oh-my-pi", stars: 42242, href: "https://github.com/can1357/oh-my-pi/commit/4ff706c0e8be1d9c7349fca9f66944db3f98910b", use: "Switched to full-page reading after 18 of 30 pages passed, up from 8." },
+      { name: "Lightpanda", type: "Browser engine", repo: "lightpanda-io/browser", stars: 44130, href: "https://github.com/lightpanda-io/browser/pull/5364", use: "Fixed missing iframe text in Markdown and semantic trees after failed Webstone tests." },
+      { name: "oh-my-pi", type: "Coding agent", repo: "can1357/oh-my-pi", stars: 42280, href: "https://github.com/can1357/oh-my-pi/commit/4ff706c0e8be1d9c7349fca9f66944db3f98910b", use: "Switched to full-page reading after 18 of 30 pages passed, up from 8." },
     ],
   },
   {
@@ -52,22 +52,25 @@ const communityExamples: { title: string; projects: CommunityProject[] }[] = [
   {
     title: "Contributions",
     projects: [
-      { name: "Moli", type: "Browser engine", repo: "lexmount/moli", stars: 25725, href: "https://github.com/lexmount/webstone/pull/494", use: "Contributed eight Web Fetch profiles for Moli 1.1.31, one per task category." },
-      { name: "Diting", type: "Browser engine", repo: "yinnho/diting", stars: 30, href: "https://github.com/lexmount/webstone/pull/537", use: "Added self-hosted search and proposed separate Main and Full Web Fetch runs.", issue: 571 },
+      { name: "Moli", type: "Browser engine", repo: "lexmount/moli", stars: 25753, href: "https://github.com/lexmount/webstone/pull/494", use: "Contributed eight Web Fetch profiles for Moli 1.1.31, one per task category." },
+      { name: "Diting", type: "Browser engine", repo: "yinnho/diting", stars: 31, href: "https://github.com/lexmount/webstone/pull/537", use: "Added self-hosted search and proposed separate Main and Full Web Fetch runs.", issue: 571 },
       { name: "MrScraper", type: "Web API", href: "https://github.com/lexmount/webstone/pull/473", use: "Added a JSON adapter and requested product extraction tests on Zyte and SWDE.", issue: 567 },
-      { name: "TristanIsK", type: "Contributor", href: "https://github.com/lexmount/webstone/pull/559", use: "Enabled benchmark runs to build and reuse images from experiment branches." },
-      { name: "DX39062", type: "Contributor", href: "https://github.com/lexmount/webstone/pull/538", use: "Fixed early timeouts when replay waits for text to appear." },
     ],
   },
   {
-    title: "Articles & references",
+    title: "News & blogs",
     projects: [
       { name: "The Primary", type: "News outlet", href: "https://theprimary.com/ai-tech/2026-12-28/web-requests-returning-success-codes-often-deliver-empty-pages-to-automated-agents#arthist", use: "Dec 28 · Explained why HTTP 200 can hide missing content in 532 Web Fetch tasks." },
       { name: "Data Phoenix", type: "News outlet", href: "https://dataphoenix.info/news/lexbench-web-fetch-moli-chromium-browser-tests", use: "Covered the 90-task gap between Moli and Chromium despite equal request success rates." },
       { name: "Agents Report", type: "Technical blog", href: "https://www.agents-report.net/lexbench-web-fetch-agent-browser-benchmark/", use: "Explained the eight Web Fetch task categories for browser agents." },
       { name: "aixai.ru", type: "Technical blog", href: "https://aixai.ru/blog/lexbench-web-fetch/", use: "Used Web Fetch to explain how to check the content an agent receives." },
-      { name: "Benchmark Almanac", type: "Benchmark catalog", repo: "brianlzhou/benchmark-almanac", stars: 13, href: "https://github.com/brianlzhou/benchmark-almanac/pull/1005", use: "Compiled published LexBench results and separated changes in scoring from new runs." },
       { name: "ScrapingBee", type: "Technical blog", href: "https://www.scrapingbee.com/blog/moli-headless-browser/", use: "Cited LexBench results in a guide to switching browsers for web scraping." },
+    ],
+  },
+  {
+    title: "References",
+    projects: [
+      { name: "Benchmark Almanac", type: "Benchmark catalog", repo: "brianlzhou/benchmark-almanac", stars: 13, href: "https://github.com/brianlzhou/benchmark-almanac/pull/1005", use: "Compiled published LexBench results and separated changes in scoring from new runs." },
       { name: "OSU NLP", type: "Research index", repo: "OSU-NLP-Group/GUI-Agents-Paper-List", href: "https://github.com/OSU-NLP-Group/GUI-Agents-Paper-List/blob/ce485551a215a1590076b8b3b83b3173f04e9eaf/adjacent.yaml", use: "Indexed the Web Fetch paper and dataset for GUI agent researchers.", stars: 947 },
       { name: "FrontierMiningAI", type: "Benchmark catalog", repo: "FrontierMiningAI/ai-benchmarks", href: "https://github.com/FrontierMiningAI/ai-benchmarks/commit/68f9efc63e0cde9d6c453fa868613ee30e934103", use: "Added LexBench-Web-Fetch and linked its Hugging Face dataset.", stars: 0 },
       { name: "BiModalDesign", type: "Research digest", repo: "jgoldfoot/BiModalDesign", href: "https://github.com/jgoldfoot/BiModalDesign/pull/207", use: "Used the paper to explain why a successful request can return unusable content.", stars: 2 },
@@ -178,6 +181,84 @@ export function EvaluationReports({ catalog, snapshots, t, current, language = "
   </>;
 }
 
+function Community({ t }: Pick<Props, "t">) {
+  const [projectType, setProjectType] = useState("");
+  const [useCase, setUseCase] = useState("");
+  const board = useRef<HTMLDivElement>(null);
+  const [edges, setEdges] = useState({ start: true, end: true });
+  const groups = communityExamples.map(({ title, projects }) => ({
+    title, projects: projects.filter(project => !projectType || project.type === projectType)
+  })).filter(group => group.projects.length);
+
+  useEffect(() => {
+    const node = board.current!;
+    const measure = () => {
+      const start = node.scrollLeft <= 1;
+      const end = node.scrollLeft + node.clientWidth >= node.scrollWidth - 1;
+      setEdges(old => old.start === start && old.end === end ? old : { start, end });
+    };
+    node.scrollLeft = 0;
+    const observer = new window.ResizeObserver(measure);
+    observer.observe(node);
+    node.addEventListener("scroll", measure);
+    return () => {
+      observer.disconnect();
+      node.removeEventListener("scroll", measure);
+    };
+  }, [useCase, projectType]);
+
+  function move(direction: number) {
+    const node = board.current!;
+    const step = node.children[1].getBoundingClientRect().left - node.children[0].getBoundingClientRect().left;
+    node.scrollBy({ left: direction * step });
+  }
+
+  return (
+    <section className="community" id="community" aria-labelledby="community-heading">
+      <div className="community-options">
+        <h2 id="community-heading">{t("Community")}</h2>
+        <span>{t("GitHub stars as of")} <time dateTime={communityAsOf}>{communityAsOf}</time></span>
+        <label>{t("Source type")} <select value={projectType} onChange={event => { setProjectType(event.target.value); setUseCase(""); }}>
+          <option value="">{t("All types")}</option>
+          {projectTypes.map(type => <option key={type} value={type}>{t(type)}</option>)}
+        </select></label>
+        <label>{t("Category")} <select value={useCase} onChange={event => setUseCase(event.target.value)}>
+          <option value="">{t("All")} ({groups.reduce((sum, group) => sum + group.projects.length, 0)})</option>
+          {groups.map(({ title, projects }) => <option key={title} value={title}>{t(title)} ({projects.length})</option>)}
+        </select></label>
+        {!useCase && groups.length > 1 && !(edges.start && edges.end) && <div className="community-arrows">
+          <button aria-label={t("Previous category")} disabled={edges.start} onClick={() => move(-1)}><ArrowLeft size={17} /></button>
+          <button aria-label={t("Next category")} disabled={edges.end} onClick={() => move(1)}><ArrowRight size={17} /></button>
+        </div>}
+      </div>
+      <div ref={board} className="community-board" tabIndex={0} role="region" aria-label={t("Category")}>
+        {groups.filter(group => !useCase || group.title === useCase).map(({ title, projects }) =>
+          <section className="community-lane" key={title}>
+            <h3>{t(title)} <span>{projects.length}</span></h3>
+            <ul className="community-list">
+              {projects.map(project => {
+                const {name, href, type, repo, stars, use, issue} = project;
+                return <li key={name}>
+                  <div className="community-name">
+                    <a href={href} target="_blank" rel="noreferrer">{name} <ArrowUpRight size={13} aria-hidden="true" /><span className="sr-only"> ({t("opens in a new tab")})</span></a>
+                    {repo && <a className="community-stars" href={`https://github.com/${repo}`} target="_blank" rel="noreferrer"><span className="sr-only">{name} GitHub </span>★{"\u00a0"}{stars.toLocaleString("en-US")}<span className="sr-only"> ({t("opens in a new tab")})</span></a>}
+                  </div>
+                  <div className="community-tags">{t(type)}
+                    {issue && <a href={`https://github.com/lexmount/webstone/issues/${issue}`} target="_blank" rel="noreferrer">
+                      <span className="sr-only">{name} {t("Evaluation request")} </span>#{issue}<span className="sr-only"> ({t("opens in a new tab")})</span>
+                    </a>}
+                  </div>
+                  <p>{t(use)}</p>
+                </li>;
+              })}
+            </ul>
+          </section>
+        )}
+      </div>
+    </section>
+  );
+}
+
 export default function Home({ catalog, snapshots, methodCount, t, language = "en" }: Props & {methodCount:number}) {
   // The report grid changes height when it measures its columns on mount.
   useEffect(() => {
@@ -185,11 +266,6 @@ export default function Home({ catalog, snapshots, methodCount, t, language = "e
     const frame = requestAnimationFrame(() => document.getElementById("community")?.scrollIntoView({ behavior: "instant" }));
     return () => cancelAnimationFrame(frame);
   }, []);
-  const [projectType, setProjectType] = useState("");
-  const [useCase, setUseCase] = useState("");
-  const matching = communityExamples.flatMap(({title, projects}) =>
-    projects.filter(project => !projectType || project.type === projectType).map(project => ({title, project}))
-  );
   const tracks = trackOverview(catalog);
   const articles = evaluationReports(catalog, snapshots, undefined, language);
   const count = new Set(tracks.flatMap(track => track.benchmarks.map(benchmark => benchmark.name))).size;
@@ -238,42 +314,7 @@ export default function Home({ catalog, snapshots, methodCount, t, language = "e
       </article>
     </section>
     <EvaluationReports home articles={articles} catalog={catalog} snapshots={snapshots} t={t} language={language} />
-    <section className="community" id="community" aria-labelledby="community-heading">
-      <div className="community-options">
-        <h2 id="community-heading">{t("Community")}</h2>
-        <span>{t("GitHub stars as of")} <time dateTime={communityAsOf}>{communityAsOf}</time></span>
-        <label>{t("Source type")} <select value={projectType} onChange={event => { setProjectType(event.target.value); setUseCase(""); }}>
-          <option value="">{t("All types")}</option>
-          {projectTypes.map(type => <option key={type} value={type}>{t(type)}</option>)}
-        </select></label>
-      </div>
-      <div className="community-filters" role="group" aria-label={t("Category")}>
-        {["", ...communityExamples.map(group => group.title)].map(title => {
-          const count = matching.filter(item => !title || item.title === title).length;
-          return <button key={title} aria-pressed={useCase === title} disabled={!count}
-            onClick={() => setUseCase(title)}>
-            {t(title || "All")} <span>{count}</span>
-          </button>;
-        })}
-      </div>
-      <ul className="community-list">
-        {matching.filter(item => !useCase || item.title === useCase).map(({title, project}) => {
-          const {name, href, type, repo, stars, use, issue} = project;
-          return <li key={name}>
-            <div className="community-name">
-              <a href={href} target="_blank" rel="noreferrer">{name} <ArrowUpRight size={13} aria-hidden="true" /><span className="sr-only"> ({t("opens in a new tab")})</span></a>
-              {repo && <a className="community-stars" href={`https://github.com/${repo}`} target="_blank" rel="noreferrer"><span className="sr-only">{name} GitHub </span>★{"\u00a0"}{stars.toLocaleString("en-US")}<span className="sr-only"> ({t("opens in a new tab")})</span></a>}
-            </div>
-            <div className="community-tags"><span>{t(title)}</span>{t(type)}
-              {issue && <a href={`https://github.com/lexmount/webstone/issues/${issue}`} target="_blank" rel="noreferrer">
-                <span className="sr-only">{name} {t("Evaluation request")} </span>#{issue}<span className="sr-only"> ({t("opens in a new tab")})</span>
-              </a>}
-            </div>
-            <p>{t(use)}</p>
-          </li>;
-        })}
-      </ul>
-    </section>
+    <Community t={t} />
   </div>;
 }
 

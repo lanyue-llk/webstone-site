@@ -464,27 +464,40 @@ a.result-published { display: inline-flex; align-items: center; gap: 4px; }
 .overview-stats dd { margin: 0; font-size: clamp(27px, 4vw, 48px); font-variant-numeric: tabular-nums; line-height: 1.1; }
 .community-options { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 12px; font-size: 13px; color: #53665b; }
 .community .community-options h2 { margin: 0; }
-.community-options label { margin-left: auto; }
-.community-options select { width: auto; margin-left: 4px; }
-.community-filters, .community-name, .community-tags { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
-.community-filters { gap: 5px; margin: 0 0 4px; }
-.community-filters button { display: inline-flex; align-items: baseline; gap: 6px; padding: 6px 10px; border-radius: 6px; color: #385847; font-size: 13px; font-weight: 500; }
-.community-filters button span { font-size: 12px; font-variant-numeric: tabular-nums; }
-.community-filters button:disabled { opacity: .48; }
-.community-filters button:enabled:hover { background: #eaf3ec; }
-.community-filters button[aria-pressed=true]:enabled { color: white; background: #15583e; }
-.community-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); column-gap: 26px; }
-.community-list li { border-top: 1px solid #dce8df; padding: 12px 0 13px; }
+.community-options label:first-of-type { margin-left: auto; }
+.community-options select { width: auto; max-width: 100%; margin-left: 4px; }
+.community-arrows, .community-name, .community-tags { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+.community-arrows button { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid #ccddd3; border-radius: 50%; color: #15583e; }
+.community-arrows button:hover:enabled { background: #eaf4ee; }
+.community-arrows button:disabled { opacity: .4; }
+.community-board { position: relative; display: flex; overflow-x: auto; gap: 14px; padding-bottom: 12px; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-color: #9bb9ab #f1f6f3; }
+@media (prefers-reduced-motion: no-preference) {
+  .community-board { scroll-behavior: smooth; }
+}
+.community-lane { flex: 0 0 min(292px, 89%); min-width: 0; scroll-snap-align: start; }
+.community-lane:only-child { flex-basis: 100%; }
+.community-lane h3 { display: flex; align-items: center; justify-content: space-between; padding: 9px 11px; margin: 0 0 8px; color: #154e38; background: #eaf4ee; border-radius: 7px; font-size: 14px; }
+.community-lane h3 span { font-size: 12px; font-variant-numeric: tabular-nums; }
+.community-list { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.community-lane:only-child .community-list { grid-template-columns: repeat(auto-fill,minmax(min(100%,260px),1fr)); }
+.community-list li { border: 1px solid #dce8df; background: white; border-radius: 9px; padding: 12px 14px; overflow-wrap: anywhere; }
+.community-list li:focus-within, .community-list li:hover { border-color: #87b69e; }
 .community-list a { display: inline-flex; align-items: center; gap: 3px; color: #096340; font-weight: 600; }
 .community-list a:hover { text-decoration: underline; }
 .community-name { font-size: 15px; line-height: 1.35; }
 .community-name .community-stars { color: #785314; font-size: 12px; font-variant-numeric: tabular-nums; margin-left: auto; }
 .community-tags { color: #54695f; font-size: 12px; margin: 5px 0; }
-.community-tags > span { background: #eaf4ee; color: #22563d; border-radius: 4px; padding: 1px 6px; }
 .community-list p { color: #35443b; font-size: 13px; line-height: 1.45; margin: 0; }
 @media (max-width: 660px) {
-  .community-options label { margin-left: 0; }
-  .community-filters button { padding: 6px; }
+  .community-options { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)) auto; gap: 8px; }
+  .community-options h2 { grid-column: 1 / 3; }
+  .community-options > span { grid-column: 1 / -1; }
+  .community-arrows { grid-column: 3; grid-row: 1; }
+  .community-options label:last-of-type { grid-column: 2 / -1; }
+  .community-options label:first-of-type { margin-left: 0; }
+  .community-options label { display: grid; gap: 4px; min-width: 0; grid-template-columns: minmax(0,1fr); }
+  .community-options select { margin: 0; width: 100%; }
+
 }
 .community, .evaluation-articles, .overview-submit { margin-top: clamp(28px, 4.8vw, 54px); }
 .community h2, .evaluation-articles h2, .overview-submit h2 { margin: 0 0 13px; color: #224534; font-size: clamp(21px, 2.1vw, 29px); line-height: 1.2; letter-spacing: -.025em; }
