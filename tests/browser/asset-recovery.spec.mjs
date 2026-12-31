@@ -61,6 +61,7 @@ for (const persistent of [false,true]) {
     const html=await response.text();
     const documents=[];
     const missing=[];
+    let interrupted=false;
     // Replay a deployment edge serving the old document after the first reset.
     await page.route(url=>url.pathname==='/' && url.search==='?track=webfetch&scope=main',route=>{
       documents.push(route.request().url());
@@ -74,7 +75,10 @@ for (const persistent of [false,true]) {
         missing.push(route.request().url());
         return route.fulfill({status:404,contentType:'text/html',body:'Not found'});
       }
-      if(documents.length===1 || persistent)return route.abort('connectionreset');
+      if(!interrupted || persistent){
+        interrupted=true;
+        return route.abort('connectionreset');
+      }
       return route.continue();
     });
     await page.goto(path,{waitUntil:'commit'});
