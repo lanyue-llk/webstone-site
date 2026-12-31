@@ -2,9 +2,13 @@ import type { Language } from "./i18n.ts";
 import { canonicalVersion } from "./result-version.mjs";
 import type { BenchmarkInfo, Snapshot } from "./results.ts";
 
+export function isMainContent(id?: string) {
+  return id === "main-content-v5" || id === "main-content";
+}
+
 export function resultVersionLabel(version: string, definitionId?: string) {
   const value = canonicalVersion(version);
-  if (definitionId === "main-content-v5") return `Main content · ${value}`;
+  if (isMainContent(definitionId)) return `Main content · ${value}`;
   if (definitionId === "full-content") return `Full content · ${value}`;
   return value;
 }

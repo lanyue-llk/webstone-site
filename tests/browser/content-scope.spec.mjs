@@ -70,3 +70,41 @@ test('Web Fetch shares the selected scope between overview and benchmark', async
   await page.goto('/?benchmark='+benchmark);
   await check(full);
 });
+
+test('Web Fetch API keeps the scope on reload and separates historical scores', async ({page}, info) => {
+  const id = 'lexbench-webfetch-api';
+  const files = JSON.parse(readFileSync('web/public/results/reports.json', 'utf8'));
+  const baseline = files.find(f => f.report.id === id+'-v1.4.0');
+  const pair = ['main-content','full-content'].map((definitionId, index) => {
+    const {report} = structuredClone(baseline);
+    report.version = 'v'+(90+index)+'.0.0';
+    report.id = id+'-'+report.version;
+    report.source.revision = 'c'.repeat(40);
+    const result = report.benchmarks[0];
+    result.definitionId = definitionId;
+    result.providers.find(p=>p.id==='everyinfra-read').scores.passRate = 40+index;
+    return {file:id+'/'+report.id+'-report.json', report};
+  });
+  await page.route('**/bundles/*/webfetch-api.json*', async route => {
+    const bundle = await (await route.fetch()).json();
+    await route.fulfill({json:{...bundle,reports:[...bundle.reports,...pair]}});
+  });
+  await page.addInitScript(lang=>localStorage.setItem('webstone-language',lang),info.project.metadata.language);
+  await page.goto('/?track=webfetch-api');
+  const options = page.locator('.results-controls .layer-control button');
+  const row = page.locator('.wide-table tbody tr').filter({hasText:'EveryInfra'}).first();
+  await expect(row).toContainText('41.0%');
+  await options.last().click();
+  await expect(row).toContainText('40.0%');
+  await expect(page).toHaveURL(/scope=main/);
+  await page.reload();
+  await expect(options.last()).toHaveAttribute('aria-pressed','true');
+  await page.locator('a.overview-benchmark-link').first().click();
+  await expect(page.locator('#result-version')).toHaveValue(pair[0].report.version);
+  await expect(row).toContainText('40.0%');
+  await page.locator('#charts .layer-control button').first().click();
+  await expect(row).toContainText('41.0%');
+  await page.locator('#result-version').selectOption('v1.4.0');
+  await expect(options).toHaveCount(0);
+  await expect(row).toContainText('19.2%');
+});

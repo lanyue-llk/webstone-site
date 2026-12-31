@@ -22,7 +22,7 @@ import Analytics from "./analytics";
 import { RELEASE, BUILT_AT } from "../lib/release.generated";
 import { translator } from "../lib/i18n";
 import { useLanguage } from "../lib/use-language";
-import { evaluationScopeCopy, resultVersionLabel, taskSetLink } from "../lib/result-copy";
+import { evaluationScopeCopy, isMainContent, resultVersionLabel, taskSetLink } from "../lib/result-copy";
 import { decisionMetrics, hasPricingInformation } from "../lib/comparisons";
 
 import Home, { EvaluationReports, TRACK_ICONS } from "./home";
@@ -30,6 +30,11 @@ import { type ReportReference, benchmarkTabs, outputLayers, evaluationReports, b
 type Selection = { benchmark: string; version: string; metric: string };
 
 type HomeData = {methodCount:number; catalog: Catalog; reports: ReportReference[]};
+
+function fetchBenchmark(track?: string) {
+  if (track === "webfetch") return "lexbench-webfetch";
+  if (track === "webfetch-api") return "lexbench-webfetch-api";
+}
 
 export default function Dashboard({home}: {home?: HomeData}) {
   const cache = useRef(new Map<string, {catalog: Catalog; files: ReportFile[]}>());
@@ -121,7 +126,7 @@ export default function Dashboard({home}: {home?: HomeData}) {
         if(requestedTrack) {
           const layers=outputLayers(benchmarkCatalog.benchmarks.filter(item=>item.trackId===requestedTrack.id));
           setOverviewTrack(requestedTrack.id);
-          setMainContent(requestedTrack.id === "webfetch" && params.get("scope") === "main");
+          setMainContent(!!fetchBenchmark(requestedTrack.id) && params.get("scope") === "main");
           setOverviewLayer(layers.find(layer=>layer===params.get('layer')) ?? layers[0] ?? 'L1');
           return;
         }
@@ -134,7 +139,7 @@ export default function Dashboard({home}: {home?: HomeData}) {
           : latestEntry(resultEntries, benchmark);
         const version = selectedEntry ? canonicalVersion(selectedEntry.version) : requestedVersion ?? "";
         const selectedResult = records.find(record => record.id === selectedEntry?.id)?.benchmarks.find(item => item.id === benchmark);
-        setMainContent(benchmark === "lexbench-webfetch" && selectedResult?.definitionId === "main-content-v5");
+        setMainContent(isMainContent(selectedResult?.definitionId));
         const selectedBenchmark = selectedResult ? resolveBenchmark(benchmarkCatalog, selectedResult) : null;
         const selectedMetric = (selectedBenchmark ? decisionMetrics(selectedBenchmark, true, selectedBenchmark.primaryMetric) : []).find(item => item.id === params.get("metric")) ?? selectedBenchmark?.metrics.find(item => item.id === selectedBenchmark.primaryMetric);
         setSelection({
@@ -156,7 +161,7 @@ export default function Dashboard({home}: {home?: HomeData}) {
     if (!entries) return;
     if (overviewTrack) {
       const params = new URLSearchParams({track:overviewTrack});
-      if (overviewTrack === "webfetch" && mainContent) params.set("scope","main");
+      if (fetchBenchmark(overviewTrack) && mainContent) params.set("scope","main");
       if(overviewLayer!=='L1')params.set('layer',overviewLayer);
       window.history.replaceState(null,'',`${window.location.pathname}?${params}`);
       return;
@@ -184,14 +189,14 @@ export default function Dashboard({home}: {home?: HomeData}) {
   const tracks = groups.flatMap(group => group.tracks);
   const track = tracks.find(item => item.id === (overviewTrack || details?.trackId));
   const siblings=track?.benchmarks.filter(item=>item.searchGroup===details?.searchGroup)??[];
-  const fetchId = "lexbench-webfetch";
+  const fetchId = fetchBenchmark(track?.id);
   const editions = snapshots.filter(s=>s.benchmarks.some(b=>b.id===fetchId))
     .sort((a,b)=>compareVersions(b.version,a.version));
   const latestScope = (id:string) => editions.find(s=>s.benchmarks.some(b=>b.id===fetchId && b.definitionId===id));
   const full = latestScope("full-content");
-  const main = latestScope("main-content-v5");
+  const main = latestScope(fetchId === "lexbench-webfetch-api" ? "main-content" : "main-content-v5");
   const paired = full && main && full.source.revision && full.source.revision===main.source.revision;
-  const scoped = paired && (overviewTrack==="webfetch" || selection.benchmark===fetchId);
+  const scoped = paired && (overviewTrack || snapshot === full || snapshot === main);
   const activeScope = overviewTrack ? (mainContent ? main : full) : snapshot;
   const displayed = scoped && activeScope ? snapshots.filter(s=>!editions.includes(s) || s.id===activeScope.id) : snapshots;
   const articles=catalog && track ? evaluationReports(catalog,snapshots,details,language).filter(article=>article.track.id===track.id && (!overviewTrack || article.blog)) : [];
@@ -226,7 +231,7 @@ export default function Dashboard({home}: {home?: HomeData}) {
   function chooseTrack(id: string) {
     window.scrollTo({top:0,left:0,behavior:'instant'});
     const layer = track?.id === id ? details?.outputLayer ?? overviewLayer : outputLayers(tracks.find(item=>item.id===id)?.benchmarks??[])[0] ?? 'L1';
-    if (id !== "webfetch") setMainContent(false);
+    if (id !== track?.id) setMainContent(false);
     setOverviewTrack(id);setSelection({benchmark:'',version:'',metric:''});setOverviewLayer(layer);
     setMenuOpen(false);setSelectedProvider(null);setShowExample(false);
   }
@@ -255,7 +260,7 @@ export default function Dashboard({home}: {home?: HomeData}) {
     setShowExample(false);
     const selectedEntry = entries ? selectEntry(entries, version, selection.benchmark) : null;
     const selectedResult = snapshots.find(record => record.id === selectedEntry?.id)?.benchmarks.find(item => item.id === selection.benchmark);
-    if (selection.benchmark===fetchId) setMainContent(selectedResult?.definitionId==="main-content-v5");
+    setMainContent(isMainContent(selectedResult?.definitionId));
     const selected = catalog && selectedResult ? resolveBenchmark(catalog, selectedResult) : null;
     const selectedMetric = (selected ? decisionMetrics(selected, true, selected.primaryMetric) : []).find(item => item.id === selection.metric) ?? selected?.metrics.find(item => item.id === selected.primaryMetric);
     setSelection(current => ({ ...current, version, metric: selectedMetric?.id ?? current.metric }));

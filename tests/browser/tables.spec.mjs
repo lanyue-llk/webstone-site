@@ -185,7 +185,7 @@ for(const report of reports) {
     }
     if (result.id==='lexbench-webfetch-api'||result.id==='lexbench-webfetch') {
       let edition='v1.0.0';
-      if (result.id==='lexbench-webfetch-api') edition='v3.0.0';
+      if (result.id==='lexbench-webfetch-api' && result.definitionId==='reported-530') edition='v3.0.0';
       else if (report.version==='v5.0.0') edition='v5.0.0';
       else if (report.source?.revision) edition=report.source.revision;
       await expect(page.locator('h1')).toHaveText('LexBench Web Fetch');

@@ -3018,6 +3018,248 @@
               "criterion": "The required media file bytes pass validation."
             }
           ]
+        },
+        {
+          "id": "main-content",
+          "comparisonMode": "reported",
+          "primaryMetric": "passRate",
+          "metrics": [
+            {
+              "id": "passRate",
+              "label": "Task success",
+              "unit": "percent",
+              "direction": "desc",
+              "decimals": 1,
+              "description": "Share of the 530 tasks that pass the Main content checks. Article tasks focus on the article itself and omit page navigation."
+            },
+            {
+              "id": "requestRate",
+              "label": "Request success",
+              "unit": "percent",
+              "direction": "desc",
+              "decimals": 1,
+              "description": "Share of the 530 tasks with a normal response. A normal response can still fail task acceptance."
+            },
+            {
+              "id": "passedMean",
+              "label": "Mean latency (passed tasks)",
+              "unit": "ms",
+              "direction": "asc",
+              "decimals": 0,
+              "description": "Mean final-call duration among tasks passed by this method. Passed-task sets differ across methods; earlier retries and retry waits are excluded."
+            },
+            {
+              "id": "passedP50",
+              "label": "P50 latency (passed tasks)",
+              "unit": "ms",
+              "direction": "asc",
+              "decimals": 0,
+              "description": "Median final-call duration among tasks passed by this method; earlier retries and retry waits are excluded."
+            },
+            {
+              "id": "passedP95",
+              "label": "P95 latency (passed tasks)",
+              "unit": "ms",
+              "direction": "asc",
+              "decimals": 0,
+              "description": "Nearest-rank 95th percentile of final-call duration among tasks passed by this method; earlier retries and retry waits are excluded."
+            },
+            {
+              "id": "finalMean",
+              "label": "Mean latency (all tasks)",
+              "unit": "ms",
+              "direction": "asc",
+              "decimals": 0,
+              "description": "Mean final-call duration across all tasks, including failures; earlier retries and retry waits are excluded."
+            },
+            {
+              "id": "finalP50",
+              "label": "P50 latency (all tasks)",
+              "unit": "ms",
+              "direction": "asc",
+              "decimals": 0,
+              "description": "Median final-call duration across all tasks, including failures; earlier retries and retry waits are excluded."
+            },
+            {
+              "id": "finalP95",
+              "label": "P95 latency (all tasks)",
+              "unit": "ms",
+              "direction": "asc",
+              "decimals": 0,
+              "description": "Nearest-rank 95th percentile of final-call duration across all tasks, including failures; earlier retries and retry waits are excluded."
+            }
+          ],
+          "keyMetricIds": [
+            "passRate",
+            "requestRate",
+            "passedMean"
+          ],
+          "leadingMetricIds": [
+            "requestRate"
+          ],
+          "categories": [
+            {
+              "id": "static",
+              "name": "Static",
+              "criterion": "The recorded static-page acceptance checks pass."
+            },
+            {
+              "id": "dynamic",
+              "name": "Dynamic",
+              "criterion": "The recorded JavaScript-rendered content checks pass."
+            },
+            {
+              "id": "popular",
+              "name": "Popular",
+              "criterion": "The recorded content, record and field requirements pass."
+            },
+            {
+              "id": "antibot",
+              "name": "Access-restricted",
+              "criterion": "The returned target content passes the recorded checks."
+            },
+            {
+              "id": "articles",
+              "name": "Articles",
+              "criterion": "The required article content passes its recorded checks."
+            },
+            {
+              "id": "document",
+              "name": "Documents",
+              "criterion": "The required readable document text is returned."
+            },
+            {
+              "id": "embeddedMedia",
+              "name": "Embedded media",
+              "criterion": "The required media resources embedded in the page are returned."
+            },
+            {
+              "id": "directMedia",
+              "name": "Direct media",
+              "criterion": "The required media file bytes pass validation."
+            }
+          ]
+        },
+        {
+          "id": "full-content",
+          "comparisonMode": "reported",
+          "primaryMetric": "passRate",
+          "metrics": [
+            {
+              "id": "passRate",
+              "label": "Task success",
+              "unit": "percent",
+              "direction": "desc",
+              "decimals": 1,
+              "description": "Share of the 530 tasks that pass the Full content checks. These can include navigation and other stable parts of the page."
+            },
+            {
+              "id": "requestRate",
+              "label": "Request success",
+              "unit": "percent",
+              "direction": "desc",
+              "decimals": 1,
+              "description": "Share of the 530 tasks with a normal response. A normal response can still fail task acceptance."
+            },
+            {
+              "id": "passedMean",
+              "label": "Mean latency (passed tasks)",
+              "unit": "ms",
+              "direction": "asc",
+              "decimals": 0,
+              "description": "Mean final-call duration among tasks passed by this method. Passed-task sets differ across methods; earlier retries and retry waits are excluded."
+            },
+            {
+              "id": "passedP50",
+              "label": "P50 latency (passed tasks)",
+              "unit": "ms",
+              "direction": "asc",
+              "decimals": 0,
+              "description": "Median final-call duration among tasks passed by this method; earlier retries and retry waits are excluded."
+            },
+            {
+              "id": "passedP95",
+              "label": "P95 latency (passed tasks)",
+              "unit": "ms",
+              "direction": "asc",
+              "decimals": 0,
+              "description": "Nearest-rank 95th percentile of final-call duration among tasks passed by this method; earlier retries and retry waits are excluded."
+            },
+            {
+              "id": "finalMean",
+              "label": "Mean latency (all tasks)",
+              "unit": "ms",
+              "direction": "asc",
+              "decimals": 0,
+              "description": "Mean final-call duration across all tasks, including failures; earlier retries and retry waits are excluded."
+            },
+            {
+              "id": "finalP50",
+              "label": "P50 latency (all tasks)",
+              "unit": "ms",
+              "direction": "asc",
+              "decimals": 0,
+              "description": "Median final-call duration across all tasks, including failures; earlier retries and retry waits are excluded."
+            },
+            {
+              "id": "finalP95",
+              "label": "P95 latency (all tasks)",
+              "unit": "ms",
+              "direction": "asc",
+              "decimals": 0,
+              "description": "Nearest-rank 95th percentile of final-call duration across all tasks, including failures; earlier retries and retry waits are excluded."
+            }
+          ],
+          "keyMetricIds": [
+            "passRate",
+            "requestRate",
+            "passedMean"
+          ],
+          "leadingMetricIds": [
+            "requestRate"
+          ],
+          "categories": [
+            {
+              "id": "static",
+              "name": "Static",
+              "criterion": "The recorded static-page acceptance checks pass."
+            },
+            {
+              "id": "dynamic",
+              "name": "Dynamic",
+              "criterion": "The recorded JavaScript-rendered content checks pass."
+            },
+            {
+              "id": "popular",
+              "name": "Popular",
+              "criterion": "The recorded content, record and field requirements pass."
+            },
+            {
+              "id": "antibot",
+              "name": "Access-restricted",
+              "criterion": "The returned target content passes the recorded checks."
+            },
+            {
+              "id": "articles",
+              "name": "Articles",
+              "criterion": "The required article content passes its recorded checks."
+            },
+            {
+              "id": "document",
+              "name": "Documents",
+              "criterion": "The required readable document text is returned."
+            },
+            {
+              "id": "embeddedMedia",
+              "name": "Embedded media",
+              "criterion": "The required media resources embedded in the page are returned."
+            },
+            {
+              "id": "directMedia",
+              "name": "Direct media",
+              "criterion": "The required media file bytes pass validation."
+            }
+          ]
         }
       ],
       "example": {
@@ -3563,7 +3805,9 @@
       "Browser speed and memory on Apple M4 Pro": "三款浏览器在 Apple M4 Pro 上的速度与内存占用",
       "Moli finished the 933-page crawl in 5.14 seconds. Blood Browser used the least CPU time and memory and captured the first screenshot fastest.": "Moli 用 5.14 秒抓完 933 页。Blood Browser 的 CPU 用时最短，内存占用最低，从启动到截出第一张图也最快。",
       "Web Extract with Codex and Claude Code": "Codex 和 Claude Code 网页提取实测",
-      "Compare built-in readers and Moli Web Fetch on 811 queries. Each query supplies the URL. Neither pair used keyword search.": "用 811 道题对比内置网页工具和 Moli Web Fetch。每题都给出网址，两组对比均未调用关键词搜索。"
+      "Compare built-in readers and Moli Web Fetch on 811 queries. Each query supplies the URL. Neither pair used keyword search.": "用 811 道题对比内置网页工具和 Moli Web Fetch。每题都给出网址，两组对比均未调用关键词搜索。",
+      "Share of the 530 tasks that pass the Main content checks. Article tasks focus on the article itself and omit page navigation.": "530 道任务中通过主要内容检查的比例。文章题考查文章本身，不要求返回页面导航。",
+      "Share of the 530 tasks that pass the Full content checks. These can include navigation and other stable parts of the page.": "530 道任务中通过完整内容检查的比例。部分题目还要求返回导航等稳定的页面内容。"
     },
     "en": {
       "全程关闭": "Layout off throughout",

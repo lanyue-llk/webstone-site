@@ -671,6 +671,7 @@ test("task links distinguish dataset commits from code revisions", () => {
 
 test("the version picker distinguishes content scopes while keeping historical version labels", () => {
   assert.equal(resultVersionLabel("v7.0.0", "main-content-v5"), "Main content · v7.0.0");
+  assert.equal(resultVersionLabel("v2.0.0", "main-content"), "Main content · v2.0.0");
   assert.equal(resultVersionLabel("v6.1.0", "full-content"), "Full content · v6.1.0");
   assert.equal(resultVersionLabel("v1"), "v1.0.0");
 });
