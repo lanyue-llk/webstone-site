@@ -458,7 +458,7 @@ test("navigation groups reject orphaned or duplicate placements and premature pu
 test("static brand changes update the release while generated delivery files do not", async () => {
   const folder = await mkdtemp(path.join(tmpdir(), "webstone-assets-"));
   try {
-    for (const file of ["web/app/page.tsx", "web/components/card.tsx", "web/lib/labels.ts", "web/public/brand/webstone.png", "benchmarks/catalog.json", "benchmarks/dataset-profiles.json", "reports/metadata.json", "web/next.config.ts", "web/package.json", "package-lock.json"]) {
+    for (const file of ["web/app/page.tsx", "web/components/card.tsx", "web/shared/site.css", "web/lib/labels.ts", "web/public/brand/webstone.png", "benchmarks/catalog.json", "benchmarks/dataset-profiles.json", "reports/metadata.json", "web/next.config.ts", "web/package.json", "package-lock.json"]) {
       await mkdir(path.dirname(path.join(folder, file)), { recursive: true });
       await writeFile(path.join(folder, file), "initial content");
     }
@@ -466,12 +466,15 @@ test("static brand changes update the release while generated delivery files do 
     await writeFile(path.join(folder, "web/public/brand/webstone.png"), "updated brand image");
     const second = await releaseFingerprint([], folder);
     assert.notEqual(second, first);
+    await writeFile(path.join(folder, "web/shared/site.css"), "updated card styles");
+    const third = await releaseFingerprint([], folder);
+    assert.notEqual(third, second);
     await mkdir(path.join(folder, "web/public/results"), { recursive: true });
     await writeFile(path.join(folder, "web/public/results/reports.json"), "generated data");
     await mkdir(path.join(folder, "web/public/bundles"));
     await writeFile(path.join(folder, "web/public/bundles/example.json"), "generated bundle");
     await writeFile(path.join(folder, "web/public/release.json"), "generated release");
-    assert.equal(await releaseFingerprint([], folder), second);
+    assert.equal(await releaseFingerprint([], folder), third);
   } finally { await rm(folder, { recursive: true, force: true }); }
 });
 

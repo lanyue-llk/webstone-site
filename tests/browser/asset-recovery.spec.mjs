@@ -52,3 +52,45 @@ test('a script reset before the stylesheet arrives still recovers',async({page})
   expect(documents).toHaveLength(2);
   expect(documents[1]).toBe(documents[0]);
 });
+
+for (const persistent of [false,true]) {
+  test(persistent ? 'alternating broken builds cannot cause a reload loop' :
+    'an interrupted script followed by stale HTML recovers the selected scope',async({page})=>{
+    const path='/?track=webfetch&scope=main';
+    const response=await page.request.get(path);
+    const html=await response.text();
+    const documents=[];
+    const missing=[];
+    let interrupted=false;
+    // Replay a deployment edge serving the old document after the first reset.
+    await page.route(url=>url.pathname==='/' && url.search==='?track=webfetch&scope=main',route=>{
+      documents.push(route.request().url());
+      const stale=documents.length===2;
+      const body=stale ? html.replace(/data-build="[^"]+"/,'data-build="2020-01-01T00:00:00.000Z"')
+        .replaceAll('src="/_next/static/chunks/', 'src="/_next/static/chunks/retired-') : html;
+      return route.fulfill({response,body});
+    });
+    await page.route('**/_next/static/chunks/*.js',route=>{
+      if(route.request().url().includes('/retired-')){
+        missing.push(route.request().url());
+        return route.fulfill({status:404,contentType:'text/html',body:'Not found'});
+      }
+      if(!interrupted || persistent){
+        interrupted=true;
+        return route.abort('connectionreset');
+      }
+      return route.continue();
+    });
+    await page.goto(path,{waitUntil:'commit'});
+    if(persistent){
+      await expect.poll(()=>documents.length).toBe(3);
+      await page.waitForLoadState('load');
+    }else{
+      await expect(page.locator('.results-controls button[aria-pressed=true]').filter({hasText:'Main content'})).toBeVisible();
+      await expect(page.locator('.wide-table')).toBeVisible();
+    }
+    expect(missing.length).toBeGreaterThan(0);
+    expect(documents).toEqual(Array(3).fill(new URL(path,page.url()).href));
+    expect(new URL(page.url()).search).toContain('scope=main');
+  });
+}

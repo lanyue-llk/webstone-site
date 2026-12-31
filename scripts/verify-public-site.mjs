@@ -11,6 +11,15 @@ async function request(path, options = {}) {
 }
 const localCatalog = JSON.parse(await readFile(new URL("../web/public/benchmarks/catalog.json", import.meta.url), "utf8"));
 const trackIds = localCatalog.tracks.filter(track=>track.overview).map(track=>track.id);
+// Recheck the scoped deep link throughout the rollout. It can serve a
+// different build from the unscoped URL, even within the same edge location.
+const scopePath = "/?track=webfetch&scope=main";
+async function checkEntry(path) {
+  const response = await request(path);
+  assert.equal(response.status, 200, path);
+  const html = await response.text();
+  assert.ok(html.includes(`data-build="${expected.builtAt}"`), `Stale page at ${path}`);
+}
 let matches = 0;
 let lastFailure = "release identifier differs";
 for (let attempt = 0; attempt < 36; attempt++) {
@@ -20,12 +29,11 @@ for (let attempt = 0; attempt < 36; attempt++) {
     assert.equal((await response.json()).release, expected.release);
     // A single matching manifest can arrive before the HTML or track data.
     const track = trackIds[attempt % trackIds.length];
-    const [page, bundle] = await Promise.all([
-      request("/?track=" + track),
+    const [bundle] = await Promise.all([
       request("/bundles/" + expected.release + "/" + track + ".json"),
+      checkEntry("/?track=" + track),
+      checkEntry(scopePath),
     ]);
-    assert.equal(page.status, 200);
-    assert.ok((await page.text()).includes(expected.builtAt), "Stale page");
     assert.match(bundle.headers.get("cache-control") ?? "", /immutable/);
     assert.equal((await bundle.json()).release, expected.release);
     matches++;

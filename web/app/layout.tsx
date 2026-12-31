@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BUILT_AT } from "../lib/release.generated";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -10,7 +11,9 @@ export const metadata: Metadata = {
 // Install before hydration so an interrupted entry script can recover without React.
 const startup = `
   {
-    const key = "webstone-startup-retry";
+    const buildKey = "webstone-startup-build";
+    const exhausted = "webstone-startup-retry";
+    const build = document.currentScript.dataset.build;
     let failed = false;
     function recover(event) {
       const node = event.target;
@@ -19,15 +22,23 @@ const startup = `
       if (failed || !src.startsWith(location.origin + "/_next/static/")) return;
       failed = true;
       try {
-        if (sessionStorage.getItem(key)) return;
-        sessionStorage.setItem(key, "1");
+        // During a rollout the reload can get a different HTML build whose
+        // chunks are already gone. Allow one handoff, even if builds alternate.
+        // Older exports treat any value in the original key as exhausted.
+        const previous = sessionStorage.getItem(buildKey);
+        if (previous === build || sessionStorage.getItem(exhausted)) return;
+        if (previous) sessionStorage.setItem(exhausted, "1");
+        else sessionStorage.setItem(buildKey, build);
         location.reload();
       } catch {}
     }
     addEventListener("error", recover, true);
     addEventListener("load", () => {
       removeEventListener("error", recover, true);
-      if (!failed) try { sessionStorage.removeItem(key); } catch {}
+      if (!failed) try {
+        sessionStorage.removeItem(buildKey);
+        sessionStorage.removeItem(exhausted);
+      } catch {}
     }, {once: true});
   }
 
@@ -97,7 +108,7 @@ const startup = `
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="en" suppressHydrationWarning>
-    <head><script id="startup-recovery" dangerouslySetInnerHTML={{__html: startup}} /></head>
+    <head><script id="startup-recovery" data-build={BUILT_AT} dangerouslySetInnerHTML={{__html: startup}} /></head>
     <body>{children}</body>
   </html>;
 }
