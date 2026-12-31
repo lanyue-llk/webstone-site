@@ -1,0 +1,257 @@
+{
+  "id": "lexbench-headless-372-v4.1.0",
+  "version": "v4.1.0",
+  "release": {
+    "date": "2026-12-31",
+    "kind": "results",
+    "previous": "v4.0.0",
+    "summary": "Add Clearcote v0.1.0-pre.27. The five previous results are unchanged."
+  },
+  "datasetDifference": "The same 372 tasks as v3.0.0. Moli 0.1.1 failed each at least once in the original 1,928-task evaluation.",
+  "source": {
+    "kind": "measurement",
+    "url": "https://github.com/lexmount/webstone/pull/594#measurement-report",
+    "title": "LexBench Headless Browser",
+    "importedAt": "2026-12-31T09:53:38Z",
+    "method": "Count pass verdicts for each browser and task in model.json. Only three passes count as success. Use results, excluding original and intermediate attempts. Group tasks by driver. Compute the arithmetic mean and nearest-rank P50 and P95 from duration_ms for all 1,116 final attempts per browser, rounded to milliseconds.",
+    "scope": "Six browsers, 372 tasks each and three attempts per task. SHA-256 covers the combined model.json with all 6,696 attempts.",
+    "sha256": "a380d0cbfb707a1b576a6dc00f66cd5d6b30632910fd9b320033d9073f4a7396"
+  },
+  "benchmarks": [
+    {
+      "id": "lexbench-headless-372",
+      "definitionId": "functional-by-driver",
+      "taskCount": 372,
+      "notes": [
+        "Each browser ran with 2 CPU cores and 4 GiB of memory. A task counts only if all three attempts pass. We set the viewport to 780 × 600 for the width check, enabled command-line access where required and fixed driver setup and element lookup. We replaced all three attempts for each affected browser and task, keeping the same seeds, time limits and checks.",
+        "1,116 attempts per browser, including failures and timeouts. P50 and P95 use nearest ranks. Chromium and Clearcote ran on Intel Xeon E5-2696 v4. Moli, Kitesurf and Obscura ran on AMD EPYC 9965. Lightpanda ran 42 attempts on Intel and 1,074 on AMD.",
+        "Clearcote returned no console events in four tasks. ChromeDriver 153 rejected Chromium 158 on the Selenium task. All three runs passed with ChromeDriver 158 in a separate test outside the ranking."
+      ],
+      "reportUrl": null,
+      "providers": [
+        {
+          "id": "moli",
+          "name": "Moli 1.1.33 preview",
+          "description": "Moli 1.1.33 preview",
+          "mode": "Real-time layout · debugger",
+          "scores": {
+            "successRate": 100,
+            "passedSome": 0,
+            "passedNone": 0,
+            "meanTime": 566,
+            "p50Time": 408,
+            "p95Time": 2130
+          },
+          "passed": 372,
+          "counts": {
+            "successRate": {
+              "count": 372,
+              "total": 372
+            }
+          },
+          "samples": {
+            "tasks": 372,
+            "runs": 1116
+          },
+          "categoryPassed": {
+            "probes": 37,
+            "tools": 46,
+            "clients": 166,
+            "frameworks": 123
+          }
+        },
+        {
+          "id": "chromium",
+          "name": "Chromium 153.0.8010.47",
+          "description": "Chromium 153.0.8010.47",
+          "mode": "Chrome for Testing · headless",
+          "scores": {
+            "successRate": 100,
+            "passedSome": 0,
+            "passedNone": 0,
+            "meanTime": 2111,
+            "p50Time": 1600,
+            "p95Time": 6392
+          },
+          "passed": 372,
+          "counts": {
+            "successRate": {
+              "count": 372,
+              "total": 372
+            }
+          },
+          "samples": {
+            "tasks": 372,
+            "runs": 1116
+          },
+          "categoryPassed": {
+            "probes": 37,
+            "tools": 46,
+            "clients": 166,
+            "frameworks": 123
+          }
+        },
+        {
+          "id": "clearcote",
+          "name": "Clearcote v0.1.0-pre.27",
+          "description": "Clearcote v0.1.0-pre.27",
+          "mode": "Chromium 158.0.8127.107 · Linux · fingerprint 7423",
+          "scores": {
+            "successRate": 98.7,
+            "passedSome": 0,
+            "passedNone": 5,
+            "meanTime": 1805,
+            "p50Time": 1442,
+            "p95Time": 5463
+          },
+          "passed": 367,
+          "counts": {
+            "successRate": {
+              "count": 367,
+              "total": 372
+            }
+          },
+          "samples": {
+            "tasks": 372,
+            "runs": 1116
+          },
+          "categoryPassed": {
+            "probes": 37,
+            "tools": 46,
+            "clients": 166,
+            "frameworks": 118
+          }
+        },
+        {
+          "id": "lightpanda",
+          "name": "Lightpanda 1.0.5",
+          "description": "Lightpanda 1.0.5",
+          "mode": "Local · CDP",
+          "scores": {
+            "successRate": 88.4,
+            "passedSome": 0,
+            "passedNone": 43,
+            "meanTime": 1517,
+            "p50Time": 356,
+            "p95Time": 8082
+          },
+          "passed": 329,
+          "counts": {
+            "successRate": {
+              "count": 329,
+              "total": 372
+            }
+          },
+          "samples": {
+            "tasks": 372,
+            "runs": 1116
+          },
+          "categoryPassed": {
+            "probes": 26,
+            "tools": 46,
+            "clients": 144,
+            "frameworks": 113
+          }
+        },
+        {
+          "id": "kitesurf-self-hosted",
+          "name": "Kitesurf 2026.11.12",
+          "description": "Kitesurf 2026.11.12",
+          "mode": "Self-hosted · V8",
+          "scores": {
+            "successRate": 67.2,
+            "passedSome": 0,
+            "passedNone": 122,
+            "meanTime": 5057,
+            "p50Time": 684,
+            "p95Time": 27099
+          },
+          "passed": 250,
+          "counts": {
+            "successRate": {
+              "count": 250,
+              "total": 372
+            }
+          },
+          "samples": {
+            "tasks": 372,
+            "runs": 1116
+          },
+          "categoryPassed": {
+            "probes": 31,
+            "tools": 44,
+            "clients": 75,
+            "frameworks": 100
+          }
+        },
+        {
+          "id": "obscura",
+          "name": "Obscura 0.2.7",
+          "description": "Obscura 0.2.7",
+          "mode": "Local · private network enabled",
+          "scores": {
+            "successRate": 64.5,
+            "passedSome": 0,
+            "passedNone": 132,
+            "meanTime": 4577,
+            "p50Time": 420,
+            "p95Time": 27088
+          },
+          "passed": 240,
+          "counts": {
+            "successRate": {
+              "count": 240,
+              "total": 372
+            }
+          },
+          "samples": {
+            "tasks": 372,
+            "runs": 1116
+          },
+          "categoryPassed": {
+            "probes": 25,
+            "tools": 23,
+            "clients": 93,
+            "frameworks": 99
+          }
+        }
+      ],
+      "categoryTotals": {
+        "probes": 37,
+        "tools": 46,
+        "clients": 166,
+        "frameworks": 123
+      },
+      "metricSamples": {
+        "meanTime": {
+          "sampleCount": 1116,
+          "note": "1,116 attempts per browser, including failures and timeouts. P50 and P95 use nearest ranks. Chromium and Clearcote ran on Intel Xeon E5-2696 v4. Moli, Kitesurf and Obscura ran on AMD EPYC 9965. Lightpanda ran 42 attempts on Intel and 1,074 on AMD."
+        },
+        "p50Time": {
+          "sampleCount": 1116,
+          "note": "1,116 attempts per browser, including failures and timeouts. P50 and P95 use nearest ranks. Chromium and Clearcote ran on Intel Xeon E5-2696 v4. Moli, Kitesurf and Obscura ran on AMD EPYC 9965. Lightpanda ran 42 attempts on Intel and 1,074 on AMD."
+        },
+        "p95Time": {
+          "sampleCount": 1116,
+          "note": "1,116 attempts per browser, including failures and timeouts. P50 and P95 use nearest ranks. Chromium and Clearcote ran on Intel Xeon E5-2696 v4. Moli, Kitesurf and Obscura ran on AMD EPYC 9965. Lightpanda ran 42 attempts on Intel and 1,074 on AMD."
+        }
+      }
+    }
+  ],
+  "translations": {
+    "zh": {
+      "Moli 1.1.33 preview": "Moli 1.1.33 预览版",
+      "Real-time layout · debugger": "实时布局 · 调试接口",
+      "Chrome for Testing · headless": "Chrome for Testing · 无头模式",
+      "Local · CDP": "本地 · CDP",
+      "Self-hosted · V8": "自托管 · V8",
+      "Local · private network enabled": "本地 · 允许访问内网测试页",
+      "The same 372 tasks as v3.0.0. Moli 0.1.1 failed each at least once in the original 1,928-task evaluation.": "沿用 v3.0.0 的 372 题，均来自 Moli 0.1.1 在原始 1,928 题中至少失败过一次的任务。",
+      "Each browser ran with 2 CPU cores and 4 GiB of memory. A task counts only if all three attempts pass. We set the viewport to 780 × 600 for the width check, enabled command-line access where required and fixed driver setup and element lookup. We replaced all three attempts for each affected browser and task, keeping the same seeds, time limits and checks.": "每款浏览器限用 2 核 CPU、4 GiB 内存，每题三次都成功才算通过。视口题统一设置为 780 × 600，读取启动参数时按需启用自动化选项，并修正驱动初始化和元素查找问题。受影响的题目均整组替换三次记录，随机种子、时限和判分规则不变。",
+      "Add Clearcote v0.1.0-pre.27. The five previous results are unchanged.": "新增 Clearcote v0.1.0-pre.27，其余五款浏览器的结果不变。",
+      "Chromium 158.0.8127.107 · Linux · fingerprint 7423": "Chromium 158.0.8127.107 · Linux · 指纹 7423",
+      "1,116 attempts per browser, including failures and timeouts. P50 and P95 use nearest ranks. Chromium and Clearcote ran on Intel Xeon E5-2696 v4. Moli, Kitesurf and Obscura ran on AMD EPYC 9965. Lightpanda ran 42 attempts on Intel and 1,074 on AMD.": "每款浏览器共 1,116 次尝试，含失败和超时。P50 和 P95 按最近秩法计算。Chromium 和 Clearcote 使用 Intel Xeon E5-2696 v4，Moli、Kitesurf 和 Obscura 使用 AMD EPYC 9965。Lightpanda 有 42 次使用 Intel，1,074 次使用 AMD。",
+      "Clearcote returned no console events in four tasks. ChromeDriver 153 rejected Chromium 158 on the Selenium task. All three runs passed with ChromeDriver 158 in a separate test outside the ranking.": "Clearcote 在四道题中没有返回控制台事件。另有一道 Selenium 题因 ChromeDriver 153 不支持 Chromium 158 而失败。换用 ChromeDriver 158 后三次都通过，这组对照不计入排名。"
+    }
+  }
+}

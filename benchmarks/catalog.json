@@ -9,6 +9,7 @@
     "browserbase-json": "https://www.browserbase.com/",
     "chromium": "https://github.com/chromium/chromium",
     "chromium-153": "https://github.com/chromium/chromium",
+    "clearcote": "https://github.com/clearcotelabs/clearcote-browser",
     "cloudflare-json": "https://developers.cloudflare.com/browser-run/",
     "crawl4ai-deepseek": "https://github.com/unclecode/crawl4ai",
     "diffbot-product": "https://www.diffbot.com/products/extract",
@@ -4104,6 +4105,15 @@
       "providerIds": [
         "chromium",
         "chromium-153"
+      ]
+    },
+    {
+      "id": "clearcote",
+      "tags": ["local"],
+      "productId": "clearcote",
+      "name": "Clearcote",
+      "providerIds": [
+        "clearcote"
       ]
     },
     {
