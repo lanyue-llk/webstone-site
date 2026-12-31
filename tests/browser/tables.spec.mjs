@@ -1246,12 +1246,19 @@ test('overview timings rank independently and removing the sorted axis restores 
   }
   const timing=table.locator('th[data-column$=":meanTime"]');
   await expect(timing).toHaveCount(1);
-  await timing.locator('.sort-button').click();
-  await expect(timing).toHaveAttribute('aria-sort','ascending');
-  await expect(table.locator('tbody tr:first-child')).toHaveAttribute('data-provider','moli');
-  await expect(table.locator('tbody tr:first-child td[data-column$=":meanTime"]')).toHaveText(/0\.566 s/);
-  await timing.locator('.sort-button').click();
-  await expect(table.locator('tbody tr:first-child .rank-cell')).toHaveText('5');
+  const {columns}=overview({id:'trajectory-replay'},'L1');
+  const {providers}=columns.find(column=>column.info.id==='lexbench-headless-372').result;
+  const times=providers.map(row=>row.scores.meanTime).filter(numeric);
+  const first=table.locator('tbody tr:first-child');
+  for(const [order,time] of [['ascending',Math.min(...times)],['descending',Math.max(...times)]]){
+    await timing.locator('.sort-button').click();
+    await expect(timing).toHaveAttribute('aria-sort',order);
+    const ids=providers.filter(row=>row.scores.meanTime===time).map(row=>row.id);
+    const methods=catalog.methods.filter(method=>method.providerIds.some(id=>ids.includes(id)));
+    expect(methods.map(method=>method.id)).toContain(await first.getAttribute('data-provider'));
+    await expect(first.locator('td[data-column$=":meanTime"]')).toContainText((time/1000).toFixed(3)+' s');
+    await expect(first.locator('.rank-cell')).toHaveText(String(1+times.filter(value=>value<time).length));
+  }
   const menu=page.locator('#charts .metric-selector');
   await menu.locator('summary').click();
   await menu.locator('label').filter({hasText:/Headless Browser · (Mean time|平均耗时)/}).locator('input').uncheck();
